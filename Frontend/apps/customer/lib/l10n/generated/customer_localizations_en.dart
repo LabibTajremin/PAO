@@ -1731,4 +1731,20 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get homeNotifications => 'Notifications';
+
+  @override
+  String get provLicenceExpired => 'Licence expired';
+
+  @override
+  String get provLicenceWarnTitle => 'This partner\'s licence has expired';
+
+  @override
+  String get provLicenceWarnBody =>
+      'Their licence for this service is out of date or missing. You can still book them, or choose another partner.';
+
+  @override
+  String get provLicenceWarnGo => 'Book anyway';
+
+  @override
+  String get provLicenceWarnBack => 'Choose another partner';
 }

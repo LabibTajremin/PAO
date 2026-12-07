@@ -3205,6 +3205,36 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get homeNotifications;
+
+  /// Red badge on a provider card when the partner has no valid licence (C10)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence expired'**
+  String get provLicenceExpired;
+
+  /// Title of the warning before booking a partner with a lapsed licence (C11b)
+  ///
+  /// In en, this message translates to:
+  /// **'This partner\'s licence has expired'**
+  String get provLicenceWarnTitle;
+
+  /// Body of the lapsed licence warning
+  ///
+  /// In en, this message translates to:
+  /// **'Their licence for this service is out of date or missing. You can still book them, or choose another partner.'**
+  String get provLicenceWarnBody;
+
+  /// Button that goes on to the partner anyway
+  ///
+  /// In en, this message translates to:
+  /// **'Book anyway'**
+  String get provLicenceWarnGo;
+
+  /// Button that returns to the partner list
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another partner'**
+  String get provLicenceWarnBack;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

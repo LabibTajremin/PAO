@@ -73,7 +73,7 @@ P31 progress:
 - [x] 4 Backend: job `verification.licence_reminders` (30/7/1 days, then weekly) and notifications
 - [ ] 5 Admin: licence types page, the rule on the service form, licences on the review page (A13)
 - [ ] 6 Partner: licences on M31, licence form M09b (several photos, number, expiry, OCR), home banner M15/M15c
-- [ ] 7 Customer: red badge on C10, warning sheet C11b
+- [x] 7 Customer: red badge on C10, warning sheet C11b ("Book anyway" / "Choose another partner")
 
 P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links

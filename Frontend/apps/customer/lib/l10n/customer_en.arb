@@ -2313,5 +2313,25 @@
   "homeNotifications": "Notifications",
   "@homeNotifications": {
     "description": "Inbox (item 18, C75)"
+  },
+  "provLicenceExpired": "Licence expired",
+  "@provLicenceExpired": {
+    "description": "Red badge on a provider card when the partner has no valid licence (C10)"
+  },
+  "provLicenceWarnTitle": "This partner's licence has expired",
+  "@provLicenceWarnTitle": {
+    "description": "Title of the warning before booking a partner with a lapsed licence (C11b)"
+  },
+  "provLicenceWarnBody": "Their licence for this service is out of date or missing. You can still book them, or choose another partner.",
+  "@provLicenceWarnBody": {
+    "description": "Body of the lapsed licence warning"
+  },
+  "provLicenceWarnGo": "Book anyway",
+  "@provLicenceWarnGo": {
+    "description": "Button that goes on to the partner anyway"
+  },
+  "provLicenceWarnBack": "Choose another partner",
+  "@provLicenceWarnBack": {
+    "description": "Button that returns to the partner list"
   }
 }

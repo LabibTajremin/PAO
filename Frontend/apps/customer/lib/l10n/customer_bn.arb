@@ -517,5 +517,10 @@
   "inboxUseOffer": "অফার নিন",
   "inboxCodeCopied": "কোড {code} কপি হয়েছে। বুকিংয়ের সময় দিন।",
   "inboxUnread": "পড়া হয়নি",
-  "homeNotifications": "নোটিফিকেশন"
+  "homeNotifications": "নোটিফিকেশন",
+  "provLicenceExpired": "লাইসেন্সের মেয়াদ শেষ",
+  "provLicenceWarnTitle": "এই পার্টনারের লাইসেন্সের মেয়াদ শেষ",
+  "provLicenceWarnBody": "এই সেবার জন্য তাঁর লাইসেন্সের মেয়াদ শেষ অথবা লাইসেন্স নেই। আপনি চাইলে তবুও বুক করতে পারেন, অথবা অন্য পার্টনার বেছে নিন।",
+  "provLicenceWarnGo": "তবুও বুক করুন",
+  "provLicenceWarnBack": "অন্য পার্টনার বেছে নিন"
 }

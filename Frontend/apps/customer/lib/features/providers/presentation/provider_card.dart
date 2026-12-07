@@ -41,10 +41,22 @@ class ProviderCardView extends StatelessWidget {
                 spacing: PaoSpace.xs,
                 children: [
                   Text(card.name, style: text.titleMedium),
-                  PaoBadge(
-                    label: badgeLabel(t, card.badge),
-                    tone: badgeTone(card.badge),
-                    icon: Icons.verified_outlined,
+                  Wrap(
+                    spacing: PaoSpace.xs,
+                    runSpacing: PaoSpace.xs,
+                    children: [
+                      PaoBadge(
+                        label: badgeLabel(t, card.badge),
+                        tone: badgeTone(card.badge),
+                        icon: Icons.verified_outlined,
+                      ),
+                      if (card.licenceExpired ?? false)
+                        PaoBadge(
+                          label: t.provLicenceExpired,
+                          tone: PaoTone.danger,
+                          icon: Icons.gpp_maybe_outlined,
+                        ),
+                    ],
                   ),
                   _Facts(card: card),
                 ],

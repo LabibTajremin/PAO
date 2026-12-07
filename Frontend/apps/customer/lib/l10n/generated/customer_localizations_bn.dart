@@ -1721,4 +1721,20 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get homeNotifications => 'নোটিফিকেশন';
+
+  @override
+  String get provLicenceExpired => 'লাইসেন্সের মেয়াদ শেষ';
+
+  @override
+  String get provLicenceWarnTitle => 'এই পার্টনারের লাইসেন্সের মেয়াদ শেষ';
+
+  @override
+  String get provLicenceWarnBody =>
+      'এই সেবার জন্য তাঁর লাইসেন্সের মেয়াদ শেষ অথবা লাইসেন্স নেই। আপনি চাইলে তবুও বুক করতে পারেন, অথবা অন্য পার্টনার বেছে নিন।';
+
+  @override
+  String get provLicenceWarnGo => 'তবুও বুক করুন';
+
+  @override
+  String get provLicenceWarnBack => 'অন্য পার্টনার বেছে নিন';
 }
