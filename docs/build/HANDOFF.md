@@ -69,16 +69,19 @@ Claim a task here (session id, UTC time) and push the claim before you start it.
     catalog page). It has an app switch, drag order, a show-on-home switch, badges
     (promo / most booked / new / own text) and a live preview.
     Code: `Frontend/apps/admin/lib/features/home_layout/`.
-  - Task 8, backend only (session 01HfuAeaZrB754W4xDetdyWx, ADR-0047): sections,
-    claim-next, name/phone search, and `verification:review:<section>` permissions.
+  - Task 8 (session 01HfuAeaZrB754W4xDetdyWx, ADR-0047): sections, claim-next,
+    name/phone search, `verification:review:<section>` permissions, and the admin screen
+    (`apps/admin/lib/features/verification/presentation/section_strip.dart`).
 - Checks: backend CI green. Customer (176), partner and admin (183) tests green with
   100% coverage. `./pao lint dart` clean.
 
 ### Next steps, in this order
-1. **P32 task 8, the A17 admin screen** (backend done): section tabs with counts, oldest
-   first, "Claim next", and search by name or phone, on `AdminVerificationApi`.
-   Session 01HfuAeaZrB754W4xDetdyWx was on it. Check `git log` for its push first; if
-   nothing is there after a while, claim it here and build it. Then tick task 8.
+1. **P30 task 6 (item 30) — CLAIMED by session 01HfuAeaZrB754W4xDetdyWx, 2026-12-07 19:40 UTC.**
+   The owner widened it: every place in every app that shows a service (Electrician,
+   Plumber…) uses the customer app's service illustration. Figma first, then code.
+   Original note: partner enrolment M08 shows each service as
+   an illustrated card like the customer app (`PaoIconTile.service`), not a text chip. Not
+   blocked; details are in `phases/P30-*.md` task 6.
 2. **P30 task 4 (NID OCR):** the code is wired (`MlKitNidReader` in `main.dart`;
    `StubNidReader` in the e2e). Run the customer e2e sign-up on the stack (`./pao e2e`, or
    CI on PR #13); if it passes, tick task 4.
@@ -86,12 +89,9 @@ Claim a task here (session id, UTC time) and push the claim before you start it.
    and `success.job`. The owner (or an account with Figma) must draw them first. Then
    `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot
    from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
-4. **P30 task 6 (new owner request, item 30):** partner enrolment M08 shows each service as
-   an illustrated card like the customer app (`PaoIconTile.service`), not a text chip. Not
-   blocked; details are in `phases/P30-*.md` task 6.
-5. P32 tasks 3 (Activities, C18b), 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
+4. P32 tasks 3 (Activities, C18b), 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
    `07-redesign-2026-12.md` and `phases/P32-*.md`.
-6. Then P31, P33 and P34 in order.
+5. Then P31, P33 and P34 in order.
 
 ### Needs the owner
 - Partner tiles without their own screen go to the closest screen:
