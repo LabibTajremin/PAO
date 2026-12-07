@@ -10,7 +10,7 @@ Future<void> signInWithOtp(
   String phone,
 ) async {
   await tapText(tester, 'Skip');
-  await typeInto(tester, 'Mobile number', phone);
+  await typePhone(tester, phone);
   await tapText(tester, 'Send OTP');
   await pumpUntil(tester, find.text('Enter the 6-digit code'));
   await enterCode(tester, await stack.lastCode(phone));

@@ -88,6 +88,17 @@ Future<void> typeInto(WidgetTester tester, String label, String text) async {
   await idle(tester);
 }
 
+/// Types [phone] into the sign-in [PaoPhoneField], which has no visible label.
+Future<void> typePhone(WidgetTester tester, String phone) async {
+  final field = find.descendant(
+    of: find.byType(PaoPhoneField),
+    matching: find.byType(TextField),
+  );
+  await reveal(tester, field);
+  await tester.enterText(field, phone);
+  await idle(tester);
+}
+
 /// Enters a one-time [code] into the [PaoOtpInput] on screen.
 Future<void> enterCode(WidgetTester tester, String code) async {
   final field = find.descendant(
