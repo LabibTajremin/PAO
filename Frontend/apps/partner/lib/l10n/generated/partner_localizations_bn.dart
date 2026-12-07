@@ -172,6 +172,11 @@ class PartnerL10nBn extends PartnerL10n {
       'আপনি যে সেবা দেন তার মধ্যে সর্বোচ্চ ৫টি বেছে নিন।';
 
   @override
+  String enrolServicesContinue(int count) {
+    return 'Continue · $count selected';
+  }
+
+  @override
   String get enrolServicesError => 'কমপক্ষে একটি সেবা বেছে নিন।';
 
   @override

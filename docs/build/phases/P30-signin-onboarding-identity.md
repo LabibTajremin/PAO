@@ -10,6 +10,7 @@
 2. Onboarding slides (C02, C31, C32, M02–M02c).
 3. Live selfie (camera only) with Retake / OK, then NID front and back.
 4. On-device OCR fills name, date of birth and NID number; every field editable; NID number optional.
+   Item 32: also present and permanent address (from the card's back) into new address fields.
 5. Gender on the customer profile; success illustration follows it.
 6. Partner enrolment services step (M08, item 30): replace the `PaoChip` list in
    `apps/partner/lib/features/enrolment/presentation/steps/services_step.dart` with a

@@ -42,6 +42,7 @@ export 'src/widgets/otp_input.dart';
 export 'src/widgets/phone_field.dart';
 export 'src/widgets/rating_stars.dart';
 export 'src/widgets/segmented.dart';
+export 'src/widgets/service_art.dart';
 export 'src/widgets/service_icon.dart';
 export 'src/widgets/session_views.dart';
 export 'src/widgets/sheet.dart';

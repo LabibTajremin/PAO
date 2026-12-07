@@ -17,7 +17,7 @@ Map<String, Object?> catalogJson() {
     'id': id,
     'categoryId': 'c1',
     'name': {'en': 'Electrician $id', 'bn': 'ইলেকট্রিশিয়ান $id'},
-    'iconKey': 'bolt',
+    'iconKey': 'electrician',
     'serviceModel': 'on_demand',
     'requiredLevel': 1,
     'searchRadiusM': 5000,

@@ -93,7 +93,11 @@ class _ServiceRow extends StatelessWidget {
       children: [
         const Divider(height: 1),
         ListTile(
-          leading: PaoServiceIcon(service.iconKey, iconUrl: service.iconUrl),
+          leading: PaoIconTile.service(
+            iconKey: service.iconKey,
+            iconUrl: service.iconUrl,
+            size: 40,
+          ),
           title: Text(context.local(service.name)),
           subtitle: Text(
             '${modelLabel(t, service.serviceModel)} · '

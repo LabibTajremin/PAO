@@ -70,9 +70,9 @@ P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
 - [x] 2 Onboarding slides (C02, C31, C32, M02–M02c)
 - [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
-- [ ] 4 On-device OCR fills name, date of birth, NID number; all editable; NID optional
+- [ ] 4 On-device OCR fills name, date of birth, NID number, present and permanent address (item 32); all editable; NID optional
 - [ ] 5 Gender on the customer profile; success illustration follows it
-- [ ] 6 Partner enrolment services (M08): illustrated service cards like the customer app (item 30)
+- [x] 6 Item 30: service paintings everywhere (`PaoServiceArt` via `PaoIconTile.service`, Figma `ServiceArt`); M08 illustrated cards
 
 P29 progress (done, CI green on 17993a7):
 - [x] 1 Royal accent and base colours, goldens

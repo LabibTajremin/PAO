@@ -171,6 +171,11 @@ class PartnerL10nEn extends PartnerL10n {
   String get enrolServicesHint => 'Choose up to 5 services you offer.';
 
   @override
+  String enrolServicesContinue(int count) {
+    return 'Continue · $count selected';
+  }
+
+  @override
   String get enrolServicesError => 'Choose at least one service.';
 
   @override

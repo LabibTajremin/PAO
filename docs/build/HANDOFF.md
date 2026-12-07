@@ -69,6 +69,10 @@ Claim a task here (session id, UTC time) and push the claim before you start it.
     catalog page). It has an app switch, drag order, a show-on-home switch, badges
     (promo / most booked / new / own text) and a live preview.
     Code: `Frontend/apps/admin/lib/features/home_layout/`.
+  - P30 task 6 / item 30: Figma component `ServiceArt` (page "Illustrations · premium",
+    187:362, 10 services) now on every service view in the three app pages; code
+    `PaoServiceArt` (pao_ui `assets/services/*.webp`, key aliases) drawn by
+    `PaoIconTile.service` unless the admin uploaded an icon; M08 illustrated card grid.
   - Task 8 (session 01HfuAeaZrB754W4xDetdyWx, ADR-0047): sections, claim-next,
     name/phone search, `verification:review:<section>` permissions, and the admin screen
     (`apps/admin/lib/features/verification/presentation/section_strip.dart`).
@@ -76,13 +80,9 @@ Claim a task here (session id, UTC time) and push the claim before you start it.
   100% coverage. `./pao lint dart` clean.
 
 ### Next steps, in this order
-1. **P30 task 6 (item 30) — CLAIMED by session 01HfuAeaZrB754W4xDetdyWx, 2026-12-07 19:40 UTC.**
-   The owner widened it: every place in every app that shows a service (Electrician,
-   Plumber…) uses the customer app's service illustration. Figma first, then code.
-   Original note: partner enrolment M08 shows each service as
-   an illustrated card like the customer app (`PaoIconTile.service`), not a text chip. Not
-   blocked; details are in `phases/P30-*.md` task 6.
-2. **P30 task 4 (NID OCR):** the code is wired (`MlKitNidReader` in `main.dart`;
+1. **P30 task 4 (NID OCR) + item 32 — CLAIMED by session 01HfuAeaZrB754W4xDetdyWx.** Also fill
+   present/permanent address from the card's back. Then run the e2e.
+   Earlier note (NID OCR):** the code is wired (`MlKitNidReader` in `main.dart`;
    `StubNidReader` in the e2e). Run the customer e2e sign-up on the stack (`./pao e2e`, or
    CI on PR #13); if it passes, tick task 4.
 3. **P30 task 5 is BLOCKED on art:** there are no male/female variants of `success.booking`

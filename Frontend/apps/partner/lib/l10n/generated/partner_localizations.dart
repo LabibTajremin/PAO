@@ -404,6 +404,12 @@ abstract class PartnerL10n {
   /// **'Choose up to 5 services you offer.'**
   String get enrolServicesHint;
 
+  /// Main button on the services step once some are picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · {count} selected'**
+  String enrolServicesContinue(int count);
+
   /// M06 validation.
   ///
   /// In en, this message translates to:

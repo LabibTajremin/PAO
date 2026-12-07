@@ -222,6 +222,15 @@
   "@enrolServicesHint": {
     "description": "M06 hint."
   },
+  "enrolServicesContinue": "Continue · {count} selected",
+  "@enrolServicesContinue": {
+    "description": "Main button on the services step once some are picked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "enrolServicesError": "Choose at least one service.",
   "@enrolServicesError": {
     "description": "M06 validation."
