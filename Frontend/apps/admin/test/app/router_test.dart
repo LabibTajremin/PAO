@@ -44,6 +44,7 @@ void main() {
       ('Bookings', 'Refreshes every 30 seconds'),
       ('Complaints', 'Assigned to me'),
       ('Settings', 'A12'),
+      ('Offers', 'Offers and messages'),
     ]) {
       await tester.tap(find.text(menu));
       await h.settle(tester);

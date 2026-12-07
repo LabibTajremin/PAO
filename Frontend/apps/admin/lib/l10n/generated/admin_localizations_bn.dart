@@ -2100,4 +2100,109 @@ class AdminL10nBn extends AdminL10n {
   @override
   String get verifySectionsNone =>
       'আপনার এখনো কোনো যাচাই সেকশন নেই। আপনার রোলে সেকশন দিতে সুপার অ্যাডমিনকে বলুন।';
+
+  @override
+  String get navCampaigns => 'অফার';
+
+  @override
+  String get campaignsTitle => 'অফার ও মেসেজ';
+
+  @override
+  String get campaignsSubtitle =>
+      'কাস্টমারদের ইনবক্সে পার্সোনাল অফার বা মেসেজ পাঠান';
+
+  @override
+  String get campaignOffer => 'অফার';
+
+  @override
+  String get campaignMessage => 'মেসেজ';
+
+  @override
+  String get campaignTitleField => 'শিরোনাম';
+
+  @override
+  String get campaignBodyField => 'লেখা';
+
+  @override
+  String campaignNameHint(String token) {
+    return '$token এর জায়গায় প্রত্যেক কাস্টমারের নাম বসবে';
+  }
+
+  @override
+  String get campaignPercent => 'ছাড় %';
+
+  @override
+  String get campaignCap => 'সর্বোচ্চ ৳ (ঐচ্ছিক)';
+
+  @override
+  String get campaignPrefix => 'কোডের শুরু (ঐচ্ছিক)';
+
+  @override
+  String get campaignDays => 'কত দিন চলবে (খালি থাকলে ১৪)';
+
+  @override
+  String get campaignAudience => 'কাকে পাঠাবেন';
+
+  @override
+  String get campaignOne => 'একজন কাস্টমার';
+
+  @override
+  String get campaignSegment => 'একটা সেগমেন্ট';
+
+  @override
+  String get campaignAll => 'সবাই';
+
+  @override
+  String get campaignCustomer => 'কাস্টমারের ফোন বা নাম';
+
+  @override
+  String get campaignService => 'এই সার্ভিস নিয়েছেন';
+
+  @override
+  String get campaignAnyService => 'যেকোনো সার্ভিস';
+
+  @override
+  String get campaignArea => 'এলাকা';
+
+  @override
+  String get campaignIdle => 'শেষ বুকিং অন্তত এত দিন আগে';
+
+  @override
+  String get campaignPush => 'পুশ নোটিফিকেশনও পাঠান';
+
+  @override
+  String get campaignNow => 'এখনই পাঠান';
+
+  @override
+  String get campaignLater => 'পরে পাঠান';
+
+  @override
+  String get campaignPickTime => 'সময় বাছুন';
+
+  @override
+  String get campaignSend => 'পাঠান';
+
+  @override
+  String get campaignScheduled =>
+      'শিডিউল হয়েছে। সময় হলে এক মিনিটের মধ্যে যাবে।';
+
+  @override
+  String get campaignNoCustomer => 'এই ফোন বা নামে কোনো কাস্টমার নেই।';
+
+  @override
+  String get campaignFailed => 'পাঠানো যায়নি। ঘরগুলো দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get campaignListEmpty => 'এখনো কিছু পাঠানো হয়নি';
+
+  @override
+  String campaignRecipients(int count) {
+    return '$count জন কাস্টমার';
+  }
+
+  @override
+  String get campaignStatusScheduled => 'শিডিউল করা';
+
+  @override
+  String get campaignStatusSent => 'পাঠানো হয়েছে';
 }

@@ -76,6 +76,12 @@ final List<NavEntry> navEntries = [
     Icons.report_outlined,
     (t) => t.navComplaints,
   ),
+  NavEntry(
+    'A16',
+    Routes.campaigns,
+    Icons.campaign_outlined,
+    (t) => t.navCampaigns,
+  ),
   // Billing came after the screen catalogue (ADR-0035), so its permission
   // shows it.
   NavEntry(

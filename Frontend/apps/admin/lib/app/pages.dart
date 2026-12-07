@@ -12,6 +12,7 @@ import 'package:pao_admin/features/billing/presentation/ledger_page.dart';
 import 'package:pao_admin/features/billing/presentation/payments_page.dart';
 import 'package:pao_admin/features/bookings/presentation/booking_detail_page.dart';
 import 'package:pao_admin/features/bookings/presentation/bookings_page.dart';
+import 'package:pao_admin/features/campaigns/presentation/campaigns_page.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_page.dart';
 import 'package:pao_admin/features/catalog/presentation/service_editor_page.dart';
 import 'package:pao_admin/features/complaints/presentation/complaint_detail_page.dart';
@@ -56,6 +57,7 @@ List<RouteBase> consoleRoutes(AppServices s) => [
   _page(Routes.catalog, (_) => CatalogPage(services: s)),
   _page(Routes.banners, (_) => BannersPage(services: s)),
   _page(Routes.homeLayout, (_) => HomeLayoutPage(services: s)),
+  _page(Routes.campaigns, (_) => CampaignsPage(services: s)),
   _page(Routes.appearance, (_) => ArtworkPage(services: s)),
   _page(
     Routes.service,

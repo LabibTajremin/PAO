@@ -2872,5 +2872,147 @@
   "verifySectionsNone": "You have no verification sections yet. Ask a super admin to give your role one.",
   "@verifySectionsNone": {
     "description": "A17 when the reviewer holds no section"
+  },
+  "navCampaigns": "Offers",
+  "@navCampaigns": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignsTitle": "Offers and messages",
+  "@campaignsTitle": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignsSubtitle": "Send a personal offer or a message to customers' Inbox",
+  "@campaignsSubtitle": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignOffer": "Offer",
+  "@campaignOffer": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignMessage": "Message",
+  "@campaignMessage": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignTitleField": "Title",
+  "@campaignTitleField": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignBodyField": "Text",
+  "@campaignBodyField": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignNameHint": "{token} becomes each customer's first name",
+  "@campaignNameHint": {
+    "description": "Offers and messages (A16, item 19)",
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignPercent": "Discount %",
+  "@campaignPercent": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignCap": "Up to ৳ (optional)",
+  "@campaignCap": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignPrefix": "Code starts with (optional)",
+  "@campaignPrefix": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignDays": "Days it lasts (14 if empty)",
+  "@campaignDays": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignAudience": "Send to",
+  "@campaignAudience": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignOne": "One customer",
+  "@campaignOne": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignSegment": "A segment",
+  "@campaignSegment": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignAll": "Everyone",
+  "@campaignAll": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignCustomer": "Customer phone or name",
+  "@campaignCustomer": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignService": "Booked this service",
+  "@campaignService": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignAnyService": "Any service",
+  "@campaignAnyService": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignArea": "Area contains",
+  "@campaignArea": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignIdle": "Last booking at least this many days ago",
+  "@campaignIdle": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignPush": "Also send a push notification",
+  "@campaignPush": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignNow": "Send now",
+  "@campaignNow": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignLater": "Schedule",
+  "@campaignLater": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignPickTime": "Pick a time",
+  "@campaignPickTime": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignSend": "Send",
+  "@campaignSend": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignScheduled": "Scheduled. It goes out within a minute of its time.",
+  "@campaignScheduled": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignNoCustomer": "No customer matches that phone or name.",
+  "@campaignNoCustomer": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignFailed": "Could not send. Check the fields and try again.",
+  "@campaignFailed": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignListEmpty": "Nothing sent yet",
+  "@campaignListEmpty": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignRecipients": "{count} customers",
+  "@campaignRecipients": {
+    "description": "Offers and messages (A16, item 19)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignStatusScheduled": "Scheduled",
+  "@campaignStatusScheduled": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignStatusSent": "Sent",
+  "@campaignStatusSent": {
+    "description": "Offers and messages (A16, item 19)"
   }
 }

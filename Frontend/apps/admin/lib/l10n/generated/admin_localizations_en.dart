@@ -2116,4 +2116,110 @@ class AdminL10nEn extends AdminL10n {
   @override
   String get verifySectionsNone =>
       'You have no verification sections yet. Ask a super admin to give your role one.';
+
+  @override
+  String get navCampaigns => 'Offers';
+
+  @override
+  String get campaignsTitle => 'Offers and messages';
+
+  @override
+  String get campaignsSubtitle =>
+      'Send a personal offer or a message to customers\' Inbox';
+
+  @override
+  String get campaignOffer => 'Offer';
+
+  @override
+  String get campaignMessage => 'Message';
+
+  @override
+  String get campaignTitleField => 'Title';
+
+  @override
+  String get campaignBodyField => 'Text';
+
+  @override
+  String campaignNameHint(String token) {
+    return '$token becomes each customer\'s first name';
+  }
+
+  @override
+  String get campaignPercent => 'Discount %';
+
+  @override
+  String get campaignCap => 'Up to ৳ (optional)';
+
+  @override
+  String get campaignPrefix => 'Code starts with (optional)';
+
+  @override
+  String get campaignDays => 'Days it lasts (14 if empty)';
+
+  @override
+  String get campaignAudience => 'Send to';
+
+  @override
+  String get campaignOne => 'One customer';
+
+  @override
+  String get campaignSegment => 'A segment';
+
+  @override
+  String get campaignAll => 'Everyone';
+
+  @override
+  String get campaignCustomer => 'Customer phone or name';
+
+  @override
+  String get campaignService => 'Booked this service';
+
+  @override
+  String get campaignAnyService => 'Any service';
+
+  @override
+  String get campaignArea => 'Area contains';
+
+  @override
+  String get campaignIdle => 'Last booking at least this many days ago';
+
+  @override
+  String get campaignPush => 'Also send a push notification';
+
+  @override
+  String get campaignNow => 'Send now';
+
+  @override
+  String get campaignLater => 'Schedule';
+
+  @override
+  String get campaignPickTime => 'Pick a time';
+
+  @override
+  String get campaignSend => 'Send';
+
+  @override
+  String get campaignScheduled =>
+      'Scheduled. It goes out within a minute of its time.';
+
+  @override
+  String get campaignNoCustomer => 'No customer matches that phone or name.';
+
+  @override
+  String get campaignFailed =>
+      'Could not send. Check the fields and try again.';
+
+  @override
+  String get campaignListEmpty => 'Nothing sent yet';
+
+  @override
+  String campaignRecipients(int count) {
+    return '$count customers';
+  }
+
+  @override
+  String get campaignStatusScheduled => 'Scheduled';
+
+  @override
+  String get campaignStatusSent => 'Sent';
 }

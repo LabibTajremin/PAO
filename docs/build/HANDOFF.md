@@ -112,11 +112,13 @@ listens and waits for `relay: baton to next account`).
    and `success.job`. The owner (or an account with Figma) must draw them first. Then
    `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot
    from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
-4. P32 tasks 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
-   `07-redesign-2026-12.md` and `phases/P32-*.md`.
-5. Then P31, P33 and P34 in order.
+4. P32 done: Inbox C75 (customer `features/inbox/`), A16 (admin `features/campaigns/`),
+   backend `notification.inbox_*`, job `notification.send_campaigns` (ADR-0049).
+5. Now P31 (licences), then P33 and P34 in order.
 
 ### Needs the owner
+- Offer codes in the inbox are copied, but booking does not yet take a code (ADR-0049 point 6,
+  PRD C-21). Confirm whether the discount must apply at checkout and who pays it.
 - Partner tiles without their own screen go to the closest screen:
   Schedule → orders, Training → profile/level. Confirm or name the right screens.
 - The bento screens and A15 were built from the written requirements, because this account

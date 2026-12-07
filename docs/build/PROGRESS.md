@@ -40,8 +40,8 @@ it first and continues from **Current task**. Moving between accounts: `HANDOFF.
 | P28 Design polish & handover | done | — | update round 2026-11 |
 | P29 Brand (redesign) | done | 17993a7 | redesign 2026-12, ADR-0043, ADR-0044 |
 | P30 Sign-in, onboarding, identity | in_progress | — | redesign 2026-12 |
-| P31 Licences | todo | — | redesign 2026-12 |
-| P32 Home, Activities, Inbox | in_progress | — | redesign 2026-12 (owner priority) |
+| P31 Licences | in_progress | — | redesign 2026-12 |
+| P32 Home, Activities, Inbox | done | — | redesign 2026-12 (owner priority), ADR-0046, 0047, 0049 |
 | P33 Bazar & Catering | todo | — | redesign 2026-12 |
 | P34 Calls & heads-up | todo | — | redesign 2026-12 |
 
@@ -60,8 +60,8 @@ P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
 - [x] 2 Admin A15 at `/catalog/home-layout`: drag order, show-on-home switch, badges, live preview
 - [x] 3 Activities: tab and title renamed; past grouped by category with chips (`serviceId` on `BookingSummary`)
-- [ ] 4 Inbox
-- [ ] 5 Admin A16 campaigns
+- [x] 4 Inbox tab (C75: all/offers/messages, unread badge, Use offer copies the code); bell opens C21
+- [x] 5 Admin A16 offers and messages: one / segment / all, now or scheduled, push (ADR-0049)
 - [x] 6 Partner home bento (M15/M15b), active-job banner, 7 `partner.home.*` art slots
 - [x] 7 A15/A15b app switch (Customer app / Partner app); preview draws `PaoBento` from the unsaved order
 - [x] 8 A17 verification by section (ADR-0047; section cards, claim next, name/phone search)

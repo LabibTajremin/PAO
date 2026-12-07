@@ -3996,6 +3996,204 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'You have no verification sections yet. Ask a super admin to give your role one.'**
   String get verifySectionsNone;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get navCampaigns;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and messages'**
+  String get campaignsTitle;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send a personal offer or a message to customers\' Inbox'**
+  String get campaignsSubtitle;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get campaignOffer;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get campaignMessage;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get campaignTitleField;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get campaignBodyField;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'{token} becomes each customer\'s first name'**
+  String campaignNameHint(String token);
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Discount %'**
+  String get campaignPercent;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Up to ৳ (optional)'**
+  String get campaignCap;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Code starts with (optional)'**
+  String get campaignPrefix;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Days it lasts (14 if empty)'**
+  String get campaignDays;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get campaignAudience;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'One customer'**
+  String get campaignOne;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'A segment'**
+  String get campaignSegment;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get campaignAll;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Customer phone or name'**
+  String get campaignCustomer;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Booked this service'**
+  String get campaignService;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Any service'**
+  String get campaignAnyService;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Area contains'**
+  String get campaignArea;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Last booking at least this many days ago'**
+  String get campaignIdle;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Also send a push notification'**
+  String get campaignPush;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get campaignNow;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get campaignLater;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get campaignPickTime;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get campaignSend;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled. It goes out within a minute of its time.'**
+  String get campaignScheduled;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'No customer matches that phone or name.'**
+  String get campaignNoCustomer;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send. Check the fields and try again.'**
+  String get campaignFailed;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sent yet'**
+  String get campaignListEmpty;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'{count} customers'**
+  String campaignRecipients(int count);
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get campaignStatusScheduled;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get campaignStatusSent;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

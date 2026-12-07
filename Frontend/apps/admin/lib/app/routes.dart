@@ -57,6 +57,9 @@ abstract final class Routes {
   /// A12.
   static const settings = '/settings';
 
+  /// A16: offers and messages to customers.
+  static const campaigns = '/campaigns';
+
   /// Merchant payments to confirm or reject (ADR-0035 §4).
   static const payments = '/billing/payments';
 
@@ -102,6 +105,7 @@ abstract final class Routes {
     '/complaints/:id': 'A11',
     settings: 'A12',
     '/settings/:tab': 'A12',
+    campaigns: 'A16',
   };
 
   /// Open without signing in.
