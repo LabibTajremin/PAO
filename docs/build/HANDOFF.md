@@ -47,6 +47,28 @@ which is safer):
 3. `git push origin claude/redesign-2026-12` (retry 2s, 4s, 8s, 16s on network errors).
 4. Keep sections 1–3 of this file unchanged, so the next account gets the same rule.
 
+### 3a. The relay between two accounts (owner rule, 2026-12-07)
+
+Two Claude accounts work on this project in turns. Only one holds the **baton** (works) at a
+time; the other listens on git. The owner's words: before your limit ends, push everything
+you have and tell the other account to do the rest; when its limit ends, it pushes and
+hands the baton back, and you continue.
+
+1. **Push often.** After every finished task, and whenever the limit may be near, do steps
+   1–3 above. Never sit on unpushed work.
+2. **Hand over.** When your limit is close: push all work (wip commits are fine), then set
+   the baton line in section 4 to `Baton: <next account> — from session <yours>, <UTC time>`
+   with the exact next step, and push one commit whose subject starts with
+   `relay: baton to next account`. That commit is the message to the other account.
+3. **Listen.** The account without the baton watches the branch: in a cloud session,
+   `subscribe_pr_activity` on PR #13 (pushes arrive as check events) or a scheduled
+   check-in that runs `git fetch origin claude/redesign-2026-12 && git log -3`. When it sees
+   a `relay: baton …` commit from the other account, it merges, reads section 4 and
+   continues from the exact next step. It never works while the other holds the baton,
+   except to merge.
+4. **Hand back** the same way when its own limit is close. Repeat until every phase is done.
+5. If both are free at once, split by claims in section 4 (one task each), as before.
+
 ## 4. Current state (every session rewrites this section)
 
 Updated 2026-12-07 by session 017puikxgNW46HBxi3ir8f73. Branch `claude/redesign-2026-12`,
@@ -56,6 +78,8 @@ PR #13 into `main` (open, never merge).
 `git fetch origin claude/redesign-2026-12 && git merge --no-edit FETCH_HEAD`, then rerun
 `./pao lint dart` (and the backend tests if backend files came in). Never force-push.
 Claim a task here (session id, UTC time) and push the claim before you start it.
+
+Baton: session 01HfuAeaZrB754W4xDetdyWx (working; the other account listens).
 
 ### Done
 - P29 done.
