@@ -56,10 +56,20 @@ which is safer):
   - `pao_core` `NidReader` (ML Kit) plus `parseNidText`, with tests.
   - Customer app (WIP, does not compile yet). Written: `domain/profile_setup_repository.dart` (IdentityDraft), the API repository, `profile_setup_state.dart`, `profile_setup_cubit.dart` (`ProfileSetupCubit(repo, NidReader)`), `selfie_review_page.dart` (C05c), `widgets/setup_step.dart` and `widgets/details_section.dart`.
   - Still to do: `widgets` for the selfie and NID sections; rewrite `profile_setup_page.dart` (selfie via `services.photos.capture(selfie: true)`, then push `SelfieReviewPage`, then front and back, then details, then Continue); add `nidReader` to `AppServices` (default `MlKitNidReader()`, a fake in the test harness); update `test/features/auth/profile_setup_test.dart`.
-- **Owner priority (2026-12-07), comes before the rest of P30:**
-  1. Redesign the merchant (partner) app home in Figma first, with illustrations and bento boxes like the customer home; it may differ a little.
-  2. Then build it in code.
-  3. The admin panel must show both apps' home designs with a working live preview.
+- **Owner priority (2026-12-07), ahead of the normal phase order (the owner asked for it):**
+  - Figma is DONE:
+    - M15 (14:487) and M15b (180:802) partner home bento.
+    - A15 (154:303) with an app switch and live badge.
+    - A15b (180:941) partner home layout.
+    - A17 (180:1289) verification by section with search.
+    - Requirements are items 26–29 in `07-redesign-2026-12.md`; tasks 6–8 are in `phases/P32-*.md`.
+    - Tile art is in `design/illustrations/partner-home/` (Figma AI, credits used).
+  - Code, in this order:
+    1. Finish the P30 WIP so the customer app compiles.
+    2. Build the home bento for both apps and admin A15/A15b with a live preview (P32 tasks 1, 2, 6, 7).
+    3. Build A17 verification sections, assignees and search (P32 task 8).
+    4. Return to P30 tasks 4–5, then P31 onward.
+  - Phone uniqueness: already enforced (item 29); nothing to build.
 - Known failures: the customer app does not compile until the profile setup page is rewritten.
 
 ## 5. Environment notes for agents
