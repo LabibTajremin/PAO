@@ -23,7 +23,12 @@ public sealed class CustomerProfiles(CustomerRepository repository, CustomerPeer
     /// <summary>Creates or updates the profile; every photo must be the customer's own confirmed upload.</summary>
     public async Task<CustomerProfileDetails> Save(Guid id, CustomerProfileInput sent, CancellationToken cancellationToken)
     {
-        var input = sent with { Email = sent.Email?.Trim() };
+        var input = sent with
+        {
+            Email = sent.Email?.Trim(),
+            PresentAddress = sent.PresentAddress?.Trim(),
+            PermanentAddress = sent.PermanentAddress?.Trim(),
+        };
         var name = input.Name.Trim();
         var problem = CustomerRules.ProfileProblem(name, input.Language)
             ?? CustomerRules.IdentityProblem(input, DhakaDates.Today(clock.Now));
@@ -63,6 +68,10 @@ public sealed class CustomerProfiles(CustomerRepository repository, CustomerPeer
             var number => cipher.Encrypt(Encoding.UTF8.GetBytes(number)),
         };
         return new StoredIdentity(input.Gender, input.DateOfBirth, input.Email, nid,
-            input.SelfieMediaId, input.NidFrontMediaId, input.NidBackMediaId);
+            input.SelfieMediaId, input.NidFrontMediaId, input.NidBackMediaId)
+        {
+            PresentAddress = input.PresentAddress,
+            PermanentAddress = input.PermanentAddress,
+        };
     }
 }

@@ -144,6 +144,21 @@ public sealed class CustomerApiTests(MigratedDatabase database) : IClassFixture<
     }
 
     [Fact]
+    public async Task Keeps_trims_and_clears_the_addresses_read_from_the_card()
+    {
+        var (_, token) = await api.SignIn("01712345697", "customer");
+        var path = "/v1/customer/profile";
+        var tooLong = new { name = "Nusrat", language = "bn", presentAddress = new string('a', 301) };
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, path, token, tooLong)).Status);
+        var saved = await api.Call(HttpMethod.Put, path, token,
+            new { name = "Nusrat", language = "bn", presentAddress = " House 12, Road 5, Banani ", permanentAddress = "Sherpur, Bogura" });
+        Assert.Equal("House 12, Road 5, Banani", saved.Body.GetProperty("presentAddress").GetString());
+        var kept = await api.Call(HttpMethod.Put, path, token, new { name = "Nusrat", language = "bn", presentAddress = "" });
+        Assert.False(kept.Body.TryGetProperty("presentAddress", out _));
+        Assert.Equal("Sherpur, Bogura", kept.Body.GetProperty("permanentAddress").GetString());
+    }
+
+    [Fact]
     public async Task Switches_defaults_promotes_the_newest_caps_at_ten_and_hides_others()
     {
         var (id, token) = await api.SignIn("01712345675", "customer");

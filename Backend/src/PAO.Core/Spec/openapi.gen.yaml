@@ -5325,6 +5325,12 @@ components:
         email:
           type: string
           example: nusrat@example.com
+        presentAddress:
+          type: string
+          example: House 12, Road 5, Banani, Dhaka
+        permanentAddress:
+          type: string
+          example: Village Sherpur, Upazila Sherpur, Bogura
     CustomerProfileUpdate:
       type: object
       required:
@@ -5352,6 +5358,15 @@ components:
           type: string
           maxLength: 254
           description: Absent keeps the stored email; empty clears it.
+        presentAddress:
+          type: string
+          maxLength: 300
+          description: Where the customer lives now (item 32). Absent keeps it; empty clears it.
+        permanentAddress:
+          type: string
+          maxLength: 300
+          description: The address on the NID card
+          read from its back. Absent keeps it; empty clears it.: null
         nidNumber:
           type: string
           pattern: ^([0-9]{10}|[0-9]{13}|[0-9]{17})?$

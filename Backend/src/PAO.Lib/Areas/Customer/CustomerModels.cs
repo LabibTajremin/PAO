@@ -18,6 +18,10 @@ public sealed record CustomerProfileInput
     public DateOnly? DateOfBirth { get; init; }
     /// <summary>The email; null keeps it, empty clears it.</summary>
     public string? Email { get; init; }
+    /// <summary>Where the customer lives now; null keeps it, empty clears it (item 32).</summary>
+    public string? PresentAddress { get; init; }
+    /// <summary>The address on the NID card; null keeps it, empty clears it.</summary>
+    public string? PermanentAddress { get; init; }
     /// <summary>The NID number; null keeps it, empty clears it.</summary>
     public string? NidNumber { get; init; }
     /// <summary>A confirmed `selfie` upload; null keeps the stored one.</summary>
@@ -51,6 +55,12 @@ public sealed record CustomerProfileView
     /// <summary>The email; absent until given.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Email { get; init; }
+    /// <summary>Where the customer lives now; absent until given.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PresentAddress { get; init; }
+    /// <summary>The address on the NID card; absent until given.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PermanentAddress { get; init; }
 }
 
 /// <summary>A profile with what only identity and media know: the phone and the photo URL.</summary>

@@ -19,6 +19,10 @@ abstract class _$CustomerProfileUpdateCWProxy {
 
   CustomerProfileUpdate email(String? email);
 
+  CustomerProfileUpdate presentAddress(String? presentAddress);
+
+  CustomerProfileUpdate permanentAddress(String? permanentAddress);
+
   CustomerProfileUpdate nidNumber(String? nidNumber);
 
   CustomerProfileUpdate selfieMediaId(String? selfieMediaId);
@@ -42,6 +46,8 @@ abstract class _$CustomerProfileUpdateCWProxy {
     CustomerGender? gender,
     String? dateOfBirth,
     String? email,
+    String? presentAddress,
+    String? permanentAddress,
     String? nidNumber,
     String? selfieMediaId,
     String? nidFrontMediaId,
@@ -78,6 +84,14 @@ class _$CustomerProfileUpdateCWProxyImpl
   CustomerProfileUpdate email(String? email) => call(email: email);
 
   @override
+  CustomerProfileUpdate presentAddress(String? presentAddress) =>
+      call(presentAddress: presentAddress);
+
+  @override
+  CustomerProfileUpdate permanentAddress(String? permanentAddress) =>
+      call(permanentAddress: permanentAddress);
+
+  @override
   CustomerProfileUpdate nidNumber(String? nidNumber) =>
       call(nidNumber: nidNumber);
 
@@ -109,6 +123,8 @@ class _$CustomerProfileUpdateCWProxyImpl
     Object? gender = const $CopyWithPlaceholder(),
     Object? dateOfBirth = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
+    Object? presentAddress = const $CopyWithPlaceholder(),
+    Object? permanentAddress = const $CopyWithPlaceholder(),
     Object? nidNumber = const $CopyWithPlaceholder(),
     Object? selfieMediaId = const $CopyWithPlaceholder(),
     Object? nidFrontMediaId = const $CopyWithPlaceholder(),
@@ -139,6 +155,14 @@ class _$CustomerProfileUpdateCWProxyImpl
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
           : email as String?,
+      presentAddress: presentAddress == const $CopyWithPlaceholder()
+          ? _value.presentAddress
+          // ignore: cast_nullable_to_non_nullable
+          : presentAddress as String?,
+      permanentAddress: permanentAddress == const $CopyWithPlaceholder()
+          ? _value.permanentAddress
+          // ignore: cast_nullable_to_non_nullable
+          : permanentAddress as String?,
       nidNumber: nidNumber == const $CopyWithPlaceholder()
           ? _value.nidNumber
           // ignore: cast_nullable_to_non_nullable
@@ -188,6 +212,8 @@ CustomerProfileUpdate _$CustomerProfileUpdateFromJson(
     ),
     dateOfBirth: $checkedConvert('dateOfBirth', (v) => v as String?),
     email: $checkedConvert('email', (v) => v as String?),
+    presentAddress: $checkedConvert('presentAddress', (v) => v as String?),
+    permanentAddress: $checkedConvert('permanentAddress', (v) => v as String?),
     nidNumber: $checkedConvert('nidNumber', (v) => v as String?),
     selfieMediaId: $checkedConvert('selfieMediaId', (v) => v as String?),
     nidFrontMediaId: $checkedConvert('nidFrontMediaId', (v) => v as String?),
@@ -205,6 +231,8 @@ Map<String, dynamic> _$CustomerProfileUpdateToJson(
   'gender': ?_$CustomerGenderEnumMap[instance.gender],
   'dateOfBirth': ?instance.dateOfBirth,
   'email': ?instance.email,
+  'presentAddress': ?instance.presentAddress,
+  'permanentAddress': ?instance.permanentAddress,
   'nidNumber': ?instance.nidNumber,
   'selfieMediaId': ?instance.selfieMediaId,
   'nidFrontMediaId': ?instance.nidFrontMediaId,

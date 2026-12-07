@@ -24,6 +24,9 @@ public static partial class CustomerRules
         return n < 2 || n > 80 || language is not (Language.English or Language.Bangla) ? CustomerReasons.Invalid : null;
     }
 
+    /// <summary>The longest present or permanent address (item 32), as `CustomerProfileUpdate` allows.</summary>
+    public const int MaxIdentityAddress = 300;
+
     /// <summary>
     /// Checks the identity fields of profile setup (ADR-0045); null when they are fine. A
     /// birth date must lie between 1900 and `today`, the Dhaka date.
@@ -34,7 +37,8 @@ public static partial class CustomerRules
         var badBirth = input.DateOfBirth is { } born && (born > today || born.Year < 1900);
         var badEmail = input.Email is { Length: > 0 } email && (email.Length > 254 || !EmailPattern().IsMatch(email));
         var badNid = input.NidNumber is { Length: > 0 } nid && !NidPattern().IsMatch(nid);
-        return badGender || badBirth || badEmail || badNid ? CustomerReasons.Invalid : null;
+        var badAddress = input.PresentAddress?.Length > MaxIdentityAddress || input.PermanentAddress?.Length > MaxIdentityAddress;
+        return badGender || badBirth || badEmail || badNid || badAddress ? CustomerReasons.Invalid : null;
     }
 
     /// <summary>Checks the address fields and that the pin lies in Bangladesh; null when fine.</summary>

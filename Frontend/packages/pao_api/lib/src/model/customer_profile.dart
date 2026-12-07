@@ -36,6 +36,10 @@ class CustomerProfile {
     this.dateOfBirth,
 
     this.email,
+
+    this.presentAddress,
+
+    this.permanentAddress,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -63,12 +67,29 @@ class CustomerProfile {
   @JsonKey(name: r'email', required: false, includeIfNull: false)
   final String? email;
 
+  @JsonKey(name: r'presentAddress', required: false, includeIfNull: false)
+  final String? presentAddress;
+
+  @JsonKey(name: r'permanentAddress', required: false, includeIfNull: false)
+  final String? permanentAddress;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is CustomerProfile &&
             runtimeType == other.runtimeType &&
             equals(
-              [id, name, phone, photoUrl, language, gender, dateOfBirth, email],
+              [
+                id,
+                name,
+                phone,
+                photoUrl,
+                language,
+                gender,
+                dateOfBirth,
+                email,
+                presentAddress,
+                permanentAddress,
+              ],
               [
                 other.id,
                 other.name,
@@ -78,6 +99,8 @@ class CustomerProfile {
                 other.gender,
                 other.dateOfBirth,
                 other.email,
+                other.presentAddress,
+                other.permanentAddress,
               ],
             );
   }
@@ -94,6 +117,8 @@ class CustomerProfile {
         gender,
         dateOfBirth,
         email,
+        presentAddress,
+        permanentAddress,
       ]);
 
   factory CustomerProfile.fromJson(Map<String, dynamic> json) =>

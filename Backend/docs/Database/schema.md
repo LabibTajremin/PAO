@@ -225,6 +225,11 @@ Created in `customer/0001_init.sql`.
 | `phone` | text | no | `''::text` |
 | `account_status` | text | no | `'active'::text` |
 | `bookings` | integer | no | `0` |
+| `present_address` | text | yes | — |
+| `permanent_address` | text | yes | — |
+
+The identity columns of profile setup come from `customer/0004_identity.sql` (ADR-0045);
+`present_address` and `permanent_address` from `customer/0005_identity_addresses.sql` (item 32).
 
 Keys: PK `PRIMARY KEY (id)`.
 

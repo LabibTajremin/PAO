@@ -23,6 +23,10 @@ abstract class _$CustomerProfileCWProxy {
 
   CustomerProfile email(String? email);
 
+  CustomerProfile presentAddress(String? presentAddress);
+
+  CustomerProfile permanentAddress(String? permanentAddress);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerProfile(...).copyWith.fieldName(value)`.
@@ -40,6 +44,8 @@ abstract class _$CustomerProfileCWProxy {
     CustomerGender? gender,
     String? dateOfBirth,
     String? email,
+    String? presentAddress,
+    String? permanentAddress,
   });
 }
 
@@ -75,6 +81,14 @@ class _$CustomerProfileCWProxyImpl implements _$CustomerProfileCWProxy {
   @override
   CustomerProfile email(String? email) => call(email: email);
 
+  @override
+  CustomerProfile presentAddress(String? presentAddress) =>
+      call(presentAddress: presentAddress);
+
+  @override
+  CustomerProfile permanentAddress(String? permanentAddress) =>
+      call(permanentAddress: permanentAddress);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerProfile(...).copyWith.fieldName(value)`.
@@ -93,6 +107,8 @@ class _$CustomerProfileCWProxyImpl implements _$CustomerProfileCWProxy {
     Object? gender = const $CopyWithPlaceholder(),
     Object? dateOfBirth = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
+    Object? presentAddress = const $CopyWithPlaceholder(),
+    Object? permanentAddress = const $CopyWithPlaceholder(),
   }) {
     return CustomerProfile(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -127,6 +143,14 @@ class _$CustomerProfileCWProxyImpl implements _$CustomerProfileCWProxy {
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
           : email as String?,
+      presentAddress: presentAddress == const $CopyWithPlaceholder()
+          ? _value.presentAddress
+          // ignore: cast_nullable_to_non_nullable
+          : presentAddress as String?,
+      permanentAddress: permanentAddress == const $CopyWithPlaceholder()
+          ? _value.permanentAddress
+          // ignore: cast_nullable_to_non_nullable
+          : permanentAddress as String?,
     );
   }
 }
@@ -160,6 +184,11 @@ CustomerProfile _$CustomerProfileFromJson(Map<String, dynamic> json) =>
         ),
         dateOfBirth: $checkedConvert('dateOfBirth', (v) => v as String?),
         email: $checkedConvert('email', (v) => v as String?),
+        presentAddress: $checkedConvert('presentAddress', (v) => v as String?),
+        permanentAddress: $checkedConvert(
+          'permanentAddress',
+          (v) => v as String?,
+        ),
       );
       return val;
     });
@@ -174,6 +203,8 @@ Map<String, dynamic> _$CustomerProfileToJson(CustomerProfile instance) =>
       'gender': ?_$CustomerGenderEnumMap[instance.gender],
       'dateOfBirth': ?instance.dateOfBirth,
       'email': ?instance.email,
+      'presentAddress': ?instance.presentAddress,
+      'permanentAddress': ?instance.permanentAddress,
     };
 
 const _$LanguageEnumMap = {Language.en: 'en', Language.bn: 'bn'};

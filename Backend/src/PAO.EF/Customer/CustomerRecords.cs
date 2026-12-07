@@ -31,6 +31,10 @@ public sealed class CustomerProfileRecord
     public DateOnly? DateOfBirth { get; set; }
     /// <summary>The email address.</summary>
     public string? Email { get; set; }
+    /// <summary>Where the customer lives now (item 32).</summary>
+    public string? PresentAddress { get; set; }
+    /// <summary>The address printed on the NID card.</summary>
+    public string? PermanentAddress { get; set; }
     /// <summary>The NID number, encrypted with the data key.</summary>
     public byte[]? NidCiphertext { get; set; }
     /// <summary>The live selfie upload.</summary>

@@ -41,6 +41,8 @@ public sealed class CustomerRuleTests
             DateOfBirth = new DateOnly(1994, 3, 12),
             Email = "nusrat@example.com",
             NidNumber = "1234567890",
+            PresentAddress = "House 12, Road 5, Banani",
+            PermanentAddress = new string('a', CustomerRules.MaxIdentityAddress),
         };
         Assert.Null(CustomerRules.IdentityProblem(fine, today));
         Assert.Null(CustomerRules.IdentityProblem(new CustomerProfileInput { Email = "", NidNumber = "" }, today));
@@ -52,6 +54,8 @@ public sealed class CustomerRuleTests
             fine with { Email = "nusrat.example.com" },
             fine with { Email = new string('n', 250) + "@x.bd" },
             fine with { NidNumber = "12345" },
+            fine with { PresentAddress = new string('a', CustomerRules.MaxIdentityAddress + 1) },
+            fine with { PermanentAddress = new string('a', CustomerRules.MaxIdentityAddress + 1) },
         ];
         Assert.All(bad, input => Assert.Equal(CustomerReasons.Invalid, CustomerRules.IdentityProblem(input, today)));
     }

@@ -79,7 +79,9 @@ PR #13 into `main` (open, never merge).
 `./pao lint dart` (and the backend tests if backend files came in). Never force-push.
 Claim a task here (session id, UTC time) and push the claim before you start it.
 
-Baton: session 01HfuAeaZrB754W4xDetdyWx (working; the other account listens).
+Baton: the OTHER account (session 017puikxgNW46HBxi3ir8f73 or any next one) — from session
+01HfuAeaZrB754W4xDetdyWx, 2026-12-07 ~20:00 UTC (usage limit at 90%). It listens on PR #13 and
+takes the baton back when you push `relay: baton to next account`.
 
 ### Done
 - P29 done.
@@ -104,8 +106,23 @@ Baton: session 01HfuAeaZrB754W4xDetdyWx (working; the other account listens).
   100% coverage. `./pao lint dart` clean.
 
 ### Next steps, in this order
-1. **P30 task 4 (NID OCR) + item 32 — CLAIMED by session 01HfuAeaZrB754W4xDetdyWx.** Also fill
-   present/permanent address from the card's back. Then run the e2e.
+1. **P30 task 4 (NID OCR) + item 32 — half done, take it over.**
+   Done and green (backend unit 627, integration 153): `customer/0005_identity_addresses.sql`,
+   `presentAddress`/`permanentAddress` (max 300, absent keeps, empty clears) on
+   `CustomerProfileUpdate` and `CustomerProfile`, Dart client regenerated.
+   Next, exactly:
+   a. The NID back prints the address in **Bangla**; ML Kit has no Bengali model. Use
+      on-device Tesseract: add `flutter_tesseract_ocr` 0.4.32 to `pao_core`, ship
+      `ben.traineddata` (tessdata_fast, 856 KB, sha256 31163084c279aaeb…5964) under the
+      customer app's `assets/tessdata/` plus `assets/tessdata_config.json`. Record it as
+      ADR-0048 (amends ADR-0045 point 4; still nothing leaves the phone).
+   b. `MlKitNidReader`: read the back side also with Tesseract `ben`; `parseNidAddress`
+      in `nid_text.dart` takes the text after `ঠিকানা` to the end, lines joined with ", ".
+      `NidDetails` gains `address`; the card's address fills **permanent** address and,
+      while empty, **present** address too.
+   c. Customer `ProfileSetupPage`/`DetailsSection`: two address fields (C05), sent through
+      `ApiProfileSetupRepository`; l10n en/bn; tests 100% (`flutter test --coverage`).
+   d. Then the customer e2e sign-up (`./pao e2e` or PR #13 CI) and tick P30 task 4.
    Earlier note (NID OCR):** the code is wired (`MlKitNidReader` in `main.dart`;
    `StubNidReader` in the e2e). Run the customer e2e sign-up on the stack (`./pao e2e`, or
    CI on PR #13); if it passes, tick task 4.

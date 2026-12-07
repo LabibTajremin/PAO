@@ -33,6 +33,10 @@ class CustomerProfileUpdate {
 
     this.email,
 
+    this.presentAddress,
+
+    this.permanentAddress,
+
     this.nidNumber,
 
     this.selfieMediaId,
@@ -63,6 +67,14 @@ class CustomerProfileUpdate {
   @JsonKey(name: r'email', required: false, includeIfNull: false)
   final String? email;
 
+  /// Where the customer lives now (item 32). Absent keeps it; empty clears it.
+  @JsonKey(name: r'presentAddress', required: false, includeIfNull: false)
+  final String? presentAddress;
+
+  /// The address on the NID card
+  @JsonKey(name: r'permanentAddress', required: false, includeIfNull: false)
+  final String? permanentAddress;
+
   /// Stored encrypted and never returned (ADR-0045). Absent keeps the stored number; empty clears it.
   @JsonKey(name: r'nidNumber', required: false, includeIfNull: false)
   final String? nidNumber;
@@ -91,6 +103,8 @@ class CustomerProfileUpdate {
                 gender,
                 dateOfBirth,
                 email,
+                presentAddress,
+                permanentAddress,
                 nidNumber,
                 selfieMediaId,
                 nidFrontMediaId,
@@ -103,6 +117,8 @@ class CustomerProfileUpdate {
                 other.gender,
                 other.dateOfBirth,
                 other.email,
+                other.presentAddress,
+                other.permanentAddress,
                 other.nidNumber,
                 other.selfieMediaId,
                 other.nidFrontMediaId,
@@ -121,6 +137,8 @@ class CustomerProfileUpdate {
         gender,
         dateOfBirth,
         email,
+        presentAddress,
+        permanentAddress,
         nidNumber,
         selfieMediaId,
         nidFrontMediaId,

@@ -20,6 +20,8 @@ public sealed class CustomerMappingProfile : IMappingProfile
             Gender = r.Gender,
             DateOfBirth = r.DateOfBirth,
             Email = r.Email,
+            PresentAddress = r.PresentAddress,
+            PermanentAddress = r.PermanentAddress,
         })
         .Add<AddressRecord, SavedAddress>((r, _) => new SavedAddress
         {
@@ -74,5 +76,7 @@ public sealed class CustomerMappingProfile : IMappingProfile
             Gender = d.Profile.Gender,
             DateOfBirth = d.Profile.DateOfBirth,
             Email = d.Profile.Email,
+            PresentAddress = d.Profile.PresentAddress,
+            PermanentAddress = d.Profile.PermanentAddress,
         });
 }
