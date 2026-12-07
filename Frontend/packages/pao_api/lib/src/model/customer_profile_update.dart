@@ -67,7 +67,7 @@ class CustomerProfileUpdate {
   @JsonKey(name: r'nidNumber', required: false, includeIfNull: false)
   final String? nidNumber;
 
-  /// A confirmed upload with purpose `selfie`
+  /// A confirmed upload with purpose `selfie`, taken with the camera (C05b).
   @JsonKey(name: r'selfieMediaId', required: false, includeIfNull: false)
   final String? selfieMediaId;
 

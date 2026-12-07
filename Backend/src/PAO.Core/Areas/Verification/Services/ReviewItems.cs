@@ -36,6 +36,7 @@ public sealed class ReviewItems(VerificationStates states, VerificationPeers pee
             {
                 ProviderId = r.ProviderId,
                 Name = merchants.GetValueOrDefault(r.ProviderId)?.FullName ?? string.Empty,
+                Phone = merchants.GetValueOrDefault(r.ProviderId)?.Phone ?? string.Empty,
                 PendingItems = r.PendingItems,
                 SubmittedAt = VerificationMappingProfile.Iso(r.SubmittedAt),
                 AgeHours = (long)Math.Truncate((now - r.SubmittedAt).TotalHours),
@@ -45,14 +46,17 @@ public sealed class ReviewItems(VerificationStates states, VerificationPeers pee
         return items;
     }
 
-    /// <summary>Everything a verifier sees for one merchant; the NID is decrypted only here.</summary>
-    public async Task<VerificationReviewView> Review(Guid id, CancellationToken cancellationToken)
+    /// <summary>
+    /// What a verifier sees for one merchant, limited to their `sections` (ADR-0047); the NID
+    /// is decrypted only here and only for NID reviewers.
+    /// </summary>
+    public async Task<VerificationReviewView> Review(Guid id, IReadOnlyList<string> sections, CancellationToken cancellationToken)
     {
         var merchant = await peers.Merchant(id, cancellationToken);
         var st = await states.Load(id, cancellationToken);
-        var nid = st.NidCiphertext is null ? null : Encoding.UTF8.GetString(cipher.Decrypt(st.NidCiphertext));
+        var nid = st.NidCiphertext is null || !sections.Contains(ItemType.Nid) ? null : Encoding.UTF8.GetString(cipher.Decrypt(st.NidCiphertext));
         var extra = ProfileFields(merchant);
-        var items = ItemType.All.Select(t =>
+        var items = ItemType.All.Where(sections.Contains).Select(t =>
         {
             var item = st.ItemOf(t);
             var view = mapper.Map<ItemState, VerificationItemView>(item);
@@ -88,7 +92,7 @@ public sealed class ReviewItems(VerificationStates states, VerificationPeers pee
     /// Approves or rejects one item; the decision and any level change are audited through
     /// their events (PRD §6.4). A rejection needs a reason of at least three characters.
     /// </summary>
-    public async Task<VerificationReviewView> Decide(Guid providerId, string item, Guid actor, bool approve, string reason, CancellationToken cancellationToken)
+    public async Task Decide(Guid providerId, string item, Guid actor, bool approve, string reason, CancellationToken cancellationToken)
     {
         reason = reason.Trim();
         if (!approve && reason.EnumerateRunes().Count() < 3)
@@ -104,7 +108,6 @@ public sealed class ReviewItems(VerificationStates states, VerificationPeers pee
                 : new DocumentRejected { ProviderId = providerId, Item = item, Reason = reason, ActorId = actor };
             return [decision];
         }, cancellationToken);
-        return await Review(providerId, cancellationToken);
     }
 
     // The profile data a verifier checks beside each profile item.

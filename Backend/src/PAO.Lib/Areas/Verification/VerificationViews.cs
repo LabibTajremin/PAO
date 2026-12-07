@@ -97,6 +97,8 @@ public sealed record VerificationQueueItemView
     public required Guid ProviderId { get; init; }
     /// <summary>The merchant's name.</summary>
     public required string Name { get; init; }
+    /// <summary>The merchant's phone, for finding and calling them.</summary>
+    public required string Phone { get; init; }
     /// <summary>Items waiting for a decision.</summary>
     public required IReadOnlyList<string> PendingItems { get; init; }
     /// <summary>When the enrolment was submitted (ISO 8601).</summary>
@@ -115,6 +117,27 @@ public sealed record VerificationQueueView
     /// <summary>The next page, when there is one.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? NextCursor { get; init; }
+}
+
+/// <summary>The API shape of `VerificationSection` (A17, ADR-0047).</summary>
+public sealed record VerificationSectionView
+{
+    /// <summary>The item type the section reviews.</summary>
+    public required string ItemType { get; init; }
+    /// <summary>Partners waiting for this section.</summary>
+    public required int Pending { get; init; }
+    /// <summary>Of those, the ones no other reviewer holds.</summary>
+    public required int Unclaimed { get; init; }
+    /// <summary>The oldest waiting submission (ISO 8601), when any wait.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OldestSubmittedAt { get; init; }
+}
+
+/// <summary>The API shape of `VerificationSections`: the sections the reviewer holds.</summary>
+public sealed record VerificationSectionsView
+{
+    /// <summary>The sections, in item display order.</summary>
+    public required IReadOnlyList<VerificationSectionView> Items { get; init; }
 }
 
 /// <summary>The API shape of `ReviewDocument`.</summary>

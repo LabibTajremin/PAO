@@ -249,7 +249,11 @@ enum ErrorCode {
 
   /// Stable error codes the apps translate (04-decisions.md E11).
   @JsonValue(r'PAYMENT_NOT_PENDING')
-  PAYMENT_NOT_PENDING(r'PAYMENT_NOT_PENDING');
+  PAYMENT_NOT_PENDING(r'PAYMENT_NOT_PENDING'),
+
+  /// Stable error codes the apps translate (04-decisions.md E11).
+  @JsonValue(r'OUT_OF_SECTION')
+  OUT_OF_SECTION(r'OUT_OF_SECTION');
 
   const ErrorCode(this.value);
 

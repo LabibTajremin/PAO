@@ -57,6 +57,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `identity/0002_seed_rbac.sql` | RBAC seed from docs/build/02-architecture.md §6 and docs/build/05-screens.md. |
 | `identity/0003_billing_permission.sql` | `billing:manage` for support agents and super admins (ADR-0035 §4). |
 | `identity/0004_admin_email_index.sql` | `accounts_email_lower_idx`: admin sign-in by `lower(email)` without a full scan. |
+| `identity/0005_verification_sections.sql` | Section permissions `verification:review:all` and `verification:review:<item_type>` (ADR-0047). |
 | `customer/0001_init.sql` | Customer: profiles and saved addresses (C-01, C-02). |
 | `customer/0002_admin.sql` | Copies kept current for the admin customer list (A-05, PRD §9.3 rule 4). |
 | `customer/0003_places.sql` | OpenStreetMap places for Dhaka with a trigram and a spatial index (ADR-0042); needs `pg_trgm`. |
@@ -65,6 +66,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `provider/0002_quality.sql` | Provider cancellations after acceptance, counted over 30 days for the quality review |
 | `verification/0001_init.sql` | Verification: items, documents, levels, Level 2 sessions and the NID block list. |
 | `verification/0002_closures.sql` | Accounts closed by their owners: their verification records and documents stay for |
+| `verification/0003_claims.sql` | `verification.claims`: who holds a partner's item in a section after "Claim next" (ADR-0047). |
 | `catalog/0001_init.sql` | Catalog: Category → Service → Sub-service with immutable price versions (PRD §4). |
 | `catalog/0002_banners.sql` | Home banners managed in the admin panel, with one seeded demo banner (ADR-0037 §2). |
 | `catalog/0003_icon_urls.sql` | `icon_url` on categories and services: an uploaded or linked icon in the public bucket, shown instead of the library `icon_key` (ADR-0039). |

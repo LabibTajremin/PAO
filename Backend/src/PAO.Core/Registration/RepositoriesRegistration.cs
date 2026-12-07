@@ -47,5 +47,6 @@ public static class RepositoriesRegistration
         .AddScoped<IAuditRepository, AuditRepository>()
         .AddScoped<VerificationStateRepository>()
         .AddScoped<VerificationRepository>()
+        .AddScoped<ReviewQueueRepository>()
         .AddScoped<ClosedAccountRepository>();
 }

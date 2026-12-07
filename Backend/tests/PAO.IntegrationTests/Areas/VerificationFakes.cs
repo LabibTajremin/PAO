@@ -70,7 +70,16 @@ public sealed class VerificationMerchants : IMerchantSharedService
 
     public Task ForceOffline(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
-    public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) => throw new NotSupportedException();
+    public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<MerchantRecord>>([.. Profiles.Values
+            .Where(p => p.FullName.Contains(query.Text, StringComparison.OrdinalIgnoreCase) || p.Phone.Contains(query.Text, StringComparison.Ordinal))
+            .Take(query.Limit)
+            .Select(p => new MerchantRecord
+            {
+                Id = p.Id, Name = p.FullName, Phone = p.Phone, Status = "pending", Level = 0, ServiceIds = p.ServiceIds,
+                Rating = 0, RatingCount = 0, CompletedJobs = 0, Flagged = false, FlagReason = string.Empty, Online = false,
+                CreatedAt = DateTimeOffset.UnixEpoch,
+            })]);
 }
 
 /// <summary>Uploads held in memory; one id fails as a storage outage would.</summary>

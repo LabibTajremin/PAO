@@ -18,6 +18,7 @@ import 'package:pao_api/src/model/level2_session_list.dart';
 import 'package:pao_api/src/model/status_reason.dart';
 import 'package:pao_api/src/model/verification_queue.dart';
 import 'package:pao_api/src/model/verification_review.dart';
+import 'package:pao_api/src/model/verification_sections.dart';
 import 'package:pao_api/src/model/view_url.dart';
 
 class AdminVerificationApi {
@@ -106,6 +107,89 @@ class AdminVerificationApi {
     }
 
     return Response<VerificationReview>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Claim the oldest partner in a section that no other reviewer holds, for 30 minutes (A17)
+  /// Answers an empty list when nothing in the section is free.
+  ///
+  /// Parameters:
+  /// * [itemType]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [VerificationQueue] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<VerificationQueue>> claimNextVerification({
+    required String itemType,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/verifications/sections/{itemType}/claim'
+        .replaceAll(
+          '{'
+          r'itemType'
+          '}',
+          itemType.toString(),
+        );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    VerificationQueue? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<VerificationQueue, VerificationQueue>(
+              rawData,
+              'VerificationQueue',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<VerificationQueue>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -450,12 +534,13 @@ class AdminVerificationApi {
     );
   }
 
-  /// Providers waiting for review, oldest first (A05)
+  /// Providers waiting in the reviewer&#39;s sections, oldest first (A05, A17)
   ///
   ///
   /// Parameters:
   /// * [serviceId] - Only providers offering this service.
   /// * [itemType] - Only providers with this item pending.
+  /// * [q] - A partner's name or phone number; searches every section the reviewer holds.
   /// * [cursor] - Cursor from the previous page's `nextCursor`.
   /// * [limit] - Page size (default 20, max 100).
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -470,6 +555,7 @@ class AdminVerificationApi {
   Future<Response<VerificationQueue>> listVerificationQueue({
     String? serviceId,
     String? itemType,
+    String? q,
     String? cursor,
     int? limit = 20,
     CancelToken? cancelToken,
@@ -495,6 +581,7 @@ class AdminVerificationApi {
     final _queryParameters = <String, dynamic>{
       if (serviceId != null) r'serviceId': serviceId,
       if (itemType != null) r'itemType': itemType,
+      if (q != null) r'q': q,
       if (cursor != null) r'cursor': cursor,
       if (limit != null) r'limit': limit,
     };
@@ -530,6 +617,81 @@ class AdminVerificationApi {
     }
 
     return Response<VerificationQueue>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Waiting work of each verification section the reviewer holds (A17, ADR-0047)
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [VerificationSections] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<VerificationSections>> listVerificationSections({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/verifications/sections';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    VerificationSections? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<VerificationSections, VerificationSections>(
+              rawData,
+              'VerificationSections',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<VerificationSections>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

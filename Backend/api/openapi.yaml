@@ -290,6 +290,10 @@ paths:
     $ref: ./paths/appearance.yaml#/artworkSlot
   /v1/admin/verifications:
     $ref: ./paths/admin-verification.yaml#/queue
+  /v1/admin/verifications/sections:
+    $ref: ./paths/admin-verification.yaml#/sections
+  /v1/admin/verifications/sections/{itemType}/claim:
+    $ref: ./paths/admin-verification.yaml#/claim
   /v1/admin/verifications/{providerId}:
     $ref: ./paths/admin-verification.yaml#/review
   /v1/admin/verifications/{providerId}/items/{itemType}/approve:

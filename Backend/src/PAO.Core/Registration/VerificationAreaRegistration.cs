@@ -21,6 +21,7 @@ public static class VerificationAreaRegistration
         .AddScoped<DocumentSteps>()
         .AddScoped<MerchantStatus>()
         .AddScoped<ReviewItems>()
+        .AddScoped<ReviewScope>()
         .AddScoped<Level2Sessions>()
         .AddScoped<DocumentLifecycle>()
         .AddScoped<IVerificationSharedService, VerificationSharedService>();

@@ -37,6 +37,10 @@ public sealed class VerificationPeers(IServiceProvider services)
     public Task<IReadOnlyDictionary<Guid, MerchantProfile>> MerchantsById(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken) =>
         Merchants.GetMerchants(ids, cancellationToken);
 
+    /// <summary>Merchants whose name or phone matches `text`, at most `limit` (A17 search).</summary>
+    public async Task<IReadOnlyList<Guid>> Search(string text, int limit, CancellationToken cancellationToken) =>
+        [.. (await Merchants.SearchMerchants(new MerchantQuery { Text = text, Status = string.Empty, Limit = limit }, cancellationToken)).Select(m => m.Id)];
+
     /// <summary>Marks a document step done in the wizard.</summary>
     public Task<EnrolmentStatus> MarkStepDone(Guid id, string step, CancellationToken cancellationToken) =>
         Merchants.MarkStepDone(id, step, cancellationToken);

@@ -4,7 +4,7 @@ queue:
     operationId: listVerificationQueue
     tags:
     - Admin verification
-    summary: Providers waiting for review, oldest first (A05)
+    summary: Providers waiting in the reviewer's sections, oldest first (A05, A17)
     x-permission: verification:review
     parameters:
     - name: serviceId
@@ -29,8 +29,56 @@ queue:
         - skill_proof
         - service_area
         - code_of_conduct
+    - name: q
+      in: query
+      description: A partner's name or phone number; searches every section the reviewer holds.
+      required: false
+      schema:
+        type: string
+        maxLength: 100
     - $ref: ../components/parameters.yaml#/Cursor
     - $ref: ../components/parameters.yaml#/Limit
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/verification.yaml#/VerificationQueue
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+sections:
+  get:
+    operationId: listVerificationSections
+    tags:
+    - Admin verification
+    summary: Waiting work of each verification section the reviewer holds (A17, ADR-0047)
+    x-permission: verification:review
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/verification.yaml#/VerificationSections
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+claim:
+  post:
+    operationId: claimNextVerification
+    tags:
+    - Admin verification
+    summary: Claim the oldest partner in a section that no other reviewer holds, for 30 minutes (A17)
+    description: Answers an empty list when nothing in the section is free.
+    x-permission: verification:review
+    parameters:
+    - $ref: ../components/parameters.yaml#/ItemTypePath
     responses:
       '200':
         description: OK

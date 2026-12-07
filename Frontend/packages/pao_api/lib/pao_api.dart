@@ -230,5 +230,7 @@ export 'package:pao_api/src/model/verification_queue.dart';
 export 'package:pao_api/src/model/verification_queue_item.dart';
 export 'package:pao_api/src/model/verification_review.dart';
 export 'package:pao_api/src/model/verification_review_profile.dart';
+export 'package:pao_api/src/model/verification_section.dart';
+export 'package:pao_api/src/model/verification_sections.dart';
 export 'package:pao_api/src/model/verification_status.dart';
 export 'package:pao_api/src/model/view_url.dart';

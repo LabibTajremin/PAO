@@ -408,6 +408,22 @@ Created in `verification/0001_init.sql`.
 
 Keys: PK `PRIMARY KEY (nid_hash)`.
 
+### verification.claims
+Who holds a partner's item in a section after "Claim next", until when (ADR-0047). Created in `verification/0003_claims.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `item_type` | text | no | — |
+| `admin_id` | uuid | no | — |
+| `expires_at` | timestamp with time zone | no | — |
+
+Keys: PK `PRIMARY KEY (provider_id, item_type)`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `claims_admin_idx` | `(admin_id)` | — | A reviewer's own claims (ReviewQueueRepository). |
+
 ### verification.closed_accounts
 Accounts closed by their owners: their verification records and documents stay for the retention period (ADR-0023, setting documents.retention_days), then are purged. Created in `verification/0002_closures.sql`.
 

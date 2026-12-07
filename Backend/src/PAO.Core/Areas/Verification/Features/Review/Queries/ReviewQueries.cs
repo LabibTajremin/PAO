@@ -7,20 +7,33 @@ using PAO.Lib.Mediator;
 
 namespace PAO.Core.Areas.Verification.Features.Review.Queries;
 
-/// <summary>listVerificationQueue (A-03): submitted merchants with pending items, oldest first.</summary>
-public sealed record ListVerificationQueue(string? ItemType, Guid? ServiceId, string? Cursor, int? Limit) : IQuery<VerificationQueueView>;
+/// <summary>What the queue is asked for: one item type or service, or a name or phone (`Text`).</summary>
+public sealed record QueueAsk(string? ItemType, Guid? ServiceId, string? Text, string? Cursor, int? Limit);
 
-/// <summary>getVerificationReview (A06).</summary>
-public sealed record GetVerificationReview(Guid Merchant) : IQuery<VerificationReviewView>;
+/// <summary>listVerificationQueue (A-03, A17): the reviewer's sections only, oldest first.</summary>
+public sealed record ListVerificationQueue(IReadOnlyList<string> Roles, QueueAsk Ask) : IQuery<VerificationQueueView>;
+
+/// <summary>getVerificationReview (A06), limited to the reviewer's sections.</summary>
+public sealed record GetVerificationReview(IReadOnlyList<string> Roles, Guid Merchant) : IQuery<VerificationReviewView>;
 
 /// <summary>Answers <see cref="ListVerificationQueue"/> with a look-ahead row to know whether a next page exists.</summary>
-public sealed class ListVerificationQueueHandler(VerificationRepository repository, ReviewItems reviews) : IRequestHandler<ListVerificationQueue, VerificationQueueView>
+public sealed class ListVerificationQueueHandler(ReviewQueueRepository repository, ReviewItems reviews, ReviewScope scope, VerificationPeers peers)
+    : IRequestHandler<ListVerificationQueue, VerificationQueueView>
 {
+    // Enough matches for any one name; a search is read, not paged through.
+    private const int SearchLimit = 200;
+
     /// <inheritdoc />
     public async Task<VerificationQueueView> Handle(ListVerificationQueue request, CancellationToken cancellationToken)
     {
-        var size = Cursor.PageSize(request.Limit);
-        var rows = await repository.Queue(request.ItemType, request.ServiceId, PageOf(request.Cursor, size), cancellationToken);
+        var ask = request.Ask;
+        var sections = ask.ItemType is { } type
+            ? await scope.Require(request.Roles, type, cancellationToken)
+            : await scope.Sections(request.Roles, cancellationToken);
+        var text = ask.Text?.Trim() ?? string.Empty;
+        var found = text.Length == 0 ? null : await peers.Search(text, SearchLimit, cancellationToken);
+        var size = Cursor.PageSize(ask.Limit);
+        var rows = await repository.Queue(new QueueFilter(sections, ask.ItemType, ask.ServiceId, found), PageOf(ask.Cursor, size), cancellationToken);
         var shown = rows.Take(size).ToList();
         var next = rows.Count > size ? new Cursor(shown[^1].SubmittedAt.ToString("O", CultureInfo.InvariantCulture), shown[^1].ProviderId.ToString()).Encode() : null;
         return new VerificationQueueView { Items = await reviews.Queue(shown, cancellationToken), NextCursor = next };
@@ -34,9 +47,9 @@ public sealed class ListVerificationQueueHandler(VerificationRepository reposito
 }
 
 /// <summary>Answers <see cref="GetVerificationReview"/>.</summary>
-public sealed class GetVerificationReviewHandler(ReviewItems reviews) : IRequestHandler<GetVerificationReview, VerificationReviewView>
+public sealed class GetVerificationReviewHandler(ReviewItems reviews, ReviewScope scope) : IRequestHandler<GetVerificationReview, VerificationReviewView>
 {
     /// <inheritdoc />
-    public Task<VerificationReviewView> Handle(GetVerificationReview request, CancellationToken cancellationToken) =>
-        reviews.Review(request.Merchant, cancellationToken);
+    public async Task<VerificationReviewView> Handle(GetVerificationReview request, CancellationToken cancellationToken) =>
+        await reviews.Review(request.Merchant, await scope.Sections(request.Roles, cancellationToken), cancellationToken);
 }

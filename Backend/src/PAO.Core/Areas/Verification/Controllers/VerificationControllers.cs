@@ -29,6 +29,7 @@ public sealed class VerificationErrorMap : IErrorMap
         [VerificationReasons.NotEligible] = new(409, "LEVEL2_NOT_ELIGIBLE", "Level 2 needs a Level 1 provider."),
         [VerificationReasons.CoolingOff] = new(409, "LEVEL2_COOLING_OFF", "The provider must wait before retrying."),
         [VerificationReasons.SessionClosed] = new(409, "SESSION_CLOSED", "This session already has a result."),
+        [VerificationReasons.OutOfSection] = new(403, "OUT_OF_SECTION", "This item belongs to a verification section you do not review."),
     };
 }
 
@@ -94,23 +95,35 @@ public sealed class VerificationReviewController(IMediator mediator) : Controlle
 {
     /// <summary>listVerificationQueue.</summary>
     [HttpGet]
-    public Task<VerificationQueueView> Queue([FromQuery] string? itemType, [FromQuery] Guid? serviceId, [FromQuery] string? cursor, [FromQuery] int? limit) =>
-        mediator.Send(new ListVerificationQueue(itemType, serviceId, cursor, limit), HttpContext.RequestAborted);
+    public Task<VerificationQueueView> Queue([FromQuery] string? itemType, [FromQuery] Guid? serviceId, [FromQuery] string? q, [FromQuery] string? cursor, [FromQuery] int? limit) =>
+        mediator.Send(new ListVerificationQueue(HttpContext.Caller().Roles, new QueueAsk(itemType, serviceId, q, cursor, limit)), HttpContext.RequestAborted);
+
+    /// <summary>listVerificationSections.</summary>
+    [HttpGet("sections")]
+    public Task<VerificationSectionsView> Sections() =>
+        mediator.Send(new ListVerificationSections(HttpContext.Caller().Roles, HttpContext.Caller().AccountId), HttpContext.RequestAborted);
+
+    /// <summary>claimNextVerification.</summary>
+    [HttpPost("sections/{itemType}/claim")]
+    public Task<VerificationQueueView> Claim(string itemType) =>
+        mediator.Send(new ClaimNextVerification(itemType, Reviewer()), HttpContext.RequestAborted);
 
     /// <summary>getVerificationReview.</summary>
     [HttpGet("{providerId}")]
     public Task<VerificationReviewView> Get(Guid providerId) =>
-        mediator.Send(new GetVerificationReview(providerId), HttpContext.RequestAborted);
+        mediator.Send(new GetVerificationReview(HttpContext.Caller().Roles, providerId), HttpContext.RequestAborted);
 
     /// <summary>approveVerificationItem.</summary>
     [HttpPost("{providerId}/items/{itemType}/approve")]
     public Task<VerificationReviewView> Approve(Guid providerId, string itemType) =>
-        mediator.Send(new DecideVerificationItem(providerId, itemType, HttpContext.Caller().AccountId, true, string.Empty), HttpContext.RequestAborted);
+        mediator.Send(new DecideVerificationItem(providerId, itemType, Reviewer(), true, string.Empty), HttpContext.RequestAborted);
 
     /// <summary>rejectVerificationItem.</summary>
     [HttpPost("{providerId}/items/{itemType}/reject")]
     public Task<VerificationReviewView> Reject(Guid providerId, string itemType, [FromBody] RejectionInput body) =>
-        mediator.Send(new DecideVerificationItem(providerId, itemType, HttpContext.Caller().AccountId, false, body.Reason), HttpContext.RequestAborted);
+        mediator.Send(new DecideVerificationItem(providerId, itemType, Reviewer(), false, body.Reason), HttpContext.RequestAborted);
+
+    private Reviewer Reviewer() => new(HttpContext.Caller().AccountId, HttpContext.Caller().Roles);
 }
 
 /// <summary>Level 2 sessions (PRD §6.3, A-04).</summary>

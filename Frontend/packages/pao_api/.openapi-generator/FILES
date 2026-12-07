@@ -227,5 +227,7 @@ lib/src/model/verification_queue.dart
 lib/src/model/verification_queue_item.dart
 lib/src/model/verification_review.dart
 lib/src/model/verification_review_profile.dart
+lib/src/model/verification_section.dart
+lib/src/model/verification_sections.dart
 lib/src/model/verification_status.dart
 lib/src/model/view_url.dart

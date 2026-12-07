@@ -11,6 +11,8 @@ abstract class _$VerificationQueueItemCWProxy {
 
   VerificationQueueItem name(String name);
 
+  VerificationQueueItem phone(String phone);
+
   VerificationQueueItem services(List<ServiceRef>? services);
 
   VerificationQueueItem pendingItems(List<ItemType> pendingItems);
@@ -30,6 +32,7 @@ abstract class _$VerificationQueueItemCWProxy {
   VerificationQueueItem call({
     String providerId,
     String name,
+    String phone,
     List<ServiceRef>? services,
     List<ItemType> pendingItems,
     DateTime submittedAt,
@@ -51,6 +54,9 @@ class _$VerificationQueueItemCWProxyImpl
 
   @override
   VerificationQueueItem name(String name) => call(name: name);
+
+  @override
+  VerificationQueueItem phone(String phone) => call(phone: phone);
 
   @override
   VerificationQueueItem services(List<ServiceRef>? services) =>
@@ -79,6 +85,7 @@ class _$VerificationQueueItemCWProxyImpl
   VerificationQueueItem call({
     Object? providerId = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
     Object? services = const $CopyWithPlaceholder(),
     Object? pendingItems = const $CopyWithPlaceholder(),
     Object? submittedAt = const $CopyWithPlaceholder(),
@@ -94,6 +101,10 @@ class _$VerificationQueueItemCWProxyImpl
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
+      phone: phone == const $CopyWithPlaceholder() || phone == null
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String,
       services: services == const $CopyWithPlaceholder()
           ? _value.services
           // ignore: cast_nullable_to_non_nullable
@@ -136,6 +147,7 @@ VerificationQueueItem _$VerificationQueueItemFromJson(
     requiredKeys: const [
       'providerId',
       'name',
+      'phone',
       'pendingItems',
       'submittedAt',
       'ageHours',
@@ -144,6 +156,7 @@ VerificationQueueItem _$VerificationQueueItemFromJson(
   final val = VerificationQueueItem(
     providerId: $checkedConvert('providerId', (v) => v as String),
     name: $checkedConvert('name', (v) => v as String),
+    phone: $checkedConvert('phone', (v) => v as String),
     services: $checkedConvert(
       'services',
       (v) => (v as List<dynamic>?)
@@ -170,6 +183,7 @@ Map<String, dynamic> _$VerificationQueueItemToJson(
 ) => <String, dynamic>{
   'providerId': instance.providerId,
   'name': instance.name,
+  'phone': instance.phone,
   'services': ?instance.services?.map((e) => e.toJson()).toList(),
   'pendingItems': instance.pendingItems
       .map((e) => _$ItemTypeEnumMap[e]!)

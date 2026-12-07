@@ -166,6 +166,8 @@ import 'package:pao_api/src/model/verification_queue.dart';
 import 'package:pao_api/src/model/verification_queue_item.dart';
 import 'package:pao_api/src/model/verification_review.dart';
 import 'package:pao_api/src/model/verification_review_profile.dart';
+import 'package:pao_api/src/model/verification_section.dart';
+import 'package:pao_api/src/model/verification_sections.dart';
 import 'package:pao_api/src/model/verification_status.dart';
 import 'package:pao_api/src/model/view_url.dart';
 
@@ -662,6 +664,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'VerificationReviewProfile':
       return VerificationReviewProfile.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VerificationSection':
+      return VerificationSection.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VerificationSections':
+      return VerificationSections.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'VerificationStatus':
       return VerificationStatus.fromJson(value as Map<String, dynamic>)

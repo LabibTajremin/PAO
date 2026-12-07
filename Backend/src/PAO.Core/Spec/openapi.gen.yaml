@@ -3282,7 +3282,7 @@ paths:
       operationId: listVerificationQueue
       tags:
         - Admin verification
-      summary: Providers waiting for review, oldest first (A05)
+      summary: Providers waiting in the reviewer's sections, oldest first (A05, A17)
       x-permission: verification:review
       parameters:
         - name: serviceId
@@ -3307,8 +3307,56 @@ paths:
               - skill_proof
               - service_area
               - code_of_conduct
+        - name: q
+          in: query
+          description: A partner's name or phone number; searches every section the reviewer holds.
+          required: false
+          schema:
+            type: string
+            maxLength: 100
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationQueue'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/verifications/sections:
+    get:
+      operationId: listVerificationSections
+      tags:
+        - Admin verification
+      summary: Waiting work of each verification section the reviewer holds (A17, ADR-0047)
+      x-permission: verification:review
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationSections'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/admin/verifications/sections/{itemType}/claim:
+    post:
+      operationId: claimNextVerification
+      tags:
+        - Admin verification
+      summary: Claim the oldest partner in a section that no other reviewer holds, for 30 minutes (A17)
+      description: Answers an empty list when nothing in the section is free.
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ItemTypePath'
       responses:
         '200':
           description: OK
@@ -4895,6 +4943,7 @@ components:
         - MERCHANT_DUE_LIMIT
         - DELIVERY_CUTOFF_PASSED
         - PAYMENT_NOT_PENDING
+        - OUT_OF_SECTION
     Money:
       type: integer
       format: int64
@@ -5310,8 +5359,7 @@ components:
         selfieMediaId:
           type: string
           format: uuid
-          description: A confirmed upload with purpose `selfie`
-          taken with the camera (C05b).: null
+          description: A confirmed upload with purpose `selfie`, taken with the camera (C05b).
         nidFrontMediaId:
           type: string
           format: uuid
@@ -6228,6 +6276,7 @@ components:
       required:
         - providerId
         - name
+        - phone
         - pendingItems
         - submittedAt
         - ageHours
@@ -6238,6 +6287,9 @@ components:
         name:
           type: string
           example: Rahim Uddin
+        phone:
+          type: string
+          example: '+8801711000000'
         services:
           type: array
           items:
@@ -8644,3 +8696,31 @@ components:
           minLength: 4
           maxLength: 1092268
           description: The file, base64.
+    VerificationSection:
+      type: object
+      required:
+        - itemType
+        - pending
+        - unclaimed
+      properties:
+        itemType:
+          $ref: '#/components/schemas/ItemType'
+        pending:
+          type: integer
+          description: Partners waiting for this section.
+        unclaimed:
+          type: integer
+          description: Of those
+          the ones no other reviewer holds.: null
+        oldestSubmittedAt:
+          type: string
+          format: date-time
+    VerificationSections:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/VerificationSection'
