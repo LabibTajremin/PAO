@@ -22,7 +22,7 @@ void main() {
       );
       await signUp(tester, stack, uniquePhone('017', 9));
       for (var i = 0; i < 5; i++) {
-        await tapText(tester, 'Electrical');
+        await tapText(tester, 'Electrician');
         await tester.pageBack();
         await idle(tester);
       }

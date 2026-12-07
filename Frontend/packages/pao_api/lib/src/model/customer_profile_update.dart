@@ -71,7 +71,7 @@ class CustomerProfileUpdate {
   @JsonKey(name: r'presentAddress', required: false, includeIfNull: false)
   final String? presentAddress;
 
-  /// The address on the NID card
+  /// The address on the NID card, read from its back. Absent keeps it; empty clears it.
   @JsonKey(name: r'permanentAddress', required: false, includeIfNull: false)
   final String? permanentAddress;
 

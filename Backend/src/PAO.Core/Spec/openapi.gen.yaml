@@ -5365,8 +5365,7 @@ components:
         permanentAddress:
           type: string
           maxLength: 300
-          description: The address on the NID card
-          read from its back. Absent keeps it; empty clears it.: null
+          description: The address on the NID card, read from its back. Absent keeps it; empty clears it.
         nidNumber:
           type: string
           pattern: ^([0-9]{10}|[0-9]{13}|[0-9]{17})?$
@@ -8725,8 +8724,7 @@ components:
           description: Partners waiting for this section.
         unclaimed:
           type: integer
-          description: Of those
-          the ones no other reviewer holds.: null
+          description: Of those, the ones no other reviewer holds.
         oldestSubmittedAt:
           type: string
           format: date-time

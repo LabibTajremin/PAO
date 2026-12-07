@@ -56,7 +56,7 @@ VerificationSection:
   properties:
     itemType: { $ref: "#/ItemType" }
     pending: { type: integer, description: Partners waiting for this section. }
-    unclaimed: { type: integer, description: Of those, the ones no other reviewer holds. }
+    unclaimed: { type: integer, description: "Of those, the ones no other reviewer holds." }
     oldestSubmittedAt: { type: string, format: date-time }
 VerificationSections:
   type: object

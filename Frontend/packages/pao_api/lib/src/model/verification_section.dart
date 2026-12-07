@@ -36,7 +36,7 @@ class VerificationSection {
   @JsonKey(name: r'pending', required: true, includeIfNull: false)
   final int pending;
 
-  /// Of those
+  /// Of those, the ones no other reviewer holds.
   @JsonKey(name: r'unclaimed', required: true, includeIfNull: false)
   final int unclaimed;
 

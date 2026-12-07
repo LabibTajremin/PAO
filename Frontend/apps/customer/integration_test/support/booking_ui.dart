@@ -39,10 +39,10 @@ Future<void> verifyIdentity(WidgetTester tester) async {
   await tapText(tester, 'Continue');
 }
 
-/// From home, chooses one ceiling fan installation (C09) and opens the
-/// provider list (C10).
+/// From the home bento, chooses one ceiling fan installation (C09) and
+/// opens the provider list (C10).
 Future<void> chooseService(WidgetTester tester) async {
-  await tapText(tester, 'Electrical');
+  await tapText(tester, 'Electrician');
   final tile = find.ancestor(
     of: find.text('Ceiling fan installation'),
     matching: find.byType(PaoCard),
