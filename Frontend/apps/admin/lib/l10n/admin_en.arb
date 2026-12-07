@@ -2736,5 +2736,102 @@
   "catalogScheduleMin": "Smallest order",
   "@catalogScheduleMin": {
     "description": "P25 scheduled delivery"
+  },
+  "homeLayoutOpen": "Home layout",
+  "@homeLayoutOpen": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTitle": "Home layout",
+  "@homeLayoutTitle": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutSubtitle": "Tile order, badges and what each app shows on home",
+  "@homeLayoutSubtitle": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutCustomer": "Customer app",
+  "@homeLayoutCustomer": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPartner": "Partner app",
+  "@homeLayoutPartner": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPreview": "Preview",
+  "@homeLayoutPreview": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutLive": "Live",
+  "@homeLayoutLive": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPreviewBody": "Unsaved changes show here first",
+  "@homeLayoutPreviewBody": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutShown": "Show on home",
+  "@homeLayoutShown": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPlace": "Place {place}",
+  "@homeLayoutPlace": {
+    "description": "A15/A15b home layout (P32)",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLayoutOverflow": "Only the first 7 fit",
+  "@homeLayoutOverflow": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutHidden": "Hidden",
+  "@homeLayoutHidden": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutBadgeNone": "No badge",
+  "@homeLayoutBadgeNone": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutBadgeCustom": "Own text",
+  "@homeLayoutBadgeCustom": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutCustomTitle": "Badge text",
+  "@homeLayoutCustomTitle": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutSaved": "Home layout saved",
+  "@homeLayoutSaved": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileEarnings": "Earnings",
+  "@homeLayoutTileEarnings": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileJobs": "Job requests",
+  "@homeLayoutTileJobs": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileDocuments": "Licences",
+  "@homeLayoutTileDocuments": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileSchedule": "Schedule",
+  "@homeLayoutTileSchedule": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileRatings": "Ratings",
+  "@homeLayoutTileRatings": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileTraining": "Training",
+  "@homeLayoutTileTraining": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileHelp": "Help",
+  "@homeLayoutTileHelp": {
+    "description": "A15/A15b home layout (P32)"
   }
 }

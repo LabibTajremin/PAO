@@ -69,9 +69,8 @@ which is safer):
   - Code, in this order:
     1. ~~Finish the P30 WIP so the customer app compiles.~~ Done.
     2. Home bento for both apps (P32 tasks 1, 6) and the home layout API (ADR-0046): done,
-       backend CI green, customer and partner tests green. Still to do: the admin A15/A15b
-       screen (P32 tasks 2, 7) on `AdminCatalogApi.getAdminHomeLayout`/`saveHomeLayout`,
-       previewing with `PaoBento`.
+       backend CI green, customer and partner tests green. Admin A15/A15b (P32 tasks 2, 7)
+       done at `/catalog/home-layout` (button on the catalog page), admin tests 100%.
        Built from the written requirements, not Figma: check the tiles against M15/A15. Partner
        tiles without their own screen route to the closest one (schedule → orders,
        training → profile/level); the owner must confirm.
@@ -80,6 +79,9 @@ which is safer):
        account).** Two accounts are pushing to this branch at once: the other one should
        take A15/A15b (step 2) and leave A17 alone; fetch and merge before every push.
     4. Return to P30 tasks 4–5, then P31 onward.
+       P30 task 5 is blocked on art: there are no male/female variants of `success.booking`
+       or `success.job` in `design/illustrations/`. They must be drawn in Figma first, then
+       plated with `plate.sh` as new slots. Gender itself is already saved at set-up (task 3).
   - Phone uniqueness: already enforced (item 29); nothing to build.
 - Known failures: none known; the full `./pao ci` (backend, e2e) was not run in this step.
 

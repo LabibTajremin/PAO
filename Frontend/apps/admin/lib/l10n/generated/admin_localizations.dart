@@ -3822,6 +3822,144 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Smallest order'**
   String get catalogScheduleMin;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Home layout'**
+  String get homeLayoutOpen;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Home layout'**
+  String get homeLayoutTitle;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Tile order, badges and what each app shows on home'**
+  String get homeLayoutSubtitle;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Customer app'**
+  String get homeLayoutCustomer;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Partner app'**
+  String get homeLayoutPartner;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get homeLayoutPreview;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get homeLayoutLive;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes show here first'**
+  String get homeLayoutPreviewBody;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Show on home'**
+  String get homeLayoutShown;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Place {place}'**
+  String homeLayoutPlace(String place);
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first 7 fit'**
+  String get homeLayoutOverflow;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get homeLayoutHidden;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'No badge'**
+  String get homeLayoutBadgeNone;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Own text'**
+  String get homeLayoutBadgeCustom;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Badge text'**
+  String get homeLayoutCustomTitle;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Home layout saved'**
+  String get homeLayoutSaved;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get homeLayoutTileEarnings;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Job requests'**
+  String get homeLayoutTileJobs;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get homeLayoutTileDocuments;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get homeLayoutTileSchedule;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get homeLayoutTileRatings;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get homeLayoutTileTraining;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get homeLayoutTileHelp;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

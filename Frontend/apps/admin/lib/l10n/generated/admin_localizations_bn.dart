@@ -1993,4 +1993,76 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get catalogScheduleMin => 'সর্বনিম্ন পরিমাণ';
+
+  @override
+  String get homeLayoutOpen => 'হোম লেআউট';
+
+  @override
+  String get homeLayoutTitle => 'হোম লেআউট';
+
+  @override
+  String get homeLayoutSubtitle =>
+      'টাইলের ক্রম, ব্যাজ এবং প্রতিটি অ্যাপের হোমে কী দেখাবে';
+
+  @override
+  String get homeLayoutCustomer => 'কাস্টমার অ্যাপ';
+
+  @override
+  String get homeLayoutPartner => 'পার্টনার অ্যাপ';
+
+  @override
+  String get homeLayoutPreview => 'প্রিভিউ';
+
+  @override
+  String get homeLayoutLive => 'লাইভ';
+
+  @override
+  String get homeLayoutPreviewBody => 'সেভ না করা পরিবর্তন আগে এখানে দেখা যায়';
+
+  @override
+  String get homeLayoutShown => 'হোমে দেখান';
+
+  @override
+  String homeLayoutPlace(String place) {
+    return 'অবস্থান $place';
+  }
+
+  @override
+  String get homeLayoutOverflow => 'শুধু প্রথম ৭টি জায়গা পায়';
+
+  @override
+  String get homeLayoutHidden => 'লুকানো';
+
+  @override
+  String get homeLayoutBadgeNone => 'ব্যাজ নেই';
+
+  @override
+  String get homeLayoutBadgeCustom => 'নিজের লেখা';
+
+  @override
+  String get homeLayoutCustomTitle => 'ব্যাজের লেখা';
+
+  @override
+  String get homeLayoutSaved => 'হোম লেআউট সেভ হয়েছে';
+
+  @override
+  String get homeLayoutTileEarnings => 'আয়';
+
+  @override
+  String get homeLayoutTileJobs => 'কাজের অনুরোধ';
+
+  @override
+  String get homeLayoutTileDocuments => 'লাইসেন্স';
+
+  @override
+  String get homeLayoutTileSchedule => 'সময়সূচি';
+
+  @override
+  String get homeLayoutTileRatings => 'রেটিং';
+
+  @override
+  String get homeLayoutTileTraining => 'প্রশিক্ষণ';
+
+  @override
+  String get homeLayoutTileHelp => 'সাহায্য';
 }

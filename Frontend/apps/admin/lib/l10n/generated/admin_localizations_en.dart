@@ -2007,4 +2007,76 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get catalogScheduleMin => 'Smallest order';
+
+  @override
+  String get homeLayoutOpen => 'Home layout';
+
+  @override
+  String get homeLayoutTitle => 'Home layout';
+
+  @override
+  String get homeLayoutSubtitle =>
+      'Tile order, badges and what each app shows on home';
+
+  @override
+  String get homeLayoutCustomer => 'Customer app';
+
+  @override
+  String get homeLayoutPartner => 'Partner app';
+
+  @override
+  String get homeLayoutPreview => 'Preview';
+
+  @override
+  String get homeLayoutLive => 'Live';
+
+  @override
+  String get homeLayoutPreviewBody => 'Unsaved changes show here first';
+
+  @override
+  String get homeLayoutShown => 'Show on home';
+
+  @override
+  String homeLayoutPlace(String place) {
+    return 'Place $place';
+  }
+
+  @override
+  String get homeLayoutOverflow => 'Only the first 7 fit';
+
+  @override
+  String get homeLayoutHidden => 'Hidden';
+
+  @override
+  String get homeLayoutBadgeNone => 'No badge';
+
+  @override
+  String get homeLayoutBadgeCustom => 'Own text';
+
+  @override
+  String get homeLayoutCustomTitle => 'Badge text';
+
+  @override
+  String get homeLayoutSaved => 'Home layout saved';
+
+  @override
+  String get homeLayoutTileEarnings => 'Earnings';
+
+  @override
+  String get homeLayoutTileJobs => 'Job requests';
+
+  @override
+  String get homeLayoutTileDocuments => 'Licences';
+
+  @override
+  String get homeLayoutTileSchedule => 'Schedule';
+
+  @override
+  String get homeLayoutTileRatings => 'Ratings';
+
+  @override
+  String get homeLayoutTileTraining => 'Training';
+
+  @override
+  String get homeLayoutTileHelp => 'Help';
 }
