@@ -70,7 +70,7 @@ P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
 - [x] 2 Onboarding slides (C02, C31, C32, M02–M02c)
 - [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
-- [ ] 4 On-device OCR fills name, date of birth, NID number, present and permanent address (item 32); all editable; NID optional
+- [x] 4 On-device OCR fills name, date of birth, NID number, present and permanent address (item 32); all editable; NID optional (Bangla address via Tesseract, ADR-0048; CI e2e green on a94f607)
 - [ ] 5 Gender on the customer profile; success illustration follows it
 - [x] 6 Item 30: service paintings everywhere (`PaoServiceArt` via `PaoIconTile.service`, Figma `ServiceArt`); M08 illustrated cards
 

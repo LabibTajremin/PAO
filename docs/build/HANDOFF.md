@@ -105,17 +105,14 @@ listens and waits for `relay: baton to next account`).
   100% coverage. `./pao lint dart` clean.
 
 ### Next steps, in this order
-1. **P30 task 4 + item 32: code done (ADR-0048), waiting on CI.** The NID back is read
-   in Bangla with Tesseract (`flutter_tesseract_ocr` 0.4.32, `ben.traineddata` in customer
-   `assets/tessdata/`, wired in customer `main.dart`). `parseNidAddress` fills the permanent
-   address, and the present one while empty. C05 has both fields; customer and pao_core tests
-   are 100%. Next: confirm the PR #13 jobs `apps (customer)` (e2e) and `android (customer, *)`
-   are green (the plugin adds a `flatDir` repo for its `.aar`), then tick P30 task 4.
+1. P30 task 4 + item 32 done (ADR-0048; CI e2e and Android builds green on a94f607).
+2. P32 task 3 (Activities, C18b) done in e432c2f: `serviceId` on BookingSummary, grouped
+   `PagedView` (`groupOf`), category chips on the past tab.
 3. **P30 task 5 is BLOCKED on art:** there are no male/female variants of `success.booking`
    and `success.job`. The owner (or an account with Figma) must draw them first. Then
    `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot
    from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
-4. P32 tasks 3 (Activities, C18b), 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
+4. P32 tasks 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
    `07-redesign-2026-12.md` and `phases/P32-*.md`.
 5. Then P31, P33 and P34 in order.
 
