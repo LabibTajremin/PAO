@@ -79,9 +79,8 @@ PR #13 into `main` (open, never merge).
 `./pao lint dart` (and the backend tests if backend files came in). Never force-push.
 Claim a task here (session id, UTC time) and push the claim before you start it.
 
-Baton: the OTHER account (session 017puikxgNW46HBxi3ir8f73 or any next one) — from session
-01HfuAeaZrB754W4xDetdyWx, 2026-12-07 ~20:00 UTC (usage limit at 90%). It listens on PR #13 and
-takes the baton back when you push `relay: baton to next account`.
+Baton: session 017puikxgNW46HBxi3ir8f73 (working since 2026-12-07 20:02 UTC; the other account
+listens and waits for `relay: baton to next account`).
 
 ### Done
 - P29 done.
