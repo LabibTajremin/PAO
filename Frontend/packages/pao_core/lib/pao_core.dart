@@ -12,6 +12,8 @@ export 'src/device/device_class.dart';
 export 'src/device/launcher.dart';
 export 'src/device/local_notifications.dart';
 export 'src/device/location.dart';
+export 'src/device/nid_reader.dart';
+export 'src/device/nid_text.dart';
 export 'src/device/photo_source.dart';
 export 'src/device/prefs.dart';
 export 'src/device/push.dart';

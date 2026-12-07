@@ -54,16 +54,132 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get authProfileBody =>
-      'সেবাদাতারা আপনাকে কী নামে ডাকবেন তা লিখুন। ছবি দেওয়া ঐচ্ছিক।';
+      'প্রথমে একটি লাইভ সেলফি তুলুন, তারপর আপনার এনআইডির ছবি তুলুন। আমরা সেখান থেকে আপনার তথ্য পড়ে নেব।';
 
   @override
-  String get authProfileName => 'আপনার নাম';
+  String get authProfileName => 'পূর্ণ নাম';
 
   @override
   String get authProfileNameInvalid => '২ থেকে ৮০ অক্ষরের একটি নাম দিন।';
 
   @override
-  String get authProfileAddPhoto => 'ছবি যোগ করুন';
+  String get authVerifyTitle => 'নিশ্চিত করুন এটা আপনিই';
+
+  @override
+  String get authStepSelfie => '১ · লাইভ সেলফি';
+
+  @override
+  String get authStepCard => '২ · জাতীয় পরিচয়পত্র';
+
+  @override
+  String get authStepDetails => '৩ · আপনার তথ্য';
+
+  @override
+  String get authRequired => 'আবশ্যক';
+
+  @override
+  String get authSelfieTake => 'লাইভ সেলফি তুলুন';
+
+  @override
+  String get authSelfieAdded => 'সেলফি যোগ হয়েছে';
+
+  @override
+  String get authSelfieAddedBody => 'এইমাত্র ক্যামেরা দিয়ে তোলা।';
+
+  @override
+  String get authSelfieRetake => 'আবার সেলফি তুলুন';
+
+  @override
+  String get authSelfieCameraOnly =>
+      'শুধু ক্যামেরা — গ্যালারির ছবি নেওয়া হয় না।';
+
+  @override
+  String get authSelfieMissing => 'এগিয়ে যেতে একটি লাইভ সেলফি তুলুন।';
+
+  @override
+  String get authSelfieReviewTitle => 'সেলফিটি দেখে নিন';
+
+  @override
+  String get authSelfieReviewBody =>
+      'আপনার মুখ কি পরিষ্কার ও যথেষ্ট আলোয় আছে?';
+
+  @override
+  String get authRetake => 'আবার তুলুন';
+
+  @override
+  String get authSelfieOk => 'ঠিক আছে';
+
+  @override
+  String get authCardFront => 'সামনের দিক';
+
+  @override
+  String get authCardBack => 'পেছনের দিক';
+
+  @override
+  String get authCardFrontAdded => 'সামনের দিক যোগ হয়েছে';
+
+  @override
+  String get authCardBackAdded => 'পেছনের দিক যোগ হয়েছে';
+
+  @override
+  String get authCardTake => 'ছবি তুলতে চাপ দিন';
+
+  @override
+  String get authCardMissing => 'এনআইডির দুই দিকের ছবি তুলুন।';
+
+  @override
+  String get authCardReading => 'আপনার এনআইডি পড়া হচ্ছে…';
+
+  @override
+  String get authCardScanned =>
+      'স্ক্যান হয়েছে — নিচে আপনার তথ্য বসিয়ে দিয়েছি।';
+
+  @override
+  String get authCardUnread =>
+      'কার্ডটি পড়া যায়নি। অনুগ্রহ করে তথ্য লিখে দিন।';
+
+  @override
+  String get authDetailsBody => 'এনআইডি থেকে পড়া। বদলাতে যেকোনো ঘরে চাপ দিন।';
+
+  @override
+  String get authFromNid => 'এনআইডি থেকে';
+
+  @override
+  String get authBirth => 'জন্ম তারিখ';
+
+  @override
+  String get authBirthMissing => 'আপনার জন্ম তারিখ বেছে নিন।';
+
+  @override
+  String get authNidNumber => 'এনআইডি নম্বর (ঐচ্ছিক)';
+
+  @override
+  String get authNidInvalid => 'এনআইডি নম্বর ১০, ১৩ বা ১৭ অঙ্কের হয়।';
+
+  @override
+  String get authGender => 'লিঙ্গ';
+
+  @override
+  String get authGenderMale => 'পুরুষ';
+
+  @override
+  String get authGenderFemale => 'নারী';
+
+  @override
+  String get authGenderHint =>
+      'শুধু-নারী সেবা ও অ্যাপটি আপনার মতো সাজাতে ব্যবহার হয়।';
+
+  @override
+  String get authGenderMissing => 'আপনার লিঙ্গ বেছে নিন।';
+
+  @override
+  String get authEmail => 'ইমেইল (ঐচ্ছিক)';
+
+  @override
+  String get authEmailInvalid => 'সঠিক ইমেইল ঠিকানা লিখুন।';
+
+  @override
+  String get authEditLater => 'এই তথ্য পরে প্রোফাইল থেকে বদলাতে পারবেন।';
 
   @override
   String get onbTagline => 'ঘরের কাজে বিশ্বস্ত সাহায্য';

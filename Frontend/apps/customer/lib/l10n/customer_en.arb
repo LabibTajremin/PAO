@@ -62,11 +62,11 @@
   "@authProfileTitle": {
     "description": "C05 heading"
   },
-  "authProfileBody": "Tell providers what to call you. A photo is optional.",
+  "authProfileBody": "Start with a live selfie, then photograph your NID. We’ll read your details from it.",
   "@authProfileBody": {
     "description": "C05 explanation"
   },
-  "authProfileName": "Your name",
+  "authProfileName": "Full name",
   "@authProfileName": {
     "description": "C05 name field"
   },
@@ -74,9 +74,157 @@
   "@authProfileNameInvalid": {
     "description": "C05 invalid name"
   },
-  "authProfileAddPhoto": "Add a photo",
-  "@authProfileAddPhoto": {
-    "description": "C05 photo button"
+  "authVerifyTitle": "Verify it’s really you",
+  "@authVerifyTitle": {
+    "description": "C05 heading above the steps"
+  },
+  "authStepSelfie": "1 · Live selfie",
+  "@authStepSelfie": {
+    "description": "C05 step 1 title"
+  },
+  "authStepCard": "2 · National ID card",
+  "@authStepCard": {
+    "description": "C05 step 2 title"
+  },
+  "authStepDetails": "3 · Your details",
+  "@authStepDetails": {
+    "description": "C05 step 3 title"
+  },
+  "authRequired": "Required",
+  "@authRequired": {
+    "description": "C05 required badge"
+  },
+  "authSelfieTake": "Take a live selfie",
+  "@authSelfieTake": {
+    "description": "C05 selfie button"
+  },
+  "authSelfieAdded": "Selfie added",
+  "@authSelfieAdded": {
+    "description": "C05 selfie done title"
+  },
+  "authSelfieAddedBody": "Taken with the camera just now.",
+  "@authSelfieAddedBody": {
+    "description": "C05 selfie done body"
+  },
+  "authSelfieRetake": "Retake selfie",
+  "@authSelfieRetake": {
+    "description": "C05 retake button"
+  },
+  "authSelfieCameraOnly": "Camera only — gallery photos are not accepted.",
+  "@authSelfieCameraOnly": {
+    "description": "C05 selfie rule"
+  },
+  "authSelfieMissing": "Take a live selfie to continue.",
+  "@authSelfieMissing": {
+    "description": "C05 selfie missing"
+  },
+  "authSelfieReviewTitle": "Check your selfie",
+  "@authSelfieReviewTitle": {
+    "description": "C05c heading"
+  },
+  "authSelfieReviewBody": "Is your face clear and well lit?",
+  "@authSelfieReviewBody": {
+    "description": "C05c question"
+  },
+  "authRetake": "Retake",
+  "@authRetake": {
+    "description": "C05c retake"
+  },
+  "authSelfieOk": "OK",
+  "@authSelfieOk": {
+    "description": "C05c accept"
+  },
+  "authCardFront": "Front side",
+  "@authCardFront": {
+    "description": "C05 NID front slot"
+  },
+  "authCardBack": "Back side",
+  "@authCardBack": {
+    "description": "C05 NID back slot"
+  },
+  "authCardFrontAdded": "Front side added",
+  "@authCardFrontAdded": {
+    "description": "C05 NID front done"
+  },
+  "authCardBackAdded": "Back side added",
+  "@authCardBackAdded": {
+    "description": "C05 NID back done"
+  },
+  "authCardTake": "Tap to take a photo",
+  "@authCardTake": {
+    "description": "C05 NID slot hint"
+  },
+  "authCardMissing": "Photograph both sides of your NID.",
+  "@authCardMissing": {
+    "description": "C05 NID missing"
+  },
+  "authCardReading": "Reading your NID…",
+  "@authCardReading": {
+    "description": "C05 OCR running"
+  },
+  "authCardScanned": "Scanned — we filled in your details below.",
+  "@authCardScanned": {
+    "description": "C05 OCR done"
+  },
+  "authCardUnread": "We couldn’t read the card. Please type your details.",
+  "@authCardUnread": {
+    "description": "C05 OCR found nothing"
+  },
+  "authDetailsBody": "Read from your NID. Tap any field to change it.",
+  "@authDetailsBody": {
+    "description": "C05 details explanation"
+  },
+  "authFromNid": "From NID",
+  "@authFromNid": {
+    "description": "C05 chip on a field read from the card"
+  },
+  "authBirth": "Date of birth",
+  "@authBirth": {
+    "description": "C05 birth date field"
+  },
+  "authBirthMissing": "Choose your date of birth.",
+  "@authBirthMissing": {
+    "description": "C05 birth date missing"
+  },
+  "authNidNumber": "NID number (optional)",
+  "@authNidNumber": {
+    "description": "C05 NID number field"
+  },
+  "authNidInvalid": "An NID number has 10, 13 or 17 digits.",
+  "@authNidInvalid": {
+    "description": "C05 invalid NID number"
+  },
+  "authGender": "Gender",
+  "@authGender": {
+    "description": "C05 gender label"
+  },
+  "authGenderMale": "Male",
+  "@authGenderMale": {
+    "description": "C05 gender option"
+  },
+  "authGenderFemale": "Female",
+  "@authGenderFemale": {
+    "description": "C05 gender option"
+  },
+  "authGenderHint": "Used for women-only services and to personalise the app.",
+  "@authGenderHint": {
+    "description": "C05 why gender is asked"
+  },
+  "authGenderMissing": "Choose your gender.",
+  "@authGenderMissing": {
+    "description": "C05 gender missing"
+  },
+  "authEmail": "Email (optional)",
+  "@authEmail": {
+    "description": "C05 email field"
+  },
+  "authEmailInvalid": "Enter a valid email address.",
+  "@authEmailInvalid": {
+    "description": "C05 invalid email"
+  },
+  "authEditLater": "You can edit these details later in your profile.",
+  "@authEditLater": {
+    "description": "C05 footnote"
   },
   "onbTagline": "Trusted help at home",
   "@onbTagline": {

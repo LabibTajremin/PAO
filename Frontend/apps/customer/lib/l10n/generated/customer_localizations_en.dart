@@ -54,16 +54,132 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get authProfileBody =>
-      'Tell providers what to call you. A photo is optional.';
+      'Start with a live selfie, then photograph your NID. We’ll read your details from it.';
 
   @override
-  String get authProfileName => 'Your name';
+  String get authProfileName => 'Full name';
 
   @override
   String get authProfileNameInvalid => 'Enter a name of 2 to 80 characters.';
 
   @override
-  String get authProfileAddPhoto => 'Add a photo';
+  String get authVerifyTitle => 'Verify it’s really you';
+
+  @override
+  String get authStepSelfie => '1 · Live selfie';
+
+  @override
+  String get authStepCard => '2 · National ID card';
+
+  @override
+  String get authStepDetails => '3 · Your details';
+
+  @override
+  String get authRequired => 'Required';
+
+  @override
+  String get authSelfieTake => 'Take a live selfie';
+
+  @override
+  String get authSelfieAdded => 'Selfie added';
+
+  @override
+  String get authSelfieAddedBody => 'Taken with the camera just now.';
+
+  @override
+  String get authSelfieRetake => 'Retake selfie';
+
+  @override
+  String get authSelfieCameraOnly =>
+      'Camera only — gallery photos are not accepted.';
+
+  @override
+  String get authSelfieMissing => 'Take a live selfie to continue.';
+
+  @override
+  String get authSelfieReviewTitle => 'Check your selfie';
+
+  @override
+  String get authSelfieReviewBody => 'Is your face clear and well lit?';
+
+  @override
+  String get authRetake => 'Retake';
+
+  @override
+  String get authSelfieOk => 'OK';
+
+  @override
+  String get authCardFront => 'Front side';
+
+  @override
+  String get authCardBack => 'Back side';
+
+  @override
+  String get authCardFrontAdded => 'Front side added';
+
+  @override
+  String get authCardBackAdded => 'Back side added';
+
+  @override
+  String get authCardTake => 'Tap to take a photo';
+
+  @override
+  String get authCardMissing => 'Photograph both sides of your NID.';
+
+  @override
+  String get authCardReading => 'Reading your NID…';
+
+  @override
+  String get authCardScanned => 'Scanned — we filled in your details below.';
+
+  @override
+  String get authCardUnread =>
+      'We couldn’t read the card. Please type your details.';
+
+  @override
+  String get authDetailsBody =>
+      'Read from your NID. Tap any field to change it.';
+
+  @override
+  String get authFromNid => 'From NID';
+
+  @override
+  String get authBirth => 'Date of birth';
+
+  @override
+  String get authBirthMissing => 'Choose your date of birth.';
+
+  @override
+  String get authNidNumber => 'NID number (optional)';
+
+  @override
+  String get authNidInvalid => 'An NID number has 10, 13 or 17 digits.';
+
+  @override
+  String get authGender => 'Gender';
+
+  @override
+  String get authGenderMale => 'Male';
+
+  @override
+  String get authGenderFemale => 'Female';
+
+  @override
+  String get authGenderHint =>
+      'Used for women-only services and to personalise the app.';
+
+  @override
+  String get authGenderMissing => 'Choose your gender.';
+
+  @override
+  String get authEmail => 'Email (optional)';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get authEditLater =>
+      'You can edit these details later in your profile.';
 
   @override
   String get onbTagline => 'Trusted help at home';

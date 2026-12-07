@@ -50,10 +50,17 @@ which is safer):
 ## 4. Current state (every session rewrites this section)
 
 - Branch `claude/redesign-2026-12`, PR #13 into `main` (open, never merge).
-- P29 done (CI green on 17993a7). P30 in progress: tasks 1 (sign-in) and 2 (onboarding) done.
-- Next step: P30 task 3, live selfie then NID front/back (Figma C05 123:2, M05 13:337,
-  M06 13:307, M07 13:67).
-- Known failures: none.
+- P29 done. P30 in progress: tasks 1 (sign-in) and 2 (onboarding) done.
+- P30 task 3–4, half done:
+  - Backend done and green: ADR-0045 and identity fields on the customer profile (commit a6fd7fe).
+  - `pao_core` `NidReader` (ML Kit) plus `parseNidText`, with tests.
+  - Customer app (WIP, does not compile yet). Written: `domain/profile_setup_repository.dart` (IdentityDraft), the API repository, `profile_setup_state.dart`, `profile_setup_cubit.dart` (`ProfileSetupCubit(repo, NidReader)`), `selfie_review_page.dart` (C05c), `widgets/setup_step.dart` and `widgets/details_section.dart`.
+  - Still to do: `widgets` for the selfie and NID sections; rewrite `profile_setup_page.dart` (selfie via `services.photos.capture(selfie: true)`, then push `SelfieReviewPage`, then front and back, then details, then Continue); add `nidReader` to `AppServices` (default `MlKitNidReader()`, a fake in the test harness); update `test/features/auth/profile_setup_test.dart`.
+- **Owner priority (2026-12-07), comes before the rest of P30:**
+  1. Redesign the merchant (partner) app home in Figma first, with illustrations and bento boxes like the customer home; it may differ a little.
+  2. Then build it in code.
+  3. The admin panel must show both apps' home designs with a working live preview.
+- Known failures: the customer app does not compile until the profile setup page is rewritten.
 
 ## 5. Environment notes for agents
 

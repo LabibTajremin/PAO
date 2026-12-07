@@ -27,19 +27,33 @@ class ApiProfileSetupRepository implements ProfileSetupRepository {
     required String name,
     required String language,
     Uint8List? photo,
+    IdentityDraft? identity,
   }) async {
-    final mediaId = photo == null
-        ? null
-        : await _uploader.upload(
-            UploadFile(bytes: photo, purpose: UploadPurpose.avatar.value),
-          );
+    final mediaId = await _upload(photo, UploadPurpose.avatar);
+    final id = identity;
+    final email = id?.email.trim();
+    final nid = id?.nidNumber.replaceAll(' ', '');
     final res = await _api.updateCustomerProfile(
       customerProfileUpdate: CustomerProfileUpdate(
         name: name.trim(),
         language: Language.values.firstWhere((l) => l.value == language),
         photoMediaId: mediaId,
+        gender: id == null
+            ? null
+            : CustomerGender.values.firstWhere((g) => g.value == id.gender),
+        dateOfBirth: id?.dateOfBirth.toIso8601String().substring(0, 10),
+        email: email == null || email.isEmpty ? null : email,
+        nidNumber: nid == null || nid.isEmpty ? null : nid,
+        selfieMediaId: await _upload(id?.selfie, UploadPurpose.selfie),
+        nidFrontMediaId: await _upload(id?.front, UploadPurpose.nidFront),
+        nidBackMediaId: await _upload(id?.back, UploadPurpose.nidBack),
       ),
     );
     onSaved(res.data!);
   }
+
+  Future<String?> _upload(Uint8List? bytes, UploadPurpose purpose) async =>
+      bytes == null
+      ? null
+      : _uploader.upload(UploadFile(bytes: bytes, purpose: purpose.value));
 }

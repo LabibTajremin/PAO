@@ -179,13 +179,13 @@ abstract class CustomerL10n {
   /// C05 explanation
   ///
   /// In en, this message translates to:
-  /// **'Tell providers what to call you. A photo is optional.'**
+  /// **'Start with a live selfie, then photograph your NID. We’ll read your details from it.'**
   String get authProfileBody;
 
   /// C05 name field
   ///
   /// In en, this message translates to:
-  /// **'Your name'**
+  /// **'Full name'**
   String get authProfileName;
 
   /// C05 invalid name
@@ -194,11 +194,233 @@ abstract class CustomerL10n {
   /// **'Enter a name of 2 to 80 characters.'**
   String get authProfileNameInvalid;
 
-  /// C05 photo button
+  /// C05 heading above the steps
   ///
   /// In en, this message translates to:
-  /// **'Add a photo'**
-  String get authProfileAddPhoto;
+  /// **'Verify it’s really you'**
+  String get authVerifyTitle;
+
+  /// C05 step 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Live selfie'**
+  String get authStepSelfie;
+
+  /// C05 step 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'2 · National ID card'**
+  String get authStepCard;
+
+  /// C05 step 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'3 · Your details'**
+  String get authStepDetails;
+
+  /// C05 required badge
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get authRequired;
+
+  /// C05 selfie button
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live selfie'**
+  String get authSelfieTake;
+
+  /// C05 selfie done title
+  ///
+  /// In en, this message translates to:
+  /// **'Selfie added'**
+  String get authSelfieAdded;
+
+  /// C05 selfie done body
+  ///
+  /// In en, this message translates to:
+  /// **'Taken with the camera just now.'**
+  String get authSelfieAddedBody;
+
+  /// C05 retake button
+  ///
+  /// In en, this message translates to:
+  /// **'Retake selfie'**
+  String get authSelfieRetake;
+
+  /// C05 selfie rule
+  ///
+  /// In en, this message translates to:
+  /// **'Camera only — gallery photos are not accepted.'**
+  String get authSelfieCameraOnly;
+
+  /// C05 selfie missing
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live selfie to continue.'**
+  String get authSelfieMissing;
+
+  /// C05c heading
+  ///
+  /// In en, this message translates to:
+  /// **'Check your selfie'**
+  String get authSelfieReviewTitle;
+
+  /// C05c question
+  ///
+  /// In en, this message translates to:
+  /// **'Is your face clear and well lit?'**
+  String get authSelfieReviewBody;
+
+  /// C05c retake
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get authRetake;
+
+  /// C05c accept
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get authSelfieOk;
+
+  /// C05 NID front slot
+  ///
+  /// In en, this message translates to:
+  /// **'Front side'**
+  String get authCardFront;
+
+  /// C05 NID back slot
+  ///
+  /// In en, this message translates to:
+  /// **'Back side'**
+  String get authCardBack;
+
+  /// C05 NID front done
+  ///
+  /// In en, this message translates to:
+  /// **'Front side added'**
+  String get authCardFrontAdded;
+
+  /// C05 NID back done
+  ///
+  /// In en, this message translates to:
+  /// **'Back side added'**
+  String get authCardBackAdded;
+
+  /// C05 NID slot hint
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to take a photo'**
+  String get authCardTake;
+
+  /// C05 NID missing
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph both sides of your NID.'**
+  String get authCardMissing;
+
+  /// C05 OCR running
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your NID…'**
+  String get authCardReading;
+
+  /// C05 OCR done
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned — we filled in your details below.'**
+  String get authCardScanned;
+
+  /// C05 OCR found nothing
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t read the card. Please type your details.'**
+  String get authCardUnread;
+
+  /// C05 details explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Read from your NID. Tap any field to change it.'**
+  String get authDetailsBody;
+
+  /// C05 chip on a field read from the card
+  ///
+  /// In en, this message translates to:
+  /// **'From NID'**
+  String get authFromNid;
+
+  /// C05 birth date field
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get authBirth;
+
+  /// C05 birth date missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your date of birth.'**
+  String get authBirthMissing;
+
+  /// C05 NID number field
+  ///
+  /// In en, this message translates to:
+  /// **'NID number (optional)'**
+  String get authNidNumber;
+
+  /// C05 invalid NID number
+  ///
+  /// In en, this message translates to:
+  /// **'An NID number has 10, 13 or 17 digits.'**
+  String get authNidInvalid;
+
+  /// C05 gender label
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get authGender;
+
+  /// C05 gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get authGenderMale;
+
+  /// C05 gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get authGenderFemale;
+
+  /// C05 why gender is asked
+  ///
+  /// In en, this message translates to:
+  /// **'Used for women-only services and to personalise the app.'**
+  String get authGenderHint;
+
+  /// C05 gender missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your gender.'**
+  String get authGenderMissing;
+
+  /// C05 email field
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get authEmail;
+
+  /// C05 invalid email
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authEmailInvalid;
+
+  /// C05 footnote
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit these details later in your profile.'**
+  String get authEditLater;
 
   /// Splash tagline
   ///
