@@ -61,8 +61,8 @@ P29 progress:
 - [x] 2 Logo, app icons, native splash (solid blue, Option A)
 - [x] 3 Flutter opening on the splash blue
 - [x] 4 Seed tagline "যাহা চাও, তাহা পাও"
-- [ ] 5 Figma illustrations into the artwork slots
-- [ ] 6 Remove the written "PAO" beside the logo (Welcome back, receipt)
+- [x] 5 Figma illustrations into the artwork slots (WebP seeds, ADR-0044)
+- [x] 6 Logo instead of the written "PAO" (Welcome back shows the logo; receipts already did)
 
 Previous round: P18–P28 all done in PR #12, waiting for the owner to merge.
 

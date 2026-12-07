@@ -29,12 +29,16 @@ void main() {
     final bundled =
         Directory('assets/artwork')
             .listSync()
-            .map((f) => f.uri.pathSegments.last.replaceAll('.svg', ''))
+            .map((f) => f.uri.pathSegments.last.split('.').reversed.skip(1))
+            .map((parts) => parts.toList().reversed.join('.'))
             .toList()
           ..sort();
     expect(bundled, paoArtworkSlots.keys.toList()..sort());
     for (final slot in paoArtworkSlots.keys) {
-      final design = File('../../../design/illustrations/$slot.svg');
+      final asset = PaoArtwork.assetFor(slot);
+      final design = File(
+        '../../../design/illustrations/${asset.split('/').last}',
+      );
       expect(
         File(PaoArtwork.assetFor(slot)).readAsBytesSync(),
         design.readAsBytesSync(),
@@ -43,11 +47,30 @@ void main() {
     }
   });
 
+  Iterable<String> painted(WidgetTester tester) => tester
+      .widgetList<Image>(find.byType(Image))
+      .map((i) => i.image)
+      .whereType<AssetImage>()
+      .map((a) => a.assetName);
+
+  test('only the admin sign-in seed is drawn; the rest are painted', () {
+    expect(
+      PaoArtwork.assetFor(paoArtworkDrawnSlot),
+      'assets/artwork/admin.login.hero.svg',
+    );
+    expect(PaoArtwork.assetFor('offline'), 'assets/artwork/offline.webp');
+  });
+
+  testWidgets('the drawn admin seed is an SVG', (tester) async {
+    await tester.pumpWidget(app(const PaoArtwork(paoArtworkDrawnSlot)));
+    expect(assets(tester), ['assets/artwork/admin.login.hero.svg']);
+  });
+
   testWidgets('the seed shows until an image is cached, in the slot ratio', (
     tester,
   ) async {
     await tester.pumpWidget(app(PaoArtwork('offline', key: UniqueKey())));
-    expect(assets(tester), ['assets/artwork/offline.svg']);
+    expect(painted(tester), ['assets/artwork/offline.webp']);
     expect(tester.getSize(find.byType(AspectRatio)), const Size(300, 225));
     await tester.pumpWidget(app(PaoArtwork('offline', image: svg)));
     await tester.pumpAndSettle();
@@ -63,7 +86,7 @@ void main() {
       app(PaoArtwork('success.job', image: svg, isSvg: false)),
     );
     await tester.pumpAndSettle();
-    expect(assets(tester), ['assets/artwork/success.job.svg']);
+    expect(painted(tester), ['assets/artwork/success.job.webp']);
   });
 
   testWidgets('remote images load by type and fall back', (tester) async {

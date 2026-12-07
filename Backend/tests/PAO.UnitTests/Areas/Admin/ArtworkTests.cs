@@ -109,13 +109,15 @@ public sealed class ArtworkTests
     public void The_seed_artwork_matches_the_design_files_and_fits_its_slots()
     {
         var home = PaoPaths.Resolve(AppContext.BaseDirectory, null).Home;
-        var seeds = Directory.GetFiles(Path.Combine(home, "database", "seed", "artwork"), "*.svg");
+        var seeds = Directory.GetFiles(Path.Combine(home, "database", "seed", "artwork"));
         Assert.Equal(ArtworkSlots.All.Select(s => s.Key).Order(), seeds.Select(Path.GetFileNameWithoutExtension).Order());
         foreach (var seed in seeds)
         {
             var design = Path.Combine(home, "..", "design", "illustrations", Path.GetFileName(seed));
             Assert.Equal(File.ReadAllBytes(design), File.ReadAllBytes(seed));
-            ArtworkStore.Checked(ArtworkSlots.Find(Path.GetFileNameWithoutExtension(seed))!, ArtworkFiles.Svg, File.ReadAllBytes(seed));
+            var type = Path.GetExtension(seed) == ".svg" ? ArtworkFiles.Svg : ArtworkFiles.Webp;
+            ArtworkStore.Checked(ArtworkSlots.Find(Path.GetFileNameWithoutExtension(seed))!, type, File.ReadAllBytes(seed));
         }
+        Assert.Equal(".svg", Path.GetExtension(seeds.Single(s => s.Contains("admin.login.hero", StringComparison.Ordinal))));
     }
 }

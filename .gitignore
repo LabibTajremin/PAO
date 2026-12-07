@@ -34,3 +34,4 @@ Backend/appsettings.Local.json
 
 # Backend logs are written at run time, never committed.
 Backend/Logs/
+**/test/failures/

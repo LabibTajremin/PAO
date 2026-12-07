@@ -54,6 +54,8 @@ public static class ArtworkFiles
 {
     /// <summary>The `"image/svg+xml"` value.</summary>
     public const string Svg = "image/svg+xml";
+    /// <summary>The `"image/webp"` value.</summary>
+    public const string Webp = "image/webp";
     /// <summary>The largest SVG in bytes.</summary>
     public const int MaxSvgBytes = 300 * 1024;
     /// <summary>The largest PNG or WebP in bytes.</summary>
@@ -66,7 +68,7 @@ public static class ArtworkFiles
     {
         Svg => "svg",
         "image/png" => "png",
-        "image/webp" => "webp",
+        Webp => "webp",
         _ => null,
     };
 }

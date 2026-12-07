@@ -11,6 +11,8 @@ void main() {
     var opened = false;
     await pumpPao(tester, PaoSessionExpiredView(onSignIn: () => opened = true));
     expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.byType(PaoLogo), findsOneWidget);
+    expect(find.text('PAO'), findsNothing);
     await tester.tap(find.text('Continue'));
     expect(opened, isTrue);
     await pumpPao(

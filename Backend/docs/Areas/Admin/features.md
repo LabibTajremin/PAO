@@ -7,7 +7,7 @@ request, validator and handler. Overview: [overview.md](overview.md).
 |---|---|---|---|
 | `Settings` | `ListSettings`, `UpdateSetting` | query/command | SETTING_INVALID; `admin.SettingChanged` for the audit trail; the cache is dropped |
 | `Appearance` | `ListArtwork`, `GetAppConfig` | query | slots joined with their rows; app config is the tagline and the app's slots with an image (ADR-0040) |
-| `Appearance` | `UploadArtwork`, `ResetArtwork`, `SeedArtwork` | command | checked against the slot (size, ratio ±2%, alpha, SVG sanitised); stored in the public bucket; `admin.ArtworkChanged`; seeding keeps replaced slots |
+| `Appearance` | `UploadArtwork`, `ResetArtwork`, `SeedArtwork` | command | checked against the slot (size, ratio ±2%, alpha, SVG sanitised); stored in the public bucket; `admin.ArtworkChanged`; seeding reads `<slot>.webp` or `.svg` (ADR-0044) and keeps replaced slots |
 | `Complaints` | `ListComplaints`, `GetComplaint` | query | the queue newest first, by status and assignee |
 | `Complaints` | `AssignComplaint`, `CommentOnComplaint`, `ResolveComplaint` | command | only active support agents or super admins; COMPLAINT_INVALID_TRANSITION once resolved; `admin.ComplaintResolved` |
 | `Reports` | `ReportProblem` | command | either party against the other; strangers get NOT_FOUND; UPLOAD_INVALID for photos that are not the reporter's confirmed complaint photos; `admin.ComplaintCreated` |
