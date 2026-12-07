@@ -3,7 +3,7 @@ RUNNING
 # Build progress
 
 The agent updates this file in the same commit as each finished task. A new session reads
-it first and continues from **Current task**.
+it first and continues from **Current task**. Moving between accounts: `HANDOFF.md`.
 
 ## Status
 

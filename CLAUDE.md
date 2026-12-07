@@ -9,12 +9,14 @@ These rules apply to every session. Read them fully; they are short on purpose.
 |---|---|
 | How the build runs, phase order, git flow, resume | `docs/build/00-START-HERE.md` |
 | Current state — **read this first, every session** | `docs/build/PROGRESS.md` |
+| Moving the build between accounts, limit rule | `docs/build/HANDOFF.md` |
 | Code rules (size limits, comments, naming) | `docs/build/01-conventions.md` |
 | Architecture, Redis, RBAC, security | `docs/build/02-architecture.md` |
 | Test strategy, coverage gates, `pao` CLI | `docs/build/03-testing.md` |
 | Decisions on PRD open questions | `docs/build/04-decisions.md` |
 | Screen list mapped to Figma | `docs/build/05-screens.md` |
 | Update round 2026-11: owner requirements and decisions (P18–P28) | `docs/build/06-update-2026-11.md` |
+| Redesign round 2026-12: owner requirements and decisions (P29–P34) | `docs/build/07-redesign-2026-12.md` |
 | Brand assets, illustrations, icons, owner references | `design/` |
 | The phase you are working on | `docs/build/phases/PNN-*.md` |
 | Product requirements (plain text) | `docs/prd/PAO-PRD.txt` |
@@ -34,7 +36,8 @@ These rules apply to every session. Read them fully; they are short on purpose.
    no new coverage exclusions, no `skip`. Fix the code instead.
 4. Never commit secrets. Configuration comes from environment variables only.
 5. Update `PROGRESS.md` after every completed task, then commit. It is how the next
-   session resumes.
+   session resumes. Before a usage limit runs out, push your work and update
+   `docs/build/HANDOFF.md` §4, so another account can continue.
 6. Keep files small (C# ≤ 250 lines, Dart ≤ 200 lines, methods ≤ 40 lines). Split
    instead of growing.
 7. Comments explain *why*, never *what*. No AI narration ("Here we…", "Step 1").
