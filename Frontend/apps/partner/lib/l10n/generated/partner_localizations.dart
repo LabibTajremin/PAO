@@ -2809,6 +2809,54 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get deliveryCancelled;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get homeTileEarnings;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Job requests'**
+  String get homeTileJobs;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get homeTileDocuments;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get homeTileSchedule;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get homeTileRatings;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get homeTileTraining;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get homeTileHelp;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Open job'**
+  String get homeActiveJobOpen;
 }
 
 class _PartnerL10nDelegate extends LocalizationsDelegate<PartnerL10n> {

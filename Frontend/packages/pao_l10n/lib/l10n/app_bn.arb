@@ -101,5 +101,9 @@
   "pushOffAction": "চালু করুন",
   "termsAgree": "এগিয়ে গেলে আপনি আমাদের {terms} ও {privacy}-তে সম্মত হচ্ছেন",
   "termsLink": "শর্তাবলি",
-  "privacyLink": "গোপনীয়তা নীতি"
+  "privacyLink": "গোপনীয়তা নীতি",
+  "homeBadgePromo": "অফার",
+  "homeBadgeMostBooked": "সবচেয়ে জনপ্রিয়",
+  "homeBadgeNew": "নতুন",
+  "homeAll": "সব"
 }

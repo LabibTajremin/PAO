@@ -8,6 +8,7 @@ class HomeData {
     required this.addresses,
     required this.categories,
     this.banners = const [],
+    this.tiles = const [],
     this.active,
     this.coverage,
   });
@@ -20,6 +21,9 @@ class HomeData {
 
   /// Published home banners in display order.
   final List<Banner> banners;
+
+  /// The admin's home tiles (ADR-0046); empty shows the category grid.
+  final List<HomeTile> tiles;
 
   /// A booking still in progress, if any.
   final BookingSummary? active;

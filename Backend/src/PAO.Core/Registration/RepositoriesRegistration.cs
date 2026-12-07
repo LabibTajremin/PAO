@@ -31,6 +31,7 @@ public static class RepositoriesRegistration
         .AddScoped<DashboardRepository>()
         .AddScoped<CatalogRepository>()
         .AddScoped<BannerRepository>()
+        .AddScoped<HomeLayoutRepository>()
         .AddScoped<CatalogWriteRepository>()
         .AddScoped<CustomerRepository>()
         .AddScoped<AddressRepository>()

@@ -75,6 +75,11 @@ import 'package:pao_api/src/model/extras_decision_input.dart';
 import 'package:pao_api/src/model/extras_input.dart';
 import 'package:pao_api/src/model/extras_proposal.dart';
 import 'package:pao_api/src/model/heartbeat_input.dart';
+import 'package:pao_api/src/model/home_badge.dart';
+import 'package:pao_api/src/model/home_layout.dart';
+import 'package:pao_api/src/model/home_layout_input.dart';
+import 'package:pao_api/src/model/home_layout_item.dart';
+import 'package:pao_api/src/model/home_tile.dart';
 import 'package:pao_api/src/model/icon_library.dart';
 import 'package:pao_api/src/model/icon_link.dart';
 import 'package:pao_api/src/model/icon_upload.dart';
@@ -407,6 +412,19 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'HeartbeatInput':
       return HeartbeatInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'HomeApp':
+    case 'HomeBadge':
+      return HomeBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HomeLayout':
+      return HomeLayout.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HomeLayoutInput':
+      return HomeLayoutInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HomeLayoutItem':
+      return HomeLayoutItem.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HomeTile':
+      return HomeTile.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconLibrary':
       return IconLibrary.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconLink':

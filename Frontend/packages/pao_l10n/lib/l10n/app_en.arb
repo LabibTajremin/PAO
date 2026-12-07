@@ -430,5 +430,21 @@
   "privacyLink": "Privacy Policy",
   "@privacyLink": {
     "description": "Link text inside termsAgree."
+  },
+  "homeBadgePromo": "Promo",
+  "@homeBadgePromo": {
+    "description": "Home tile badge set by the admin (A15)."
+  },
+  "homeBadgeMostBooked": "Most booked",
+  "@homeBadgeMostBooked": {
+    "description": "Home tile badge set by the admin (A15)."
+  },
+  "homeBadgeNew": "NEW",
+  "@homeBadgeNew": {
+    "description": "Home tile badge set by the admin (A15)."
+  },
+  "homeAll": "All",
+  "@homeAll": {
+    "description": "Last home tile; opens every service or screen (C07, M15)."
   }
 }

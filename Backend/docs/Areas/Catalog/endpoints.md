@@ -37,3 +37,11 @@ Every action: `[Admin(Permission = "catalog:manage")]`.
 | `AdminBannersController` | updateBanner, deleteBanner | `PUT`, `DELETE .../banners/{bannerId}` | `[Admin(Permission = "catalog:manage")]` |
 | `AdminCatalogController` | listIconLibrary, uploadIcon | `GET`, `POST /v1/admin/catalog/icons` | `[Admin(Permission = "catalog:manage")]` |
 | `AdminCatalogController` | addIconFromLink | `POST /v1/admin/catalog/icons/from-link` | `[Admin(Permission = "catalog:manage")]` |
+
+## HomeLayoutControllers
+
+| Controller | Operation | Route | Attribute |
+|---|---|---|---|
+| `CustomerHomeLayoutController` | getCustomerHomeLayout | `GET /v1/customer/home/layout` | `[AllUserType(Permission = "catalog:read")]` |
+| `MerchantHomeLayoutController` | getProviderHomeLayout | `GET /v1/provider/home/layout` | `[AllUserType(Permission = "catalog:read")]` |
+| `AdminHomeLayoutController` | getAdminHomeLayout, saveHomeLayout | `GET`, `PUT /v1/admin/home/layout/{app}` | `[Admin(Permission = "catalog:manage")]` |

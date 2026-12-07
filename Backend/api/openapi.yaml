@@ -102,6 +102,8 @@ paths:
     $ref: ./paths/customer-catalog.yaml#/catalog
   /v1/customer/banners:
     $ref: ./paths/customer-catalog.yaml#/banners
+  /v1/customer/home/layout:
+    $ref: ./paths/home-layout.yaml#/customer
   /v1/customer/catalog/search:
     $ref: ./paths/customer-catalog.yaml#/search
   /v1/customer/services/{serviceId}:
@@ -168,6 +170,8 @@ paths:
     $ref: ./paths/provider-profile.yaml#/profile
   /v1/provider/catalog:
     $ref: ./paths/provider-profile.yaml#/catalog
+  /v1/provider/home/layout:
+    $ref: ./paths/home-layout.yaml#/provider
   /v1/provider/reviews:
     $ref: ./paths/provider-profile.yaml#/reviews
   /v1/provider/rating:
@@ -256,6 +260,8 @@ paths:
     $ref: ./paths/admin-ops.yaml#/dashboard
   /v1/admin/catalog:
     $ref: ./paths/admin-catalog.yaml#/catalog
+  /v1/admin/home/layout/{app}:
+    $ref: ./paths/home-layout.yaml#/admin
   /v1/admin/catalog/categories:
     $ref: ./paths/admin-catalog.yaml#/categoriesCreate
   /v1/admin/catalog/categories/{categoryId}:

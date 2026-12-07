@@ -2089,5 +2089,37 @@
   "deliveryCancelled": "Cancelled",
   "@deliveryCancelled": {
     "description": "P25 scheduled delivery"
+  },
+  "homeTileEarnings": "Earnings",
+  "@homeTileEarnings": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileJobs": "Job requests",
+  "@homeTileJobs": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileDocuments": "Licences",
+  "@homeTileDocuments": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileSchedule": "Schedule",
+  "@homeTileSchedule": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileRatings": "Ratings",
+  "@homeTileRatings": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileTraining": "Training",
+  "@homeTileTraining": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileHelp": "Help",
+  "@homeTileHelp": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeActiveJobOpen": "Open job",
+  "@homeActiveJobOpen": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
   }
 }

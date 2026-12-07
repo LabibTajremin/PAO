@@ -360,4 +360,16 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String get privacyLink => 'Privacy Policy';
+
+  @override
+  String get homeBadgePromo => 'Promo';
+
+  @override
+  String get homeBadgeMostBooked => 'Most booked';
+
+  @override
+  String get homeBadgeNew => 'NEW';
+
+  @override
+  String get homeAll => 'All';
 }

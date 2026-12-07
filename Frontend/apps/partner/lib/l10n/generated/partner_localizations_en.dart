@@ -1552,4 +1552,28 @@ class PartnerL10nEn extends PartnerL10n {
 
   @override
   String get deliveryCancelled => 'Cancelled';
+
+  @override
+  String get homeTileEarnings => 'Earnings';
+
+  @override
+  String get homeTileJobs => 'Job requests';
+
+  @override
+  String get homeTileDocuments => 'Licences';
+
+  @override
+  String get homeTileSchedule => 'Schedule';
+
+  @override
+  String get homeTileRatings => 'Ratings';
+
+  @override
+  String get homeTileTraining => 'Training';
+
+  @override
+  String get homeTileHelp => 'Help';
+
+  @override
+  String get homeActiveJobOpen => 'Open job';
 }

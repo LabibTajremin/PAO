@@ -17,7 +17,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
 
     public async ValueTask InitializeAsync()
     {
-        Assert.Contains("migrate seed: 16 artwork slots", await Seed(), StringComparison.Ordinal);
+        Assert.Contains("migrate seed: 23 artwork slots", await Seed(), StringComparison.Ordinal);
         api = await AreaApi.Start(database.Url);
         admin = api.Token("super_admin");
         viewer = api.Token("catalog_manager");
@@ -74,7 +74,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         }
         Assert.Contains("offline", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Config("everyone")).StatusCode);
-        Assert.Contains("migrate seed: 16 artwork slots", await Seed(), StringComparison.Ordinal);
+        Assert.Contains("migrate seed: 23 artwork slots", await Seed(), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.NotModified, (await Config("customer", etag)).StatusCode);
     }
 
@@ -82,7 +82,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
     public async Task An_uploaded_image_replaces_the_seed_until_it_is_reset()
     {
         var list = await api.Call(HttpMethod.Get, "/v1/admin/artwork", viewer);
-        Assert.Equal(16, list.Body.GetProperty("slots").GetArrayLength());
+        Assert.Equal(23, list.Body.GetProperty("slots").GetArrayLength());
         var forbidden = await api.Call(HttpMethod.Put, $"/v1/admin/artwork/{Hero}", viewer,
             new { contentType = "image/svg+xml", data = Convert.ToBase64String(Svg(1170, 1200)) });
         Assert.Equal(HttpStatusCode.Forbidden, forbidden.Status);

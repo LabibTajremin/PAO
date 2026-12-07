@@ -115,8 +115,15 @@ public sealed class CustomerApiTests(MigratedDatabase database) : IClassFixture<
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, "/v1/customer/profile", token, tooYoung)).Status);
         var full = new
         {
-            name = "Nusrat Jahan", language = "bn", gender = "female", dateOfBirth = "1994-03-12", email = " nusrat@example.com ",
-            nidNumber = "1994269123454321", selfieMediaId = selfie, nidFrontMediaId = front, nidBackMediaId = back,
+            name = "Nusrat Jahan",
+            language = "bn",
+            gender = "female",
+            dateOfBirth = "1994-03-12",
+            email = " nusrat@example.com ",
+            nidNumber = "1994269123454321",
+            selfieMediaId = selfie,
+            nidFrontMediaId = front,
+            nidBackMediaId = back,
         };
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, "/v1/customer/profile", token, full)).Status);
         var saved = await api.Call(HttpMethod.Put, "/v1/customer/profile", token, full with { nidNumber = "19942691234504321" });

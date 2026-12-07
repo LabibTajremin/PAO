@@ -593,6 +593,26 @@ Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (service_id) REFERENCES catalog.ser
 |---|---|---|---|
 | `banners_published_idx` | `(sort_order) WHERE published` | partial | The customer home's published banners in display order (BannerRepository.List). |
 
+### catalog.home_tiles
+Created in `catalog/0005_home_layout.sql`, which also seeds the seven partner tiles of M15 (ADR-0046).
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `app` | text | no | — |
+| `tile_key` | text | no | — |
+| `ordinal` | integer | no | — |
+| `visible` | boolean | no | `true` |
+| `badge_kind` | text | yes | — |
+| `badge_text_en` | text | yes | — |
+| `badge_text_bn` | text | yes | — |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (app, tile_key)`. Checks: `app` is `customer` or `partner`; `tile_key` 1–60 characters; `ordinal` from 1; `badge_kind` one of `promo`, `most_booked`, `new`, `custom`; both badge texts or neither, and only for `custom`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `home_tiles_pkey` | `(app, tile_key)` | unique | One app's tiles (HomeLayoutRepository.List) and the replace on save. |
+
 ### catalog.catalog_version
 Created in `catalog/0001_init.sql`.
 

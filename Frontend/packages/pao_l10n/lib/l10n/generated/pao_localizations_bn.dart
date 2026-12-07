@@ -356,4 +356,16 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String get privacyLink => 'গোপনীয়তা নীতি';
+
+  @override
+  String get homeBadgePromo => 'অফার';
+
+  @override
+  String get homeBadgeMostBooked => 'সবচেয়ে জনপ্রিয়';
+
+  @override
+  String get homeBadgeNew => 'নতুন';
+
+  @override
+  String get homeAll => 'সব';
 }
