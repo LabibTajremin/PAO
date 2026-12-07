@@ -68,7 +68,9 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         Assert.Equal(HttpStatusCode.NotModified, (await Config("customer", etag)).StatusCode);
         using (var anonymous = new HttpClient())
         {
-            Assert.Contains("<svg", await anonymous.GetStringAsync(Image(body, Hero).GetProperty("url").GetString()), StringComparison.Ordinal);
+            // The painted seed is a WebP (ADR-0044): a RIFF file.
+            var hero = await anonymous.GetByteArrayAsync(Image(body, Hero).GetProperty("url").GetString());
+            Assert.Equal("RIFF", Encoding.ASCII.GetString(hero, 0, 4));
         }
         Assert.Contains("offline", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Config("everyone")).StatusCode);
@@ -136,6 +138,6 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         Assert.Equal(HttpStatusCode.UnprocessableEntity, tooLong.Status);
         // The tests of this class share one database; the others read the seed line.
         await api.Call(HttpMethod.Put, "/v1/admin/settings/brand.tagline", admin,
-            new { value = """{"en":"Ask for it. PAO it.","bn":"যা চাও, তাই PAO"}""" });
+            new { value = """{"en":"যাহা চাও, তাহা পাও","bn":"যাহা চাও, তাহা পাও"}""" });
     }
 }

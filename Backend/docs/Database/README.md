@@ -80,6 +80,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `admin/0003_complaints_against_index.sql` | `complaints_against_all_idx`: every complaint against a person, for the admin person view. |
 | `admin/0004_artwork_and_tagline.sql` | `admin.artwork_slots` for admin-managed illustrations and the `brand.tagline` setting (ADR-0040). |
 | `admin/0005_delivery_holidays.sql` | The `booking.delivery_holidays` setting: dates without scheduled deliveries. |
+| `admin/0006_bangla_tagline.sql` | The seed tagline becomes "যাহা চাও, তাহা পাও" in both languages, unless the admin changed it. |
 | `audit/0001_init.sql` | Audit: the append-only trail of decisions and status changes (PRD §6.4, A-08). |
 | `billing/0001_init.sql` | Billing: the merchant ledger, payment submissions, outbox (ADR-0035). |
 | `bundle/schema.sql` | Generated: every script above in one idempotent file (`migrate bundle`). |
