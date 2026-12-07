@@ -1,4 +1,4 @@
-ALL_PHASES_DONE da6a486
+RUNNING
 
 # Build progress
 
@@ -38,21 +38,33 @@ it first and continues from **Current task**.
 | P26 Free Dhaka map | done | — | update round 2026-11 |
 | P27 Motion | done | — | update round 2026-11 |
 | P28 Design polish & handover | done | — | update round 2026-11 |
+| P29 Brand (redesign) | in_progress | — | redesign 2026-12, ADR-0043 |
+| P30 Sign-in, onboarding, identity | todo | — | redesign 2026-12 |
+| P31 Licences | todo | — | redesign 2026-12 |
+| P32 Home, Activities, Inbox | todo | — | redesign 2026-12 |
+| P33 Bazar & Catering | todo | — | redesign 2026-12 |
+| P34 Calls & heads-up | todo | — | redesign 2026-12 |
 
 Status values: `todo` → `in_progress` → `in_review` (PR open) → `done` (merged).
 
 ## Current task
 
-Update round 2026-11 — every phase P18–P28 is done in PR #12, waiting for the owner to merge.
-Deployment is the owner's step (owner asked to keep it).
+Redesign round 2026-12 (P29–P34): make the apps match the owner's Figma redesign.
+Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing list:
+`docs/build/redesign-2026-12-features.md`.
 
-Requirements and decisions: `docs/build/06-update-2026-11.md`. Run with the
-`automatic-agentic-run` skill (`.claude/skills/automatic-agentic-run/SKILL.md`).
+Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
+one PR into `main`. The agent never merges.
 
-Branch and PR (owner's rule for this round): every phase P18–P28 is built on the one branch
-`claude/update-2026-11` and goes into `main` through one pull request, which the owner merges
-once all phases are done. Every push keeps all PR checks green, and the branch is kept merged
-with `main` so `main` stays green after the merge. Preflight is not done yet.
+P29 progress:
+- [x] 1 Royal accent and base colours, goldens
+- [x] 2 Logo, app icons, native splash (solid blue, Option A)
+- [x] 3 Flutter opening on the splash blue
+- [x] 4 Seed tagline "যাহা চাও, তাহা পাও"
+- [ ] 5 Figma illustrations into the artwork slots
+- [ ] 6 Remove the written "PAO" beside the logo (Welcome back, receipt)
+
+Previous round: P18–P28 all done in PR #12, waiting for the owner to merge.
 
 ## Environment notes
 

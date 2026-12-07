@@ -12,7 +12,7 @@ mkdir -p "$out"
 # tile <icon> <background> <label> <file> — an icon on a home-screen colour.
 tile() {
   convert -size 220x250 "xc:$2" \( "$1" -resize 144x144 \) -gravity north -geometry +0+30 -composite \
-    -fill "$( [[ "$2" == '#F5F2EB' || "$2" == '#E8E1F5' ]] && echo '#0B0B0C' || echo '#F5F2EB')" \
+    -fill "$( [[ "$2" == '#FBF9F5' || "$2" == '#E8E1F5' ]] && echo '#1E3FAE' || echo '#FBF9F5')" \
     -font DejaVu-Sans -pointsize 15 -gravity south -annotate +0+22 "$3" "$4"
 }
 
@@ -31,16 +31,16 @@ for app in customer partner; do
       -draw 'roundrectangle 0,0 191,191 43,43' \) -alpha off -compose copy_opacity -composite \
       "$tmp/$(basename "$f" .png)-round.png"
   done
-  tile "$tmp/ic_launcher-round.png" '#F5F2EB' 'Android light' "$tmp/1.png"
+  tile "$tmp/ic_launcher-round.png" '#FBF9F5' 'Android light' "$tmp/1.png"
   tile "$tmp/ic_launcher-round.png" '#14161A' 'Android dark' "$tmp/2.png"
   tile "$tmp/themed-round.png" '#E8E1F5' 'Android themed' "$tmp/3.png"
-  tile "$tmp/Icon-App-1024x1024@1x-round.png" '#F5F2EB' 'iOS light' "$tmp/4.png"
+  tile "$tmp/Icon-App-1024x1024@1x-round.png" '#FBF9F5' 'iOS light' "$tmp/4.png"
   tile "$tmp/Icon-App-Dark-1024x1024@1x-round.png" '#14161A' 'iOS dark' "$tmp/5.png"
   tile "$tmp/Icon-App-Tinted-1024x1024@1x-round.png" '#14161A' 'iOS tinted' "$tmp/6.png"
   convert "$tmp"/[1-6].png +append "$out/icons-$app.png"
   for mode in light night; do
-    dir="drawable-xxxhdpi" bg='#F5F2EB'
-    [[ "$mode" == night ]] && dir="drawable-night-xxxhdpi" bg='#0B0B0C'
+    dir="drawable-xxxhdpi" bg='#FBF9F5'
+    [[ "$mode" == night ]] && dir="drawable-night-xxxhdpi" bg='#1E3FAE'
     convert -size 270x480 "xc:$bg" \( "$res/$dir/splash_tile.png" -resize 120x120 \) \
       -gravity center -composite "$tmp/splash-$mode.png"
   done

@@ -78,7 +78,6 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     if (_gone) return widget.child;
-    final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
     final leave = CurvedAnimation(parent: _leave, curve: PaoMotion.enter);
     final fade = ReverseAnimation(leave);
     final still = context.lightMotion;
@@ -101,11 +100,10 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
           child: FadeTransition(
             opacity: fade,
             child: ColoredBox(
-              color: dark ? PaoSplash.dark : PaoSplash.light,
+              color: PaoSplash.background,
               child: _Logo(
                 settle: _settle,
                 leave: leave,
-                dark: dark,
                 waiting: !_loaded,
                 still: still,
               ),
@@ -121,14 +119,12 @@ class _Logo extends StatelessWidget {
   const _Logo({
     required this.settle,
     required this.leave,
-    required this.dark,
     required this.waiting,
     required this.still,
   });
 
   final AnimationController settle;
   final Animation<double> leave;
-  final bool dark;
   final bool waiting;
   final bool still;
 
@@ -149,7 +145,7 @@ class _Logo extends StatelessWidget {
               children: [
                 // Keeps the tile on the screen's centre line, as on the splash.
                 const SizedBox(height: _line + _gap),
-                OpeningLogo(progress: settle, dark: dark),
+                OpeningLogo(progress: settle),
                 const SizedBox(height: _gap),
                 SizedBox(
                   width: PaoSplash.tile * 0.6,
@@ -159,7 +155,11 @@ class _Logo extends StatelessWidget {
                     builder: (_, line) => waiting && settle.isCompleted
                         ? line!
                         : const SizedBox(),
-                    child: const LinearProgressIndicator(minHeight: _line),
+                    child: LinearProgressIndicator(
+                      minHeight: _line,
+                      color: PaoSplash.ink,
+                      backgroundColor: PaoSplash.ink.withValues(alpha: 0.24),
+                    ),
                   ),
                 ),
               ],

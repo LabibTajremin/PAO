@@ -33,7 +33,7 @@ XML
   cat >"$res/values/ic_launcher_background.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#0B0B0C</color>
+    <color name="ic_launcher_background">#1E3FAE</color>
 </resources>
 XML
 }
@@ -42,7 +42,7 @@ ios() { # app, source folder with icon-light/dark/tinted-1024.png
   local set="$apps/$1/ios/Runner/Assets.xcassets/AppIcon.appiconset" src="$2"
   rm -f "$set"/*.png
   # The App Store rejects an icon with an alpha channel.
-  convert "$src/icon-light-1024.png" -background '#0B0B0C' -alpha remove -alpha off "$set/Icon-App-1024x1024@1x.png"
+  convert "$src/icon-light-1024.png" -background '#1E3FAE' -alpha remove -alpha off "$set/Icon-App-1024x1024@1x.png"
   cp "$src/icon-dark-1024.png" "$set/Icon-App-Dark-1024x1024@1x.png"
   convert "$src/icon-tinted-1024.png" -colorspace Gray "$set/Icon-App-Tinted-1024x1024@1x.png"
   cat >"$set/Contents.json" <<'JSON'

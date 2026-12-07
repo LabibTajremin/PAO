@@ -25,11 +25,13 @@ class AppLook {
     this.artwork = const {},
   });
 
-  /// The English seed tagline (06-update §6).
-  static const seedTaglineEn = 'Ask for it. PAO it.';
+  /// The seed tagline in English mode: the owner wants the Bangla line in
+  /// both languages (07-redesign-2026-12.md); the admin can still set an
+  /// English one.
+  static const String seedTaglineEn = seedTaglineBn;
 
   /// The Bangla seed tagline.
-  static const seedTaglineBn = 'যা চাও, তাই PAO';
+  static const seedTaglineBn = 'যাহা চাও, তাহা পাও';
 
   /// The tagline in English.
   final String taglineEn;

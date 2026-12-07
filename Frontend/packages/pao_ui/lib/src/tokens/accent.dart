@@ -1,9 +1,20 @@
 import 'dart:ui';
 
-/// The eleven accent modes of the Figma `Accent` collection (05-screens.md).
+/// The twelve accent modes of the Figma `Accent` collection (05-screens.md).
 /// Changing the accent re-themes every component.
 enum AccentPreset {
-  /// PAO's default: the owner's "Navy trust" palette (ADR-0038).
+  /// PAO's default since the 2026-12 redesign: the Figma "Royal" blue
+  /// (ADR-0043).
+  royal(
+    Color(0xFFEFF2FC),
+    Color(0xFFD3DCF7),
+    Color(0xFF1E3FAE),
+    Color(0xFF17328C),
+    Color(0xFF0F2160),
+  ),
+
+  /// The owner's "Navy trust" palette, the default before the redesign
+  /// (ADR-0038).
   navy(
     Color(0xFFE6EBF6),
     Color(0xFFB1BFE2),

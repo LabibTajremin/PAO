@@ -75,7 +75,7 @@ class PaoWatermark extends StatelessWidget {
         package: 'pao_ui',
         width: width,
         colorFilter: dark
-            ? const ColorFilter.mode(Color(0xFFF5F2EB), BlendMode.srcIn)
+            ? const ColorFilter.mode(Color(0xFFFBF9F5), BlendMode.srcIn)
             : null,
       ),
     );

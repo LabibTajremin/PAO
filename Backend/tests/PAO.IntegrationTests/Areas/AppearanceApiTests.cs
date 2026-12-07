@@ -61,7 +61,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         var customer = await Config("customer");
         Assert.Equal(HttpStatusCode.OK, customer.StatusCode);
         var body = await Json(customer);
-        Assert.Equal("যা চাও, তাই PAO", body.GetProperty("tagline").GetProperty("bn").GetString());
+        Assert.Equal("যাহা চাও, তাহা পাও", body.GetProperty("tagline").GetProperty("bn").GetString());
         Assert.Equal(1, Image(body, Hero).GetProperty("version").GetInt32());
         Assert.DoesNotContain(body.GetProperty("artwork").EnumerateArray(), a => a.GetProperty("key").GetString()!.StartsWith("partner.", StringComparison.Ordinal));
         var etag = customer.Headers.ETag!.ToString();

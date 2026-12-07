@@ -8,18 +8,18 @@ import 'package:pao_ui/src/tokens/typography.dart';
 
 /// Builds the Material theme every PAO app uses.
 abstract final class PaoTheme {
-  /// The light theme for [accent]; Navy is the default (ADR-0038). [bangla]
+  /// The light theme for [accent]; Royal is the default (ADR-0043). [bangla]
   /// sets the Bangla family and metrics; [platform] picks the system font on
   /// iOS and defaults to the running platform.
   static ThemeData light({
-    AccentPreset accent = AccentPreset.navy,
+    AccentPreset accent = AccentPreset.royal,
     bool bangla = false,
     TargetPlatform? platform,
   }) => _build(PaoColors(accent), bangla: bangla, platform: platform);
 
   /// The dark (navy-ink) theme; the parameters are as for [light].
   static ThemeData dark({
-    AccentPreset accent = AccentPreset.navy,
+    AccentPreset accent = AccentPreset.royal,
     bool bangla = false,
     TargetPlatform? platform,
   }) =>

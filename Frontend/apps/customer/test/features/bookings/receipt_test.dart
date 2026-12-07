@@ -40,9 +40,18 @@ void main() {
       );
       // The watermark adds its own drawing to the page.
       expect(marked.length, greaterThan(plain.length));
-      expect(AppLook.seedTaglineEn, 'Ask for it. PAO it.');
+      expect(AppLook.seedTaglineEn, 'যাহা চাও, তাহা পাও');
     },
   );
+
+  test('an English tagline is printed and a Bangla one is left off', () async {
+    final bangla = await receiptPdf(_receipt());
+    final english = await receiptPdf(
+      _receipt(),
+      tagline: 'Ask for it. PAO it.',
+    );
+    expect(english.length, greaterThan(bangla.length));
+  });
 
   test('the receipt renders as a PDF named after its number', () async {
     final bytes = await receiptPdf(_receipt());

@@ -17,7 +17,8 @@ public static class Tagline
     public const int MaxLength = 40;
 
     /// <summary>The seed tagline, also used when the stored one cannot be read.</summary>
-    public static readonly Text Default = new() { En = "Ask for it. PAO it.", Bn = "যা চাও, তাই PAO" };
+    // The owner wants the Bangla line in both languages (07-redesign-2026-12.md).
+    public static readonly Text Default = new() { En = "যাহা চাও, তাহা পাও", Bn = "যাহা চাও, তাহা পাও" };
 
     /// <summary>The tagline in `json`; null unless both languages are present, not blank and short enough.</summary>
     public static Text? Parse(string json)

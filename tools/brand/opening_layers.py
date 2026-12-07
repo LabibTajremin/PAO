@@ -13,22 +13,24 @@ OUT = SRC / "opening"
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">'
 
 
-def layers(mode: str) -> dict[str, str]:
-    svg = (SRC / f"logo-tile-{mode}.svg").read_text()
+def layers() -> dict[str, str]:
+    # One set: the splash is the light tile on royal blue in both modes.
+    svg = (SRC / "logo-tile-light.svg").read_text()
     tile = re.search(r'<path id="tile"[^>]*/>', svg).group(0)
     group = re.search(r'<g id="wordmark"([^>]*)>', svg).group(1)
-    out = {f"tile-{mode}.svg": HEAD + tile + "</svg>\n"}
+    out = {"tile.svg": HEAD + tile + "</svg>\n"}
     for letter in "PAO":
         path = re.search(rf'<path id="{letter}"[^>]*/>', svg).group(0)
-        out[f"{letter}-{mode}.svg"] = f"{HEAD}<g{group}>{path}</g></svg>\n"
+        out[f"{letter}.svg"] = f"{HEAD}<g{group}>{path}</g></svg>\n"
     return out
 
 
 def main() -> int:
     OUT.mkdir(exist_ok=True)
-    for mode in ("light", "dark"):
-        for name, text in layers(mode).items():
-            (OUT / name).write_text(text)
+    for old in OUT.glob("*.svg"):
+        old.unlink()
+    for name, text in layers().items():
+        (OUT / name).write_text(text)
     print(f"opening layers: {len(list(OUT.glob('*.svg')))} files in {OUT.relative_to(ROOT)}")
     return 0
 
