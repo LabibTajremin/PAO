@@ -72,6 +72,7 @@ P30 progress:
 - [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
 - [ ] 4 On-device OCR fills name, date of birth, NID number; all editable; NID optional
 - [ ] 5 Gender on the customer profile; success illustration follows it
+- [ ] 6 Partner enrolment services (M08): illustrated service cards like the customer app (item 30)
 
 P29 progress (done, CI green on 17993a7):
 - [x] 1 Royal accent and base colours, goldens

@@ -86,9 +86,12 @@ Claim a task here (session id, UTC time) and push the claim before you start it.
    and `success.job`. The owner (or an account with Figma) must draw them first. Then
    `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot
    from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
-4. P32 tasks 3 (Activities, C18b), 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
+4. **P30 task 6 (new owner request, item 30):** partner enrolment M08 shows each service as
+   an illustrated card like the customer app (`PaoIconTile.service`), not a text chip. Not
+   blocked; details are in `phases/P30-*.md` task 6.
+5. P32 tasks 3 (Activities, C18b), 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
    `07-redesign-2026-12.md` and `phases/P32-*.md`.
-5. Then P31, P33 and P34 in order.
+6. Then P31, P33 and P34 in order.
 
 ### Needs the owner
 - Partner tiles without their own screen go to the closest screen:
