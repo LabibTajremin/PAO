@@ -38,8 +38,8 @@ it first and continues from **Current task**.
 | P26 Free Dhaka map | done | — | update round 2026-11 |
 | P27 Motion | done | — | update round 2026-11 |
 | P28 Design polish & handover | done | — | update round 2026-11 |
-| P29 Brand (redesign) | in_progress | — | redesign 2026-12, ADR-0043 |
-| P30 Sign-in, onboarding, identity | todo | — | redesign 2026-12 |
+| P29 Brand (redesign) | done | 17993a7 | redesign 2026-12, ADR-0043, ADR-0044 |
+| P30 Sign-in, onboarding, identity | in_progress | — | redesign 2026-12 |
 | P31 Licences | todo | — | redesign 2026-12 |
 | P32 Home, Activities, Inbox | todo | — | redesign 2026-12 |
 | P33 Bazar & Catering | todo | — | redesign 2026-12 |
@@ -56,7 +56,7 @@ Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing li
 Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
 one PR into `main`. The agent never merges.
 
-P29 progress:
+P29 progress (done, CI green on 17993a7):
 - [x] 1 Royal accent and base colours, goldens
 - [x] 2 Logo, app icons, native splash (solid blue, Option A)
 - [x] 3 Flutter opening on the splash blue
