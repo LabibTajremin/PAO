@@ -50,9 +50,9 @@ which is safer):
 ## 4. Current state (every session rewrites this section)
 
 - Branch `claude/redesign-2026-12`, PR #13 into `main` (open, never merge).
-- P29 done (CI green on 17993a7). P30 in progress: task 1 (sign-in) done.
-- Next step: P30 task 2, onboarding slides (Figma C02 122:15, C31 122:41, C32 122:67,
-  M02 122:92 and its siblings).
+- P29 done (CI green on 17993a7). P30 in progress: tasks 1 (sign-in) and 2 (onboarding) done.
+- Next step: P30 task 3, live selfie then NID front/back (Figma C05 123:2, M05 13:337,
+  M06 13:307, M07 13:67).
 - Known failures: none.
 
 ## 5. Environment notes for agents

@@ -31,7 +31,11 @@ class PaoOnboardingSlide extends StatelessWidget {
         children: [
           illustration,
           const SizedBox(height: PaoSpace.xl),
-          Text(title, style: text.headlineSmall, textAlign: TextAlign.center),
+          Text(
+            title,
+            style: text.headlineMedium!.copyWith(fontWeight: FontWeight.w700),
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: PaoSpace.sm),
           Text(
             body,

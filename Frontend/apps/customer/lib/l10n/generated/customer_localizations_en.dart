@@ -81,25 +81,25 @@ class CustomerL10nEn extends CustomerL10n {
   String get onbStart => 'Get started';
 
   @override
-  String get onbSlide1Title => 'Find help nearby';
+  String get onbSlide1Title => 'Help, right at your door';
 
   @override
   String get onbSlide1Body =>
-      'Electricians, plumbers, cleaners and more, close to your home.';
+      'Electricians, plumbers, cleaners and more, close to you in Dhaka.';
 
   @override
-  String get onbSlide2Title => 'Verified providers';
+  String get onbSlide2Title => 'Every provider is verified';
 
   @override
   String get onbSlide2Body =>
-      'Every provider\'s NID, police clearance and skills are checked before they work.';
+      'Each one shows a national ID and, where the job needs it, a licence before they can work.';
 
   @override
-  String get onbSlide3Title => 'Fixed prices, pay in cash';
+  String get onbSlide3Title => 'Fair price. Pay in cash.';
 
   @override
   String get onbSlide3Body =>
-      'See the price before you book. Pay the provider in cash when the job is done.';
+      'See the price before you book, and pay only after the job is done.';
 
   @override
   String get bookingsTitle => 'My bookings';

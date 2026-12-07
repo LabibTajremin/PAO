@@ -78,27 +78,27 @@
   "@onbStart": {
     "description": "M02 button on the last slide."
   },
-  "onbSlide1Title": "Get jobs near you",
+  "onbSlide1Title": "Jobs near you",
   "@onbSlide1Title": {
     "description": "M02 slide 1 title."
   },
-  "onbSlide1Body": "Customers nearby book your services. Accept the jobs that suit you.",
+  "onbSlide1Body": "Get requests from customers close by, on your own schedule.",
   "@onbSlide1Body": {
     "description": "M02 slide 1 body."
   },
-  "onbSlide2Title": "Fixed prices, cash in hand",
+  "onbSlide2Title": "Get verified once",
   "@onbSlide2Title": {
     "description": "M02 slide 2 title."
   },
-  "onbSlide2Body": "PAO sets the prices, so there is no haggling. Customers pay you in cash when the job is done.",
+  "onbSlide2Body": "Add your NID, a live selfie and any licence your service needs.",
   "@onbSlide2Body": {
     "description": "M02 slide 2 body."
   },
-  "onbSlide3Title": "Verified and trusted",
+  "onbSlide3Title": "Watch your earnings grow",
   "@onbSlide3Title": {
     "description": "M02 slide 3 title."
   },
-  "onbSlide3Body": "Verify your documents once to earn the Verified badge and start getting requests.",
+  "onbSlide3Body": "Track every job and every taka in one place.",
   "@onbSlide3Body": {
     "description": "M02 slide 3 body."
   },

@@ -65,25 +65,23 @@ class PartnerL10nBn extends PartnerL10n {
   String get onbStart => 'শুরু করুন';
 
   @override
-  String get onbSlide1Title => 'কাছাকাছি কাজ পান';
+  String get onbSlide1Title => 'কাছাকাছি কাজ';
 
   @override
-  String get onbSlide1Body =>
-      'আশেপাশের গ্রাহকেরা আপনার সেবা বুক করেন। আপনার সুবিধামতো কাজ গ্রহণ করুন।';
+  String get onbSlide1Body => 'আশেপাশের গ্রাহকদের অনুরোধ পান, নিজের সময়মতো।';
 
   @override
-  String get onbSlide2Title => 'নির্দিষ্ট দাম, হাতে হাতে নগদ';
+  String get onbSlide2Title => 'একবার যাচাই, ব্যস';
 
   @override
   String get onbSlide2Body =>
-      'দাম ঠিক করে দেয় পাও, তাই দরদাম করতে হয় না। কাজ শেষে গ্রাহক আপনাকে নগদে টাকা দেন।';
+      'আপনার এনআইডি, একটি লাইভ সেলফি আর সেবার জন্য দরকারি লাইসেন্স দিন।';
 
   @override
-  String get onbSlide3Title => 'যাচাইকৃত ও বিশ্বস্ত';
+  String get onbSlide3Title => 'আয় বাড়তে দেখুন';
 
   @override
-  String get onbSlide3Body =>
-      'একবার কাগজপত্র যাচাই করে ভেরিফায়েড ব্যাজ পান এবং কাজের অনুরোধ পেতে শুরু করুন।';
+  String get onbSlide3Body => 'প্রতিটি কাজ আর প্রতিটি টাকার হিসাব এক জায়গায়।';
 
   @override
   String get enrolTitle => 'নিবন্ধন';

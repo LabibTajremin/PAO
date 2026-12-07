@@ -203,37 +203,37 @@ abstract class PartnerL10n {
   /// M02 slide 1 title.
   ///
   /// In en, this message translates to:
-  /// **'Get jobs near you'**
+  /// **'Jobs near you'**
   String get onbSlide1Title;
 
   /// M02 slide 1 body.
   ///
   /// In en, this message translates to:
-  /// **'Customers nearby book your services. Accept the jobs that suit you.'**
+  /// **'Get requests from customers close by, on your own schedule.'**
   String get onbSlide1Body;
 
   /// M02 slide 2 title.
   ///
   /// In en, this message translates to:
-  /// **'Fixed prices, cash in hand'**
+  /// **'Get verified once'**
   String get onbSlide2Title;
 
   /// M02 slide 2 body.
   ///
   /// In en, this message translates to:
-  /// **'PAO sets the prices, so there is no haggling. Customers pay you in cash when the job is done.'**
+  /// **'Add your NID, a live selfie and any licence your service needs.'**
   String get onbSlide2Body;
 
   /// M02 slide 3 title.
   ///
   /// In en, this message translates to:
-  /// **'Verified and trusted'**
+  /// **'Watch your earnings grow'**
   String get onbSlide3Title;
 
   /// M02 slide 3 body.
   ///
   /// In en, this message translates to:
-  /// **'Verify your documents once to earn the Verified badge and start getting requests.'**
+  /// **'Track every job and every taka in one place.'**
   String get onbSlide3Body;
 
   /// Enrolment wizard title while loading.

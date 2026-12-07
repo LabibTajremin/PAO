@@ -81,25 +81,24 @@ class CustomerL10nBn extends CustomerL10n {
   String get onbStart => 'শুরু করুন';
 
   @override
-  String get onbSlide1Title => 'কাছাকাছি সাহায্য খুঁজুন';
+  String get onbSlide1Title => 'সাহায্য, একদম আপনার দরজায়';
 
   @override
   String get onbSlide1Body =>
-      'ইলেকট্রিশিয়ান, প্লাম্বার, পরিচ্ছন্নতাকর্মী ও আরও অনেকে, আপনার বাসার কাছেই।';
+      'ইলেকট্রিশিয়ান, প্লাম্বার, পরিচ্ছন্নতাকর্মী ও আরও অনেকে, ঢাকায় আপনার কাছেই।';
 
   @override
-  String get onbSlide2Title => 'যাচাইকৃত সেবাদাতা';
+  String get onbSlide2Title => 'প্রত্যেক সেবাদাতা যাচাইকৃত';
 
   @override
   String get onbSlide2Body =>
-      'কাজ শুরুর আগে প্রত্যেক সেবাদাতার এনআইডি, পুলিশ ক্লিয়ারেন্স ও দক্ষতা যাচাই করা হয়।';
+      'কাজ শুরুর আগে প্রত্যেকে জাতীয় পরিচয়পত্র আর, কাজে দরকার হলে, লাইসেন্স দেখান।';
 
   @override
-  String get onbSlide3Title => 'নির্দিষ্ট দাম, নগদে পরিশোধ';
+  String get onbSlide3Title => 'ন্যায্য দাম। নগদে পরিশোধ।';
 
   @override
-  String get onbSlide3Body =>
-      'বুক করার আগেই দাম দেখুন। কাজ শেষে সেবাদাতাকে নগদে টাকা দিন।';
+  String get onbSlide3Body => 'বুক করার আগেই দাম দেখুন, টাকা দিন কাজ শেষ হলে।';
 
   @override
   String get bookingsTitle => 'আমার বুকিং';

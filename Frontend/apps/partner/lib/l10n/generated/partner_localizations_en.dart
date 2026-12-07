@@ -65,25 +65,24 @@ class PartnerL10nEn extends PartnerL10n {
   String get onbStart => 'Get started';
 
   @override
-  String get onbSlide1Title => 'Get jobs near you';
+  String get onbSlide1Title => 'Jobs near you';
 
   @override
   String get onbSlide1Body =>
-      'Customers nearby book your services. Accept the jobs that suit you.';
+      'Get requests from customers close by, on your own schedule.';
 
   @override
-  String get onbSlide2Title => 'Fixed prices, cash in hand';
+  String get onbSlide2Title => 'Get verified once';
 
   @override
   String get onbSlide2Body =>
-      'PAO sets the prices, so there is no haggling. Customers pay you in cash when the job is done.';
+      'Add your NID, a live selfie and any licence your service needs.';
 
   @override
-  String get onbSlide3Title => 'Verified and trusted';
+  String get onbSlide3Title => 'Watch your earnings grow';
 
   @override
-  String get onbSlide3Body =>
-      'Verify your documents once to earn the Verified badge and start getting requests.';
+  String get onbSlide3Body => 'Track every job and every taka in one place.';
 
   @override
   String get enrolTitle => 'Enrolment';

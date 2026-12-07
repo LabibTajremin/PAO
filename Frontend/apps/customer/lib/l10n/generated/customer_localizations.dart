@@ -233,37 +233,37 @@ abstract class CustomerL10n {
   /// C02 title
   ///
   /// In en, this message translates to:
-  /// **'Find help nearby'**
+  /// **'Help, right at your door'**
   String get onbSlide1Title;
 
   /// C02 body
   ///
   /// In en, this message translates to:
-  /// **'Electricians, plumbers, cleaners and more, close to your home.'**
+  /// **'Electricians, plumbers, cleaners and more, close to you in Dhaka.'**
   String get onbSlide1Body;
 
   /// C31 title
   ///
   /// In en, this message translates to:
-  /// **'Verified providers'**
+  /// **'Every provider is verified'**
   String get onbSlide2Title;
 
   /// C31 body
   ///
   /// In en, this message translates to:
-  /// **'Every provider\'s NID, police clearance and skills are checked before they work.'**
+  /// **'Each one shows a national ID and, where the job needs it, a licence before they can work.'**
   String get onbSlide2Body;
 
   /// C32 title
   ///
   /// In en, this message translates to:
-  /// **'Fixed prices, pay in cash'**
+  /// **'Fair price. Pay in cash.'**
   String get onbSlide3Title;
 
   /// C32 body
   ///
   /// In en, this message translates to:
-  /// **'See the price before you book. Pay the provider in cash when the job is done.'**
+  /// **'See the price before you book, and pay only after the job is done.'**
   String get onbSlide3Body;
 
   /// C18 title

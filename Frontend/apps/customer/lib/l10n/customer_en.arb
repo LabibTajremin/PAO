@@ -98,27 +98,27 @@
   "@onbStart": {
     "description": "Finish onboarding"
   },
-  "onbSlide1Title": "Find help nearby",
+  "onbSlide1Title": "Help, right at your door",
   "@onbSlide1Title": {
     "description": "C02 title"
   },
-  "onbSlide1Body": "Electricians, plumbers, cleaners and more, close to your home.",
+  "onbSlide1Body": "Electricians, plumbers, cleaners and more, close to you in Dhaka.",
   "@onbSlide1Body": {
     "description": "C02 body"
   },
-  "onbSlide2Title": "Verified providers",
+  "onbSlide2Title": "Every provider is verified",
   "@onbSlide2Title": {
     "description": "C31 title"
   },
-  "onbSlide2Body": "Every provider's NID, police clearance and skills are checked before they work.",
+  "onbSlide2Body": "Each one shows a national ID and, where the job needs it, a licence before they can work.",
   "@onbSlide2Body": {
     "description": "C31 body"
   },
-  "onbSlide3Title": "Fixed prices, pay in cash",
+  "onbSlide3Title": "Fair price. Pay in cash.",
   "@onbSlide3Title": {
     "description": "C32 title"
   },
-  "onbSlide3Body": "See the price before you book. Pay the provider in cash when the job is done.",
+  "onbSlide3Body": "See the price before you book, and pay only after the job is done.",
   "@onbSlide3Body": {
     "description": "C32 body"
   },
