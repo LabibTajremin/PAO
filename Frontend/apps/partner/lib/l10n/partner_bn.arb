@@ -451,5 +451,13 @@
   "deliveryDelivered": "পৌঁছে গেছে",
   "deliverySkipped": "বাদ",
   "deliveryDeclined": "দেবেন না",
-  "deliveryCancelled": "বাতিল"
+  "deliveryCancelled": "বাতিল",
+  "homeTileEarnings": "আয়",
+  "homeTileJobs": "কাজের অনুরোধ",
+  "homeTileDocuments": "লাইসেন্স",
+  "homeTileSchedule": "সময়সূচি",
+  "homeTileRatings": "রেটিং",
+  "homeTileTraining": "প্রশিক্ষণ",
+  "homeTileHelp": "সাহায্য",
+  "homeActiveJobOpen": "কাজ খুলুন"
 }

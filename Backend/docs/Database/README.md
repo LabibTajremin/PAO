@@ -68,6 +68,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0001_init.sql` | Catalog: Category → Service → Sub-service with immutable price versions (PRD §4). |
 | `catalog/0002_banners.sql` | Home banners managed in the admin panel, with one seeded demo banner (ADR-0037 §2). |
 | `catalog/0003_icon_urls.sql` | `icon_url` on categories and services: an uploaded or linked icon in the public bucket, shown instead of the library `icon_key` (ADR-0039). |
+| `catalog/0005_home_layout.sql` | `catalog.home_tiles`: the admin's order, switches and badges for both apps' home tiles, with the partner tiles of M15 seeded (ADR-0046). |
 | `catalog/0004_service_schedule.sql` | The `scheduled_delivery` service model and `services.schedule`, the ordering rules an admin sets (ADR-0041). |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |

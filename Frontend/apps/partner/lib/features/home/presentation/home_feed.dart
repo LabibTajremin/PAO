@@ -5,6 +5,8 @@ import 'package:pao_api/pao_api.dart' show BookingSummary;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/features/home/domain/home_repository.dart';
+import 'package:pao_partner/features/home/presentation/active_job_banner.dart';
+import 'package:pao_partner/features/home/presentation/partner_bento.dart';
 import 'package:pao_partner/shared/job_text.dart';
 import 'package:pao_partner/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -25,12 +27,16 @@ class HomeFeed extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _earnings(context),
         if (active != null) ...[
+          ActiveJobBanner(
+            job: active,
+            onTap: () => _open(context, Routes.job(active.id, 'live')),
+          ),
           const SizedBox(height: PaoSpace.lg),
-          Text(t.homeActiveJob, style: title),
-          _job(context, active, Routes.job(active.id, 'live')),
         ],
+        PartnerBento(tiles: summary.tiles),
+        const SizedBox(height: PaoSpace.lg),
+        _earnings(context),
         const SizedBox(height: PaoSpace.lg),
         Text(t.homeRequests, style: title),
         if (summary.requests.isEmpty)
@@ -65,7 +71,6 @@ class HomeFeed extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.only(top: PaoSpace.sm),
         child: PaoCard(
-          highlighted: identical(job, summary.active),
           onTap: () => _open(context, route),
           child: PaoListRow(
             title: context.local(job.serviceName),

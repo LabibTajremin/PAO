@@ -99,7 +99,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
             label: context.common.actionContinue,
             loading: s.saving,
             onPressed: () =>
-                cubit.save(_text(), widget.services.locale.value.languageCode),
+                cubit.save(_typed(), widget.services.locale.value.languageCode),
           ),
           const SizedBox(height: PaoSpace.md),
           Text(
@@ -111,6 +111,12 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
       ),
     );
   }
+
+  SetupText _typed() => (
+    name: _fields.name.text,
+    nid: _fields.nid.text,
+    email: _fields.email.text,
+  );
 
   /// Takes selfies until one is kept or the camera is cancelled.
   Future<void> _selfie(ProfileSetupCubit cubit) async {
@@ -147,10 +153,4 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     put(_fields.name, read?.name);
     put(_fields.nid, read?.number);
   }
-
-  SetupText _text() => (
-    name: _fields.name.text,
-    nid: _fields.nid.text,
-    email: _fields.email.text,
-  );
 }

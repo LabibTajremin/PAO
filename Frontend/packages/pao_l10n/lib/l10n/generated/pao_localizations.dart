@@ -708,6 +708,30 @@ abstract class PaoL10n {
   /// In en, this message translates to:
   /// **'Privacy Policy'**
   String get privacyLink;
+
+  /// Home tile badge set by the admin (A15).
+  ///
+  /// In en, this message translates to:
+  /// **'Promo'**
+  String get homeBadgePromo;
+
+  /// Home tile badge set by the admin (A15).
+  ///
+  /// In en, this message translates to:
+  /// **'Most booked'**
+  String get homeBadgeMostBooked;
+
+  /// Home tile badge set by the admin (A15).
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get homeBadgeNew;
+
+  /// Last home tile; opens every service or screen (C07, M15).
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get homeAll;
 }
 
 class _PaoL10nDelegate extends LocalizationsDelegate<PaoL10n> {

@@ -1543,4 +1543,28 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String get deliveryCancelled => 'বাতিল';
+
+  @override
+  String get homeTileEarnings => 'আয়';
+
+  @override
+  String get homeTileJobs => 'কাজের অনুরোধ';
+
+  @override
+  String get homeTileDocuments => 'লাইসেন্স';
+
+  @override
+  String get homeTileSchedule => 'সময়সূচি';
+
+  @override
+  String get homeTileRatings => 'রেটিং';
+
+  @override
+  String get homeTileTraining => 'প্রশিক্ষণ';
+
+  @override
+  String get homeTileHelp => 'সাহায্য';
+
+  @override
+  String get homeActiveJobOpen => 'কাজ খুলুন';
 }

@@ -25,6 +25,8 @@ export 'src/widgets/artwork.dart';
 export 'src/widgets/avatar.dart';
 export 'src/widgets/badge.dart';
 export 'src/widgets/banner.dart';
+export 'src/widgets/bento.dart';
+export 'src/widgets/bento_badge.dart';
 export 'src/widgets/bottom_nav.dart';
 export 'src/widgets/button.dart';
 export 'src/widgets/card.dart';

@@ -643,6 +643,24 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/customer/home/layout:
+    get:
+      operationId: getCustomerHomeLayout
+      tags:
+        - Customer
+      summary: The customer home tiles (C07), sized by place; the app adds "All" last
+      x-permission: catalog:read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayout'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
   /v1/customer/catalog/search:
     get:
       operationId: searchCatalog
@@ -1554,6 +1572,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CatalogTree'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/provider/home/layout:
+    get:
+      operationId: getProviderHomeLayout
+      tags:
+        - Provider
+      summary: The partner home tiles (M15), sized by place; the app adds "All" last
+      x-permission: catalog:read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayout'
         '401':
           $ref: '#/components/responses/Unauthenticated'
         '403':
@@ -2733,6 +2769,57 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/admin/home/layout/{app}:
+    parameters:
+      - name: app
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/HomeApp'
+    get:
+      operationId: getAdminHomeLayout
+      tags:
+        - Admin catalog
+      summary: Every home tile of an app in order, hidden ones too (A15, A15b)
+      x-permission: catalog:manage
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayoutInput'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+    put:
+      operationId: saveHomeLayout
+      tags:
+        - Admin catalog
+      summary: Replace an app's home order, switches and badges; the list order is the tile order
+      x-permission: catalog:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HomeLayoutInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayoutInput'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/catalog/categories:
     post:
       operationId: createCategory
@@ -8089,6 +8176,48 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Banner'
+    HomeBadge:
+      type: object
+      description: A tile badge; `custom` carries the admin's own text, the others are translated by the app.
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          enum:
+            - promo
+            - most_booked
+            - new
+            - custom
+        text:
+          $ref: '#/components/schemas/LocalizedText'
+    HomeTile:
+      type: object
+      required:
+        - key
+        - size
+      properties:
+        key:
+          type: string
+        size:
+          type: string
+          enum:
+            - large
+            - medium
+            - small
+          description: Places 1–2 large, 3–4 medium, 5–7 small.
+        badge:
+          $ref: '#/components/schemas/HomeBadge'
+    HomeLayout:
+      type: object
+      required:
+        - tiles
+      properties:
+        tiles:
+          type: array
+          maxItems: 7
+          items:
+            $ref: '#/components/schemas/HomeTile'
     SubscriptionStatus:
       type: string
       enum:
@@ -8334,6 +8463,36 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProviderDelivery'
+    HomeApp:
+      type: string
+      enum:
+        - customer
+        - partner
+    HomeLayoutItem:
+      type: object
+      required:
+        - key
+        - visible
+      properties:
+        key:
+          type: string
+          minLength: 1
+          maxLength: 60
+          description: 'A service id (customer) or a partner screen: earnings, jobs, documents, schedule, ratings, training, help.'
+        visible:
+          type: boolean
+        badge:
+          $ref: '#/components/schemas/HomeBadge'
+    HomeLayoutInput:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/HomeLayoutItem'
     BannerInput:
       type: object
       required:

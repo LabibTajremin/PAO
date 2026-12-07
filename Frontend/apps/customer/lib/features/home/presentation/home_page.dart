@@ -11,6 +11,7 @@ import 'package:pao_customer/features/home/presentation/category_grid.dart';
 import 'package:pao_customer/features/home/presentation/home_banners.dart';
 import 'package:pao_customer/features/home/presentation/home_cubit.dart';
 import 'package:pao_customer/features/home/presentation/home_parts.dart';
+import 'package:pao_customer/features/home/presentation/service_bento.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -142,6 +143,8 @@ class _HomeBody extends StatelessWidget {
       ),
       if (data.categories.isEmpty)
         PaoEmptyState(title: context.t.homeNoServices)
+      else if (data.tiles.isNotEmpty)
+        ServiceBento(tiles: data.tiles, categories: data.categories)
       else
         CategoryGrid(categories: data.categories),
     ];

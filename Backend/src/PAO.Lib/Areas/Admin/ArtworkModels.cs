@@ -35,6 +35,13 @@ public static class ArtworkSlots
         new("offline", Customer, 720, 540),
         new("success.booking", Customer, 720, 720),
         new("success.job", Partner, 720, 720),
+        new("partner.home.earnings", Partner, 256, 256),
+        new("partner.home.jobs", Partner, 256, 256),
+        new("partner.home.documents", Partner, 256, 256),
+        new("partner.home.schedule", Partner, 256, 256),
+        new("partner.home.ratings", Partner, 256, 256),
+        new("partner.home.training", Partner, 256, 256),
+        new("partner.home.help", Partner, 256, 256),
         new("admin.login.hero", Admin, 1600, 1200),
     ];
 

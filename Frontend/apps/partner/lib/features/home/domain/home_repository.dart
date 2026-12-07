@@ -9,6 +9,7 @@ class HomeSummary {
     required this.jobsToday,
     required this.requests,
     this.active,
+    this.tiles = const [],
   });
 
   /// Today's earnings in paisa (Asia/Dhaka day).
@@ -22,7 +23,22 @@ class HomeSummary {
 
   /// Requests waiting for an answer.
   final List<BookingSummary> requests;
+
+  /// The home tiles the admin arranged (M15, ADR-0046); empty when they
+  /// could not be read, so the seeded order shows.
+  final List<HomeTile> tiles;
 }
+
+/// The seeded tiles, shown when the layout cannot be read.
+final List<HomeTile> defaultTiles = [
+  HomeTile(key: 'earnings', size: HomeTileSizeEnum.large),
+  HomeTile(key: 'jobs', size: HomeTileSizeEnum.large),
+  HomeTile(key: 'documents', size: HomeTileSizeEnum.medium),
+  HomeTile(key: 'schedule', size: HomeTileSizeEnum.medium),
+  HomeTile(key: 'ratings', size: HomeTileSizeEnum.small),
+  HomeTile(key: 'training', size: HomeTileSizeEnum.small),
+  HomeTile(key: 'help', size: HomeTileSizeEnum.small),
+];
 
 /// Presence and the dashboard (P-04).
 abstract interface class HomeRepository {

@@ -24,7 +24,7 @@ public sealed class ArtworkTests
     [Fact]
     public void Each_app_reads_its_own_slots_and_the_shared_states()
     {
-        Assert.Equal(16, ArtworkSlots.All.Count);
+        Assert.Equal(23, ArtworkSlots.All.Count);
         Assert.Null(ArtworkSlots.Find("nope"));
         Assert.DoesNotContain(ArtworkSlots.For(ArtworkSlots.Customer), s => s.App != ArtworkSlots.Customer);
         Assert.Contains(ArtworkSlots.For(ArtworkSlots.Partner), s => s.Key == "offline");

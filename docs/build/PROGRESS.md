@@ -41,7 +41,7 @@ it first and continues from **Current task**. Moving between accounts: `HANDOFF.
 | P29 Brand (redesign) | done | 17993a7 | redesign 2026-12, ADR-0043, ADR-0044 |
 | P30 Sign-in, onboarding, identity | in_progress | — | redesign 2026-12 |
 | P31 Licences | todo | — | redesign 2026-12 |
-| P32 Home, Activities, Inbox | todo | — | redesign 2026-12 |
+| P32 Home, Activities, Inbox | in_progress | — | redesign 2026-12 (owner priority) |
 | P33 Bazar & Catering | todo | — | redesign 2026-12 |
 | P34 Calls & heads-up | todo | — | redesign 2026-12 |
 
@@ -55,6 +55,16 @@ Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing li
 
 Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
 one PR into `main`. The agent never merges.
+
+P32 progress (started ahead of order at the owner's request, 2026-12-07):
+- [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
+- [ ] 2 Admin A15 (API `GET/PUT /v1/admin/home/layout/{app}` done; screen not yet)
+- [ ] 3 Activities
+- [ ] 4 Inbox
+- [ ] 5 Admin A16 campaigns
+- [x] 6 Partner home bento (M15/M15b), active-job banner, 7 `partner.home.*` art slots
+- [ ] 7 A15/A15b app switch and live preview (API done; screen not yet)
+- [ ] 8 A17 verification by section
 
 P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links

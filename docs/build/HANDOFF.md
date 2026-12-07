@@ -68,7 +68,13 @@ which is safer):
     - Tile art is in `design/illustrations/partner-home/` (Figma AI, credits used).
   - Code, in this order:
     1. ~~Finish the P30 WIP so the customer app compiles.~~ Done.
-    2. Build the home bento for both apps and admin A15/A15b with a live preview (P32 tasks 1, 2, 6, 7).
+    2. Home bento for both apps (P32 tasks 1, 6) and the home layout API (ADR-0046): done,
+       backend CI green, customer and partner tests green. Still to do: the admin A15/A15b
+       screen (P32 tasks 2, 7) on `AdminCatalogApi.getAdminHomeLayout`/`saveHomeLayout`,
+       previewing with `PaoBento`.
+       Built from the written requirements, not Figma: check the tiles against M15/A15. Partner
+       tiles without their own screen route to the closest one (schedule → orders,
+       training → profile/level); the owner must confirm.
     3. Build A17 verification sections, assignees and search (P32 task 8).
     4. Return to P30 tasks 4–5, then P31 onward.
   - Phone uniqueness: already enforced (item 29); nothing to build.
