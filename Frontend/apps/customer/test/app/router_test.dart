@@ -18,6 +18,7 @@ import 'package:pao_customer/features/bookings/presentation/bookings_page.dart';
 import 'package:pao_customer/features/bookings/presentation/receipt_page.dart';
 import 'package:pao_customer/features/cancel/presentation/cancel_page.dart';
 import 'package:pao_customer/features/home/presentation/home_page.dart';
+import 'package:pao_customer/features/inbox/presentation/inbox_page.dart';
 import 'package:pao_customer/features/home/presentation/services_page.dart';
 import 'package:pao_customer/features/live/presentation/completed_page.dart';
 import 'package:pao_customer/features/live/presentation/extras_page.dart';
@@ -70,6 +71,7 @@ void main() {
       Routes.booking('b1', 'report'): ReportPage,
       Routes.bookings: BookingsPage,
       Routes.notifications: NotificationsPage,
+      Routes.inbox: InboxPage,
       Routes.account: AccountPage,
       Routes.accountPage('profile'): EditProfilePage,
       Routes.accountPage('addresses'): AddressesPage,

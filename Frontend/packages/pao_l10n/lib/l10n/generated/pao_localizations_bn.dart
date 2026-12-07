@@ -371,4 +371,7 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String get navActivities => 'অ্যাক্টিভিটি';
+
+  @override
+  String get navInbox => 'ইনবক্স';
 }

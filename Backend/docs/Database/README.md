@@ -58,7 +58,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `identity/0003_billing_permission.sql` | `billing:manage` for support agents and super admins (ADR-0035 §4). |
 | `identity/0004_admin_email_index.sql` | `accounts_email_lower_idx`: admin sign-in by `lower(email)` without a full scan. |
 | `identity/0005_verification_sections.sql` | Section permissions `verification:review:all` and `verification:review:<item_type>` (ADR-0047). |
-| `identity/0006_campaign_permission.sql` | `campaign:manage` for super admins and catalog managers (A16, ADR-0049). |
+| `identity/0006_campaign_permission.sql` | `campaign:manage` and the screens C75 (customers) and A16 (super admins, catalog managers), ADR-0049. |
 | `customer/0001_init.sql` | Customer: profiles and saved addresses (C-01, C-02). |
 | `customer/0002_admin.sql` | Copies kept current for the admin customer list (A-05, PRD §9.3 rule 4). |
 | `customer/0003_places.sql` | OpenStreetMap places for Dhaka with a trigram and a spatial index (ADR-0042); needs `pg_trgm`. |

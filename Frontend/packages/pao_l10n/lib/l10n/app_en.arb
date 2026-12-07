@@ -450,5 +450,9 @@
   "navActivities": "Activities",
   "@navActivities": {
     "description": "Customer bottom tab (item 17)"
+  },
+  "navInbox": "Inbox",
+  "@navInbox": {
+    "description": "Customer bottom tab for offers and messages (item 18, C75)"
   }
 }

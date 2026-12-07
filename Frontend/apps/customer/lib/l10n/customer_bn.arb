@@ -504,5 +504,18 @@
   "authPresentAddress": "বর্তমান ঠিকানা (ঐচ্ছিক)",
   "authPermanentAddress": "স্থায়ী ঠিকানা (ঐচ্ছিক)",
   "activitiesAll": "সব",
-  "activitiesOther": "অন্যান্য সেবা"
+  "activitiesOther": "অন্যান্য সেবা",
+  "inboxAll": "সব",
+  "inboxOffers": "অফার",
+  "inboxMessages": "মেসেজ",
+  "inboxEmpty": "এখনো কিছু নেই",
+  "inboxEmptyBody": "PAO-র অফার আর মেসেজ এখানে আসবে।",
+  "inboxOff": "{percent}% ছাড়",
+  "inboxUpTo": "সর্বোচ্চ {amount}",
+  "inboxValidUntil": "{date} পর্যন্ত",
+  "inboxExpired": "মেয়াদ শেষ",
+  "inboxUseOffer": "অফার নিন",
+  "inboxCodeCopied": "কোড {code} কপি হয়েছে। বুকিংয়ের সময় দিন।",
+  "inboxUnread": "পড়া হয়নি",
+  "homeNotifications": "নোটিফিকেশন"
 }

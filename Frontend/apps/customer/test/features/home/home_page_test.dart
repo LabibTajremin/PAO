@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_customer/app/routes.dart';
+import 'package:pao_customer/features/notifications/presentation/notifications_page.dart';
 import 'package:pao_customer/features/home/presentation/home_parts.dart';
 import 'package:pao_customer/features/home/presentation/services_page.dart';
 import 'package:pao_customer/features/live/presentation/live_page.dart';
@@ -87,6 +88,14 @@ void main() {
       await h.settle(tester);
       expect(find.byType(type), findsOneWidget, reason: label);
     }
+    h.http.onGet(
+      '/v1/customer/notifications',
+      (s) => s.reply(200, {'items': <Object>[], 'unreadCount': 0}),
+    );
+    await h.go(tester, Routes.home);
+    await tester.tap(find.byTooltip('Notifications'));
+    await h.settle(tester);
+    expect(find.byType(NotificationsPage), findsOneWidget);
   });
 
   testWidgets('the customer switches or adds an address', (tester) async {

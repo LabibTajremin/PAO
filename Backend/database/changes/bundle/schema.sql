@@ -559,12 +559,19 @@ BEGIN
     IF EXISTS (SELECT 1 FROM goose_identity WHERE version_id > 6) THEN
       RAISE EXCEPTION 'migrate up: identity/0006_campaign_permission.sql is missing (out of order)';
     END IF;
-    EXECUTE $pao_stmt$-- Personal offers and messages to customers (A16, ADR-0049).
+    EXECUTE $pao_stmt$-- Personal offers and messages to customers: the Inbox (C75) and A16 (ADR-0049).
 INSERT INTO identity.permissions (name, description) VALUES
     ('campaign:manage', 'Send offers and messages to customers');$pao_stmt$;
     EXECUTE $pao_stmt$INSERT INTO identity.role_permissions (role, permission) VALUES
     ('super_admin', 'campaign:manage'),
     ('catalog_manager', 'campaign:manage');$pao_stmt$;
+    EXECUTE $pao_stmt$INSERT INTO identity.screens (id, app, name) VALUES
+    ('C75', 'customer', 'Inbox: offers and messages'),
+    ('A16', 'admin', 'Offers and messages');$pao_stmt$;
+    EXECUTE $pao_stmt$INSERT INTO identity.role_screens (role, screen_id) VALUES
+    ('customer', 'C75'),
+    ('super_admin', 'A16'),
+    ('catalog_manager', 'A16');$pao_stmt$;
     INSERT INTO goose_identity (version_id, is_applied) VALUES (6, true);
   END IF;
 END

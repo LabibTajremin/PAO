@@ -1674,4 +1674,51 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get activitiesOther => 'অন্যান্য সেবা';
+
+  @override
+  String get inboxAll => 'সব';
+
+  @override
+  String get inboxOffers => 'অফার';
+
+  @override
+  String get inboxMessages => 'মেসেজ';
+
+  @override
+  String get inboxEmpty => 'এখনো কিছু নেই';
+
+  @override
+  String get inboxEmptyBody => 'PAO-র অফার আর মেসেজ এখানে আসবে।';
+
+  @override
+  String inboxOff(int percent) {
+    return '$percent% ছাড়';
+  }
+
+  @override
+  String inboxUpTo(String amount) {
+    return 'সর্বোচ্চ $amount';
+  }
+
+  @override
+  String inboxValidUntil(String date) {
+    return '$date পর্যন্ত';
+  }
+
+  @override
+  String get inboxExpired => 'মেয়াদ শেষ';
+
+  @override
+  String get inboxUseOffer => 'অফার নিন';
+
+  @override
+  String inboxCodeCopied(String code) {
+    return 'কোড $code কপি হয়েছে। বুকিংয়ের সময় দিন।';
+  }
+
+  @override
+  String get inboxUnread => 'পড়া হয়নি';
+
+  @override
+  String get homeNotifications => 'নোটিফিকেশন';
 }

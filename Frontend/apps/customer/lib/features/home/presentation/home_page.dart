@@ -84,7 +84,17 @@ class _HomeBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(PaoSpace.lg),
       children: [
-        HomeGreeting(name: name),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: HomeGreeting(name: name)),
+            IconButton(
+              icon: const Icon(Icons.notifications_none),
+              tooltip: context.t.homeNotifications,
+              onPressed: () => context.push(Routes.notifications),
+            ),
+          ],
+        ),
         const SizedBox(height: PaoSpace.lg),
         AddressHeader(address: data.current, onTap: () => _choose(context)),
         const PaoStitchDivider(spacing: PaoSpace.sm),

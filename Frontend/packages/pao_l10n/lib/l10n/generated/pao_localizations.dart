@@ -738,6 +738,12 @@ abstract class PaoL10n {
   /// In en, this message translates to:
   /// **'Activities'**
   String get navActivities;
+
+  /// Customer bottom tab for offers and messages (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get navInbox;
 }
 
 class _PaoL10nDelegate extends LocalizationsDelegate<PaoL10n> {

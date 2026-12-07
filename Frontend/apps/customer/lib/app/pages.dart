@@ -18,6 +18,7 @@ import 'package:pao_customer/features/delivery/presentation/order_page.dart';
 import 'package:pao_customer/features/delivery/presentation/subscription_page.dart';
 import 'package:pao_customer/features/delivery/presentation/subscriptions_page.dart';
 import 'package:pao_customer/features/home/presentation/home_page.dart';
+import 'package:pao_customer/features/inbox/presentation/inbox_page.dart';
 import 'package:pao_customer/features/live/presentation/completed_page.dart';
 import 'package:pao_customer/features/live/presentation/extras_page.dart';
 import 'package:pao_customer/features/live/presentation/live_page.dart';
@@ -67,7 +68,8 @@ List<RouteBase> entryRoutes(AppServices s) => [
   ),
 ];
 
-/// Full-screen booking screens opened over the tabs.
+/// Full-screen screens opened over the tabs: booking steps and the
+/// notifications behind the home bell (C21).
 List<RouteBase> bookingRoutes(AppServices s) {
   GoRoute booking(String part, Widget Function(String id) build) =>
       _page('/bookings/:id/$part', (st) => build(st.pathParameters['id']!));
@@ -81,10 +83,11 @@ List<RouteBase> bookingRoutes(AppServices s) {
     booking('rate', (id) => RatingPage(services: s, bookingId: id)),
     booking('receipt', (id) => ReceiptPage(services: s, bookingId: id)),
     booking('report', (id) => ReportPage(services: s, bookingId: id)),
+    _page(Routes.notifications, (_) => NotificationsPage(services: s)),
   ];
 }
 
-/// The four bottom-navigation tabs: Home, Bookings, Notifications, Account.
+/// The four bottom-navigation tabs: Home, Activities, Inbox, Account.
 List<StatefulShellBranch> shellBranches(
   AppServices s,
   GlobalKey<NavigatorState> root,
@@ -111,9 +114,7 @@ List<StatefulShellBranch> shellBranches(
     ],
   ),
   StatefulShellBranch(
-    routes: [
-      _page(Routes.notifications, (_) => NotificationsPage(services: s)),
-    ],
+    routes: [_page(Routes.inbox, (_) => InboxPage(services: s))],
   ),
   StatefulShellBranch(routes: [accountRoute(s, root)]),
 ];

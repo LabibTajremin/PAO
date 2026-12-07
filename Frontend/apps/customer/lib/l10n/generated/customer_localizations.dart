@@ -3127,6 +3127,84 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Other services'**
   String get activitiesOther;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get inboxAll;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get inboxOffers;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get inboxMessages;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get inboxEmpty;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and messages from PAO will appear here.'**
+  String get inboxEmptyBody;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String inboxOff(int percent);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'up to {amount}'**
+  String inboxUpTo(String amount);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String inboxValidUntil(String date);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get inboxExpired;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Use offer'**
+  String get inboxUseOffer;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code} copied. Enter it when you book.'**
+  String inboxCodeCopied(String code);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get inboxUnread;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

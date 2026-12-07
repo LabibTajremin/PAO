@@ -89,6 +89,7 @@ final List<String> allScreens = [
   for (var i = 1; i <= 64; i++) 'C${'$i'.padLeft(2, '0')}',
   'C13b',
   'C18b',
+  'C75',
 ];
 
 /// The smallest valid PNG, for photo pickers.

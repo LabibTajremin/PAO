@@ -2241,5 +2241,77 @@
   "activitiesOther": "Other services",
   "@activitiesOther": {
     "description": "Activities (item 17, C18b)"
+  },
+  "inboxAll": "All",
+  "@inboxAll": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxOffers": "Offers",
+  "@inboxOffers": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxMessages": "Messages",
+  "@inboxMessages": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxEmpty": "Nothing here yet",
+  "@inboxEmpty": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxEmptyBody": "Offers and messages from PAO will appear here.",
+  "@inboxEmptyBody": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxOff": "{percent}% off",
+  "@inboxOff": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxUpTo": "up to {amount}",
+  "@inboxUpTo": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxValidUntil": "Valid until {date}",
+  "@inboxValidUntil": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxExpired": "Expired",
+  "@inboxExpired": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxUseOffer": "Use offer",
+  "@inboxUseOffer": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxCodeCopied": "Code {code} copied. Enter it when you book.",
+  "@inboxCodeCopied": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxUnread": "Unread",
+  "@inboxUnread": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "homeNotifications": "Notifications",
+  "@homeNotifications": {
+    "description": "Inbox (item 18, C75)"
   }
 }

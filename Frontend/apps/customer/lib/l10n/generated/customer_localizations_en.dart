@@ -1684,4 +1684,51 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get activitiesOther => 'Other services';
+
+  @override
+  String get inboxAll => 'All';
+
+  @override
+  String get inboxOffers => 'Offers';
+
+  @override
+  String get inboxMessages => 'Messages';
+
+  @override
+  String get inboxEmpty => 'Nothing here yet';
+
+  @override
+  String get inboxEmptyBody => 'Offers and messages from PAO will appear here.';
+
+  @override
+  String inboxOff(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String inboxUpTo(String amount) {
+    return 'up to $amount';
+  }
+
+  @override
+  String inboxValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get inboxExpired => 'Expired';
+
+  @override
+  String get inboxUseOffer => 'Use offer';
+
+  @override
+  String inboxCodeCopied(String code) {
+    return 'Code $code copied. Enter it when you book.';
+  }
+
+  @override
+  String get inboxUnread => 'Unread';
+
+  @override
+  String get homeNotifications => 'Notifications';
 }

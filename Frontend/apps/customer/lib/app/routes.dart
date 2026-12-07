@@ -48,8 +48,11 @@ abstract final class Routes {
   /// C18, C18b, C58.
   static const bookings = '/bookings';
 
-  /// C21, C59, C60.
+  /// C21, C59, C60: behind the bell on home.
   static const notifications = '/notifications';
+
+  /// C75: offers and messages, the third tab.
+  static const inbox = '/inbox';
 
   /// C22, C30.
   static const account = '/account';
@@ -121,6 +124,7 @@ abstract final class Routes {
     '/bookings/:id/receipt': 'C64',
     '/bookings/:id/report': 'C20',
     notifications: 'C21',
+    inbox: 'C75',
     account: 'C22',
     '/account/profile': 'C23',
     '/account/addresses': 'C24',
