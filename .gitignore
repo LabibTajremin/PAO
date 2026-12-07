@@ -13,6 +13,7 @@
 .flutter-plugins
 .flutter-plugins-dependencies
 build/
+!docs/build/
 **/coverage/
 *.iml
 .idea/
