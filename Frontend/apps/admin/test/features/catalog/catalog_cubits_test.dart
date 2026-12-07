@@ -27,6 +27,15 @@ class _Catalog implements CatalogRepository {
       _maybeFail(() => Category.fromJson(fx.category()));
 
   @override
+  Future<List<LicenceType>> licenceTypes() async => [];
+
+  @override
+  Future<LicenceType> saveLicenceType(String? id, LicenceTypeInput input) =>
+      _maybeFail(
+        () => LicenceType(id: id ?? 'l1', name: input.name, active: true),
+      );
+
+  @override
   Future<Service> saveService(String? id, ServiceInput input) =>
       _maybeFail(() => Service.fromJson(fx.service(id: id ?? 'created')));
 

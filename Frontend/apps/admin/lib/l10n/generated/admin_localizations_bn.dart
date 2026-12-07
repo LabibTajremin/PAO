@@ -2205,4 +2205,92 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get campaignStatusSent => 'পাঠানো হয়েছে';
+
+  @override
+  String get catalogLicence => 'লাইসেন্স';
+
+  @override
+  String get catalogLicenceOff => 'বন্ধ';
+
+  @override
+  String get catalogLicenceOptional => 'ঐচ্ছিক';
+
+  @override
+  String get catalogLicenceRequired => 'আবশ্যক';
+
+  @override
+  String get catalogLicenceType => 'লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypesOpen => 'লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypesTitle => 'লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypesSubtitle =>
+      'কোনো সেবা পার্টনারদের কাছে যে লাইসেন্স চাইতে পারে।';
+
+  @override
+  String get licenceTypesEmpty => 'এখনো কোনো লাইসেন্সের ধরন নেই';
+
+  @override
+  String get licenceTypeNew => 'নতুন লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypeEdit => 'লাইসেন্সের ধরন সম্পাদনা';
+
+  @override
+  String get licenceTypeActive => 'সেবাগুলো এটি চাইতে পারে';
+
+  @override
+  String get licenceTypeActiveHint =>
+      'বন্ধ করলে নতুন সেবা এটি ব্যবহার করবে না; পার্টনারদের লাইসেন্স থেকে যাবে।';
+
+  @override
+  String get licenceTypeOn => 'চালু';
+
+  @override
+  String get licenceTypeOff => 'বন্ধ';
+
+  @override
+  String get licenceReviewTitle => 'লাইসেন্স';
+
+  @override
+  String get licenceRejectTitle => 'এই লাইসেন্স বাতিল করুন';
+
+  @override
+  String licencePhoto(int n) {
+    return 'ছবি $n';
+  }
+
+  @override
+  String licencePhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি ছবি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String licenceTyped(String number, String date) {
+    return 'নম্বর $number · মেয়াদ $date পর্যন্ত';
+  }
+
+  @override
+  String get licenceExpired => 'মেয়াদ শেষ';
+
+  @override
+  String get licenceStatusMissing => 'যোগ করা হয়নি';
+
+  @override
+  String get licenceStatusPending => 'অপেক্ষায়';
+
+  @override
+  String get licenceStatusApproved => 'অনুমোদিত';
+
+  @override
+  String get licenceStatusRejected => 'বাতিল';
 }

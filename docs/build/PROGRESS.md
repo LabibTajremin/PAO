@@ -71,7 +71,7 @@ P31 progress:
 - [x] 2 Backend: `verification.licences`, partner `GET/PUT /v1/provider/licences`, review (A13) approve/reject
 - [x] 3 Backend: `licenceExpired` on `ProviderCard` (expired, or missing where required)
 - [x] 4 Backend: job `verification.licence_reminders` (30/7/1 days, then weekly) and notifications
-- [ ] 5 Admin: licence types page, the rule on the service form, licences on the review page (A13)
+- [x] 5 Admin: licence types page (`/catalog/licence-types`), the rule on the service form, licences on the review page (A13)
 - [ ] 6 Partner: licences on M31, licence form M09b (several photos, number, expiry, OCR), home banner M15/M15c
 - [x] 7 Customer: red badge on C10, warning sheet C11b ("Book anyway" / "Choose another partner")
 

@@ -36,13 +36,21 @@ class ReviewHandlers {
 /// The profile beside the items, pending ones first (A06).
 class ReviewBody extends StatelessWidget {
   /// Creates the body.
-  const ReviewBody({required this.state, required this.handlers, super.key});
+  const ReviewBody({
+    required this.state,
+    required this.handlers,
+    this.extra,
+    super.key,
+  });
 
   /// The loaded review state.
   final ReviewState state;
 
   /// Actions.
   final ReviewHandlers handlers;
+
+  /// Shown after the items, e.g. the partner's licences.
+  final Widget? extra;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +63,7 @@ class ReviewBody extends StatelessWidget {
       if (pendingOf(review).isEmpty)
         PaoMessageState(icon: Icons.task_alt, title: context.t.verifyNoPending),
       for (final item in items) _card(item),
+      ?extra,
     ];
     final profile = ProfilePanel(review: review);
     return LayoutBuilder(

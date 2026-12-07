@@ -4194,6 +4194,156 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Sent'**
   String get campaignStatusSent;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get catalogLicence;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get catalogLicenceOff;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get catalogLicenceOptional;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get catalogLicenceRequired;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence type'**
+  String get catalogLicenceType;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence types'**
+  String get licenceTypesOpen;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence types'**
+  String get licenceTypesTitle;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences a service can ask its partners for.'**
+  String get licenceTypesSubtitle;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'No licence types yet'**
+  String get licenceTypesEmpty;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'New licence type'**
+  String get licenceTypeNew;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit licence type'**
+  String get licenceTypeEdit;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Services can ask for it'**
+  String get licenceTypeActive;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to stop new services using it; partners keep their licences.'**
+  String get licenceTypeActiveHint;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get licenceTypeOn;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get licenceTypeOff;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licenceReviewTitle;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this licence'**
+  String get licenceRejectTitle;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n}'**
+  String licencePhoto(int n);
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String licencePhotos(int count);
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Number {number} · valid until {date}'**
+  String licenceTyped(String number, String date);
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get licenceExpired;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get licenceStatusMissing;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get licenceStatusPending;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get licenceStatusApproved;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get licenceStatusRejected;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

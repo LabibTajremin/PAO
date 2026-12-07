@@ -2222,4 +2222,93 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get campaignStatusSent => 'Sent';
+
+  @override
+  String get catalogLicence => 'Licence';
+
+  @override
+  String get catalogLicenceOff => 'Off';
+
+  @override
+  String get catalogLicenceOptional => 'Optional';
+
+  @override
+  String get catalogLicenceRequired => 'Required';
+
+  @override
+  String get catalogLicenceType => 'Licence type';
+
+  @override
+  String get licenceTypesOpen => 'Licence types';
+
+  @override
+  String get licenceTypesTitle => 'Licence types';
+
+  @override
+  String get licenceTypesSubtitle =>
+      'Licences a service can ask its partners for.';
+
+  @override
+  String get licenceTypesEmpty => 'No licence types yet';
+
+  @override
+  String get licenceTypeNew => 'New licence type';
+
+  @override
+  String get licenceTypeEdit => 'Edit licence type';
+
+  @override
+  String get licenceTypeActive => 'Services can ask for it';
+
+  @override
+  String get licenceTypeActiveHint =>
+      'Turn off to stop new services using it; partners keep their licences.';
+
+  @override
+  String get licenceTypeOn => 'In use';
+
+  @override
+  String get licenceTypeOff => 'Off';
+
+  @override
+  String get licenceReviewTitle => 'Licences';
+
+  @override
+  String get licenceRejectTitle => 'Reject this licence';
+
+  @override
+  String licencePhoto(int n) {
+    return 'Photo $n';
+  }
+
+  @override
+  String licencePhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String licenceTyped(String number, String date) {
+    return 'Number $number · valid until $date';
+  }
+
+  @override
+  String get licenceExpired => 'Expired';
+
+  @override
+  String get licenceStatusMissing => 'Not added';
+
+  @override
+  String get licenceStatusPending => 'Waiting';
+
+  @override
+  String get licenceStatusApproved => 'Approved';
+
+  @override
+  String get licenceStatusRejected => 'Rejected';
 }

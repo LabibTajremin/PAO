@@ -3014,5 +3014,123 @@
   "campaignStatusSent": "Sent",
   "@campaignStatusSent": {
     "description": "Offers and messages (A16, item 19)"
+  },
+  "catalogLicence": "Licence",
+  "@catalogLicence": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceOff": "Off",
+  "@catalogLicenceOff": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceOptional": "Optional",
+  "@catalogLicenceOptional": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceRequired": "Required",
+  "@catalogLicenceRequired": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceType": "Licence type",
+  "@catalogLicenceType": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesOpen": "Licence types",
+  "@licenceTypesOpen": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesTitle": "Licence types",
+  "@licenceTypesTitle": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesSubtitle": "Licences a service can ask its partners for.",
+  "@licenceTypesSubtitle": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesEmpty": "No licence types yet",
+  "@licenceTypesEmpty": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeNew": "New licence type",
+  "@licenceTypeNew": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeEdit": "Edit licence type",
+  "@licenceTypeEdit": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeActive": "Services can ask for it",
+  "@licenceTypeActive": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeActiveHint": "Turn off to stop new services using it; partners keep their licences.",
+  "@licenceTypeActiveHint": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeOn": "In use",
+  "@licenceTypeOn": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeOff": "Off",
+  "@licenceTypeOff": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceReviewTitle": "Licences",
+  "@licenceReviewTitle": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceRejectTitle": "Reject this licence",
+  "@licenceRejectTitle": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licencePhoto": "Photo {n}",
+  "@licencePhoto": {
+    "description": "Licence review (A13, ADR-0050)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "licencePhotos": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@licencePhotos": {
+    "description": "Licence review (A13, ADR-0050)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "licenceTyped": "Number {number} · valid until {date}",
+  "@licenceTyped": {
+    "description": "Licence review (A13, ADR-0050)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licenceExpired": "Expired",
+  "@licenceExpired": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusMissing": "Not added",
+  "@licenceStatusMissing": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusPending": "Waiting",
+  "@licenceStatusPending": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusApproved": "Approved",
+  "@licenceStatusApproved": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusRejected": "Rejected",
+  "@licenceStatusRejected": {
+    "description": "Licence review (A13, ADR-0050)"
   }
 }

@@ -29,4 +29,10 @@ abstract interface class CatalogRepository {
 
   /// Downloads the icon at [url] once and stores it; returns its URL.
   Future<String> iconFromLink(String url);
+
+  /// Every licence type, inactive ones too (ADR-0050).
+  Future<List<LicenceType>> licenceTypes();
+
+  /// Creates ([id] null) or updates a licence type.
+  Future<LicenceType> saveLicenceType(String? id, LicenceTypeInput input);
 }

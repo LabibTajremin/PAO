@@ -23,6 +23,7 @@ Future<Harness> _open(WidgetTester tester, Map<String, Object?> service) async {
   desktop(tester);
   final h = Harness.create();
   await h.signIn(tester);
+  h.http.onGet(licenceTypesPath, (s) => s.reply(200, licenceTypeList()));
   h.http.onGet(
     catalogPath,
     (s) => s.reply(

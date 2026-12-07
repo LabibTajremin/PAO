@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_admin/app/routes.dart';
+import 'package:pao_admin/features/licences/licence_review.dart';
+import 'package:pao_admin/features/licences/licence_review_repository.dart';
 import 'package:pao_admin/features/verification/domain/verification_repository.dart';
 import 'package:pao_admin/features/verification/presentation/document_viewer.dart';
 import 'package:pao_admin/features/verification/presentation/labels.dart';
@@ -25,9 +27,13 @@ class ReviewPage extends StatelessWidget {
     required this.repo,
     required this.providerId,
     required this.permissions,
+    this.licences,
     this.image = networkDocument,
     super.key,
   });
+
+  /// Where the partner's licences come from; none shown when null.
+  final LicenceReviewRepository? licences;
 
   /// Where the review comes from.
   final VerificationRepository repo;
@@ -138,6 +144,15 @@ class _ReviewViewState extends State<_ReviewView> {
       onRetry: cubit.load,
       builder: (context, review) => ReviewBody(
         state: state,
+        extra: page.licences == null
+            ? null
+            : LicenceReview(
+                providerId: page.providerId,
+                repo: page.licences!,
+                documents: page.repo,
+                canDecide: _canDecide,
+                image: page.image,
+              ),
         handlers: ReviewHandlers(
           onFocus: (type) {
             _keys.requestFocus();

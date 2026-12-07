@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pao_admin/app/routes.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_cubits.dart';
 import 'package:pao_admin/features/catalog/presentation/icon_field.dart';
+import 'package:pao_admin/features/catalog/presentation/licence_rule_field.dart';
 import 'package:pao_admin/features/catalog/presentation/localized_fields.dart';
 import 'package:pao_admin/features/catalog/presentation/schedule_fields.dart';
 import 'package:pao_admin/features/catalog/presentation/service_choices.dart';
@@ -106,6 +107,11 @@ class _ServiceFormState extends State<ServiceForm> {
               errors: _draft.errors,
               onChanged: () => setState(() {}),
             ),
+          LicenceRuleField(
+            draft: _draft,
+            types: widget.data.licenceTypes,
+            onChanged: () => setState(() {}),
+          ),
           ServiceSwitches(draft: _draft, onChanged: () => setState(() {})),
           ..._footer(context),
         ],
