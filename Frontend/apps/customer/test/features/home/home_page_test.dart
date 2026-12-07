@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_customer/app/routes.dart';
-import 'package:pao_customer/features/notifications/presentation/notifications_page.dart';
 import 'package:pao_customer/features/home/presentation/home_parts.dart';
 import 'package:pao_customer/features/home/presentation/services_page.dart';
 import 'package:pao_customer/features/live/presentation/live_page.dart';
 import 'package:pao_customer/features/location/presentation/address_page.dart';
+import 'package:pao_customer/features/notifications/presentation/notifications_page.dart';
 import 'package:pao_customer/features/search/presentation/search_page.dart';
 import 'package:pao_customer/features/service/presentation/service_page.dart';
 import 'package:pao_ui/pao_ui.dart';
