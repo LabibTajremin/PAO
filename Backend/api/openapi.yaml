@@ -43,6 +43,8 @@ tags:
   description: Dashboard.
 - name: Admin catalog
   description: Catalog and price management.
+- name: Admin campaigns
+  description: Personal offers and messages to customers (A16, ADR-0049).
 - name: Admin verification
   description: Verification queue, document review and Level 2 sessions.
 - name: Admin people
@@ -148,6 +150,10 @@ paths:
     $ref: ./paths/notifications.yaml#/customerNotificationRead
   /v1/customer/notifications/read-all:
     $ref: ./paths/notifications.yaml#/customerNotificationsReadAll
+  /v1/customer/inbox:
+    $ref: ./paths/inbox.yaml#/customerInbox
+  /v1/customer/inbox/{messageId}/read:
+    $ref: ./paths/inbox.yaml#/customerInboxRead
   /v1/customer/device-token:
     $ref: ./paths/notifications.yaml#/customerDeviceToken
   /v1/customer/uploads:
@@ -260,6 +266,8 @@ paths:
     $ref: ./paths/admin-ops.yaml#/dashboard
   /v1/admin/catalog:
     $ref: ./paths/admin-catalog.yaml#/catalog
+  /v1/admin/campaigns:
+    $ref: ./paths/inbox.yaml#/adminCampaigns
   /v1/admin/home/layout/{app}:
     $ref: ./paths/home-layout.yaml#/admin
   /v1/admin/catalog/categories:

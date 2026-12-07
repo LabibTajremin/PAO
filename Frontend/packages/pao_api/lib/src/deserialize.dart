@@ -36,6 +36,9 @@ import 'package:pao_api/src/model/booking_item_input.dart';
 import 'package:pao_api/src/model/booking_list.dart';
 import 'package:pao_api/src/model/booking_party.dart';
 import 'package:pao_api/src/model/booking_summary.dart';
+import 'package:pao_api/src/model/campaign.dart';
+import 'package:pao_api/src/model/campaign_input.dart';
+import 'package:pao_api/src/model/campaign_list.dart';
 import 'package:pao_api/src/model/catalog_icon.dart';
 import 'package:pao_api/src/model/catalog_search_results.dart';
 import 'package:pao_api/src/model/catalog_tree.dart';
@@ -83,6 +86,8 @@ import 'package:pao_api/src/model/home_tile.dart';
 import 'package:pao_api/src/model/icon_library.dart';
 import 'package:pao_api/src/model/icon_link.dart';
 import 'package:pao_api/src/model/icon_upload.dart';
+import 'package:pao_api/src/model/inbox_list.dart';
+import 'package:pao_api/src/model/inbox_message.dart';
 import 'package:pao_api/src/model/ledger_entry.dart';
 import 'package:pao_api/src/model/ledger_entry_list.dart';
 import 'package:pao_api/src/model/level2_info.dart';
@@ -297,6 +302,13 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'BookingSummary':
       return BookingSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Campaign':
+      return Campaign.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CampaignInput':
+      return CampaignInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CampaignList':
+      return CampaignList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CatalogIcon':
       return CatalogIcon.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CatalogSearchResults':
@@ -433,6 +445,11 @@ ReturnType deserialize<ReturnType, BaseType>(
       return IconLink.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconUpload':
       return IconUpload.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InboxKind':
+    case 'InboxList':
+      return InboxList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InboxMessage':
+      return InboxMessage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ItemStatus':
     case 'ItemType':
     case 'Language':

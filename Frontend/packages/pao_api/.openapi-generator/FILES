@@ -3,6 +3,7 @@ lib/src/api.dart
 lib/src/api/admin_api.dart
 lib/src/api/admin_billing_api.dart
 lib/src/api/admin_bookings_api.dart
+lib/src/api/admin_campaigns_api.dart
 lib/src/api/admin_catalog_api.dart
 lib/src/api/admin_complaints_api.dart
 lib/src/api/admin_people_api.dart
@@ -71,6 +72,9 @@ lib/src/model/booking_list.dart
 lib/src/model/booking_party.dart
 lib/src/model/booking_status.dart
 lib/src/model/booking_summary.dart
+lib/src/model/campaign.dart
+lib/src/model/campaign_input.dart
+lib/src/model/campaign_list.dart
 lib/src/model/catalog_icon.dart
 lib/src/model/catalog_search_results.dart
 lib/src/model/catalog_tree.dart
@@ -128,6 +132,9 @@ lib/src/model/home_tile.dart
 lib/src/model/icon_library.dart
 lib/src/model/icon_link.dart
 lib/src/model/icon_upload.dart
+lib/src/model/inbox_kind.dart
+lib/src/model/inbox_list.dart
+lib/src/model/inbox_message.dart
 lib/src/model/item_status.dart
 lib/src/model/item_type.dart
 lib/src/model/language.dart

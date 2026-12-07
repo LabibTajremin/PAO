@@ -84,6 +84,7 @@ public static class WorkerServices
         services.AddSingleton<IScheduledJob, MediaOrphanPurgeJob>();
         services.AddSingleton<IScheduledJob, MerchantPresenceReapJob>();
         services.AddSingleton<IScheduledJob, BookingExpiryJob>();
+        services.AddSingleton<IScheduledJob, CampaignJob>();
         services.AddSingleton<IScheduledJob, MaterialiseDeliveriesJob>();
         services.AddSingleton<IScheduledJob, ExpireDocumentsJob>();
         services.AddSingleton<IScheduledJob, ExpiryRemindersJob>();

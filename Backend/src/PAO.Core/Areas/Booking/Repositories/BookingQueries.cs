@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PAO.EF;
 using PAO.EF.Booking;
+using PAO.Infrastructure.Data;
 using PAO.Lib.Areas.Booking;
 using PAO.Lib.Common;
 using PAO.Lib.Errors;
@@ -107,6 +108,30 @@ public sealed class BookingQueries(PaoDbContext db, IMapper mapper)
             FROM booking.bookings WHERE provider_id = {providerId}
             """).SingleAsync(cancellationToken);
         return (row.Completed, row.Cancellations);
+    }
+
+    /// <summary>
+    /// Customers with a booking matching the service and area, whose latest such booking is
+    /// no newer than `idleSince`, named as on that booking (A16 segments).
+    /// </summary>
+    public async Task<IReadOnlyList<BookingCustomer>> Customers(BookingSegment s, DateTimeOffset? idleSince, CancellationToken cancellationToken)
+    {
+        var area = SqlLike.Contains(s.Area ?? string.Empty);
+        var rows = await db.Database.SqlQuery<CustomerRow>($"""
+            SELECT DISTINCT ON (customer_id) customer_id AS "Id", customer_name AS "Name", created_at AS "Last"
+            FROM booking.bookings
+            WHERE ({s.ServiceId}::uuid IS NULL OR service_id = {s.ServiceId}::uuid)
+              AND ({area} = '' OR lower(address_area) LIKE {area})
+            ORDER BY customer_id, created_at DESC
+            """).ToListAsync(cancellationToken);
+        return [.. rows.Where(r => idleSince is null || r.Last <= idleSince).Select(r => new BookingCustomer(r.Id, r.Name))];
+    }
+
+    private sealed class CustomerRow
+    {
+        public Guid Id { get; init; }
+        public string Name { get; init; } = string.Empty;
+        public DateTimeOffset Last { get; init; }
     }
 
     private sealed class DayRow

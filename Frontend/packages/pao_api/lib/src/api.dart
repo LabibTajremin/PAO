@@ -10,6 +10,7 @@ import 'package:pao_api/src/auth/oauth.dart';
 import 'package:pao_api/src/api/admin_api.dart';
 import 'package:pao_api/src/api/admin_billing_api.dart';
 import 'package:pao_api/src/api/admin_bookings_api.dart';
+import 'package:pao_api/src/api/admin_campaigns_api.dart';
 import 'package:pao_api/src/api/admin_catalog_api.dart';
 import 'package:pao_api/src/api/admin_complaints_api.dart';
 import 'package:pao_api/src/api/admin_people_api.dart';
@@ -105,6 +106,12 @@ class PaoApi {
   /// by doing that all interceptors will not be executed
   AdminBookingsApi getAdminBookingsApi() {
     return AdminBookingsApi(dio);
+  }
+
+  /// Get AdminCampaignsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminCampaignsApi getAdminCampaignsApi() {
+    return AdminCampaignsApi(dio);
   }
 
   /// Get AdminCatalogApi instance, base route and serializer can be overridden by a given but be careful,

@@ -7,6 +7,7 @@ Every `IScheduledJob`, its schedule and effect. Areas add theirs as they are por
 |---|---|---|---|
 | `MediaOrphanPurgeJob` | `media.purge_orphans` | daily 03:30 Asia/Dhaka | deletes uploads never attached to a record within 24 hours (500 per run) |
 | `MerchantPresenceReapJob` | `provider.reap_lost_presence` | every minute | merchants whose 90 s heartbeat lapsed go offline with `ProviderWentOffline{reason: heartbeat_lost}` |
+| `CampaignJob` | `notification.send_campaigns` | every minute | sends up to five due campaigns (A16, ADR-0049); a send cut short finishes on the next run |
 | `BookingExpiryJob` | `booking.expire_requests` | every 15 s | requests past their accept deadline time out with `booking.BookingTimedOut` (D12); a missed run catches up on the next |
 | `MaterialiseDeliveriesJob` | `booking.materialise_deliveries` | every 5 minutes | scheduled-delivery dates past their cutoff become accepted bookings with `booking.DeliveryBooked` (tomorrow's reminders); a missed run catches up while the window is ahead (ADR-0041) |
 | `MediatorJob` | — | base class | runs one mediator request in a fresh scope; the three verification jobs below use it |

@@ -15,6 +15,7 @@ public static class NotificationAreaRegistration
     public static IServiceCollection AddNotificationArea(this IServiceCollection services) => services
         .AddSingleton<IEventSubscriptions, NotificationEventSubscriptions>()
         .AddScoped<NotificationSender>()
+        .AddScoped<CampaignSender>()
         .AddScoped<NotificationPeers>()
         .AddScoped<NotificationEventNotes>()
         .AddScoped<INotificationSharedService, NotificationSharedService>();

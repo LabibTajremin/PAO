@@ -16,6 +16,7 @@ public sealed class NotificationErrorMap : IErrorMap
     public IReadOnlyDictionary<string, ApiError> Errors { get; } = new Dictionary<string, ApiError>
     {
         [NotificationReasons.NotFound] = ApiErrors.NotFound,
+        [NotificationReasons.Invalid] = ApiErrors.ValidationFailed,
     };
 }
 

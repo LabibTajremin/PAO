@@ -39,6 +39,7 @@ public static class RepositoriesRegistration
         .AddSingleton<IPresence, RedisPresence>()
         .AddScoped<MediaRepository>()
         .AddScoped<NotificationRepository>()
+        .AddScoped<InboxRepository>()
         .AddScoped<IIdentityRepository, IdentityRepository>()
         .AddSingleton<ICodeStore, RedisCodeStore>()
         .AddSingleton<ISendThrottle, RedisSendThrottle>()

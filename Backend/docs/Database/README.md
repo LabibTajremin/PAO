@@ -58,6 +58,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `identity/0003_billing_permission.sql` | `billing:manage` for support agents and super admins (ADR-0035 §4). |
 | `identity/0004_admin_email_index.sql` | `accounts_email_lower_idx`: admin sign-in by `lower(email)` without a full scan. |
 | `identity/0005_verification_sections.sql` | Section permissions `verification:review:all` and `verification:review:<item_type>` (ADR-0047). |
+| `identity/0006_campaign_permission.sql` | `campaign:manage` for super admins and catalog managers (A16, ADR-0049). |
 | `customer/0001_init.sql` | Customer: profiles and saved addresses (C-01, C-02). |
 | `customer/0002_admin.sql` | Copies kept current for the admin customer list (A-05, PRD §9.3 rule 4). |
 | `customer/0003_places.sql` | OpenStreetMap places for Dhaka with a trigram and a spatial index (ADR-0042); needs `pg_trgm`. |
@@ -79,6 +80,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `booking/0004_subscriptions.sql` | `booking.subscriptions` and `booking.subscription_dates` for scheduled delivery; dates are computed, only exceptions are stored (ADR-0041). |
 | `rating/0001_init.sql` | Rating: two-way reviews and incrementally updated aggregates (C-11, P-09). |
 | `notification/0001_init.sql` | Notification: in-app inbox and device tokens (C-13, P-12). |
+| `notification/0002_inbox.sql` | Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049). |
 | `media/0001_init.sql` | Media: metadata for objects uploaded directly to private storage (PRD §6.6). |
 | `admin/0001_init.sql` | Admin: platform settings, complaints and the dashboard read model. |
 | `admin/0002_billing_settings.sql` | Settings `billing.commission_rate_bp` and `billing.due_block_amount` (ADR-0035). |

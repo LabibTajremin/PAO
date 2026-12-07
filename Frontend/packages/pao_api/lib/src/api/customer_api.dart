@@ -21,6 +21,8 @@ import 'package:pao_api/src/model/customer_profile_update.dart';
 import 'package:pao_api/src/model/device_token_input.dart';
 import 'package:pao_api/src/model/error_response.dart';
 import 'package:pao_api/src/model/home_layout.dart';
+import 'package:pao_api/src/model/inbox_kind.dart';
+import 'package:pao_api/src/model/inbox_list.dart';
 import 'package:pao_api/src/model/media_object.dart';
 import 'package:pao_api/src/model/nearby_providers.dart';
 import 'package:pao_api/src/model/notification_list.dart';
@@ -1073,6 +1075,94 @@ class CustomerApi {
     );
   }
 
+  /// Personal offers and messages from the PAO team, newest first
+  ///
+  ///
+  /// Parameters:
+  /// * [kind] - Only offers or only messages; absent lists both.
+  /// * [cursor] - Cursor from the previous page's `nextCursor`.
+  /// * [limit] - Page size (default 20, max 100).
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [InboxList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<InboxList>> listCustomerInbox({
+    InboxKind? kind,
+    String? cursor,
+    int? limit = 20,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/customer/inbox';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (kind != null) r'kind': kind,
+      if (cursor != null) r'cursor': cursor,
+      if (limit != null) r'limit': limit,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    InboxList? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<InboxList, InboxList>(
+              rawData,
+              'InboxList',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<InboxList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// In-app notifications, newest first
   ///
   ///
@@ -1272,6 +1362,58 @@ class CustomerApi {
     ProgressCallback? onReceiveProgress,
   }) async {
     final _path = r'/v1/customer/notifications/read-all';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
+  }
+
+  /// Mark one inbox entry read
+  ///
+  ///
+  /// Parameters:
+  /// * [messageId]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> markCustomerInboxRead({
+    required String messageId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/customer/inbox/{messageId}/read'.replaceAll(
+      '{'
+      r'messageId'
+      '}',
+      messageId.toString(),
+    );
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{...?headers},

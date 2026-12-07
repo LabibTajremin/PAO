@@ -1111,6 +1111,67 @@ Keys: PK `PRIMARY KEY (token)`.
 |---|---|---|---|
 | `device_tokens_account_idx` | `(account_id, app)` | — | Push tokens of an account for one app. |
 
+### notification.inbox_campaigns
+Offers and messages admins send (A16, ADR-0049). Created in `notification/0002_inbox.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `kind` | text | no | — |
+| `title` | text | no | — |
+| `body` | text | no | — |
+| `discount_percent` | integer | yes | — |
+| `discount_cap_paisa` | bigint | yes | — |
+| `code_prefix` | text | yes | — |
+| `offer_days` | integer | yes | — |
+| `audience` | text | no | — |
+| `customer_id` | uuid | yes | — |
+| `service_id` | uuid | yes | — |
+| `area` | text | yes | — |
+| `idle_days` | integer | yes | — |
+| `push` | boolean | no | `false` |
+| `send_at` | timestamp with time zone | no | — |
+| `status` | text | no | `'scheduled'` |
+| `recipients` | integer | no | `0` |
+| `created_by` | uuid | no | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `sent_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (id)`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `inbox_campaigns_due_idx` | `(send_at) WHERE (status = 'scheduled')` | partial | Partial: the send job's due campaigns. |
+| `inbox_campaigns_list_idx` | `(created_at DESC, id DESC)` | — | The admin list, newest first. |
+
+### notification.inbox_messages
+One customer's copy of a campaign, placeholders filled, with their own code. Created in `notification/0002_inbox.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `recipient_id` | uuid | no | — |
+| `campaign_id` | uuid | no | — |
+| `kind` | text | no | — |
+| `title` | text | no | — |
+| `body` | text | no | — |
+| `code` | text | yes | — |
+| `discount_percent` | integer | yes | — |
+| `discount_cap_paisa` | bigint | yes | — |
+| `expires_at` | timestamp with time zone | yes | — |
+| `used_at` | timestamp with time zone | yes | — |
+| `read_at` | timestamp with time zone | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (id)`; FK `campaign_id` → `notification.inbox_campaigns (id)` on delete cascade.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `inbox_messages_list_idx` | `(recipient_id, created_at DESC, id DESC)` | — | The customer's inbox newest first, keyset (InboxRepository). |
+| `inbox_messages_unread_idx` | `(recipient_id) WHERE (read_at IS NULL)` | partial | Partial: the unread count. |
+| `inbox_messages_code_key` | `(code)` | unique | Unique: every code is one customer's. |
+| `inbox_messages_campaign_id_recipient_id_key` | `(campaign_id, recipient_id)` | unique | Unique: a retried send skips customers who have their copy. |
+
 ### notification.notifications
 Created in `notification/0001_init.sql`.
 

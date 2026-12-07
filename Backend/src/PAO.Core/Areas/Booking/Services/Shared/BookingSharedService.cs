@@ -31,4 +31,8 @@ public sealed class BookingSharedService(BookingQueries queries, IClock clock, I
         var asMerchant = await queries.List(partyId, true, BookingStates.All, page, cancellationToken);
         return mapper.MapAll<BookingRow, BookingSummary>([.. asCustomer, .. asMerchant]);
     }
+
+    /// <inheritdoc />
+    public Task<IReadOnlyList<BookingCustomer>> FindCustomers(BookingSegment segment, CancellationToken cancellationToken) =>
+        queries.Customers(segment, segment.IdleDays is { } days ? clock.Now - TimeSpan.FromDays(days) : null, cancellationToken);
 }

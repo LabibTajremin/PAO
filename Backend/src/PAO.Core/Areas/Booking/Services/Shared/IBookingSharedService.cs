@@ -19,4 +19,7 @@ public interface IBookingSharedService
 
     /// <summary>Returns a party's latest bookings for admin detail pages.</summary>
     Task<IReadOnlyList<BookingSummary>> ListRecentBookings(Guid partyId, int limit, CancellationToken cancellationToken);
+
+    /// <summary>Returns the customers a segment of bookings selects (A16).</summary>
+    Task<IReadOnlyList<BookingCustomer>> FindCustomers(BookingSegment segment, CancellationToken cancellationToken);
 }
