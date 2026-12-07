@@ -11,6 +11,13 @@
 3. Live selfie (camera only) with Retake / OK, then NID front and back.
 4. On-device OCR fills name, date of birth and NID number; every field editable; NID number optional.
 5. Gender on the customer profile; success illustration follows it.
+6. Partner enrolment services step (M08, item 30): replace the `PaoChip` list in
+   `apps/partner/lib/features/enrolment/presentation/steps/services_step.dart` with a
+   two-column grid of selectable cards, each drawing the service's illustration with
+   `PaoIconTile.service(iconKey:, iconUrl:)` exactly as the customer app does
+   (`apps/customer/lib/features/home/presentation/services_page.dart`). A picked card gets
+   the blue border, tint and check mark; the button reads "Continue · N selected".
+   Keep the years-of-experience stepper. Tests at 100%; check against Figma M08.
 
 ## Definition of done
 

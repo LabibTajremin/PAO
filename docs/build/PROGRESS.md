@@ -64,7 +64,7 @@ P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [ ] 5 Admin A16 campaigns
 - [x] 6 Partner home bento (M15/M15b), active-job banner, 7 `partner.home.*` art slots
 - [x] 7 A15/A15b app switch (Customer app / Partner app); preview draws `PaoBento` from the unsaved order
-- [ ] 8 A17 verification by section
+- [ ] 8 A17 verification by section (backend done, ADR-0047; admin screen not yet)
 
 P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
@@ -72,6 +72,7 @@ P30 progress:
 - [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
 - [ ] 4 On-device OCR fills name, date of birth, NID number; all editable; NID optional
 - [ ] 5 Gender on the customer profile; success illustration follows it
+- [ ] 6 Partner enrolment services (M08): illustrated service cards like the customer app (item 30)
 
 P29 progress (done, CI green on 17993a7):
 - [x] 1 Royal accent and base colours, goldens

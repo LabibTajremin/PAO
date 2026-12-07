@@ -49,41 +49,61 @@ which is safer):
 
 ## 4. Current state (every session rewrites this section)
 
-- Branch `claude/redesign-2026-12`, PR #13 into `main` (open, never merge).
-- P29 done. P30 in progress: tasks 1 (sign-in) and 2 (onboarding) done.
-- P30 task 3 done (selfie, review, NID front/back, details form; customer app compiles,
-  `./pao lint dart` clean, customer tests green with 100% coverage of the changed files).
-  `EditProfileCubit` now holds the old name/photo logic for C23. The e2e sign-up
-  (`integration_test/support/booking_ui.dart`) uses `StubNidReader`; not yet run on the stack.
-- P30 task 4 (OCR) is wired (`MlKitNidReader` in `main.dart`); tick it after the e2e run.
-- Figma file is NOT shared with the account that did this step (no edit access); share it
-  with the next account, or build P32 from `07-redesign-2026-12.md` items 15–16, 26–28.
-- **Owner priority (2026-12-07), ahead of the normal phase order (the owner asked for it):**
-  - Figma is DONE:
-    - M15 (14:487) and M15b (180:802) partner home bento.
-    - A15 (154:303) with an app switch and live badge.
-    - A15b (180:941) partner home layout.
-    - A17 (180:1289) verification by section with search.
-    - Requirements are items 26–29 in `07-redesign-2026-12.md`; tasks 6–8 are in `phases/P32-*.md`.
-    - Tile art is in `design/illustrations/partner-home/` (Figma AI, credits used).
-  - Code, in this order:
-    1. ~~Finish the P30 WIP so the customer app compiles.~~ Done.
-    2. Home bento for both apps (P32 tasks 1, 6) and the home layout API (ADR-0046): done,
-       backend CI green, customer and partner tests green. Admin A15/A15b (P32 tasks 2, 7)
-       done at `/catalog/home-layout` (button on the catalog page), admin tests 100%.
-       Built from the written requirements, not Figma: check the tiles against M15/A15. Partner
-       tiles without their own screen route to the closest one (schedule → orders,
-       training → profile/level); the owner must confirm.
-    3. Build A17 verification sections, assignees and search (P32 task 8).
-       **Claimed 2026-12-07 19:20 UTC by session 01HfuAeaZrB754W4xDetdyWx (owner's other
-       account).** Two accounts are pushing to this branch at once: the other one should
-       take A15/A15b (step 2) and leave A17 alone; fetch and merge before every push.
-    4. Return to P30 tasks 4–5, then P31 onward.
-       P30 task 5 is blocked on art: there are no male/female variants of `success.booking`
-       or `success.job` in `design/illustrations/`. They must be drawn in Figma first, then
-       plated with `plate.sh` as new slots. Gender itself is already saved at set-up (task 3).
-  - Phone uniqueness: already enforced (item 29); nothing to build.
-- Known failures: none known; the full `./pao ci` (backend, e2e) was not run in this step.
+Updated 2026-12-07 by session 017puikxgNW46HBxi3ir8f73. Branch `claude/redesign-2026-12`,
+PR #13 into `main` (open, never merge).
+
+**Two accounts may push to this branch at the same time.** Before every push:
+`git fetch origin claude/redesign-2026-12 && git merge --no-edit FETCH_HEAD`, then rerun
+`./pao lint dart` (and the backend tests if backend files came in). Never force-push.
+Claim a task here (session id, UTC time) and push the claim before you start it.
+
+### Done
+- P29 done.
+- P30 tasks 1–3: sign-in, onboarding, live selfie → NID front/back → details form.
+  `EditProfileCubit` keeps the old name/photo logic for C23.
+- P32 (started early at the owner's request):
+  - Task 1: customer home bento: `catalog.home_tiles`, `GET /v1/customer/home/layout`,
+    `PaoBento` in pao_ui (ADR-0046).
+  - Task 6: partner home bento (M15/M15b), the active-job banner, and 7 `partner.home.*` art slots.
+  - Tasks 2 and 7: admin A15/A15b at `/catalog/home-layout` (the "Home layout" button on the
+    catalog page). It has an app switch, drag order, a show-on-home switch, badges
+    (promo / most booked / new / own text) and a live preview.
+    Code: `Frontend/apps/admin/lib/features/home_layout/`.
+  - Task 8, backend only (session 01HfuAeaZrB754W4xDetdyWx, ADR-0047): sections,
+    claim-next, name/phone search, and `verification:review:<section>` permissions.
+- Checks: backend CI green. Customer (176), partner and admin (183) tests green with
+  100% coverage. `./pao lint dart` clean.
+
+### Next steps, in this order
+1. **P32 task 8, the A17 admin screen** (backend done): section tabs with counts, oldest
+   first, "Claim next", and search by name or phone, on `AdminVerificationApi`.
+   Session 01HfuAeaZrB754W4xDetdyWx was on it. Check `git log` for its push first; if
+   nothing is there after a while, claim it here and build it. Then tick task 8.
+2. **P30 task 4 (NID OCR):** the code is wired (`MlKitNidReader` in `main.dart`;
+   `StubNidReader` in the e2e). Run the customer e2e sign-up on the stack (`./pao e2e`, or
+   CI on PR #13); if it passes, tick task 4.
+3. **P30 task 5 is BLOCKED on art:** there are no male/female variants of `success.booking`
+   and `success.job`. The owner (or an account with Figma) must draw them first. Then
+   `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot
+   from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
+4. **P30 task 6 (new owner request, item 30):** partner enrolment M08 shows each service as
+   an illustrated card like the customer app (`PaoIconTile.service`), not a text chip. Not
+   blocked; details are in `phases/P30-*.md` task 6.
+5. P32 tasks 3 (Activities, C18b), 4 (Inbox, C75/C21) and 5 (A16 campaigns), from
+   `07-redesign-2026-12.md` and `phases/P32-*.md`.
+6. Then P31, P33 and P34 in order.
+
+### Needs the owner
+- Partner tiles without their own screen go to the closest screen:
+  Schedule → orders, Training → profile/level. Confirm or name the right screens.
+- The bento screens and A15 were built from the written requirements, because this account
+  had no Figma access. Compare them with Figma M15/M15b/A15/A15b (node ids below) and adjust.
+- Figma, already designed: M15 (14:487), M15b (180:802), A15 (154:303), A15b (180:941),
+  A17 (180:1289). Tile art is in `design/illustrations/partner-home/`.
+
+### Known failures
+- None known. The full `./pao ci` with e2e has not been run since P30 task 3; run it, or
+  read PR #13's CI.
 
 ## 5. Environment notes for agents
 
@@ -92,6 +112,14 @@ which is safer):
   `docker compose -f infra/docker-compose.yml --env-file .env up -d postgres redis minio`
   for integration tests; the e2e stack then runs only in CI.
 - GitHub: only `gh api` (REST) works; GraphQL and `gh pr` do not.
+- Fresh container setup (2026-12-07): install Flutter (stable) to `/root/flutter` and the
+  .NET 10 SDK to `/root/.dotnet`, then `export PATH=/root/flutter/bin:/root/.dotnet:$PATH`.
+  Docker Hub may answer 429: pull through `mirror.gcr.io/library/<image>` (and
+  `mirror.gcr.io/openapitools/openapi-generator-cli:v7.16.0` for `./pao gen`), then
+  `docker tag` it to the name the compose file or tool expects.
+- Customer/partner/admin tests: `cd Frontend/apps/<app> && flutter test --coverage`; Dart
+  lint for all packages: `./pao lint dart` (it fails on infos, so read
+  `dart analyze --fatal-infos .` in `Frontend/` when the log is silent).
 - Figma file `ytbbSEIF1I6cZN0iWJVQsC` (pages: Customer 1:28, Merchant 1:29, Admin 92:2,
   Logo 138:240, Artwork export). figma.com asset URLs are blocked; `get_screenshot` with
   `enableBase64Response: true` saves a full-size PNG under the session's `tool-results/`.
