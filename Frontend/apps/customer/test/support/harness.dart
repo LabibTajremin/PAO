@@ -27,6 +27,15 @@ class FakeLocation implements LocationService {
   Future<GeoPoint?> current() async => point;
 }
 
+/// Reads the NID as the test says, without ML Kit.
+class FakeNidReader implements NidReader {
+  /// What [read] returns.
+  NidDetails details = const NidDetails();
+
+  @override
+  Future<NidDetails> read(Uint8List front, Uint8List back) async => details;
+}
+
 /// Push service the test drives.
 class FakePush implements PushService {
   /// Token returned by [token].
@@ -137,6 +146,9 @@ class Harness {
   /// Push stand-in.
   FakePush get push => services.push as FakePush;
 
+  /// NID reader stand-in.
+  FakeNidReader get nid => services.nidReader as FakeNidReader;
+
   /// Location stand-in.
   FakeLocation get location => services.location as FakeLocation;
 
@@ -179,6 +191,7 @@ class Harness {
       ),
       photos: PhotoSource(picker),
       push: FakePush(),
+      nidReader: FakeNidReader(),
       places: places,
       clock: () => now ?? DateTime.utc(2026, 10, 9, 4),
     );

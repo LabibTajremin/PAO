@@ -33,11 +33,7 @@ class ProfileSetupCubit extends Cubit<ProfileSetupState> {
     emit(state.copyWith(reading: true));
     final read = await _reader.read(f, b);
     emit(
-      state.copyWith(
-        reading: false,
-        read: read,
-        dateOfBirth: read.dateOfBirth,
-      ),
+      state.copyWith(reading: false, read: read, dateOfBirth: read.dateOfBirth),
     );
   }
 

@@ -20,6 +20,7 @@ class AppServices {
     required this.launcher,
     required this.photos,
     required this.push,
+    required this.nidReader,
     this.places = const NoPlacesService(),
     AppLookService? look,
     DateTime Function()? clock,
@@ -60,6 +61,9 @@ class AppServices {
 
   /// Push notifications.
   final PushService push;
+
+  /// Reads the NID card on the device during set-up (C05).
+  final NidReader nidReader;
 
   /// Address search on the maps provider (C06).
   final PlacesService places;

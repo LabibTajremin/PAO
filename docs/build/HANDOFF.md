@@ -51,11 +51,13 @@ which is safer):
 
 - Branch `claude/redesign-2026-12`, PR #13 into `main` (open, never merge).
 - P29 done. P30 in progress: tasks 1 (sign-in) and 2 (onboarding) done.
-- P30 task 3–4, half done:
-  - Backend done and green: ADR-0045 and identity fields on the customer profile (commit a6fd7fe).
-  - `pao_core` `NidReader` (ML Kit) plus `parseNidText`, with tests.
-  - Customer app (WIP, does not compile yet). Written: `domain/profile_setup_repository.dart` (IdentityDraft), the API repository, `profile_setup_state.dart`, `profile_setup_cubit.dart` (`ProfileSetupCubit(repo, NidReader)`), `selfie_review_page.dart` (C05c), `widgets/setup_step.dart` and `widgets/details_section.dart`.
-  - Still to do: `widgets` for the selfie and NID sections; rewrite `profile_setup_page.dart` (selfie via `services.photos.capture(selfie: true)`, then push `SelfieReviewPage`, then front and back, then details, then Continue); add `nidReader` to `AppServices` (default `MlKitNidReader()`, a fake in the test harness); update `test/features/auth/profile_setup_test.dart`.
+- P30 task 3 done (selfie, review, NID front/back, details form; customer app compiles,
+  `./pao lint dart` clean, customer tests green with 100% coverage of the changed files).
+  `EditProfileCubit` now holds the old name/photo logic for C23. The e2e sign-up
+  (`integration_test/support/booking_ui.dart`) uses `StubNidReader`; not yet run on the stack.
+- P30 task 4 (OCR) is wired (`MlKitNidReader` in `main.dart`); tick it after the e2e run.
+- Figma file is NOT shared with the account that did this step (no edit access); share it
+  with the next account, or build P32 from `07-redesign-2026-12.md` items 15–16, 26–28.
 - **Owner priority (2026-12-07), ahead of the normal phase order (the owner asked for it):**
   - Figma is DONE:
     - M15 (14:487) and M15b (180:802) partner home bento.
@@ -65,12 +67,12 @@ which is safer):
     - Requirements are items 26–29 in `07-redesign-2026-12.md`; tasks 6–8 are in `phases/P32-*.md`.
     - Tile art is in `design/illustrations/partner-home/` (Figma AI, credits used).
   - Code, in this order:
-    1. Finish the P30 WIP so the customer app compiles.
+    1. ~~Finish the P30 WIP so the customer app compiles.~~ Done.
     2. Build the home bento for both apps and admin A15/A15b with a live preview (P32 tasks 1, 2, 6, 7).
     3. Build A17 verification sections, assignees and search (P32 task 8).
     4. Return to P30 tasks 4–5, then P31 onward.
   - Phone uniqueness: already enforced (item 29); nothing to build.
-- Known failures: the customer app does not compile until the profile setup page is rewritten.
+- Known failures: none known; the full `./pao ci` (backend, e2e) was not run in this step.
 
 ## 5. Environment notes for agents
 

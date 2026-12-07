@@ -37,7 +37,8 @@ class IdentityDraft {
 
 /// Saves a customer's profile (C-01, C05).
 abstract interface class ProfileSetupRepository {
-  /// Uploads [photo] and the [identity] photos if given, then saves the profile.
+  /// Uploads [photo] and the [identity] photos if given, then saves the
+  /// profile.
   Future<void> save({
     required String name,
     required String language,

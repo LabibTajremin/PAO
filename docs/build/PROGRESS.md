@@ -59,7 +59,7 @@ one PR into `main`. The agent never merges.
 P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
 - [x] 2 Onboarding slides (C02, C31, C32, M02–M02c)
-- [ ] 3 Live selfie (camera only) with Retake / OK, then NID front and back
+- [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
 - [ ] 4 On-device OCR fills name, date of birth, NID number; all editable; NID optional
 - [ ] 5 Gender on the customer profile; success illustration follows it
 

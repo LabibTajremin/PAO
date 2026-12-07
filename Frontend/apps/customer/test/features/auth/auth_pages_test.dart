@@ -106,6 +106,11 @@ void main() {
     await tester.tapOnText(link);
     await h.settle(tester);
     expect(find.byType(LegalPage), findsOneWidget);
+    await tester.pageBack();
+    await h.settle(tester);
+    await tester.tapOnText(find.textRange.ofSubstring('Privacy Policy'));
+    await h.settle(tester);
+    expect(find.byType(LegalPage), findsOneWidget);
   });
 
   testWidgets('resend becomes available after the countdown', (tester) async {

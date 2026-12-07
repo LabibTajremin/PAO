@@ -55,5 +55,7 @@ class ApiProfileSetupRepository implements ProfileSetupRepository {
   Future<String?> _upload(Uint8List? bytes, UploadPurpose purpose) async =>
       bytes == null
       ? null
-      : _uploader.upload(UploadFile(bytes: bytes, purpose: purpose.value));
+      : await _uploader.upload(
+          UploadFile(bytes: bytes, purpose: purpose.value),
+        );
 }

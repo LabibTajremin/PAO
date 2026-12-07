@@ -35,6 +35,7 @@ Future<void> main() async {
     location: DeviceLocationService(),
     launcher: Launcher(),
     photos: PhotoSource(),
+    nidReader: MlKitNidReader(),
     push: await _push(),
     places: ApiPlacesService(api),
     look: AppLookService(api, await FileLookStore.support(), app: 'customer'),

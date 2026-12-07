@@ -38,6 +38,7 @@ Future<AppServices> stackServices() async {
     location: const FixedLocation(),
     launcher: Launcher(open: (_) async => true),
     photos: StubPhotos(),
+    nidReader: const StubNidReader(),
     push: const NoPushService(),
     places: ApiPlacesService(api),
   );

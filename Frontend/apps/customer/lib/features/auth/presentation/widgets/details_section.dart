@@ -92,9 +92,9 @@ class DetailsSection extends StatelessWidget {
   }
 }
 
-TextStyle? _muted(BuildContext context) => Theme.of(
-  context,
-).textTheme.bodySmall?.copyWith(color: context.pao.inkMuted);
+TextStyle? _muted(BuildContext context) =>
+    Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: context.pao.inkMuted);
 
 class _Field extends StatelessWidget {
   const _Field({required this.chip, required this.child});
