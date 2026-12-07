@@ -68,10 +68,12 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `provider/0002_quality.sql` | Provider cancellations after acceptance, counted over 30 days for the quality review |
 | `verification/0001_init.sql` | Verification: items, documents, levels, Level 2 sessions and the NID block list. |
 | `verification/0002_closures.sql` | Accounts closed by their owners: their verification records and documents stay for |
+| `verification/0004_licences.sql` | `verification.licences`: a partner's licence per service with its photos, number, expiry and reminder marks (ADR-0050). |
 | `verification/0003_claims.sql` | `verification.claims`: who holds a partner's item in a section after "Claim next" (ADR-0047). |
 | `catalog/0001_init.sql` | Catalog: Category → Service → Sub-service with immutable price versions (PRD §4). |
 | `catalog/0002_banners.sql` | Home banners managed in the admin panel, with one seeded demo banner (ADR-0037 §2). |
 | `catalog/0003_icon_urls.sql` | `icon_url` on categories and services: an uploaded or linked icon in the public bucket, shown instead of the library `icon_key` (ADR-0039). |
+| `catalog/0006_licences.sql` | `catalog.licence_types` and the licence rule of a service (`licence_requirement`, `licence_type_id`, ADR-0050). |
 | `catalog/0005_home_layout.sql` | `catalog.home_tiles`: the admin's order, switches and badges for both apps' home tiles, with the partner tiles of M15 seeded (ADR-0046). |
 | `catalog/0004_service_schedule.sql` | The `scheduled_delivery` service model and `services.schedule`, the ordering rules an admin sets (ADR-0041). |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
@@ -81,6 +83,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `rating/0001_init.sql` | Rating: two-way reviews and incrementally updated aggregates (C-11, P-09). |
 | `notification/0001_init.sql` | Notification: in-app inbox and device tokens (C-13, P-12). |
 | `notification/0002_inbox.sql` | Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049). |
+| `media/0002_licence_purpose.sql` | The `licence` upload purpose (ADR-0050). |
 | `media/0001_init.sql` | Media: metadata for objects uploaded directly to private storage (PRD §6.6). |
 | `admin/0001_init.sql` | Admin: platform settings, complaints and the dashboard read model. |
 | `admin/0002_billing_settings.sql` | Settings `billing.commission_rate_bp` and `billing.due_block_amount` (ADR-0035). |

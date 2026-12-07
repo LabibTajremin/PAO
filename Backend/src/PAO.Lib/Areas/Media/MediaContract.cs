@@ -21,6 +21,8 @@ public static class MediaPurpose
     public const string ComplaintPhoto = "complaint_photo";
     /// <summary>The `"level2_photo"` value.</summary>
     public const string Level2Photo = "level2_photo";
+    /// <summary>The `"licence"` value: a photo of a partner's licence (P31).</summary>
+    public const string Licence = "licence";
 }
 
 /// <summary>Asks for a presigned upload.</summary>

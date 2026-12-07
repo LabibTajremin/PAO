@@ -23,7 +23,9 @@ public static class CatalogRules
         // A service that needs Level 2 before the first booking requires level 2 (D7).
         // Only a scheduled-delivery service has, and must have, valid ordering rules (ADR-0041).
         var scheduled = s.Model == ServiceModel.ScheduledDelivery ? s.Schedule?.IsValid == true : s.Schedule is null;
-        return wellFormed && scheduled && (!s.RequiresLevel2 || s.RequiredLevel >= 2);
+        // A licence rule other than off names the licence it asks for (ADR-0050).
+        var licence = s.LicenceRequirement == LicenceRequirements.Off || (LicenceRequirements.All.Contains(s.LicenceRequirement) && s.LicenceTypeId is not null);
+        return wellFormed && scheduled && licence && (!s.RequiresLevel2 || s.RequiredLevel >= 2);
     }
 
     /// <summary>Reports whether a sub-service has names, a known unit and a positive maximum.</summary>
@@ -50,5 +52,6 @@ public static class CatalogRules
 
     private static bool Filled(string s) => !string.IsNullOrWhiteSpace(s);
 
-    private static bool ValidName(Text n) => Filled(n.En) && Filled(n.Bn);
+    /// <summary>Reports whether both names have text.</summary>
+    public static bool ValidName(Text n) => Filled(n.En) && Filled(n.Bn);
 }

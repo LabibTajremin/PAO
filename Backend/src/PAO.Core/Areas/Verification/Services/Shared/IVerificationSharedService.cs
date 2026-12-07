@@ -20,6 +20,9 @@ public interface IVerificationSharedService
     /// <summary>Returns the merchant's verification items sorted by type (A-05).</summary>
     Task<IReadOnlyList<VerificationItem>> GetItems(Guid merchantId, CancellationToken cancellationToken);
 
+    /// <summary>Returns the merchants among `merchantIds` without a valid licence for the service: expired, or missing where it is required (ADR-0050).</summary>
+    Task<IReadOnlySet<Guid>> LapsedLicences(Guid serviceId, string requirement, IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken);
+
     /// <summary>Counts submitted merchants with an item awaiting review (A-09).</summary>
     Task<int> CountPendingReviews(CancellationToken cancellationToken);
 }

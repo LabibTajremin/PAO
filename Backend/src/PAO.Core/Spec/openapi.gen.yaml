@@ -2005,6 +2005,52 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+  /v1/provider/licences:
+    get:
+      operationId: listMyLicences
+      tags:
+        - Provider
+      summary: The partner's licences, one per service that asks for one (M31)
+      x-permission: provider:manage:own
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/provider/licences/{serviceId}:
+    put:
+      operationId: saveLicence
+      tags:
+        - Provider
+      summary: Add or renew the licence for one service (M09b); it waits for review
+      x-permission: provider:manage:own
+      parameters:
+        - $ref: '#/components/parameters/ServiceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenceInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/verification:
     get:
       operationId: getVerificationStatus
@@ -2819,6 +2865,159 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/admin/catalog/licence-types:
+    get:
+      operationId: listLicenceTypes
+      tags:
+        - Admin catalog
+      summary: Every licence type, by English name
+      x-permission: catalog:manage
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceTypeList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      operationId: createLicenceType
+      tags:
+        - Admin catalog
+      summary: Add a licence type services can ask for
+      x-permission: catalog:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenceTypeInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceType'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/catalog/licence-types/{licenceTypeId}:
+    put:
+      operationId: updateLicenceType
+      tags:
+        - Admin catalog
+      summary: Rename a licence type or stop offering it
+      x-permission: catalog:manage
+      parameters:
+        - $ref: '#/components/parameters/LicenceTypeId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenceTypeInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceType'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/verifications/{providerId}/licences:
+    get:
+      operationId: listProviderLicences
+      tags:
+        - Admin verification
+      summary: A partner's licences with the typed number and date, to match with the photos (A13)
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/approve:
+    post:
+      operationId: approveLicence
+      tags:
+        - Admin verification
+      summary: Approve a pending licence
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+        - $ref: '#/components/parameters/ServiceId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/reject:
+    post:
+      operationId: rejectLicence
+      tags:
+        - Admin verification
+      summary: Reject a pending licence with a reason the partner sees
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+        - $ref: '#/components/parameters/ServiceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusReason'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/campaigns:
     get:
       operationId: listCampaigns
@@ -4867,6 +5066,13 @@ components:
       schema:
         type: string
         format: date
+    LicenceTypeId:
+      name: licenceTypeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     BannerId:
       name: bannerId
       in: path
@@ -5654,6 +5860,12 @@ components:
         requiresLevel2:
           type: boolean
           example: false
+        licenceRequirement:
+          $ref: '#/components/schemas/LicenceRequirement'
+        licenceTypeId:
+          type: string
+          format: uuid
+          description: The licence type asked for; set unless licenceRequirement is off (ADR-0050).
         level2Checklist:
           type: array
           items:
@@ -5793,6 +6005,12 @@ components:
         requiresLevel2:
           type: boolean
           example: false
+        licenceRequirement:
+          $ref: '#/components/schemas/LicenceRequirement'
+        licenceTypeId:
+          type: string
+          format: uuid
+          description: The licence type asked for; set unless licenceRequirement is off (ADR-0050).
         level2Checklist:
           type: array
           items:
@@ -5923,6 +6141,9 @@ components:
         distanceM:
           type: integer
           example: 1200
+        licenceExpired:
+          type: boolean
+          description: 'No valid licence for this service: expired, or missing where required (ADR-0050). The partner can still be booked after a warning (C11b).'
     NearbyProviders:
       type: object
       required:
@@ -7295,6 +7516,7 @@ components:
         - address_proof
         - complaint_photo
         - level2_photo
+        - licence
       example: nid_front
     UploadRequest:
       type: object
@@ -8232,6 +8454,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ArtworkImage'
+    LicenceRequirement:
+      type: string
+      enum:
+        - 'off'
+        - optional
+        - required
+      description: Whether partners of a service show a licence; off is the default.
     DeliveryPattern:
       type: string
       description: How the dates repeat; `weekdays` and `weekly` use `weekdays`, `monthly` uses `dayOfMonth`.
@@ -8648,6 +8877,85 @@ components:
           example: 2
         nextCursor:
           $ref: '#/components/schemas/PageCursor'
+    LicenceStatus:
+      type: string
+      enum:
+        - missing
+        - pending
+        - approved
+        - rejected
+    Licence:
+      type: object
+      description: One service of the partner that asks for a licence, and the licence if any.
+      required:
+        - serviceId
+        - serviceName
+        - requirement
+        - licenceName
+        - status
+        - expired
+        - mediaIds
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        serviceName:
+          $ref: '#/components/schemas/LocalizedText'
+        requirement:
+          $ref: '#/components/schemas/LicenceRequirement'
+        licenceName:
+          $ref: '#/components/schemas/LocalizedText'
+        status:
+          $ref: '#/components/schemas/LicenceStatus'
+        expired:
+          type: boolean
+          description: The date passed, or a required licence is missing.
+        number:
+          type: string
+        expiresOn:
+          type: string
+          format: date
+        mediaIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Admins open them with getDocumentViewUrl.
+        rejectionReason:
+          type: string
+    LicenceList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Licence'
+    LicenceInput:
+      type: object
+      required:
+        - number
+        - expiresOn
+        - mediaIds
+      properties:
+        number:
+          type: string
+          minLength: 1
+          maxLength: 40
+          example: DK0123456L00001
+        expiresOn:
+          type: string
+          format: date
+          description: The last day the licence is valid.
+        mediaIds:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+            format: uuid
+          description: Uploaded `licence` photos.
     ProviderDelivery:
       type: object
       required:
@@ -8697,6 +9005,39 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProviderDelivery'
+    LicenceType:
+      type: object
+      required:
+        - id
+        - name
+        - active
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        active:
+          type: boolean
+    LicenceTypeList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LicenceType'
+    LicenceTypeInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        active:
+          type: boolean
+          description: Whether services may ask for it; true when absent.
     CampaignInput:
       type: object
       required:

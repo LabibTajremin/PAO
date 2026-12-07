@@ -18,6 +18,7 @@ ProviderCard:
     ratingCount: { type: integer, example: 132 }
     completedJobs: { type: integer, example: 210 }
     distanceM: { type: integer, example: 1200 }
+    licenceExpired: { type: boolean, description: "No valid licence for this service: expired, or missing where required (ADR-0050). The partner can still be booked after a warning (C11b)." }
 NearbyProviders:
   type: object
   required: [items, priceSummary]

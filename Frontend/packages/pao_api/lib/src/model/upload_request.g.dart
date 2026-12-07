@@ -126,6 +126,7 @@ const _$UploadPurposeEnumMap = {
   UploadPurpose.addressProof: 'address_proof',
   UploadPurpose.complaintPhoto: 'complaint_photo',
   UploadPurpose.level2Photo: 'level2_photo',
+  UploadPurpose.licence: 'licence',
 };
 
 const _$UploadRequestContentTypeEnumEnumMap = {

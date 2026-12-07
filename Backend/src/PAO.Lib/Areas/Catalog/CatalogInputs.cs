@@ -38,6 +38,10 @@ public sealed record ServiceInput
     public bool? WomenProvidersOnly { get; init; }
     /// <summary>Whether Level 2 is needed first.</summary>
     public bool? RequiresLevel2 { get; init; }
+    /// <summary>`off` (the default), `optional` or `required` (ADR-0050).</summary>
+    public string? LicenceRequirement { get; init; }
+    /// <summary>The licence type asked for; needed unless the requirement is `off`.</summary>
+    public Guid? LicenceTypeId { get; init; }
     /// <summary>The Level 2 checklist.</summary>
     public IReadOnlyList<Text>? Level2Checklist { get; init; }
     /// <summary>The ordering rules of a scheduled-delivery service; null for the other models.</summary>

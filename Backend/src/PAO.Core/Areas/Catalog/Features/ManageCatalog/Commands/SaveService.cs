@@ -25,14 +25,15 @@ public sealed class SaveServiceValidator : AbstractValidator<SaveService>
 }
 
 /// <summary>Saves the service and bumps the catalog version.</summary>
-public sealed class SaveServiceHandler(CatalogRepository repository, CatalogChanges changes, IIdGenerator ids, IMapper mapper)
+public sealed class SaveServiceHandler(CatalogRepository repository, LicenceTypeRepository licences, CatalogChanges changes, IIdGenerator ids, IMapper mapper)
     : IRequestHandler<SaveService, ServiceView>
 {
     /// <inheritdoc />
     public async Task<ServiceView> Handle(SaveService request, CancellationToken cancellationToken)
     {
         var service = mapper.Map<(Guid, ServiceInput), ServiceNode>((request.Id ?? ids.NewId(), request.Input));
-        if (!await repository.CategoryExists(service.CategoryId, cancellationToken))
+        var missingLicence = service.LicenceTypeId is { } type && !await licences.Exists(type, cancellationToken);
+        if (missingLicence || !await repository.CategoryExists(service.CategoryId, cancellationToken))
         {
             throw new DomainException(CatalogReasons.NotFound);
         }

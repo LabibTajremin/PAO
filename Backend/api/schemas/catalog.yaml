@@ -37,6 +37,8 @@ Service:
     searchRadiusM: { type: integer, minimum: 500, maximum: 50000, example: 5000 }
     womenProvidersOnly: { type: boolean, example: false }
     requiresLevel2: { type: boolean, example: false }
+    licenceRequirement: { $ref: "./licences.yaml#/LicenceRequirement" }
+    licenceTypeId: { type: string, format: uuid, description: "The licence type asked for; set unless licenceRequirement is off (ADR-0050)." }
     level2Checklist: { type: array, items: { $ref: "./common.yaml#/LocalizedText" } }
     published: { type: boolean }
     schedule: { $ref: "./delivery.yaml#/ServiceSchedule" }
@@ -113,6 +115,8 @@ ServiceInput:
     searchRadiusM: { type: integer, minimum: 500, maximum: 50000, example: 5000 }
     womenProvidersOnly: { type: boolean, example: false }
     requiresLevel2: { type: boolean, example: false }
+    licenceRequirement: { $ref: "./licences.yaml#/LicenceRequirement" }
+    licenceTypeId: { type: string, format: uuid, description: "The licence type asked for; set unless licenceRequirement is off (ADR-0050)." }
     level2Checklist: { type: array, items: { $ref: "./common.yaml#/LocalizedText" } }
     published: { type: boolean, example: true }
     schedule: { $ref: "./delivery.yaml#/ServiceSchedule" }

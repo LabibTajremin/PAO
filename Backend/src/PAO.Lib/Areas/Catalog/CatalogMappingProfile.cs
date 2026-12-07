@@ -48,6 +48,8 @@ public sealed class CatalogMappingProfile : IMappingProfile
             SearchRadiusM = s.SearchRadiusM,
             WomenProvidersOnly = s.WomenProvidersOnly,
             RequiresLevel2 = s.RequiresLevel2,
+            LicenceRequirement = s.LicenceRequirement,
+            LicenceTypeId = s.LicenceTypeId,
             Level2Checklist = Texts(s.Level2Checklist),
             Schedule = s.Schedule is null ? null : JsonSerializer.Deserialize<ServiceSchedule>(s.Schedule, Json),
             SortOrder = s.SortOrder,
@@ -90,6 +92,8 @@ public sealed class CatalogMappingProfile : IMappingProfile
             SearchRadiusM = s.SearchRadiusM,
             WomenProvidersOnly = s.WomenProvidersOnly,
             RequiresLevel2 = s.RequiresLevel2,
+            LicenceRequirement = s.LicenceRequirement,
+            LicenceTypeId = s.LicenceTypeId,
             Level2Checklist = s.Level2Checklist,
             Schedule = s.Schedule,
             Published = s.Published,
@@ -131,23 +135,7 @@ public sealed class CatalogMappingProfile : IMappingProfile
             SortOrder = p.Input.SortOrder ?? 0,
             Published = p.Input.Published ?? false,
         })
-        .Add<(Guid Id, ServiceInput Input), ServiceNode>((p, _) => new ServiceNode
-        {
-            Id = p.Id,
-            CategoryId = p.Input.CategoryId,
-            Name = p.Input.Name,
-            IconKey = p.Input.IconKey,
-            IconUrl = p.Input.IconUrl,
-            Model = p.Input.ServiceModel,
-            RequiredLevel = p.Input.RequiredLevel,
-            SearchRadiusM = p.Input.SearchRadiusM,
-            WomenProvidersOnly = p.Input.WomenProvidersOnly ?? false,
-            RequiresLevel2 = p.Input.RequiresLevel2 ?? false,
-            Level2Checklist = p.Input.Level2Checklist ?? [],
-            Schedule = p.Input.Schedule,
-            SortOrder = 0,
-            Published = p.Input.Published ?? false,
-        })
+        .Add<(Guid Id, ServiceInput Input), ServiceNode>((p, _) => Service(p))
         .Add<(Guid Id, SubServiceInput Input), SubServiceNode>((p, _) => new SubServiceNode
         {
             Id = p.Id,
@@ -179,4 +167,24 @@ public sealed class CatalogMappingProfile : IMappingProfile
     };
 
     private static IReadOnlyList<Text> Texts(string json) => JsonSerializer.Deserialize<List<Text>>(json, Json)!;
+
+    private static ServiceNode Service((Guid Id, ServiceInput Input) p) => new()
+    {
+        Id = p.Id,
+        CategoryId = p.Input.CategoryId,
+        Name = p.Input.Name,
+        IconKey = p.Input.IconKey,
+        IconUrl = p.Input.IconUrl,
+        Model = p.Input.ServiceModel,
+        RequiredLevel = p.Input.RequiredLevel,
+        SearchRadiusM = p.Input.SearchRadiusM,
+        WomenProvidersOnly = p.Input.WomenProvidersOnly ?? false,
+        RequiresLevel2 = p.Input.RequiresLevel2 ?? false,
+        LicenceRequirement = p.Input.LicenceRequirement ?? LicenceRequirements.Off,
+        LicenceTypeId = p.Input.LicenceTypeId,
+        Level2Checklist = p.Input.Level2Checklist ?? [],
+        Schedule = p.Input.Schedule,
+        SortOrder = 0,
+        Published = p.Input.Published ?? false,
+    };
 }

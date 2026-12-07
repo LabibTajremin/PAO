@@ -5,6 +5,8 @@ request, validator and handler. Overview: [overview.md](overview.md).
 
 | Feature | Use case | Kind | Notes |
 |---|---|---|---|
+| `LicenceTypes` | `ListLicenceTypes` | query | every licence type by English name, inactive ones too (ADR-0050) |
+| `LicenceTypes` | `SaveLicenceType` | command | create or update; both names; `active` false stops new services asking for it; an unknown id is `catalog.not_found` |
 | `Banners` | `ListBanners` | query | every banner for admins, the published ones for the customer home (C07), in sort order |
 | `Banners` | `SaveBanner` | command | create or update; both titles, a whole subtitle if any, an https image URL of at most 500 characters; the linked service must exist |
 | `Banners` | `DeleteBanner` | command | removes a banner; `catalog.not_found` when there is none |

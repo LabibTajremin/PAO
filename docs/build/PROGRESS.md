@@ -66,6 +66,15 @@ P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 7 A15/A15b app switch (Customer app / Partner app); preview draws `PaoBento` from the unsaved order
 - [x] 8 A17 verification by section (ADR-0047; section cards, claim next, name/phone search)
 
+P31 progress:
+- [x] 1 Backend: `catalog.licence_types`, service `licence_requirement` + `licence_type_id`, admin licence types API (ADR-0050)
+- [x] 2 Backend: `verification.licences`, partner `GET/PUT /v1/provider/licences`, review (A13) approve/reject
+- [x] 3 Backend: `licenceExpired` on `ProviderCard` (expired, or missing where required)
+- [x] 4 Backend: job `verification.licence_reminders` (30/7/1 days, then weekly) and notifications
+- [ ] 5 Admin: licence types page, the rule on the service form, licences on the review page (A13)
+- [ ] 6 Partner: licences on M31, licence form M09b (several photos, number, expiry, OCR), home banner M15/M15c
+- [ ] 7 Customer: red badge on C10, warning sheet C11b
+
 P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
 - [x] 2 Onboarding slides (C02, C31, C32, M02–M02c)

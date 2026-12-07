@@ -158,6 +158,8 @@ public sealed class VerificationCatalog : ICatalogSharedService
 
     public Task<PriceSnapshot> GetPriceSnapshot(Guid subServiceId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<IReadOnlyList<LicenceTypeView>> ListLicenceTypes(CancellationToken cancellationToken) => throw new NotSupportedException();
+
     public Task<IReadOnlyList<PriceSnapshot>> GetPriceSnapshots(IReadOnlyCollection<Guid> subServiceIds, CancellationToken cancellationToken) => throw new NotSupportedException();
 }
 

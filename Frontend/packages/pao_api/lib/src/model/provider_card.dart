@@ -37,6 +37,8 @@ class ProviderCard {
     required this.completedJobs,
 
     required this.distanceM,
+
+    this.licenceExpired,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -69,6 +71,10 @@ class ProviderCard {
   @JsonKey(name: r'distanceM', required: true, includeIfNull: false)
   final int distanceM;
 
+  /// No valid licence for this service: expired, or missing where required (ADR-0050). The partner can still be booked after a warning (C11b).
+  @JsonKey(name: r'licenceExpired', required: false, includeIfNull: false)
+  final bool? licenceExpired;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is ProviderCard &&
@@ -84,6 +90,7 @@ class ProviderCard {
                 ratingCount,
                 completedJobs,
                 distanceM,
+                licenceExpired,
               ],
               [
                 other.id,
@@ -95,6 +102,7 @@ class ProviderCard {
                 other.ratingCount,
                 other.completedJobs,
                 other.distanceM,
+                other.licenceExpired,
               ],
             );
   }
@@ -112,6 +120,7 @@ class ProviderCard {
         ratingCount,
         completedJobs,
         distanceM,
+        licenceExpired,
       ]);
 
   factory ProviderCard.fromJson(Map<String, dynamic> json) =>

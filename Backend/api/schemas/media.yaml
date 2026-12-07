@@ -1,7 +1,7 @@
 # Direct-to-storage uploads with signed URLs (PRD §6.6).
 UploadPurpose:
   type: string
-  enum: [avatar, nid_front, nid_back, selfie, police_clearance, skill_proof, address_proof, complaint_photo, level2_photo]
+  enum: [avatar, nid_front, nid_back, selfie, police_clearance, skill_proof, address_proof, complaint_photo, level2_photo, licence]
   example: nid_front
 UploadRequest:
   type: object

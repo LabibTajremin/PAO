@@ -55,6 +55,10 @@ public sealed record ServiceView
     public required bool WomenProvidersOnly { get; init; }
     /// <summary>Whether Level 2 is needed first.</summary>
     public required bool RequiresLevel2 { get; init; }
+    /// <summary>`off`, `optional` or `required` (ADR-0050).</summary>
+    public string LicenceRequirement { get; init; } = LicenceRequirements.Off;
+    /// <summary>The licence type asked for, when the requirement is not `off`.</summary>
+    public Guid? LicenceTypeId { get; init; }
     /// <summary>The Level 2 checklist.</summary>
     public required IReadOnlyList<Text> Level2Checklist { get; init; }
     /// <summary>The ordering rules of a scheduled-delivery service; null for the other models.</summary>

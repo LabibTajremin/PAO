@@ -97,6 +97,12 @@ import 'package:pao_api/src/model/level2_session.dart';
 import 'package:pao_api/src/model/level2_session_checklist_inner.dart';
 import 'package:pao_api/src/model/level2_session_input.dart';
 import 'package:pao_api/src/model/level2_session_list.dart';
+import 'package:pao_api/src/model/licence.dart';
+import 'package:pao_api/src/model/licence_input.dart';
+import 'package:pao_api/src/model/licence_list.dart';
+import 'package:pao_api/src/model/licence_type.dart';
+import 'package:pao_api/src/model/licence_type_input.dart';
+import 'package:pao_api/src/model/licence_type_list.dart';
 import 'package:pao_api/src/model/localized_text.dart';
 import 'package:pao_api/src/model/logout_request.dart';
 import 'package:pao_api/src/model/map_place.dart';
@@ -479,6 +485,22 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'Level2SessionList':
       return Level2SessionList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'Licence':
+      return Licence.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceInput':
+      return LicenceInput.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceList':
+      return LicenceList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceRequirement':
+    case 'LicenceStatus':
+    case 'LicenceType':
+      return LicenceType.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceTypeInput':
+      return LicenceTypeInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'LicenceTypeList':
+      return LicenceTypeList.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'LocalizedText':
       return LocalizedText.fromJson(value as Map<String, dynamic>)

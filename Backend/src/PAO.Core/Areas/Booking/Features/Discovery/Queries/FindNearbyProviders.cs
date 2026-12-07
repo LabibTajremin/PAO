@@ -47,10 +47,11 @@ public sealed class FindNearbyProvidersHandler(BookingPricing pricing, BookingPe
             Sort = q.Sort == "rating" ? "rating" : "distance",
             Limit = Cursor.PageSize(q.Limit),
         }, cancellationToken);
+        var lapsed = await peers.LapsedLicences(service.Id, service.LicenceRequirement, [.. found.Select(n => n.ProviderId)], cancellationToken);
         var cards = new List<ProviderCardView>(found.Count);
         foreach (var n in found)
         {
-            cards.Add(await Card(request.CustomerId, n, cancellationToken));
+            cards.Add(await Card(request.CustomerId, n, cancellationToken) with { LicenceExpired = lapsed.Contains(n.ProviderId) });
         }
         return new NearbyProvidersView
         {

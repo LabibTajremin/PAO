@@ -41,6 +41,8 @@ public static class PushChannels
         ["document_rejected"] = Account,
         ["document_expired"] = Account,
         ["document_expiring"] = Account,
+        ["licence_expiring"] = Account,
+        ["licence_expired"] = Account,
         ["level2_scheduled"] = Account,
         ["commission_charged"] = Account,
         ["due_limit_reached"] = Account,

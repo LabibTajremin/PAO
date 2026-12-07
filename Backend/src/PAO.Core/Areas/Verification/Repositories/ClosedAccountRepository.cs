@@ -34,6 +34,7 @@ public sealed class ClosedAccountRepository(PaoDbContext db)
         await db.Set<NidRecord>().Where(r => providerIds.Contains(r.ProviderId)).ExecuteDeleteAsync(cancellationToken);
         await db.Set<Level2SessionRecord>().Where(r => providerIds.Contains(r.ProviderId)).ExecuteDeleteAsync(cancellationToken);
         await db.Set<ExpiryReminderRecord>().Where(r => providerIds.Contains(r.ProviderId)).ExecuteDeleteAsync(cancellationToken);
+        await db.Set<LicenceRecord>().Where(r => providerIds.Contains(r.ProviderId)).ExecuteDeleteAsync(cancellationToken);
         await db.Set<VerificationLevelRecord>().Where(r => providerIds.Contains(r.ProviderId)).ExecuteDeleteAsync(cancellationToken);
         await db.Set<ClosedAccountRecord>().Where(r => providerIds.Contains(r.ProviderId)).ExecuteDeleteAsync(cancellationToken);
     }

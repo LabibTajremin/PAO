@@ -63,3 +63,16 @@ public sealed class PurgeClosedAccountsJob(IServiceScopeFactory scopes) : Mediat
     /// <inheritdoc />
     protected override IRequest<int> Request => new PurgeClosedAccounts();
 }
+
+/// <summary>Reminds partners of licences ending in 30, 7 and 1 days, then weekly after (daily 09:15 Asia/Dhaka, ADR-0050).</summary>
+public sealed class LicenceRemindersJob(IServiceScopeFactory scopes) : MediatorJob<int>(scopes)
+{
+    /// <inheritdoc />
+    public override string Name => "verification.licence_reminders";
+
+    /// <inheritdoc />
+    public override JobSchedule Schedule { get; } = JobSchedule.DailyAt(9, 15);
+
+    /// <inheritdoc />
+    protected override IRequest<int> Request => new RemindLicences();
+}

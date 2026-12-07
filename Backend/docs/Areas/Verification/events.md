@@ -11,4 +11,6 @@ least once ([events and jobs](../../Architecture/events-and-jobs.md)).
 | `verification.DocumentExpired` |
 | `verification.DocumentExpiring` |
 | `verification.Level2SessionScheduled` |
+| `verification.LicenceExpiring` |
+| `verification.LicenceExpired` |
 | `verification.Level2ResultRecorded` |

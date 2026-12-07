@@ -101,6 +101,10 @@ public sealed class VerificationPeers(IServiceProvider services)
     public Task<IReadOnlyList<CatalogService>> Services(CancellationToken cancellationToken) =>
         services.GetRequiredService<ICatalogSharedService>().ListServices(cancellationToken);
 
+    /// <summary>Every licence type by id (ADR-0050).</summary>
+    public async Task<Dictionary<Guid, LicenceTypeView>> LicenceTypes(CancellationToken cancellationToken) =>
+        (await services.GetRequiredService<ICatalogSharedService>().ListLicenceTypes(cancellationToken)).ToDictionary(t => t.Id);
+
     /// <summary>The verification rules from the platform settings (A-10).</summary>
     public async Task<VerificationSettings> Settings(CancellationToken cancellationToken)
     {

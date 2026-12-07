@@ -5,8 +5,11 @@ using PAO.Lib.Errors;
 namespace PAO.Core.Areas.Catalog.Services.Shared;
 
 /// <summary>The Catalog contract for the other areas.</summary>
-public sealed class CatalogSharedService(CatalogRepository repository, CatalogTreeService tree) : ICatalogSharedService
+public sealed class CatalogSharedService(CatalogRepository repository, CatalogTreeService tree, LicenceTypeRepository licences) : ICatalogSharedService
 {
+    /// <inheritdoc />
+    public Task<IReadOnlyList<LicenceTypeView>> ListLicenceTypes(CancellationToken cancellationToken) => licences.List(cancellationToken);
+
     /// <inheritdoc />
     public async Task<CatalogService> GetService(Guid serviceId, CancellationToken cancellationToken) =>
         ToContract(await NotFoundAs(CatalogErrors.ServiceNotFound, () => repository.Service(serviceId, cancellationToken)));
@@ -65,6 +68,8 @@ public sealed class CatalogSharedService(CatalogRepository repository, CatalogTr
         SearchRadiusM = s.SearchRadiusM,
         WomenProvidersOnly = s.WomenProvidersOnly,
         RequiresLevel2 = s.RequiresLevel2,
+        LicenceRequirement = s.LicenceRequirement,
+        LicenceTypeId = s.LicenceTypeId,
         Level2Checklist = s.Level2Checklist,
         Schedule = s.Schedule,
         Published = s.Published,

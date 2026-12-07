@@ -22,6 +22,8 @@ public sealed record ProviderCardView
     public required int DistanceM { get; init; }
     /// <summary>`verified` or `verified_pro`.</summary>
     public required string Badge { get; init; }
+    /// <summary>The partner has no valid licence for the service (ADR-0050); they can still be booked, after a warning.</summary>
+    public bool LicenceExpired { get; init; }
     /// <summary>A signed photo URL, when one could be signed.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? PhotoUrl { get; init; }

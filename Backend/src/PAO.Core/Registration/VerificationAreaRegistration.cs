@@ -24,5 +24,7 @@ public static class VerificationAreaRegistration
         .AddScoped<ReviewScope>()
         .AddScoped<Level2Sessions>()
         .AddScoped<DocumentLifecycle>()
+        .AddScoped<Licences>()
+        .AddScoped<LicenceReminders>()
         .AddScoped<IVerificationSharedService, VerificationSharedService>();
 }

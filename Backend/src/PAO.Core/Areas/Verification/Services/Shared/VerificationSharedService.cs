@@ -4,8 +4,12 @@ using PAO.Lib.Areas.Verification;
 namespace PAO.Core.Areas.Verification.Services.Shared;
 
 /// <summary>The Verification contract for the other areas; Identity's getMyPermissions reads the merchant level here.</summary>
-public sealed class VerificationSharedService(VerificationRepository repository, VerificationStates states, VerificationPeers peers) : IVerificationSharedService
+public sealed class VerificationSharedService(VerificationRepository repository, VerificationStates states, VerificationPeers peers, Licences licences) : IVerificationSharedService
 {
+    /// <inheritdoc />
+    public Task<IReadOnlySet<Guid>> LapsedLicences(Guid serviceId, string requirement, IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) =>
+        licences.Lapsed(serviceId, requirement, merchantIds, cancellationToken);
+
     /// <inheritdoc />
     public Task<int> GetLevel(Guid merchantId, CancellationToken cancellationToken) => repository.Level(merchantId, cancellationToken);
 

@@ -30,6 +30,8 @@ public sealed class NotificationEventNotes(NotificationSender sender, Notificati
         [VerificationEvents.DocumentRejected] = ("document_rejected", (p, l) => new() { ["item"] = ItemName(p.Text("item"), l), ["reason"] = p.Text("reason") }),
         [VerificationEvents.DocumentExpired] = ("document_expired", (p, l) => new() { ["item"] = ItemName(p.Text("item"), l) }),
         [VerificationEvents.DocumentExpiring] = ("document_expiring", (p, l) => new() { ["item"] = ItemName(p.Text("item"), l), ["days"] = Number(p.Number("daysLeft")) }),
+        [VerificationEvents.LicenceExpiring] = ("licence_expiring", (p, l) => new() { ["service"] = Service(p, l), ["days"] = Number(p.Number("daysLeft")) }),
+        [VerificationEvents.LicenceExpired] = ("licence_expired", (p, l) => new() { ["service"] = Service(p, l) }),
         [VerificationEvents.Level2SessionScheduled] = ("level2_scheduled", (p, _) => new() { ["location"] = p.Text("location"), ["when"] = p.Text("scheduledAt") }),
     };
 
@@ -129,6 +131,8 @@ public sealed class NotificationEventNotes(NotificationSender sender, Notificati
             await sender.Send(new Outgoing(Guid.Parse(n.To), n.App, n.Template, data, bookingId, $"{envelope.Id}:{n.Template}", language), cancellationToken);
         }
     }
+
+    private static string Service(EventPayload p, string language) => language == "en" ? p.Text("serviceEn") : p.Text("serviceBn");
 
     private static string ItemName(string item, string language) =>
         Items.TryGetValue(item, out var names) ? (language == "en" ? names.En : names.Bn) : string.Empty;

@@ -88,6 +88,7 @@ public static class WorkerServices
         services.AddSingleton<IScheduledJob, MaterialiseDeliveriesJob>();
         services.AddSingleton<IScheduledJob, ExpireDocumentsJob>();
         services.AddSingleton<IScheduledJob, ExpiryRemindersJob>();
+        services.AddSingleton<IScheduledJob, LicenceRemindersJob>();
         services.AddSingleton<IScheduledJob, PurgeClosedAccountsJob>();
         services.AddSingleton(sp => new JobScheduler(
             sp.GetRequiredService<NpgsqlDataSource>(), sp.GetServices<IScheduledJob>(), sp.GetRequiredService<IClock>(),

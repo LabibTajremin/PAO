@@ -148,6 +148,14 @@ lib/src/model/level2_session.dart
 lib/src/model/level2_session_checklist_inner.dart
 lib/src/model/level2_session_input.dart
 lib/src/model/level2_session_list.dart
+lib/src/model/licence.dart
+lib/src/model/licence_input.dart
+lib/src/model/licence_list.dart
+lib/src/model/licence_requirement.dart
+lib/src/model/licence_status.dart
+lib/src/model/licence_type.dart
+lib/src/model/licence_type_input.dart
+lib/src/model/licence_type_list.dart
 lib/src/model/localized_text.dart
 lib/src/model/logout_request.dart
 lib/src/model/map_place.dart

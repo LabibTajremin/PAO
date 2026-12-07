@@ -57,6 +57,10 @@ public sealed class BookingPeers(IServiceProvider services)
     public Task<MerchantProfile> Provider(Guid id, CancellationToken cancellationToken) =>
         Translate(() => Get<IMerchantSharedService>().GetMerchant(id, cancellationToken), MerchantErrors.NotFound, BookingReasons.NotBookable);
 
+    /// <summary>The providers without a valid licence for the service (ADR-0050).</summary>
+    public Task<IReadOnlySet<Guid>> LapsedLicences(Guid serviceId, string requirement, IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken) =>
+        Get<IVerificationSharedService>().LapsedLicences(serviceId, requirement, ids, cancellationToken);
+
     /// <summary>Whether the provider is online.</summary>
     public Task<bool> IsAvailable(Guid id, CancellationToken cancellationToken) => Get<IMerchantSharedService>().IsAvailable(id, cancellationToken);
 

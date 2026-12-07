@@ -50,6 +50,10 @@ public sealed record CatalogService
     public required bool WomenProvidersOnly { get; init; }
     /// <summary>Whether requires level 2.</summary>
     public required bool RequiresLevel2 { get; init; }
+    /// <summary>`off`, `optional` or `required` (ADR-0050).</summary>
+    public string LicenceRequirement { get; init; } = LicenceRequirements.Off;
+    /// <summary>The licence type asked for, when the requirement is not `off`.</summary>
+    public Guid? LicenceTypeId { get; init; }
     /// <summary>The level 2 checklist.</summary>
     public required IReadOnlyList<Text> Level2Checklist { get; init; }
     /// <summary>The ordering rules of a scheduled-delivery service; null for the other models.</summary>

@@ -429,6 +429,31 @@ Keys: PK `PRIMARY KEY (provider_id, item_type)`.
 |---|---|---|---|
 | `claims_admin_idx` | `(admin_id)` | — | A reviewer's own claims (ReviewQueueRepository). |
 
+### verification.licences
+A partner's licence for one service: photos, typed number and last valid day, review status and the last reminder (ADR-0050). Created in `verification/0004_licences.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `service_id` | uuid | no | — |
+| `licence_type_id` | uuid | no | — |
+| `number` | text | no | — |
+| `expires_on` | date | no | — |
+| `media_ids` | uuid[] | no | — |
+| `status` | text | no | `'pending'` |
+| `rejection_reason` | text | yes | — |
+| `reminded_days` | integer | yes | — |
+| `reminded_on` | date | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (provider_id, service_id)`. Checks: `status` is `pending`, `approved` or `rejected`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `licences_expiry_idx` | `(expires_on)` | — | The reminder job's licences ending within 30 days (LicenceRepository.EndingBy). |
+| `licences_service_idx` | `(service_id)` | — | The C10 flag: expiry dates of the listed partners for one service. |
+
 ### verification.closed_accounts
 Accounts closed by their owners: their verification records and documents stay for the retention period (ADR-0023, setting documents.retention_days), then are purged. Created in `verification/0002_closures.sql`.
 
@@ -591,6 +616,20 @@ Keys: PK `PRIMARY KEY (provider_id, item_type, expires_at, days_before)`.
 ## `catalog`
 Tables: [`banners`](#catalogbanners), [`catalog_version`](#catalogcatalog_version), [`categories`](#catalogcategories), [`outbox`](#catalogoutbox), [`price_versions`](#catalogprice_versions), [`processed_events`](#catalogprocessed_events), [`services`](#catalogservices), [`sub_services`](#catalogsub_services).
 
+### catalog.licence_types
+Licence types services can ask for (ADR-0050). Created in `catalog/0006_licences.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `name_en` | text | no | — |
+| `name_bn` | text | no | — |
+| `active` | boolean | no | `true` |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (id)`.
+
 ### catalog.banners
 Created in `catalog/0002_banners.sql`, which also seeds one published demo banner.
 
@@ -727,13 +766,15 @@ Created in `catalog/0001_init.sql`.
 | `search_radius_m` | integer | no | `5000` |
 | `women_providers_only` | boolean | no | `false` |
 | `requires_level_2` | boolean | no | `false` |
+| `licence_requirement` | text | no | `'off'` |
+| `licence_type_id` | uuid | yes | — |
 | `level2_checklist` | jsonb | no | `'[]'::jsonb` |
 | `sort_order` | integer | no | `0` |
 | `published` | boolean | no | `false` |
 | `created_at` | timestamp with time zone | no | `now()` |
 | `updated_at` | timestamp with time zone | no | `now()` |
 
-Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (category_id) REFERENCES catalog.categories(id)`.
+Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (category_id) REFERENCES catalog.categories(id)`; FK `licence_type_id` → `catalog.licence_types (id)` (`catalog/0006_licences.sql`). Checks: `licence_requirement` is `off`, `optional` or `required`.
 
 | Index | Columns | Kind | Serves |
 |---|---|---|---|

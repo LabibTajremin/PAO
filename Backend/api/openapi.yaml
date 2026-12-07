@@ -206,6 +206,10 @@ paths:
     $ref: ./paths/provider-verification.yaml#/emergencyVerify
   /v1/provider/enrolment/submit:
     $ref: ./paths/provider-verification.yaml#/submit
+  /v1/provider/licences:
+    $ref: ./paths/licences.yaml#/providerLicences
+  /v1/provider/licences/{serviceId}:
+    $ref: ./paths/licences.yaml#/providerLicence
   /v1/provider/verification:
     $ref: ./paths/provider-verification.yaml#/verification
   /v1/provider/presence/online:
@@ -266,6 +270,16 @@ paths:
     $ref: ./paths/admin-ops.yaml#/dashboard
   /v1/admin/catalog:
     $ref: ./paths/admin-catalog.yaml#/catalog
+  /v1/admin/catalog/licence-types:
+    $ref: ./paths/licences.yaml#/adminLicenceTypes
+  /v1/admin/catalog/licence-types/{licenceTypeId}:
+    $ref: ./paths/licences.yaml#/adminLicenceType
+  /v1/admin/verifications/{providerId}/licences:
+    $ref: ./paths/licences.yaml#/adminLicences
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/approve:
+    $ref: ./paths/licences.yaml#/adminLicenceApprove
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/reject:
+    $ref: ./paths/licences.yaml#/adminLicenceReject
   /v1/admin/campaigns:
     $ref: ./paths/inbox.yaml#/adminCampaigns
   /v1/admin/home/layout/{app}:

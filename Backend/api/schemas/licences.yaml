@@ -1,0 +1,53 @@
+# Licences per service (P31, ADR-0050).
+LicenceRequirement:
+  type: string
+  enum: ["off", "optional", "required"]
+  description: Whether partners of a service show a licence; off is the default.
+LicenceTypeInput:
+  type: object
+  required: [name]
+  properties:
+    name: { $ref: "./common.yaml#/LocalizedText" }
+    active: { type: boolean, description: "Whether services may ask for it; true when absent." }
+LicenceType:
+  type: object
+  required: [id, name, active]
+  properties:
+    id: { type: string, format: uuid }
+    name: { $ref: "./common.yaml#/LocalizedText" }
+    active: { type: boolean }
+LicenceTypeList:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/LicenceType" } }
+LicenceStatus:
+  type: string
+  enum: [missing, pending, approved, rejected]
+LicenceInput:
+  type: object
+  required: [number, expiresOn, mediaIds]
+  properties:
+    number: { type: string, minLength: 1, maxLength: 40, example: "DK0123456L00001" }
+    expiresOn: { type: string, format: date, description: The last day the licence is valid. }
+    mediaIds: { type: array, minItems: 1, maxItems: 5, items: { type: string, format: uuid }, description: "Uploaded `licence` photos." }
+Licence:
+  type: object
+  description: One service of the partner that asks for a licence, and the licence if any.
+  required: [serviceId, serviceName, requirement, licenceName, status, expired, mediaIds]
+  properties:
+    serviceId: { type: string, format: uuid }
+    serviceName: { $ref: "./common.yaml#/LocalizedText" }
+    requirement: { $ref: "#/LicenceRequirement" }
+    licenceName: { $ref: "./common.yaml#/LocalizedText" }
+    status: { $ref: "#/LicenceStatus" }
+    expired: { type: boolean, description: "The date passed, or a required licence is missing." }
+    number: { type: string }
+    expiresOn: { type: string, format: date }
+    mediaIds: { type: array, items: { type: string, format: uuid }, description: "Admins open them with getDocumentViewUrl." }
+    rejectionReason: { type: string }
+LicenceList:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/Licence" } }
