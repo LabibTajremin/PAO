@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_customer/app/routes.dart';
 import 'package:pao_customer/features/account/presentation/legal_page.dart';
 import 'package:pao_customer/features/auth/presentation/profile_setup_page.dart';
+import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
 
@@ -100,9 +101,9 @@ void main() {
 
   testWidgets('the terms link opens the legal page signed out', (tester) async {
     final h = await start(tester);
-    final link = find.text('Read the terms and privacy policy');
-    await tester.ensureVisible(link);
-    await tester.tap(link);
+    final link = find.textRange.ofSubstring('Terms & Conditions');
+    await tester.ensureVisible(find.byType(PaoTermsNote));
+    await tester.tapOnText(link);
     await h.settle(tester);
     expect(find.byType(LegalPage), findsOneWidget);
   });

@@ -8,7 +8,7 @@
   "@authPhoneTitle": {
     "description": "C03 heading"
   },
-  "authPhoneBody": "We will text you a code to sign in.",
+  "authPhoneBody": "Your everyday helping app in Bangladesh",
   "@authPhoneBody": {
     "description": "C03 explanation"
   },
@@ -31,14 +31,6 @@
   "authSendCode": "Send code",
   "@authSendCode": {
     "description": "C03 button"
-  },
-  "authTermsNote": "By continuing you agree to PAO's terms and privacy policy.",
-  "@authTermsNote": {
-    "description": "C03 consent note"
-  },
-  "authTermsLink": "Read the terms and privacy policy",
-  "@authTermsLink": {
-    "description": "C03 link to C28"
   },
   "authOtpTitle": "Enter the 6-digit code",
   "@authOtpTitle": {

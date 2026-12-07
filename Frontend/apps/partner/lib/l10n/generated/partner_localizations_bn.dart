@@ -16,17 +16,13 @@ class PartnerL10nBn extends PartnerL10n {
   String get authPhoneTitle => 'আপনার ফোন নম্বর কত?';
 
   @override
-  String get authPhoneBody => 'সাইন ইনের জন্য আমরা একটি কোড পাঠাব।';
+  String get authPhoneBody => 'কাছের কাজ খুঁজুন, দক্ষতার দাম পান';
 
   @override
-  String get authWelcome => 'পাও পার্টনারে স্বাগতম';
+  String get authWelcome => 'স্বাগতম, পার্টনার';
 
   @override
   String get authSendOtp => 'OTP পাঠান';
-
-  @override
-  String get authTermsNote =>
-      'এগিয়ে গেলে আপনি পাও-এর পার্টনার শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত হচ্ছেন।';
 
   @override
   String get authPhoneLabel => 'মোবাইল নম্বর';

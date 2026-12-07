@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_core/pao_core.dart';
@@ -49,33 +48,28 @@ class _PhonePageState extends State<PhonePage> {
       valueListenable: services.look.look,
       builder: (context, look, _) => PaoSignInLayout(
         hero: LookArtwork(services.look.look, 'partner.signin.hero'),
+        // The brand line is the same in both languages, as in Figma.
+        brand: 'Partner',
         tagline: look.tagline(Localizations.localeOf(context).languageCode),
         title: context.t.authWelcome,
         subtitle: context.t.authPhoneBody,
         children: [
-          PaoTextField(
+          PaoPhoneField(
             label: context.t.authPhoneLabel,
             controller: _phone,
-            prefix: '+880',
-            hint: '1XXXXXXXXX',
-            keyboardType: TextInputType.phone,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             error: s.invalid
                 ? context.t.authPhoneInvalid
                 : context.failureText(s.failure),
           ),
-          const SizedBox(height: PaoSpace.xl),
+          const SizedBox(height: PaoSpace.lg),
           PaoButton(
             label: context.t.authSendOtp,
+            trailingIcon: Icons.send_outlined,
             loading: s.sending,
             onPressed: () => context.read<PhoneCubit>().submit(_phone.text),
           ),
-          const SizedBox(height: PaoSpace.lg),
-          Text(
-            context.t.authTermsNote,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          const SizedBox(height: PaoSpace.xl),
+          const PaoTermsNote(),
         ],
       ),
     );

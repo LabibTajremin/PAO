@@ -16,7 +16,7 @@ class CustomerL10nEn extends CustomerL10n {
   String get authPhoneTitle => 'What is your phone number?';
 
   @override
-  String get authPhoneBody => 'We will text you a code to sign in.';
+  String get authPhoneBody => 'Your everyday helping app in Bangladesh';
 
   @override
   String get authWelcome => 'Welcome to PAO';
@@ -32,13 +32,6 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get authSendCode => 'Send code';
-
-  @override
-  String get authTermsNote =>
-      'By continuing you agree to PAO\'s terms and privacy policy.';
-
-  @override
-  String get authTermsLink => 'Read the terms and privacy policy';
 
   @override
   String get authOtpTitle => 'Enter the 6-digit code';

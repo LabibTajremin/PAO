@@ -56,6 +56,13 @@ Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing li
 Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
 one PR into `main`. The agent never merges.
 
+P30 progress:
+- [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
+- [ ] 2 Onboarding slides (C02, C31, C32, M02–M02c)
+- [ ] 3 Live selfie (camera only) with Retake / OK, then NID front and back
+- [ ] 4 On-device OCR fills name, date of birth, NID number; all editable; NID optional
+- [ ] 5 Gender on the customer profile; success illustration follows it
+
 P29 progress (done, CI green on 17993a7):
 - [x] 1 Royal accent and base colours, goldens
 - [x] 2 Logo, app icons, native splash (solid blue, Option A)

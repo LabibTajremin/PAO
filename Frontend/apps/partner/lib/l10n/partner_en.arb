@@ -8,21 +8,17 @@
   "@authPhoneTitle": {
     "description": "M03 title."
   },
-  "authPhoneBody": "We will text you a code to sign in.",
+  "authPhoneBody": "Find work near you and get paid for your skills",
   "@authPhoneBody": {
     "description": "M03 body."
   },
-  "authWelcome": "Welcome to PAO Partner",
+  "authWelcome": "Welcome, partner",
   "@authWelcome": {
     "description": "M03 sheet heading"
   },
   "authSendOtp": "Send OTP",
   "@authSendOtp": {
     "description": "M03 button"
-  },
-  "authTermsNote": "By continuing you agree to PAO's partner terms and privacy policy.",
-  "@authTermsNote": {
-    "description": "M03 consent note"
   },
   "authPhoneLabel": "Mobile number",
   "@authPhoneLabel": {

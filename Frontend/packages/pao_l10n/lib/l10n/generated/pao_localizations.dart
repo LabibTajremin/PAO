@@ -690,6 +690,24 @@ abstract class PaoL10n {
   /// In en, this message translates to:
   /// **'Turn on'**
   String get pushOffAction;
+
+  /// Consent line under sign-in (C03, M03); {terms} and {privacy} are links.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to our {terms} and {privacy}'**
+  String termsAgree(String terms, String privacy);
+
+  /// Link text inside termsAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get termsLink;
+
+  /// Link text inside termsAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyLink;
 }
 
 class _PaoL10nDelegate extends LocalizationsDelegate<PaoL10n> {

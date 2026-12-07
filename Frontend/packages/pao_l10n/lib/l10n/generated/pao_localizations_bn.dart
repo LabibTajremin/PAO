@@ -345,4 +345,15 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String get pushOffAction => 'চালু করুন';
+
+  @override
+  String termsAgree(String terms, String privacy) {
+    return 'এগিয়ে গেলে আপনি আমাদের $terms ও $privacy-তে সম্মত হচ্ছেন';
+  }
+
+  @override
+  String get termsLink => 'শর্তাবলি';
+
+  @override
+  String get privacyLink => 'গোপনীয়তা নীতি';
 }

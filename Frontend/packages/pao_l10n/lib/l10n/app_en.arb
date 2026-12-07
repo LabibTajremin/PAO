@@ -410,5 +410,25 @@
   "pushOffAction": "Turn on",
   "@pushOffAction": {
     "description": "Opens the phone's settings for PAO, next to pushOffBody."
+  },
+  "termsAgree": "By continuing you agree to our {terms} and {privacy}",
+  "@termsAgree": {
+    "description": "Consent line under sign-in (C03, M03); {terms} and {privacy} are links.",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "termsLink": "Terms & Conditions",
+  "@termsLink": {
+    "description": "Link text inside termsAgree."
+  },
+  "privacyLink": "Privacy Policy",
+  "@privacyLink": {
+    "description": "Link text inside termsAgree."
   }
 }

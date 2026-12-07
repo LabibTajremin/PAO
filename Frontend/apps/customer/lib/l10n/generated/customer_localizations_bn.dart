@@ -16,10 +16,10 @@ class CustomerL10nBn extends CustomerL10n {
   String get authPhoneTitle => 'আপনার ফোন নম্বর কত?';
 
   @override
-  String get authPhoneBody => 'সাইন ইনের জন্য আমরা একটি কোড পাঠাব।';
+  String get authPhoneBody => 'বাংলাদেশে আপনার প্রতিদিনের সাহায্যের অ্যাপ';
 
   @override
-  String get authWelcome => 'পাও-তে স্বাগতম';
+  String get authWelcome => 'PAO-তে স্বাগতম';
 
   @override
   String get authSendOtp => 'OTP পাঠান';
@@ -32,13 +32,6 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get authSendCode => 'কোড পাঠান';
-
-  @override
-  String get authTermsNote =>
-      'এগিয়ে গেলে আপনি পাও-এর শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত হচ্ছেন।';
-
-  @override
-  String get authTermsLink => 'শর্তাবলি ও গোপনীয়তা নীতি পড়ুন';
 
   @override
   String get authOtpTitle => '৬ সংখ্যার কোডটি দিন';

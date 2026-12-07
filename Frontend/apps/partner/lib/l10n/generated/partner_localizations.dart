@@ -113,13 +113,13 @@ abstract class PartnerL10n {
   /// M03 body.
   ///
   /// In en, this message translates to:
-  /// **'We will text you a code to sign in.'**
+  /// **'Find work near you and get paid for your skills'**
   String get authPhoneBody;
 
   /// M03 sheet heading
   ///
   /// In en, this message translates to:
-  /// **'Welcome to PAO Partner'**
+  /// **'Welcome, partner'**
   String get authWelcome;
 
   /// M03 button
@@ -127,12 +127,6 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Send OTP'**
   String get authSendOtp;
-
-  /// M03 consent note
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to PAO\'s partner terms and privacy policy.'**
-  String get authTermsNote;
 
   /// Phone field label.
   ///

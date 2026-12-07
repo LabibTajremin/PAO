@@ -349,4 +349,15 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String get pushOffAction => 'Turn on';
+
+  @override
+  String termsAgree(String terms, String privacy) {
+    return 'By continuing you agree to our $terms and $privacy';
+  }
+
+  @override
+  String get termsLink => 'Terms & Conditions';
+
+  @override
+  String get privacyLink => 'Privacy Policy';
 }

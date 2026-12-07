@@ -113,7 +113,7 @@ abstract class CustomerL10n {
   /// C03 explanation
   ///
   /// In en, this message translates to:
-  /// **'We will text you a code to sign in.'**
+  /// **'Your everyday helping app in Bangladesh'**
   String get authPhoneBody;
 
   /// C03 sheet heading
@@ -145,18 +145,6 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Send code'**
   String get authSendCode;
-
-  /// C03 consent note
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to PAO\'s terms and privacy policy.'**
-  String get authTermsNote;
-
-  /// C03 link to C28
-  ///
-  /// In en, this message translates to:
-  /// **'Read the terms and privacy policy'**
-  String get authTermsLink;
 
   /// C04 heading
   ///
