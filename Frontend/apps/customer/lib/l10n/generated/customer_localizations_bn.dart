@@ -1662,4 +1662,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get deliveryCancelled => 'বাতিল';
+
+  @override
+  String get authPresentAddress => 'বর্তমান ঠিকানা (ঐচ্ছিক)';
+
+  @override
+  String get authPermanentAddress => 'স্থায়ী ঠিকানা (ঐচ্ছিক)';
 }

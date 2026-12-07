@@ -17,6 +17,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   flutter_localizations:
     sdk: flutter
+  flutter_tesseract_ocr: 0.4.32
   go_router: ^18.0.2
   intl: ^0.20.3
   pao_api:
@@ -52,6 +53,11 @@ flutter:
   default-flavor: dev
   generate: true
   uses-material-design: true
+  # Bangla language data for reading the NID's address on the phone (ADR-0048);
+  # the plugin copies it out of these exact paths.
+  assets:
+    - assets/tessdata_config.json
+    - assets/tessdata/ben.traineddata
 
 coverage_exclude:
   - 'lib/main\.dart$'

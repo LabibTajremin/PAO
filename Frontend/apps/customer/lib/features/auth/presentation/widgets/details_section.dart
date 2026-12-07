@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:pao_customer/features/auth/presentation/profile_setup_state.dart';
+import 'package:pao_customer/features/auth/presentation/widgets/detail_fields.dart';
 import 'package:pao_customer/features/auth/presentation/widgets/setup_step.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -11,6 +11,8 @@ typedef DetailControllers = ({
   TextEditingController name,
   TextEditingController nid,
   TextEditingController email,
+  TextEditingController present,
+  TextEditingController permanent,
 });
 
 /// Step 3 of set-up (C05): details read from the NID, all editable, plus
@@ -46,7 +48,7 @@ class DetailsSection extends StatelessWidget {
     return SetupStep(
       title: t.authStepDetails,
       children: [
-        Text(t.authDetailsBody, style: _muted(context)),
+        Text(t.authDetailsBody, style: mutedText(context)),
         const SizedBox(height: PaoSpace.md),
         _Field(
           chip: fromNid(read?.name),
@@ -60,7 +62,7 @@ class DetailsSection extends StatelessWidget {
         ),
         _Field(
           chip: fromNid(read?.dateOfBirth),
-          child: _BirthField(
+          child: BirthField(
             date: state.dateOfBirth,
             onTap: onBirth,
             error: p.contains(SetupProblem.birth) ? t.authBirthMissing : null,
@@ -76,7 +78,15 @@ class DetailsSection extends StatelessWidget {
             error: p.contains(SetupProblem.nid) ? t.authNidInvalid : null,
           ),
         ),
-        _GenderField(
+        _Field(
+          chip: null,
+          child: _address(t.authPresentAddress, fields.present),
+        ),
+        _Field(
+          chip: fromNid(read?.address),
+          child: _address(t.authPermanentAddress, fields.permanent),
+        ),
+        GenderField(
           selected: state.gender,
           onChanged: onGender,
           missing: p.contains(SetupProblem.gender),
@@ -90,11 +100,16 @@ class DetailsSection extends StatelessWidget {
       ],
     );
   }
-}
 
-TextStyle? _muted(BuildContext context) =>
-    Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: context.pao.inkMuted);
+  /// Up to 300 characters, the most the profile keeps.
+  Widget _address(String label, TextEditingController controller) =>
+      PaoTextField(
+        label: label,
+        controller: controller,
+        maxLines: 2,
+        inputFormatters: [LengthLimitingTextInputFormatter(300)],
+      );
+}
 
 class _Field extends StatelessWidget {
   const _Field({required this.chip, required this.child});
@@ -113,82 +128,6 @@ class _Field extends StatelessWidget {
           if (chip != null)
             PaoBadge(label: chip, tone: PaoTone.success, icon: Icons.check),
           child,
-        ],
-      ),
-    );
-  }
-}
-
-class _BirthField extends StatelessWidget {
-  const _BirthField({required this.date, required this.onTap, this.error});
-
-  final DateTime? date;
-  final VoidCallback onTap;
-  final String? error;
-
-  @override
-  Widget build(BuildContext context) {
-    final date = this.date;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    return InkWell(
-      onTap: onTap,
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: context.t.authBirth,
-          errorText: error,
-          suffixIcon: const Icon(Icons.calendar_today_outlined),
-        ),
-        child: Text(date == null ? '' : DateFormat.yMMMd(locale).format(date)),
-      ),
-    );
-  }
-}
-
-class _GenderField extends StatelessWidget {
-  const _GenderField({
-    required this.selected,
-    required this.onChanged,
-    required this.missing,
-  });
-
-  final String? selected;
-  final ValueChanged<String> onChanged;
-  final bool missing;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final options = {'male': t.authGenderMale, 'female': t.authGenderFemale};
-    return Padding(
-      padding: const EdgeInsets.only(bottom: PaoSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text(t.authGender)),
-              PaoBadge(label: t.authRequired, tone: PaoTone.accent),
-            ],
-          ),
-          const SizedBox(height: PaoSpace.sm),
-          Wrap(
-            spacing: PaoSpace.sm,
-            children: [
-              for (final MapEntry(:key, :value) in options.entries)
-                PaoChip(
-                  label: value,
-                  selected: key == selected,
-                  onTap: () => onChanged(key),
-                ),
-            ],
-          ),
-          const SizedBox(height: PaoSpace.xs),
-          Text(
-            missing ? t.authGenderMissing : t.authGenderHint,
-            style: missing
-                ? _muted(context)?.copyWith(color: context.pao.dangerInk)
-                : _muted(context),
-          ),
         ],
       ),
     );

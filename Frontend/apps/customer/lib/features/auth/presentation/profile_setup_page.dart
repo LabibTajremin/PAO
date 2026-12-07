@@ -36,6 +36,8 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     name: TextEditingController(),
     nid: TextEditingController(),
     email: TextEditingController(),
+    present: TextEditingController(),
+    permanent: TextEditingController(),
   );
 
   @override
@@ -43,6 +45,8 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     _fields.name.dispose();
     _fields.nid.dispose();
     _fields.email.dispose();
+    _fields.present.dispose();
+    _fields.permanent.dispose();
     super.dispose();
   }
 
@@ -116,6 +120,8 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     name: _fields.name.text,
     nid: _fields.nid.text,
     email: _fields.email.text,
+    present: _fields.present.text,
+    permanent: _fields.permanent.text,
   );
 
   /// Takes selfies until one is kept or the camera is cancelled.
@@ -152,5 +158,8 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
 
     put(_fields.name, read?.name);
     put(_fields.nid, read?.number);
+    // The card's address is the permanent one, and usually where they live.
+    put(_fields.permanent, read?.address);
+    put(_fields.present, read?.address);
   }
 }

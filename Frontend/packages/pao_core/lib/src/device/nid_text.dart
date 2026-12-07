@@ -1,7 +1,7 @@
 /// What the app could read from an NID card; any field may be missing.
 class NidDetails {
   /// Creates the details.
-  const NidDetails({this.name, this.dateOfBirth, this.number});
+  const NidDetails({this.name, this.dateOfBirth, this.number, this.address});
 
   /// The English name, in title case.
   final String? name;
@@ -12,8 +12,38 @@ class NidDetails {
   /// The 10, 13 or 17 digit NID number.
   final String? number;
 
+  /// The address printed on the back, in Bangla, its lines joined by commas.
+  final String? address;
+
   /// Whether nothing was read.
-  bool get isEmpty => name == null && dateOfBirth == null && number == null;
+  bool get isEmpty =>
+      name == null && dateOfBirth == null && number == null && address == null;
+
+  /// These details with [address] added.
+  NidDetails withAddress(String? address) => NidDetails(
+    name: name,
+    dateOfBirth: dateOfBirth,
+    number: number,
+    address: address,
+  );
+}
+
+/// The label in front of the address on the card's back.
+const _addressLabel = 'ঠিকানা';
+
+/// Reads the address from the Bangla text of an NID card's back: everything
+/// after the "ঠিকানা" label, since the card prints nothing below it.
+String? parseNidAddress(String text) {
+  final at = text.indexOf(_addressLabel);
+  if (at < 0) return null;
+  final address = text
+      .substring(at + _addressLabel.length)
+      .replaceFirst(RegExp(r'^\s*[:ঃ]'), '')
+      .split('\n')
+      .map((l) => l.trim())
+      .where((l) => l.isNotEmpty)
+      .join(', ');
+  return address.isEmpty ? null : address;
 }
 
 const _months = [

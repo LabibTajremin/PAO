@@ -1672,4 +1672,10 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get deliveryCancelled => 'Cancelled';
+
+  @override
+  String get authPresentAddress => 'Present address (optional)';
+
+  @override
+  String get authPermanentAddress => 'Permanent address (optional)';
 }

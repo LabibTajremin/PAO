@@ -1,6 +1,6 @@
 # ADR-0045: Customer identity on the profile: selfie, NID, read on the device
 
-- Status: Accepted
+- Status: Accepted; point 4 amended by ADR-0048 (Bangla address)
 - Date: 2026-12-07
 - Source: owner redesign in Figma (07-redesign-2026-12.md, screens C05, C05b, C05c, M05–M07), phase P30.
 

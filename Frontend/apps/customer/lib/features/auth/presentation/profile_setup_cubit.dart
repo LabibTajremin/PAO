@@ -8,7 +8,13 @@ import 'package:pao_customer/features/auth/presentation/profile_setup_state.dart
 export 'package:pao_customer/features/auth/presentation/profile_setup_state.dart';
 
 /// The typed fields of set-up, as the page's text boxes hold them.
-typedef SetupText = ({String name, String nid, String email});
+typedef SetupText = ({
+  String name,
+  String nid,
+  String email,
+  String present,
+  String permanent,
+});
 
 /// Collects the selfie and the NID, reads the card and saves the profile.
 class ProfileSetupCubit extends Cubit<ProfileSetupState> {
@@ -60,6 +66,8 @@ class ProfileSetupCubit extends Cubit<ProfileSetupState> {
           back: state.back!,
           email: text.email,
           nidNumber: text.nid,
+          presentAddress: text.present,
+          permanentAddress: text.permanent,
         ),
       ),
     );

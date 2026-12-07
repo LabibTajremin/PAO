@@ -43,7 +43,13 @@ class _Reader implements NidReader {
       NidDetails(name: 'Rina Akter', dateOfBirth: DateTime(1995, 3, 4));
 }
 
-const SetupText _text = (name: 'Rina', nid: '', email: '');
+const SetupText _text = (
+  name: 'Rina',
+  nid: '',
+  email: '',
+  present: 'Mirpur',
+  permanent: '',
+);
 
 void main() {
   test('names, emails and NID numbers are checked', () {
@@ -67,7 +73,13 @@ void main() {
       ..selfie(null)
       ..gender('female');
     await cubit.side(null, front: true);
-    await cubit.save((name: 'R', nid: '1', email: 'x'), 'en');
+    await cubit.save((
+      name: 'R',
+      nid: '1',
+      email: 'x',
+      present: '',
+      permanent: '',
+    ), 'en');
     expect(cubit.state.problems, {
       SetupProblem.selfie,
       SetupProblem.card,
@@ -90,8 +102,8 @@ void main() {
     expect(cubit.state.done, isTrue);
     final (name, language, id) = repo.saved.single;
     expect(
-      [name, language, id!.gender, id.dateOfBirth],
-      ['Rina', 'bn', 'female', DateTime(1996)],
+      [name, language, id!.gender, id.dateOfBirth, id.presentAddress],
+      ['Rina', 'bn', 'female', DateTime(1996), 'Mirpur'],
     );
   });
 
@@ -124,6 +136,7 @@ void main() {
         back: tinyPng,
         email: ' n@pao.bd ',
         nidNumber: '12345 67890',
+        presentAddress: ' Mirpur 10 ',
       ),
     );
     expect(purposes, ['avatar', 'selfie', 'nid_front', 'nid_back']);
@@ -132,6 +145,8 @@ void main() {
       [body['dateOfBirth'], body['email'], body['nidNumber'], body['gender']],
       ['1995-03-04', 'n@pao.bd', '1234567890', 'female'],
     );
+    expect(body['presentAddress'], 'Mirpur 10');
+    expect(body.containsKey('permanentAddress'), isFalse);
     expect(saved, ['Nusrat Jahan']);
   });
 

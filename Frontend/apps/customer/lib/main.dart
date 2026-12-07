@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_tesseract_ocr/flutter_tesseract_ocr.dart';
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/app/app.dart';
 import 'package:pao_customer/app/services.dart';
@@ -35,7 +36,10 @@ Future<void> main() async {
     location: DeviceLocationService(),
     launcher: Launcher(),
     photos: PhotoSource(),
-    nidReader: MlKitNidReader(),
+    nidReader: MlKitNidReader(
+      null,
+      (path) => FlutterTesseractOcr.extractText(path, language: 'ben'),
+    ),
     push: await _push(),
     places: ApiPlacesService(api),
     look: AppLookService(api, await FileLookStore.support(), app: 'customer'),

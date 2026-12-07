@@ -105,26 +105,12 @@ listens and waits for `relay: baton to next account`).
   100% coverage. `./pao lint dart` clean.
 
 ### Next steps, in this order
-1. **P30 task 4 (NID OCR) + item 32 — half done, take it over.**
-   Done and green (backend unit 627, integration 153): `customer/0005_identity_addresses.sql`,
-   `presentAddress`/`permanentAddress` (max 300, absent keeps, empty clears) on
-   `CustomerProfileUpdate` and `CustomerProfile`, Dart client regenerated.
-   Next, exactly:
-   a. The NID back prints the address in **Bangla**; ML Kit has no Bengali model. Use
-      on-device Tesseract: add `flutter_tesseract_ocr` 0.4.32 to `pao_core`, ship
-      `ben.traineddata` (tessdata_fast, 856 KB, sha256 31163084c279aaeb…5964) under the
-      customer app's `assets/tessdata/` plus `assets/tessdata_config.json`. Record it as
-      ADR-0048 (amends ADR-0045 point 4; still nothing leaves the phone).
-   b. `MlKitNidReader`: read the back side also with Tesseract `ben`; `parseNidAddress`
-      in `nid_text.dart` takes the text after `ঠিকানা` to the end, lines joined with ", ".
-      `NidDetails` gains `address`; the card's address fills **permanent** address and,
-      while empty, **present** address too.
-   c. Customer `ProfileSetupPage`/`DetailsSection`: two address fields (C05), sent through
-      `ApiProfileSetupRepository`; l10n en/bn; tests 100% (`flutter test --coverage`).
-   d. Then the customer e2e sign-up (`./pao e2e` or PR #13 CI) and tick P30 task 4.
-   Earlier note (NID OCR):** the code is wired (`MlKitNidReader` in `main.dart`;
-   `StubNidReader` in the e2e). Run the customer e2e sign-up on the stack (`./pao e2e`, or
-   CI on PR #13); if it passes, tick task 4.
+1. **P30 task 4 + item 32: code done (ADR-0048), waiting on CI.** The NID back is read
+   in Bangla with Tesseract (`flutter_tesseract_ocr` 0.4.32, `ben.traineddata` in customer
+   `assets/tessdata/`, wired in customer `main.dart`). `parseNidAddress` fills the permanent
+   address, and the present one while empty. C05 has both fields; customer and pao_core tests
+   are 100%. Next: confirm the PR #13 jobs `apps (customer)` (e2e) and `android (customer, *)`
+   are green (the plugin adds a `flatDir` repo for its `.aar`), then tick P30 task 4.
 3. **P30 task 5 is BLOCKED on art:** there are no male/female variants of `success.booking`
    and `success.job`. The owner (or an account with Figma) must draw them first. Then
    `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot

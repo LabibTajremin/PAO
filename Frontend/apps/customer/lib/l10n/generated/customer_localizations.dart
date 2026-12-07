@@ -3103,6 +3103,18 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get deliveryCancelled;
+
+  /// C05 set-up, item 32
+  ///
+  /// In en, this message translates to:
+  /// **'Present address (optional)'**
+  String get authPresentAddress;
+
+  /// C05 set-up, item 32; filled from the NID's back
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent address (optional)'**
+  String get authPermanentAddress;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

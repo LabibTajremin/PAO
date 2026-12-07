@@ -37,6 +37,7 @@ Future<void> scanCard(
       name: 'Rina Akter',
       dateOfBirth: DateTime(1995, 3, 4),
       number: '1234567890',
+      address: 'গ্রাম শেরপুর, বগুড়া',
     );
   }
   when(() => h.picker.pickImage(source: ImageSource.camera))
@@ -48,6 +49,7 @@ Future<void> scanCard(
   if (readable) {
     expect(find.text('Scanned — we filled in your details below.'), findsOne);
     expect(find.text('Rina Akter'), findsOneWidget);
+    expect(find.text('গ্রাম শেরপুর, বগুড়া'), findsNWidgets(2));
     return;
   }
   expect(

@@ -72,6 +72,32 @@ void main() {
     expect(recognizer.paths, hasLength(2));
   });
 
+  test('reads the Bangla address after its label, lines joined', () {
+    expect(
+      parseNidAddress('পিতা: রহিম\nঠিকানা: বাসা ১২, রোড ৫\n\nধানমন্ডি, ঢাকা '),
+      'বাসা ১২, রোড ৫, ধানমন্ডি, ঢাকা',
+    );
+    expect(parseNidAddress('রক্তের গ্রুপ: B+'), isNull);
+    expect(parseNidAddress('ঠিকানা:  \n'), isNull);
+  });
+
+  test('the back side is also read in Bangla for the address', () async {
+    final paths = <String>[];
+    final d = await MlKitNidReader(_Recognizer([_oldCard, 'back']), (p) async {
+      paths.add(p);
+      return 'ঠিকানা: গ্রাম শেরপুর\nবগুড়া';
+    }).read(Uint8List(1), Uint8List(1));
+    expect(d.address, 'গ্রাম শেরপুর, বগুড়া');
+    expect(d.number, '19942691234504321');
+    expect(paths.single, endsWith('1.jpg'));
+    final failed = await MlKitNidReader(
+      _Recognizer([_oldCard, 'back']),
+      (_) async => throw Exception('no model'),
+    ).read(Uint8List(1), Uint8List(1));
+    expect([failed.address, failed.name], [null, 'Nusrat Jahan']);
+    expect(const NidDetails(address: 'x').isEmpty, isFalse);
+  });
+
   test('a failed read leaves every field empty', () async {
     final d = await MlKitNidReader(_Recognizer([]))
         .read(Uint8List(1), Uint8List(1));

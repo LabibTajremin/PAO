@@ -500,5 +500,7 @@
   "deliveryDelivered": "পৌঁছে গেছে",
   "deliverySkipped": "বাদ",
   "deliveryDeclined": "হবে না",
-  "deliveryCancelled": "বাতিল"
+  "deliveryCancelled": "বাতিল",
+  "authPresentAddress": "বর্তমান ঠিকানা (ঐচ্ছিক)",
+  "authPermanentAddress": "স্থায়ী ঠিকানা (ঐচ্ছিক)"
 }

@@ -2225,5 +2225,13 @@
   "deliveryCancelled": "Cancelled",
   "@deliveryCancelled": {
     "description": "P25 scheduled delivery"
+  },
+  "authPresentAddress": "Present address (optional)",
+  "authPermanentAddress": "Permanent address (optional)",
+  "@authPresentAddress": {
+    "description": "C05 set-up, item 32"
+  },
+  "@authPermanentAddress": {
+    "description": "C05 set-up, item 32; filled from the NID's back"
   }
 }

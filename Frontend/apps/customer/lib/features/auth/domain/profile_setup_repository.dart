@@ -11,6 +11,8 @@ class IdentityDraft {
     required this.back,
     this.email = '',
     this.nidNumber = '',
+    this.presentAddress = '',
+    this.permanentAddress = '',
   });
 
   /// `male` or `female`.
@@ -33,6 +35,12 @@ class IdentityDraft {
 
   /// The NID number; empty when not given.
   final String nidNumber;
+
+  /// Where the customer lives now; empty when not given.
+  final String presentAddress;
+
+  /// The address on the NID; empty when not given.
+  final String permanentAddress;
 }
 
 /// Saves a customer's profile (C-01, C05).

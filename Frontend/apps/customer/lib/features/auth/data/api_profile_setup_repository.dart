@@ -44,12 +44,20 @@ class ApiProfileSetupRepository implements ProfileSetupRepository {
         dateOfBirth: id?.dateOfBirth.toIso8601String().substring(0, 10),
         email: email == null || email.isEmpty ? null : email,
         nidNumber: nid == null || nid.isEmpty ? null : nid,
+        presentAddress: _given(id?.presentAddress),
+        permanentAddress: _given(id?.permanentAddress),
         selfieMediaId: await _upload(id?.selfie, UploadPurpose.selfie),
         nidFrontMediaId: await _upload(id?.front, UploadPurpose.nidFront),
         nidBackMediaId: await _upload(id?.back, UploadPurpose.nidBack),
       ),
     );
     onSaved(res.data!);
+  }
+
+  /// Null for a blank field, so set-up leaves it unset rather than clearing it.
+  String? _given(String? text) {
+    final value = text?.trim();
+    return value == null || value.isEmpty ? null : value;
   }
 
   Future<String?> _upload(Uint8List? bytes, UploadPurpose purpose) async =>
