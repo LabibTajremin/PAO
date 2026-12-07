@@ -30,6 +30,29 @@ public sealed class CustomerRuleTests
     }
 
     [Fact]
+    public void Checks_the_identity_fields_of_profile_setup()
+    {
+        var today = new DateOnly(2026, 12, 7);
+        var fine = new CustomerProfileInput
+        {
+            Name = "Nusrat", Language = "bn", Gender = "female", DateOfBirth = new DateOnly(1994, 3, 12),
+            Email = "nusrat@example.com", NidNumber = "1234567890",
+        };
+        Assert.Null(CustomerRules.IdentityProblem(fine, today));
+        Assert.Null(CustomerRules.IdentityProblem(new CustomerProfileInput { Email = "", NidNumber = "" }, today));
+        CustomerProfileInput[] bad =
+        [
+            fine with { Gender = "other" },
+            fine with { DateOfBirth = today.AddDays(1) },
+            fine with { DateOfBirth = new DateOnly(1899, 12, 31) },
+            fine with { Email = "nusrat.example.com" },
+            fine with { Email = new string('n', 250) + "@x.bd" },
+            fine with { NidNumber = "12345" },
+        ];
+        Assert.All(bad, input => Assert.Equal(CustomerReasons.Invalid, CustomerRules.IdentityProblem(input, today)));
+    }
+
+    [Fact]
     public void Checks_addresses_and_the_country_box()
     {
         Assert.Null(CustomerRules.AddressProblem("home", "House 12, Road 5", "", "", Banani));

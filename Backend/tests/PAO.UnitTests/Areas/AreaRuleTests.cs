@@ -165,7 +165,8 @@ public sealed class MediaRuleTests
         Assert.Equal(MediaReasons.Invalid, MediaRules.Refusal(Uploader.Customer, MediaPurpose.Avatar, "image/png", (2 << 20) + 1));
         Assert.Equal(MediaReasons.Invalid, MediaRules.Refusal(Uploader.Customer, MediaPurpose.Avatar, "image/png", 0));
         Assert.Equal(MediaReasons.Invalid, MediaRules.Refusal(Uploader.Customer, MediaPurpose.Avatar, "application/pdf", 10));
-        Assert.Equal(MediaReasons.Forbidden, MediaRules.Refusal(Uploader.Customer, MediaPurpose.NidFront, "image/png", 10));
+        Assert.Equal(MediaReasons.Forbidden, MediaRules.Refusal(Uploader.Customer, MediaPurpose.PoliceClearance, "image/png", 10));
+        Assert.Null(MediaRules.Refusal(Uploader.Customer, MediaPurpose.NidFront, "image/png", 10));
         Assert.Equal(MediaReasons.Forbidden, MediaRules.Refusal(Uploader.Merchant, "unknown", "image/png", 10));
         Assert.Null(MediaRules.Refusal(Uploader.Merchant, MediaPurpose.PoliceClearance, "application/pdf", 5 << 20));
         Assert.Null(MediaRules.Refusal(Uploader.Admin, MediaPurpose.Level2Photo, "image/jpeg", 10));

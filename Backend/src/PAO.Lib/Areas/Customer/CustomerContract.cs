@@ -14,6 +14,12 @@ public sealed record CustomerProfile
     public Guid? PhotoMediaId { get; init; }
     /// <summary>The language.</summary>
     public required string Language { get; init; }
+    /// <summary>`male` or `female`, if chosen.</summary>
+    public string? Gender { get; init; }
+    /// <summary>The date of birth, if given.</summary>
+    public DateOnly? DateOfBirth { get; init; }
+    /// <summary>The email, if given.</summary>
+    public string? Email { get; init; }
 }
 
 /// <summary>A saved address with its exact location; revealed to a provider only after acceptance (PRD §11).</summary>

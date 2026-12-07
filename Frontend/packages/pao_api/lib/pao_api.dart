@@ -91,6 +91,7 @@ export 'package:pao_api/src/model/complaint_resolve_input.dart';
 export 'package:pao_api/src/model/complaint_status.dart';
 export 'package:pao_api/src/model/complete_input.dart';
 export 'package:pao_api/src/model/customer_cancel_input.dart';
+export 'package:pao_api/src/model/customer_gender.dart';
 export 'package:pao_api/src/model/customer_profile.dart';
 export 'package:pao_api/src/model/customer_profile_update.dart';
 export 'package:pao_api/src/model/dashboard.dart';

@@ -38,7 +38,10 @@ public static class MediaRules
 
     private static readonly Dictionary<Uploader, string[]> Uploads = new()
     {
-        [Uploader.Customer] = [MediaPurpose.Avatar, MediaPurpose.ComplaintPhoto],
+        [Uploader.Customer] =
+        [
+            MediaPurpose.Avatar, MediaPurpose.ComplaintPhoto, MediaPurpose.Selfie, MediaPurpose.NidFront, MediaPurpose.NidBack,
+        ],
         [Uploader.Merchant] =
         [
             MediaPurpose.Avatar, MediaPurpose.ComplaintPhoto, MediaPurpose.NidFront, MediaPurpose.NidBack, MediaPurpose.Selfie,

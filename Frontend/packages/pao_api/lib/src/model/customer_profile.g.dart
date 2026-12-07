@@ -17,6 +17,12 @@ abstract class _$CustomerProfileCWProxy {
 
   CustomerProfile language(Language language);
 
+  CustomerProfile gender(CustomerGender? gender);
+
+  CustomerProfile dateOfBirth(String? dateOfBirth);
+
+  CustomerProfile email(String? email);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerProfile(...).copyWith.fieldName(value)`.
@@ -31,6 +37,9 @@ abstract class _$CustomerProfileCWProxy {
     String? phone,
     String? photoUrl,
     Language language,
+    CustomerGender? gender,
+    String? dateOfBirth,
+    String? email,
   });
 }
 
@@ -56,6 +65,16 @@ class _$CustomerProfileCWProxyImpl implements _$CustomerProfileCWProxy {
   @override
   CustomerProfile language(Language language) => call(language: language);
 
+  @override
+  CustomerProfile gender(CustomerGender? gender) => call(gender: gender);
+
+  @override
+  CustomerProfile dateOfBirth(String? dateOfBirth) =>
+      call(dateOfBirth: dateOfBirth);
+
+  @override
+  CustomerProfile email(String? email) => call(email: email);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerProfile(...).copyWith.fieldName(value)`.
@@ -71,6 +90,9 @@ class _$CustomerProfileCWProxyImpl implements _$CustomerProfileCWProxy {
     Object? phone = const $CopyWithPlaceholder(),
     Object? photoUrl = const $CopyWithPlaceholder(),
     Object? language = const $CopyWithPlaceholder(),
+    Object? gender = const $CopyWithPlaceholder(),
+    Object? dateOfBirth = const $CopyWithPlaceholder(),
+    Object? email = const $CopyWithPlaceholder(),
   }) {
     return CustomerProfile(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -93,6 +115,18 @@ class _$CustomerProfileCWProxyImpl implements _$CustomerProfileCWProxy {
           ? _value.language
           // ignore: cast_nullable_to_non_nullable
           : language as Language,
+      gender: gender == const $CopyWithPlaceholder()
+          ? _value.gender
+          // ignore: cast_nullable_to_non_nullable
+          : gender as CustomerGender?,
+      dateOfBirth: dateOfBirth == const $CopyWithPlaceholder()
+          ? _value.dateOfBirth
+          // ignore: cast_nullable_to_non_nullable
+          : dateOfBirth as String?,
+      email: email == const $CopyWithPlaceholder()
+          ? _value.email
+          // ignore: cast_nullable_to_non_nullable
+          : email as String?,
     );
   }
 }
@@ -120,6 +154,12 @@ CustomerProfile _$CustomerProfileFromJson(Map<String, dynamic> json) =>
           'language',
           (v) => $enumDecode(_$LanguageEnumMap, v),
         ),
+        gender: $checkedConvert(
+          'gender',
+          (v) => $enumDecodeNullable(_$CustomerGenderEnumMap, v),
+        ),
+        dateOfBirth: $checkedConvert('dateOfBirth', (v) => v as String?),
+        email: $checkedConvert('email', (v) => v as String?),
       );
       return val;
     });
@@ -131,6 +171,14 @@ Map<String, dynamic> _$CustomerProfileToJson(CustomerProfile instance) =>
       'phone': ?instance.phone,
       'photoUrl': ?instance.photoUrl,
       'language': _$LanguageEnumMap[instance.language]!,
+      'gender': ?_$CustomerGenderEnumMap[instance.gender],
+      'dateOfBirth': ?instance.dateOfBirth,
+      'email': ?instance.email,
     };
 
 const _$LanguageEnumMap = {Language.en: 'en', Language.bn: 'bn'};
+
+const _$CustomerGenderEnumMap = {
+  CustomerGender.male: 'male',
+  CustomerGender.female: 'female',
+};

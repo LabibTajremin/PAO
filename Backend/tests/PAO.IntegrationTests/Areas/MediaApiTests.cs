@@ -89,7 +89,7 @@ public sealed class MediaApiTests(MigratedDatabase database) : IClassFixture<Mig
         Assert.Equal(HttpStatusCode.Forbidden, await Put(ticket.GetProperty("uploadUrl").GetString()!, Headers(ticket), Jpeg[..10]));
         var mismatch = await api.Call(HttpMethod.Post, $"/v1/customer/uploads/{ticket.GetProperty("mediaId").GetString()}/confirm", customer);
         Assert.Equal(HttpStatusCode.Conflict, mismatch.Status);
-        object[] refused = [JpegOf("nid_front", 10), new { purpose = "avatar", contentType = "application/pdf", sizeBytes = 10 }, new { purpose = "avatar", contentType = "image/png", sizeBytes = 3 << 20 }];
+        object[] refused = [JpegOf("police_clearance", 10), new { purpose = "avatar", contentType = "application/pdf", sizeBytes = 10 }, new { purpose = "avatar", contentType = "image/png", sizeBytes = 3 << 20 }];
         foreach (var body in refused)
         {
             var r = await api.Call(HttpMethod.Post, "/v1/customer/uploads", customer, body);

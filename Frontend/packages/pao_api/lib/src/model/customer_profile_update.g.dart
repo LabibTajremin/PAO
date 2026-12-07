@@ -13,6 +13,20 @@ abstract class _$CustomerProfileUpdateCWProxy {
 
   CustomerProfileUpdate language(Language language);
 
+  CustomerProfileUpdate gender(CustomerGender? gender);
+
+  CustomerProfileUpdate dateOfBirth(String? dateOfBirth);
+
+  CustomerProfileUpdate email(String? email);
+
+  CustomerProfileUpdate nidNumber(String? nidNumber);
+
+  CustomerProfileUpdate selfieMediaId(String? selfieMediaId);
+
+  CustomerProfileUpdate nidFrontMediaId(String? nidFrontMediaId);
+
+  CustomerProfileUpdate nidBackMediaId(String? nidBackMediaId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerProfileUpdate(...).copyWith.fieldName(value)`.
@@ -25,6 +39,13 @@ abstract class _$CustomerProfileUpdateCWProxy {
     String name,
     String? photoMediaId,
     Language language,
+    CustomerGender? gender,
+    String? dateOfBirth,
+    String? email,
+    String? nidNumber,
+    String? selfieMediaId,
+    String? nidFrontMediaId,
+    String? nidBackMediaId,
   });
 }
 
@@ -46,6 +67,32 @@ class _$CustomerProfileUpdateCWProxyImpl
   @override
   CustomerProfileUpdate language(Language language) => call(language: language);
 
+  @override
+  CustomerProfileUpdate gender(CustomerGender? gender) => call(gender: gender);
+
+  @override
+  CustomerProfileUpdate dateOfBirth(String? dateOfBirth) =>
+      call(dateOfBirth: dateOfBirth);
+
+  @override
+  CustomerProfileUpdate email(String? email) => call(email: email);
+
+  @override
+  CustomerProfileUpdate nidNumber(String? nidNumber) =>
+      call(nidNumber: nidNumber);
+
+  @override
+  CustomerProfileUpdate selfieMediaId(String? selfieMediaId) =>
+      call(selfieMediaId: selfieMediaId);
+
+  @override
+  CustomerProfileUpdate nidFrontMediaId(String? nidFrontMediaId) =>
+      call(nidFrontMediaId: nidFrontMediaId);
+
+  @override
+  CustomerProfileUpdate nidBackMediaId(String? nidBackMediaId) =>
+      call(nidBackMediaId: nidBackMediaId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerProfileUpdate(...).copyWith.fieldName(value)`.
@@ -59,6 +106,13 @@ class _$CustomerProfileUpdateCWProxyImpl
     Object? name = const $CopyWithPlaceholder(),
     Object? photoMediaId = const $CopyWithPlaceholder(),
     Object? language = const $CopyWithPlaceholder(),
+    Object? gender = const $CopyWithPlaceholder(),
+    Object? dateOfBirth = const $CopyWithPlaceholder(),
+    Object? email = const $CopyWithPlaceholder(),
+    Object? nidNumber = const $CopyWithPlaceholder(),
+    Object? selfieMediaId = const $CopyWithPlaceholder(),
+    Object? nidFrontMediaId = const $CopyWithPlaceholder(),
+    Object? nidBackMediaId = const $CopyWithPlaceholder(),
   }) {
     return CustomerProfileUpdate(
       name: name == const $CopyWithPlaceholder() || name == null
@@ -73,6 +127,34 @@ class _$CustomerProfileUpdateCWProxyImpl
           ? _value.language
           // ignore: cast_nullable_to_non_nullable
           : language as Language,
+      gender: gender == const $CopyWithPlaceholder()
+          ? _value.gender
+          // ignore: cast_nullable_to_non_nullable
+          : gender as CustomerGender?,
+      dateOfBirth: dateOfBirth == const $CopyWithPlaceholder()
+          ? _value.dateOfBirth
+          // ignore: cast_nullable_to_non_nullable
+          : dateOfBirth as String?,
+      email: email == const $CopyWithPlaceholder()
+          ? _value.email
+          // ignore: cast_nullable_to_non_nullable
+          : email as String?,
+      nidNumber: nidNumber == const $CopyWithPlaceholder()
+          ? _value.nidNumber
+          // ignore: cast_nullable_to_non_nullable
+          : nidNumber as String?,
+      selfieMediaId: selfieMediaId == const $CopyWithPlaceholder()
+          ? _value.selfieMediaId
+          // ignore: cast_nullable_to_non_nullable
+          : selfieMediaId as String?,
+      nidFrontMediaId: nidFrontMediaId == const $CopyWithPlaceholder()
+          ? _value.nidFrontMediaId
+          // ignore: cast_nullable_to_non_nullable
+          : nidFrontMediaId as String?,
+      nidBackMediaId: nidBackMediaId == const $CopyWithPlaceholder()
+          ? _value.nidBackMediaId
+          // ignore: cast_nullable_to_non_nullable
+          : nidBackMediaId as String?,
     );
   }
 }
@@ -100,6 +182,16 @@ CustomerProfileUpdate _$CustomerProfileUpdateFromJson(
       'language',
       (v) => $enumDecode(_$LanguageEnumMap, v),
     ),
+    gender: $checkedConvert(
+      'gender',
+      (v) => $enumDecodeNullable(_$CustomerGenderEnumMap, v),
+    ),
+    dateOfBirth: $checkedConvert('dateOfBirth', (v) => v as String?),
+    email: $checkedConvert('email', (v) => v as String?),
+    nidNumber: $checkedConvert('nidNumber', (v) => v as String?),
+    selfieMediaId: $checkedConvert('selfieMediaId', (v) => v as String?),
+    nidFrontMediaId: $checkedConvert('nidFrontMediaId', (v) => v as String?),
+    nidBackMediaId: $checkedConvert('nidBackMediaId', (v) => v as String?),
   );
   return val;
 });
@@ -110,6 +202,18 @@ Map<String, dynamic> _$CustomerProfileUpdateToJson(
   'name': instance.name,
   'photoMediaId': ?instance.photoMediaId,
   'language': _$LanguageEnumMap[instance.language]!,
+  'gender': ?_$CustomerGenderEnumMap[instance.gender],
+  'dateOfBirth': ?instance.dateOfBirth,
+  'email': ?instance.email,
+  'nidNumber': ?instance.nidNumber,
+  'selfieMediaId': ?instance.selfieMediaId,
+  'nidFrontMediaId': ?instance.nidFrontMediaId,
+  'nidBackMediaId': ?instance.nidBackMediaId,
 };
 
 const _$LanguageEnumMap = {Language.en: 'en', Language.bn: 'bn'};
+
+const _$CustomerGenderEnumMap = {
+  CustomerGender.male: 'male',
+  CustomerGender.female: 'female',
+};

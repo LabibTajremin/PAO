@@ -88,6 +88,7 @@ lib/src/model/complaint_resolve_input.dart
 lib/src/model/complaint_status.dart
 lib/src/model/complete_input.dart
 lib/src/model/customer_cancel_input.dart
+lib/src/model/customer_gender.dart
 lib/src/model/customer_profile.dart
 lib/src/model/customer_profile_update.dart
 lib/src/model/dashboard.dart

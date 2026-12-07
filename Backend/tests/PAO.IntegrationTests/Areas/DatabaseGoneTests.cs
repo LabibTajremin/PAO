@@ -55,7 +55,7 @@ public sealed class DatabaseGoneTests : IAsyncLifetime
         {
             Assert.Equal((method, path, HttpStatusCode.InternalServerError), (method, path, (await api.Call(method, path, token, body)).Status));
         }
-        var invalid = await api.Call(HttpMethod.Post, "/v1/customer/uploads", customer, new { purpose = "nid_front", contentType = "image/jpeg", sizeBytes = 10 });
+        var invalid = await api.Call(HttpMethod.Post, "/v1/customer/uploads", customer, new { purpose = "police_clearance", contentType = "image/jpeg", sizeBytes = 10 });
         Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.Status);
     }
 }

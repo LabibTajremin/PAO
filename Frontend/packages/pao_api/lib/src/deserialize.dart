@@ -333,6 +333,7 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CustomerCancelInput':
       return CustomerCancelInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CustomerGender':
     case 'CustomerProfile':
       return CustomerProfile.fromJson(value as Map<String, dynamic>)
           as ReturnType;
