@@ -24,6 +24,9 @@ abstract final class Routes {
   /// The customer home's banners, under the catalog's screen (A03).
   static const banners = '/catalog/banners';
 
+  /// Both apps' home tiles (A15, A15b), under the catalog's screen (A03).
+  static const homeLayout = '/catalog/home-layout';
+
   /// Appearance › Illustrations, under the settings screen (A12).
   static const appearance = '/settings/appearance/illustrations';
 
@@ -82,6 +85,7 @@ abstract final class Routes {
     catalog: 'A03',
     service: 'A04',
     banners: 'A03',
+    homeLayout: 'A03',
     appearance: 'A12',
     verification: 'A05',
     review: 'A06',

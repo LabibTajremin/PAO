@@ -19,6 +19,7 @@ import 'package:pao_admin/features/complaints/presentation/complaints_page.dart'
 import 'package:pao_admin/features/customers/presentation/customer_detail_page.dart';
 import 'package:pao_admin/features/customers/presentation/customers_page.dart';
 import 'package:pao_admin/features/dashboard/presentation/dashboard_page.dart';
+import 'package:pao_admin/features/home_layout/presentation/home_layout_page.dart';
 import 'package:pao_admin/features/level2/data/api_level2_repository.dart';
 import 'package:pao_admin/features/level2/presentation/level2_page.dart';
 import 'package:pao_admin/features/orders/order_detail_page.dart';
@@ -54,6 +55,7 @@ List<RouteBase> consoleRoutes(AppServices s) => [
   _page(Routes.dashboard, (_) => DashboardPage(services: s)),
   _page(Routes.catalog, (_) => CatalogPage(services: s)),
   _page(Routes.banners, (_) => BannersPage(services: s)),
+  _page(Routes.homeLayout, (_) => HomeLayoutPage(services: s)),
   _page(Routes.appearance, (_) => ArtworkPage(services: s)),
   _page(
     Routes.service,

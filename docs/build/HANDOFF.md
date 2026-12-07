@@ -69,9 +69,8 @@ which is safer):
   - Code, in this order:
     1. ~~Finish the P30 WIP so the customer app compiles.~~ Done.
     2. Home bento for both apps (P32 tasks 1, 6) and the home layout API (ADR-0046): done,
-       backend CI green, customer and partner tests green. Still to do: the admin A15/A15b
-       screen (P32 tasks 2, 7) on `AdminCatalogApi.getAdminHomeLayout`/`saveHomeLayout`,
-       previewing with `PaoBento`.
+       backend CI green, customer and partner tests green. Admin A15/A15b (P32 tasks 2, 7)
+       done at `/catalog/home-layout` (button on the catalog page), admin tests 100%.
        Built from the written requirements, not Figma: check the tiles against M15/A15. Partner
        tiles without their own screen route to the closest one (schedule → orders,
        training → profile/level); the owner must confirm.
