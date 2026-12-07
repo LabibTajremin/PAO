@@ -64,7 +64,7 @@ Future<void> enrolProfile(WidgetTester tester) async {
   await _save(tester);
   await _onStep(tester, 'Your services');
   await tapText(tester, 'Electrician');
-  await _save(tester);
+  await tapText(tester, 'Continue · 1 selected');
   await _onStep(tester, 'Service area');
   await tapText(tester, 'Use my current location');
   await pumpUntil(tester, find.textContaining('Home base:'));
