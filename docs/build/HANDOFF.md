@@ -79,6 +79,9 @@ which is safer):
        account).** Two accounts are pushing to this branch at once: the other one should
        take A15/A15b (step 2) and leave A17 alone; fetch and merge before every push.
     4. Return to P30 tasks 4–5, then P31 onward.
+       P30 task 5 is blocked on art: there are no male/female variants of `success.booking`
+       or `success.job` in `design/illustrations/`. They must be drawn in Figma first, then
+       plated with `plate.sh` as new slots. Gender itself is already saved at set-up (task 3).
   - Phone uniqueness: already enforced (item 29); nothing to build.
 - Known failures: none known; the full `./pao ci` (backend, e2e) was not run in this step.
 
