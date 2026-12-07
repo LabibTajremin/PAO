@@ -64,7 +64,7 @@ P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [ ] 5 Admin A16 campaigns
 - [x] 6 Partner home bento (M15/M15b), active-job banner, 7 `partner.home.*` art slots
 - [x] 7 A15/A15b app switch (Customer app / Partner app); preview draws `PaoBento` from the unsaved order
-- [ ] 8 A17 verification by section
+- [ ] 8 A17 verification by section (backend done, ADR-0047; admin screen not yet)
 
 P30 progress:
 - [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
