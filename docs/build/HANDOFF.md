@@ -143,6 +143,9 @@ takes the baton back when you push `relay: baton to next account`.
   A17 (180:1289). Tile art is in `design/illustrations/partner-home/`.
 
 ### Known failures
+- PR #13 CI on 38c1075/965d11d: `contract`, `dotnet`, `apps (customer)` failed. `dotnet` was the
+  goose-version test (identity now has 5 versions), fixed in 7ea42ec. Read the `contract` and
+  `apps (customer)` logs (`gh api repos/LabibTajremin/PAO/actions/jobs/<id>/logs`) first thing.
 - None known. The full `./pao ci` with e2e has not been run since P30 task 3; run it, or
   read PR #13's CI.
 
