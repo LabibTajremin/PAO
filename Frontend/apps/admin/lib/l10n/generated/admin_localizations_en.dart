@@ -667,12 +667,6 @@ class AdminL10nEn extends AdminL10n {
   String get verifyQueueEmpty => 'No providers are waiting for review.';
 
   @override
-  String get verifyFilterItem => 'Pending item';
-
-  @override
-  String get verifyFilterAll => 'All items';
-
-  @override
   String get verifyColProvider => 'Provider';
 
   @override
@@ -2079,4 +2073,47 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get homeLayoutTileHelp => 'Help';
+
+  @override
+  String get verifySearchHint => 'Search partner by name or phone';
+
+  @override
+  String get verifyColPhone => 'Phone';
+
+  @override
+  String verifySectionWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waiting',
+      one: '1 waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not claimed',
+      one: '1 not claimed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionOldest(String when) {
+    return 'Oldest: $when';
+  }
+
+  @override
+  String get verifyClaimNext => 'Claim next';
+
+  @override
+  String get verifySectionClear => 'Nothing in this section is free right now.';
+
+  @override
+  String get verifySectionsNone =>
+      'You have no verification sections yet. Ask a super admin to give your role one.';
 }

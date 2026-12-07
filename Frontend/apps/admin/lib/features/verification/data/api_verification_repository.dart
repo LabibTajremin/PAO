@@ -13,13 +13,26 @@ class ApiVerificationRepository implements VerificationRepository {
   @override
   Future<Paged<VerificationQueueItem>> queue({
     ItemType? itemType,
+    String? text,
     String? cursor,
   }) async {
     final res = await _api.listVerificationQueue(
       itemType: itemType?.value,
+      q: text,
       cursor: cursor,
     );
     return Paged(res.data!.items, res.data!.nextCursor);
+  }
+
+  @override
+  Future<List<VerificationSection>> sections() async =>
+      (await _api.listVerificationSections()).data!.items;
+
+  @override
+  Future<String?> claim(ItemType type) async {
+    final res = await _api.claimNextVerification(itemType: type.value);
+    final items = res.data!.items;
+    return items.isEmpty ? null : items.first.providerId;
   }
 
   @override

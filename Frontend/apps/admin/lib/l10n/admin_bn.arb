@@ -207,8 +207,6 @@
   "complaintsResolutionTitle": "সমাধান",
   "verifyQueueTitle": "যাচাইয়ের সারি",
   "verifyQueueEmpty": "পর্যালোচনার অপেক্ষায় কোনো প্রোভাইডার নেই।",
-  "verifyFilterItem": "অপেক্ষমাণ আইটেম",
-  "verifyFilterAll": "সব আইটেম",
   "verifyColProvider": "প্রোভাইডার",
   "verifyColServices": "সেবা",
   "verifyColPending": "পর্যালোচনার অপেক্ষায়",
@@ -643,5 +641,13 @@
   "homeLayoutTileSchedule": "সময়সূচি",
   "homeLayoutTileRatings": "রেটিং",
   "homeLayoutTileTraining": "প্রশিক্ষণ",
-  "homeLayoutTileHelp": "সাহায্য"
+  "homeLayoutTileHelp": "সাহায্য",
+  "verifySearchHint": "নাম বা ফোন নম্বর দিয়ে পার্টনার খুঁজুন",
+  "verifyColPhone": "ফোন",
+  "verifySectionWaiting": "{count, plural, other{{count} জন অপেক্ষায়}}",
+  "verifySectionFree": "{count, plural, other{{count} জন কেউ নেয়নি}}",
+  "verifySectionOldest": "সবচেয়ে পুরোনো: {when}",
+  "verifyClaimNext": "পরেরটি নিন",
+  "verifySectionClear": "এই সেকশনে এখন নেওয়ার মতো কিছু নেই।",
+  "verifySectionsNone": "আপনার এখনো কোনো যাচাই সেকশন নেই। আপনার রোলে সেকশন দিতে সুপার অ্যাডমিনকে বলুন।"
 }

@@ -909,14 +909,6 @@
   "@verifyQueueEmpty": {
     "description": "A05 empty state"
   },
-  "verifyFilterItem": "Pending item",
-  "@verifyFilterItem": {
-    "description": "A05 filter label"
-  },
-  "verifyFilterAll": "All items",
-  "@verifyFilterAll": {
-    "description": "A05 filter: no item filter"
-  },
   "verifyColProvider": "Provider",
   "@verifyColProvider": {
     "description": "A05 column"
@@ -2833,5 +2825,52 @@
   "homeLayoutTileHelp": "Help",
   "@homeLayoutTileHelp": {
     "description": "A15/A15b home layout (P32)"
+  },
+  "verifySearchHint": "Search partner by name or phone",
+  "@verifySearchHint": {
+    "description": "A17 search box"
+  },
+  "verifyColPhone": "Phone",
+  "@verifyColPhone": {
+    "description": "A05 column"
+  },
+  "verifySectionWaiting": "{count, plural, =1{1 waiting} other{{count} waiting}}",
+  "@verifySectionWaiting": {
+    "description": "A17 section card: partners waiting",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verifySectionFree": "{count, plural, =1{1 not claimed} other{{count} not claimed}}",
+  "@verifySectionFree": {
+    "description": "A17 section card: partners nobody holds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verifySectionOldest": "Oldest: {when}",
+  "@verifySectionOldest": {
+    "description": "A17 section card: oldest submission",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyClaimNext": "Claim next",
+  "@verifyClaimNext": {
+    "description": "A17 section card action"
+  },
+  "verifySectionClear": "Nothing in this section is free right now.",
+  "@verifySectionClear": {
+    "description": "A17 snack bar when Claim next finds nothing"
+  },
+  "verifySectionsNone": "You have no verification sections yet. Ask a super admin to give your role one.",
+  "@verifySectionsNone": {
+    "description": "A17 when the reviewer holds no section"
   }
 }

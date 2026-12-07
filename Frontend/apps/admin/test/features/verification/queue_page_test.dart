@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_admin/app/routes.dart';
-import 'package:pao_api/pao_api.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -9,6 +8,10 @@ import '../../support/harness.dart';
 import 'fixtures.dart';
 
 const _queue = '/v1/admin/verifications';
+const _sections = '$_queue/sections';
+
+Map<String, dynamic> _lastQueue(Harness h) =>
+    h.sent.lastWhere((o) => o.path == _queue).queryParameters;
 
 Future<Harness> _open(
   WidgetTester tester,
@@ -50,21 +53,74 @@ void main() {
     expect(find.text('NID and profile'), findsOneWidget);
   });
 
-  testWidgets('the item filter asks the API for that item only', (
+  testWidgets('section cards narrow the queue and search finds a phone', (
     tester,
   ) async {
     narrow(tester);
-    final h = await _open(tester, queue([queueRow()]));
-    await tester.tap(find.byType(DropdownMenu<ItemType?>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(MenuItemButton, 'Live selfie').last);
+    final h = Harness.create();
+    await h.signIn(tester);
+    h.http
+      ..onGet(_queue, (s) => s.reply(200, queue([queueRow()])))
+      ..onGet(
+        _sections,
+        (s) => s.reply(200, {
+          'items': [section('nid'), section('selfie', free: 0, oldest: null)],
+        }),
+      );
+    await h.pumpApp(tester, Routes.verification);
+    expect(find.text('3 waiting'), findsNWidgets(2));
+    expect(find.text('2 not claimed'), findsOne);
+    expect(find.text('+8801711000000'), findsOne);
+    await tester.tap(find.text('Live selfie').first);
     await h.settle(tester);
-    expect(h.sent.last.queryParameters['itemType'], 'selfie');
-    await tester.tap(find.byType(DropdownMenu<ItemType?>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(MenuItemButton, 'All items').last);
+    expect(_lastQueue(h)['itemType'], 'selfie');
+    await tester.tap(find.text('Live selfie').first);
     await h.settle(tester);
-    expect(h.sent.last.queryParameters['itemType'], isNull);
+    expect(_lastQueue(h)['itemType'], isNull);
+    await tester.enterText(find.byType(TextField), ' 01711 ');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await h.settle(tester);
+    expect(_lastQueue(h)['q'], '01711');
+  });
+
+  testWidgets('claim next opens the claimed provider or says none is free', (
+    tester,
+  ) async {
+    desktop(tester);
+    final h = Harness.create();
+    await h.signIn(tester);
+    h.http
+      ..onGet(_queue, (s) => s.reply(200, queue([])))
+      ..onGet(
+        _sections,
+        (s) => s.reply(200, {
+          'items': [section('nid')],
+        }),
+      )
+      ..onPost('$_sections/nid/claim', (s) => s.reply(200, queue([])));
+    await h.pumpApp(tester, Routes.verification);
+    await tester.tap(find.text('Claim next'));
+    await h.settle(tester);
+    expect(find.text('Nothing in this section is free right now.'), findsOne);
+    h.http
+      ..onPost('$_sections/nid/claim', (s) => s.reply(200, queue([queueRow()])))
+      ..onGet('$_queue/$rahim', (s) => s.reply(200, reviewJson()));
+    await tester.tap(find.text('Claim next'));
+    await h.settle(tester);
+    expect(find.text('NID and profile'), findsOneWidget);
+  });
+
+  testWidgets('a reviewer without sections is told to ask for one', (
+    tester,
+  ) async {
+    desktop(tester);
+    final h = Harness.create();
+    await h.signIn(tester);
+    h.http
+      ..onGet(_queue, (s) => s.reply(200, queue([])))
+      ..onGet(_sections, (s) => s.reply(200, {'items': <Object>[]}));
+    await h.pumpApp(tester, Routes.verification);
+    expect(find.textContaining('no verification sections'), findsOne);
   });
 
   testWidgets('an empty queue says nobody is waiting', (tester) async {

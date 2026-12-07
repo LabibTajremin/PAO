@@ -665,12 +665,6 @@ class AdminL10nBn extends AdminL10n {
   String get verifyQueueEmpty => 'পর্যালোচনার অপেক্ষায় কোনো প্রোভাইডার নেই।';
 
   @override
-  String get verifyFilterItem => 'অপেক্ষমাণ আইটেম';
-
-  @override
-  String get verifyFilterAll => 'সব আইটেম';
-
-  @override
   String get verifyColProvider => 'প্রোভাইডার';
 
   @override
@@ -2065,4 +2059,45 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get homeLayoutTileHelp => 'সাহায্য';
+
+  @override
+  String get verifySearchHint => 'নাম বা ফোন নম্বর দিয়ে পার্টনার খুঁজুন';
+
+  @override
+  String get verifyColPhone => 'ফোন';
+
+  @override
+  String verifySectionWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন অপেক্ষায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন কেউ নেয়নি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionOldest(String when) {
+    return 'সবচেয়ে পুরোনো: $when';
+  }
+
+  @override
+  String get verifyClaimNext => 'পরেরটি নিন';
+
+  @override
+  String get verifySectionClear => 'এই সেকশনে এখন নেওয়ার মতো কিছু নেই।';
+
+  @override
+  String get verifySectionsNone =>
+      'আপনার এখনো কোনো যাচাই সেকশন নেই। আপনার রোলে সেকশন দিতে সুপার অ্যাডমিনকে বলুন।';
 }

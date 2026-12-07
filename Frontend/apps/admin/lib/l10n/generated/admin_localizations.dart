@@ -1339,18 +1339,6 @@ abstract class AdminL10n {
   /// **'No providers are waiting for review.'**
   String get verifyQueueEmpty;
 
-  /// A05 filter label
-  ///
-  /// In en, this message translates to:
-  /// **'Pending item'**
-  String get verifyFilterItem;
-
-  /// A05 filter: no item filter
-  ///
-  /// In en, this message translates to:
-  /// **'All items'**
-  String get verifyFilterAll;
-
   /// A05 column
   ///
   /// In en, this message translates to:
@@ -3960,6 +3948,54 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Help'**
   String get homeLayoutTileHelp;
+
+  /// A17 search box
+  ///
+  /// In en, this message translates to:
+  /// **'Search partner by name or phone'**
+  String get verifySearchHint;
+
+  /// A05 column
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get verifyColPhone;
+
+  /// A17 section card: partners waiting
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 waiting} other{{count} waiting}}'**
+  String verifySectionWaiting(int count);
+
+  /// A17 section card: partners nobody holds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 not claimed} other{{count} not claimed}}'**
+  String verifySectionFree(int count);
+
+  /// A17 section card: oldest submission
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest: {when}'**
+  String verifySectionOldest(String when);
+
+  /// A17 section card action
+  ///
+  /// In en, this message translates to:
+  /// **'Claim next'**
+  String get verifyClaimNext;
+
+  /// A17 snack bar when Claim next finds nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this section is free right now.'**
+  String get verifySectionClear;
+
+  /// A17 when the reviewer holds no section
+  ///
+  /// In en, this message translates to:
+  /// **'You have no verification sections yet. Ask a super admin to give your role one.'**
+  String get verifySectionsNone;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {
