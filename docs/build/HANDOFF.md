@@ -76,6 +76,9 @@ which is safer):
        tiles without their own screen route to the closest one (schedule → orders,
        training → profile/level); the owner must confirm.
     3. Build A17 verification sections, assignees and search (P32 task 8).
+       **Claimed 2026-12-07 19:20 UTC by session 01HfuAeaZrB754W4xDetdyWx (owner's other
+       account).** Two accounts are pushing to this branch at once: the other one should
+       take A15/A15b (step 2) and leave A17 alone; fetch and merge before every push.
     4. Return to P30 tasks 4–5, then P31 onward.
   - Phone uniqueness: already enforced (item 29); nothing to build.
 - Known failures: none known; the full `./pao ci` (backend, e2e) was not run in this step.
