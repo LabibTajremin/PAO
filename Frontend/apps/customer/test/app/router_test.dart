@@ -95,7 +95,7 @@ void main() {
     await h.signIn(tester, screens: ['C07']);
     await h.pumpApp(tester);
     expect(find.byType(HomePage), findsOneWidget);
-    await tester.tap(find.text('Bookings'));
+    await tester.tap(find.text('Activities'));
     await h.settle(tester);
     expect(find.text('You do not have access to this screen.'), findsOneWidget);
     await h.services.sessions.signOut(expired: true);

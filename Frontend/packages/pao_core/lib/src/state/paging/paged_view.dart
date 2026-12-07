@@ -13,6 +13,8 @@ class PagedView<T> extends StatelessWidget {
     required this.itemBuilder,
     required this.empty,
     this.header = const [],
+    this.where,
+    this.groupOf,
     super.key,
   });
 
@@ -25,6 +27,13 @@ class PagedView<T> extends StatelessWidget {
   /// Widgets above the rows.
   final List<Widget> header;
 
+  /// Keeps only the loaded rows it accepts, e.g. one category's.
+  final bool Function(T item)? where;
+
+  /// The heading a row goes under; rows are gathered under their heading in
+  /// the order the headings first appear.
+  final String Function(T item)? groupOf;
+
   @override
   Widget build(BuildContext context) =>
       BlocBuilder<PagedCubit<T>, PagedState<T>>(
@@ -36,14 +45,33 @@ class PagedView<T> extends StatelessWidget {
               if (s.items.isEmpty)
                 _first(context, s)
               else ...[
-                for (final (i, item) in s.items.indexed)
-                  PaoEntrance(index: i, child: itemBuilder(context, item)),
+                ..._rows(context, s.items),
                 _footer(context, s),
               ],
             ],
           ),
         ),
       );
+
+  List<Widget> _rows(BuildContext context, List<T> items) {
+    final kept = [
+      for (final item in items)
+        if (where?.call(item) ?? true) item,
+    ];
+    final group = groupOf;
+    final groups = <String, List<T>>{};
+    for (final item in kept) {
+      (groups[group == null ? '' : group(item)] ??= []).add(item);
+    }
+    var i = 0;
+    return [
+      for (final MapEntry(:key, :value) in groups.entries) ...[
+        if (group != null) _Heading(key),
+        for (final item in value)
+          PaoEntrance(index: i++, child: itemBuilder(context, item)),
+      ],
+    ];
+  }
 
   Widget _first(BuildContext context, PagedState<T> s) {
     final common = PaoL10n.of(context);
@@ -85,4 +113,19 @@ class PagedView<T> extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: PaoSpace.md, bottom: PaoSpace.sm),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+    ),
+  );
 }

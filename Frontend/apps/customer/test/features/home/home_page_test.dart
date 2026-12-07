@@ -20,6 +20,7 @@ Map<String, Object?> _booking(String status) => {
   'number': 'PAO-104233',
   'status': status,
   'serviceName': named('Electrician'),
+  'serviceId': 'e0000000-0000-4000-8000-000000000001',
   'total': 113000,
   'createdAt': '2026-10-09T04:00:00Z',
 };

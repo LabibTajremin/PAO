@@ -30,6 +30,8 @@ class BookingSummary {
 
     required this.serviceName,
 
+    required this.serviceId,
+
     this.counterpartName,
 
     this.timing,
@@ -52,6 +54,10 @@ class BookingSummary {
 
   @JsonKey(name: r'serviceName', required: true, includeIfNull: false)
   final LocalizedText serviceName;
+
+  /// The service, so the app groups activities by its category (C18b).
+  @JsonKey(name: r'serviceId', required: true, includeIfNull: false)
+  final String serviceId;
 
   @JsonKey(name: r'counterpartName', required: false, includeIfNull: false)
   final String? counterpartName;
@@ -79,6 +85,7 @@ class BookingSummary {
                 number,
                 status,
                 serviceName,
+                serviceId,
                 counterpartName,
                 timing,
                 scheduledAt,
@@ -90,6 +97,7 @@ class BookingSummary {
                 other.number,
                 other.status,
                 other.serviceName,
+                other.serviceId,
                 other.counterpartName,
                 other.timing,
                 other.scheduledAt,
@@ -107,6 +115,7 @@ class BookingSummary {
         number,
         status,
         serviceName,
+        serviceId,
         counterpartName,
         timing,
         scheduledAt,

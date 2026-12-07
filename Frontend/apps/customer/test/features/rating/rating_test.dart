@@ -101,7 +101,7 @@ void main() {
       [4, 'Quick fix', 6],
     );
     expect(find.text('Thanks for your rating!'), findsOneWidget);
-    await tester.tap(find.text('My bookings'));
+    await tester.tap(find.text('My activities'));
     await h.settle(tester);
     expect(find.byType(BookingsPage), findsOneWidget);
   });

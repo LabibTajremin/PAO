@@ -23,7 +23,7 @@ class CustomerShell extends StatelessWidget {
           PaoNavItem(icon: Icons.home_outlined, label: l10n.navHome),
           PaoNavItem(
             icon: Icons.receipt_long_outlined,
-            label: l10n.navBookings,
+            label: l10n.navActivities,
           ),
           PaoNavItem(
             icon: Icons.notifications_none,

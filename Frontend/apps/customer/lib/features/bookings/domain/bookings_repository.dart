@@ -41,4 +41,7 @@ abstract interface class BookingsRepository {
 
   /// The receipt of a completed booking.
   Future<Receipt> receipt(String id);
+
+  /// Published categories with their services, to group past activities.
+  Future<List<Category>> categories();
 }

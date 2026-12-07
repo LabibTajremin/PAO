@@ -217,7 +217,7 @@ class CustomerL10nBn extends CustomerL10n {
   String get onbSlide3Body => 'বুক করার আগেই দাম দেখুন, টাকা দিন কাজ শেষ হলে।';
 
   @override
-  String get bookingsTitle => 'আমার বুকিং';
+  String get bookingsTitle => 'অ্যাক্টিভিটি';
 
   @override
   String get bookingsUpcoming => 'আসন্ন';
@@ -226,18 +226,18 @@ class CustomerL10nBn extends CustomerL10n {
   String get bookingsPast => 'আগের';
 
   @override
-  String get bookingsEmptyUpcoming => 'কোনো আসন্ন বুকিং নেই';
+  String get bookingsEmptyUpcoming => 'কোনো আসন্ন অ্যাক্টিভিটি নেই';
 
   @override
   String get bookingsEmptyUpcomingBody =>
-      'যাচাইকৃত একজন সেবাদাতা বুক করুন, বুকিংটি এখানে দেখা যাবে।';
+      'যাচাইকৃত একজন সেবাদাতা বুক করুন, এখানে দেখা যাবে।';
 
   @override
-  String get bookingsEmptyPast => 'এখনো কোনো আগের বুকিং নেই';
+  String get bookingsEmptyPast => 'এখনো কোনো আগের অ্যাক্টিভিটি নেই';
 
   @override
   String get bookingsEmptyPastBody =>
-      'শেষ হওয়া ও বাতিল বুকিং এখানে দেখা যাবে।';
+      'শেষ হওয়া ও বাতিল অ্যাক্টিভিটি এখানে দেখা যাবে।';
 
   @override
   String get bookingsBookService => 'সেবা বুক করুন';
@@ -1100,7 +1100,7 @@ class CustomerL10nBn extends CustomerL10n {
       'আপনার মতামত PAO-কে নিরাপদ ও নির্ভরযোগ্য রাখে।';
 
   @override
-  String get ratingMyBookings => 'আমার বুকিং';
+  String get ratingMyBookings => 'আমার অ্যাক্টিভিটি';
 
   @override
   String get connectivityStale =>
@@ -1668,4 +1668,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get authPermanentAddress => 'স্থায়ী ঠিকানা (ঐচ্ছিক)';
+
+  @override
+  String get activitiesAll => 'সব';
+
+  @override
+  String get activitiesOther => 'অন্যান্য সেবা';
 }

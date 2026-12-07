@@ -73,6 +73,7 @@ Map<String, Object?> bookingSummary({
   'number': 'PAO-104233',
   'status': status,
   'serviceName': named('Fan repair'),
+  'serviceId': 'e0000000-0000-4000-8000-000000000001',
   'counterpartName': ?counterpart,
   'total': 113000,
   'createdAt': '2026-10-08T04:00:00Z',

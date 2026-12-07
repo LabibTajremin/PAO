@@ -31,6 +31,7 @@ BookingSummary _booking(String status) => BookingSummary.fromJson({
   'number': 'PAO-1',
   'status': status,
   'serviceName': named('Electrician'),
+  'serviceId': 'e0000000-0000-4000-8000-000000000001',
   'total': 100,
   'createdAt': '2026-10-09T04:00:00Z',
 });

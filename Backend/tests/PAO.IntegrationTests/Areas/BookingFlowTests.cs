@@ -76,7 +76,8 @@ public sealed class BookingFlowTests : IAsyncLifetime
         var sum = (await w.AsProvider(HttpMethod.Get, "/v1/provider/earnings/summary?period=week")).Body;
         Assert.Equal((135000, 1, 7), (sum.GetProperty("total").GetInt64(), sum.GetProperty("jobs").GetInt32(), sum.GetProperty("buckets").GetArrayLength()));
         Assert.Equal(1, (await w.AsProvider(HttpMethod.Get, "/v1/provider/earnings/jobs")).Body.GetProperty("items").GetArrayLength());
-        Assert.Equal(1, (await w.AsCustomer(HttpMethod.Get, "/v1/customer/bookings?tab=past")).Body.GetProperty("items").GetArrayLength());
+        var past = Assert.Single((await w.AsCustomer(HttpMethod.Get, "/v1/customer/bookings?tab=past")).Body.GetProperty("items").EnumerateArray());
+        Assert.Equal(Electrician, past.GetProperty("serviceId").GetGuid());
         await w.Relay();
         Assert.Equal(1, (await w.Contract<IBookingSharedService, MerchantStats>(b => b.GetMerchantStats(w.Provider.Id, CancellationToken.None))).CompletedJobs);
     }

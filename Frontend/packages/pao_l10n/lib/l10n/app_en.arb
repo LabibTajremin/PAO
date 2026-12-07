@@ -446,5 +446,9 @@
   "homeAll": "All",
   "@homeAll": {
     "description": "Last home tile; opens every service or screen (C07, M15)."
+  },
+  "navActivities": "Activities",
+  "@navActivities": {
+    "description": "Customer bottom tab (item 17)"
   }
 }

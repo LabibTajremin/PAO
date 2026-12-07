@@ -124,6 +124,8 @@ public sealed record BookingRow
     public required string Status { get; init; }
     /// <summary>The service name.</summary>
     public required Text ServiceName { get; init; }
+    /// <summary>The service.</summary>
+    public Guid ServiceId { get; init; }
     /// <summary>The customer name.</summary>
     public required string CustomerName { get; init; }
     /// <summary>The provider name.</summary>

@@ -98,6 +98,7 @@ Map<String, Object?> summary({String id = 'b1', String status = 'requested'}) =>
       'number': 'PAO-$id',
       'status': status,
       'serviceName': fanRepair,
+      'serviceId': 'e0000000-0000-4000-8000-000000000001',
       'counterpartName': 'Nusrat',
       'total': 80000,
       'createdAt': '2026-10-09T03:50:00Z',

@@ -59,7 +59,7 @@ one PR into `main`. The agent never merges.
 P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
 - [x] 2 Admin A15 at `/catalog/home-layout`: drag order, show-on-home switch, badges, live preview
-- [ ] 3 Activities
+- [x] 3 Activities: tab and title renamed; past grouped by category with chips (`serviceId` on `BookingSummary`)
 - [ ] 4 Inbox
 - [ ] 5 Admin A16 campaigns
 - [x] 6 Partner home bento (M15/M15b), active-job banner, 7 `partner.home.*` art slots

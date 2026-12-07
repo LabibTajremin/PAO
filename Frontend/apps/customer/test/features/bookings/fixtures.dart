@@ -13,11 +13,13 @@ Map<String, Object?> summary({
   String status = 'accepted',
   String service = 'Fan repair',
   String? provider = 'Rahim Uddin',
+  String serviceId = 'e0000000-0000-4000-8000-000000000001',
 }) => {
   'id': id,
   'number': 'PAO-104233',
   'status': status,
   'serviceName': named(service),
+  'serviceId': serviceId,
   'counterpartName': ?provider,
   'total': 113000,
   'createdAt': '2026-10-09T04:00:00Z',

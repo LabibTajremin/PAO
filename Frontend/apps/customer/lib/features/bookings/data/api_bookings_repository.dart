@@ -2,13 +2,17 @@ import 'package:dio/dio.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/features/bookings/domain/bookings_repository.dart';
+import 'package:pao_customer/features/home/data/api_home_repository.dart';
 
 /// [BookingsRepository] on the PAO API.
 class ApiBookingsRepository implements BookingsRepository {
   /// Creates the repository.
-  ApiBookingsRepository(Dio api) : _api = CustomerBookingsApi(api);
+  ApiBookingsRepository(Dio api)
+    : _api = CustomerBookingsApi(api),
+      _catalog = ApiCatalogRepository(api);
 
   final CustomerBookingsApi _api;
+  final ApiCatalogRepository _catalog;
 
   @override
   Future<Paged<BookingSummary>> list(BookingsTab tab, {String? cursor}) async {
@@ -23,4 +27,7 @@ class ApiBookingsRepository implements BookingsRepository {
   @override
   Future<Receipt> receipt(String id) async =>
       (await _api.getCustomerReceipt(bookingId: id)).data!;
+
+  @override
+  Future<List<Category>> categories() => _catalog.categories();
 }

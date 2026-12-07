@@ -24,6 +24,7 @@ Map<String, Object?> summary({
   'number': 'PAO-104233',
   'status': status,
   'serviceName': named(service),
+  'serviceId': 'e0000000-0000-4000-8000-000000000001',
   'counterpartName': ?customer,
   'total': 113000,
   'createdAt': '2026-10-09T04:00:00Z',

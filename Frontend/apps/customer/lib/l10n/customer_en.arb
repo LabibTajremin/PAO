@@ -270,7 +270,7 @@
   "@onbSlide3Body": {
     "description": "C32 body"
   },
-  "bookingsTitle": "My bookings",
+  "bookingsTitle": "Activities",
   "@bookingsTitle": {
     "description": "C18 title"
   },
@@ -282,19 +282,19 @@
   "@bookingsPast": {
     "description": "C18b tab"
   },
-  "bookingsEmptyUpcoming": "No upcoming bookings",
+  "bookingsEmptyUpcoming": "No upcoming activities",
   "@bookingsEmptyUpcoming": {
     "description": "C58 title"
   },
-  "bookingsEmptyUpcomingBody": "Book a verified provider and the booking will show up here.",
+  "bookingsEmptyUpcomingBody": "Book a verified provider and it will show up here.",
   "@bookingsEmptyUpcomingBody": {
     "description": "C58 body"
   },
-  "bookingsEmptyPast": "No past bookings yet",
+  "bookingsEmptyPast": "No past activities yet",
   "@bookingsEmptyPast": {
     "description": "Empty past tab title"
   },
-  "bookingsEmptyPastBody": "Finished and cancelled bookings will appear here.",
+  "bookingsEmptyPastBody": "Finished and cancelled activities will appear here.",
   "@bookingsEmptyPastBody": {
     "description": "Empty past tab body"
   },
@@ -1479,7 +1479,7 @@
   "@ratingThanksBody": {
     "description": "C55 body"
   },
-  "ratingMyBookings": "My bookings",
+  "ratingMyBookings": "My activities",
   "@ratingMyBookings": {
     "description": "C55 button"
   },
@@ -2233,5 +2233,13 @@
   },
   "@authPermanentAddress": {
     "description": "C05 set-up, item 32; filled from the NID's back"
+  },
+  "activitiesAll": "All",
+  "@activitiesAll": {
+    "description": "Activities (item 17, C18b)"
+  },
+  "activitiesOther": "Other services",
+  "@activitiesOther": {
+    "description": "Activities (item 17, C18b)"
   }
 }

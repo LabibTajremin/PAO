@@ -372,4 +372,7 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String get homeAll => 'All';
+
+  @override
+  String get navActivities => 'Activities';
 }

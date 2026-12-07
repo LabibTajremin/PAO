@@ -218,7 +218,7 @@ class CustomerL10nEn extends CustomerL10n {
       'See the price before you book, and pay only after the job is done.';
 
   @override
-  String get bookingsTitle => 'My bookings';
+  String get bookingsTitle => 'Activities';
 
   @override
   String get bookingsUpcoming => 'Upcoming';
@@ -227,18 +227,18 @@ class CustomerL10nEn extends CustomerL10n {
   String get bookingsPast => 'Past';
 
   @override
-  String get bookingsEmptyUpcoming => 'No upcoming bookings';
+  String get bookingsEmptyUpcoming => 'No upcoming activities';
 
   @override
   String get bookingsEmptyUpcomingBody =>
-      'Book a verified provider and the booking will show up here.';
+      'Book a verified provider and it will show up here.';
 
   @override
-  String get bookingsEmptyPast => 'No past bookings yet';
+  String get bookingsEmptyPast => 'No past activities yet';
 
   @override
   String get bookingsEmptyPastBody =>
-      'Finished and cancelled bookings will appear here.';
+      'Finished and cancelled activities will appear here.';
 
   @override
   String get bookingsBookService => 'Book a service';
@@ -1103,7 +1103,7 @@ class CustomerL10nEn extends CustomerL10n {
   String get ratingThanksBody => 'Your feedback keeps PAO safe and reliable.';
 
   @override
-  String get ratingMyBookings => 'My bookings';
+  String get ratingMyBookings => 'My activities';
 
   @override
   String get connectivityStale =>
@@ -1678,4 +1678,10 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get authPermanentAddress => 'Permanent address (optional)';
+
+  @override
+  String get activitiesAll => 'All';
+
+  @override
+  String get activitiesOther => 'Other services';
 }

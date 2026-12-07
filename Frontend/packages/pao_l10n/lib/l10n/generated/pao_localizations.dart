@@ -732,6 +732,12 @@ abstract class PaoL10n {
   /// In en, this message translates to:
   /// **'All'**
   String get homeAll;
+
+  /// Customer bottom tab (item 17)
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get navActivities;
 }
 
 class _PaoL10nDelegate extends LocalizationsDelegate<PaoL10n> {

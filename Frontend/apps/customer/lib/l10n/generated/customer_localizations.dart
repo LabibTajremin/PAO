@@ -491,7 +491,7 @@ abstract class CustomerL10n {
   /// C18 title
   ///
   /// In en, this message translates to:
-  /// **'My bookings'**
+  /// **'Activities'**
   String get bookingsTitle;
 
   /// C18 tab
@@ -509,25 +509,25 @@ abstract class CustomerL10n {
   /// C58 title
   ///
   /// In en, this message translates to:
-  /// **'No upcoming bookings'**
+  /// **'No upcoming activities'**
   String get bookingsEmptyUpcoming;
 
   /// C58 body
   ///
   /// In en, this message translates to:
-  /// **'Book a verified provider and the booking will show up here.'**
+  /// **'Book a verified provider and it will show up here.'**
   String get bookingsEmptyUpcomingBody;
 
   /// Empty past tab title
   ///
   /// In en, this message translates to:
-  /// **'No past bookings yet'**
+  /// **'No past activities yet'**
   String get bookingsEmptyPast;
 
   /// Empty past tab body
   ///
   /// In en, this message translates to:
-  /// **'Finished and cancelled bookings will appear here.'**
+  /// **'Finished and cancelled activities will appear here.'**
   String get bookingsEmptyPastBody;
 
   /// C58 button
@@ -2099,7 +2099,7 @@ abstract class CustomerL10n {
   /// C55 button
   ///
   /// In en, this message translates to:
-  /// **'My bookings'**
+  /// **'My activities'**
   String get ratingMyBookings;
 
   /// Booking screen could not refresh
@@ -3115,6 +3115,18 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Permanent address (optional)'**
   String get authPermanentAddress;
+
+  /// Activities (item 17, C18b)
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get activitiesAll;
+
+  /// Activities (item 17, C18b)
+  ///
+  /// In en, this message translates to:
+  /// **'Other services'**
+  String get activitiesOther;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

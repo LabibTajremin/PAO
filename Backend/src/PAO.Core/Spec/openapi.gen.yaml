@@ -6803,6 +6803,7 @@ components:
         - number
         - status
         - serviceName
+        - serviceId
         - total
         - createdAt
       properties:
@@ -6816,6 +6817,10 @@ components:
           $ref: '#/components/schemas/BookingStatus'
         serviceName:
           $ref: '#/components/schemas/LocalizedText'
+        serviceId:
+          type: string
+          format: uuid
+          description: The service, so the app groups activities by its category (C18b).
         counterpartName:
           type: string
           example: Rahim Uddin

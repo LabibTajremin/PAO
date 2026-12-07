@@ -20,29 +20,35 @@ class _Source {
   }
 }
 
-Future<void> _pump(WidgetTester tester, PagedCubit<int> cubit) =>
-    tester.pumpWidget(
-      MaterialApp(
-        theme: PaoTheme.light(),
-        locale: const Locale('en'),
-        supportedLocales: PaoLocales.all,
-        localizationsDelegates: const [
-          PaoL10n.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
-        home: Scaffold(
-          body: BlocProvider.value(
-            value: cubit,
-            child: PagedView<int>(
-              header: const [Text('header')],
-              empty: const Text('nothing'),
-              itemBuilder: (_, i) => Text('row $i'),
-            ),
-          ),
+Future<void> _pump(
+  WidgetTester tester,
+  PagedCubit<int> cubit, {
+  bool Function(int)? where,
+  String Function(int)? groupOf,
+}) => tester.pumpWidget(
+  MaterialApp(
+    theme: PaoTheme.light(),
+    locale: const Locale('en'),
+    supportedLocales: PaoLocales.all,
+    localizationsDelegates: const [
+      PaoL10n.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+    ],
+    home: Scaffold(
+      body: BlocProvider.value(
+        value: cubit,
+        child: PagedView<int>(
+          header: const [Text('header')],
+          empty: const Text('nothing'),
+          itemBuilder: (_, i) => Text('row $i'),
+          where: where,
+          groupOf: groupOf,
         ),
       ),
-    );
+    ),
+  ),
+);
 
 void main() {
   test('pages append until the last, failures keep the rows', () async {
@@ -148,5 +154,32 @@ void main() {
     cubit.emit(const PagedState(items: [1], next: 'n', loading: true));
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('rows can be filtered and gathered under headings', (
+    tester,
+  ) async {
+    final cubit = PagedCubit<int>((c) async => const Paged([1, 2, 3, 4, 5]));
+    await _pump(
+      tester,
+      cubit,
+      where: (i) => i != 5,
+      groupOf: (i) => i.isOdd ? 'odd' : 'even',
+    );
+    await cubit.load();
+    await tester.pumpAndSettle();
+    final shown = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data)
+        .toList();
+    expect(shown, [
+      'header',
+      'odd',
+      'row 1',
+      'row 3',
+      'even',
+      'row 2',
+      'row 4',
+    ]);
   });
 }
