@@ -35,8 +35,12 @@ public sealed class CustomerRuleTests
         var today = new DateOnly(2026, 12, 7);
         var fine = new CustomerProfileInput
         {
-            Name = "Nusrat", Language = "bn", Gender = "female", DateOfBirth = new DateOnly(1994, 3, 12),
-            Email = "nusrat@example.com", NidNumber = "1234567890",
+            Name = "Nusrat",
+            Language = "bn",
+            Gender = "female",
+            DateOfBirth = new DateOnly(1994, 3, 12),
+            Email = "nusrat@example.com",
+            NidNumber = "1234567890",
         };
         Assert.Null(CustomerRules.IdentityProblem(fine, today));
         Assert.Null(CustomerRules.IdentityProblem(new CustomerProfileInput { Email = "", NidNumber = "" }, today));

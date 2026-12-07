@@ -26,7 +26,7 @@ CustomerProfileUpdate:
     dateOfBirth: { type: string, format: date, description: Absent keeps the stored date. }
     email: { type: string, maxLength: 254, description: Absent keeps the stored email; empty clears it. }
     nidNumber: { type: string, pattern: "^([0-9]{10}|[0-9]{13}|[0-9]{17})?$", description: Stored encrypted and never returned (ADR-0045). Absent keeps the stored number; empty clears it. }
-    selfieMediaId: { type: string, format: uuid, description: A confirmed upload with purpose `selfie`, taken with the camera (C05b). }
+    selfieMediaId: { type: string, format: uuid, description: "A confirmed upload with purpose `selfie`, taken with the camera (C05b)." }
     nidFrontMediaId: { type: string, format: uuid, description: A confirmed upload with purpose `nid_front`. }
     nidBackMediaId: { type: string, format: uuid, description: A confirmed upload with purpose `nid_back`. }
 AddressLabel:

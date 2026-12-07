@@ -98,11 +98,8 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
           PaoButton(
             label: context.common.actionContinue,
             loading: s.saving,
-            onPressed: () => cubit.save((
-              name: _fields.name.text,
-              nid: _fields.nid.text,
-              email: _fields.email.text,
-            ), widget.services.locale.value.languageCode),
+            onPressed: () =>
+                cubit.save(_text(), widget.services.locale.value.languageCode),
           ),
           const SizedBox(height: PaoSpace.md),
           Text(
@@ -150,4 +147,10 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     put(_fields.name, read?.name);
     put(_fields.nid, read?.number);
   }
+
+  SetupText _text() => (
+    name: _fields.name.text,
+    nid: _fields.nid.text,
+    email: _fields.email.text,
+  );
 }
