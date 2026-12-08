@@ -79,8 +79,8 @@ PR #13 into `main` (open, never merge).
 `./pao lint dart` (and the backend tests if backend files came in). Never force-push.
 Claim a task here (session id, UTC time) and push the claim before you start it.
 
-Baton: next account — from session 01HfuAeaZrB754W4xDetdyWx, 2026-12-08 05:57 UTC
-(paused at the owner's request). P33 items 1–4 are done and pushed. Exact next step: admin
+Baton: session 017puikxgNW46HBxi3ir8f73 holds it since 2026-12-08 (claimed A14 menu photo review).
+Previous hand-off from session 01HfuAeaZrB754W4xDetdyWx at 05:57 UTC. P33 items 1–4 are done and pushed. Exact next step: admin
 A14 menu photo review (`listMenuPhotos` / `approveMenuPhoto` / `rejectMenuPhoto` in the admin
 app; the ALREADY_DECIDED message is already in pao_l10n). Then the P33 docs, PROGRESS item 5,
 P33 done, a short Bangla report to the owner, then P34. First check CI on the last push: the
