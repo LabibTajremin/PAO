@@ -42,8 +42,8 @@ it first and continues from **Current task**. Moving between accounts: `HANDOFF.
 | P30 Sign-in, onboarding, identity | in_progress | — | redesign 2026-12 |
 | P31 Licences | done | — | redesign 2026-12, ADR-0050 |
 | P32 Home, Activities, Inbox | done | — | redesign 2026-12 (owner priority), ADR-0046, 0047, 0049 |
-| P33 Bazar & Catering | in_progress | — | redesign 2026-12 |
-| P34 Calls & heads-up | todo | — | redesign 2026-12 |
+| P33 Bazar & Catering | done | — | redesign 2026-12 |
+| P34 Calls & heads-up | in_progress | — | redesign 2026-12 |
 
 Status values: `todo` → `in_progress` → `in_review` (PR open) → `done` (merged).
 
@@ -61,7 +61,7 @@ P33 progress (ADR-0051):
 - [x] 2 Customer C71 Bazar list (items, budget, list photo; list and receipt on the booking)
 - [x] 3 Customer C72 caterer search (office/party, day) and C73 caterer profile with Order
 - [x] 4 Partner M38 caterer setup, M39 menu photos, Bazar list and receipt on the job
-- [ ] 5 Admin A14 menu photo review; docs
+- [x] 5 Admin A14 menu photo review (`apps/admin/lib/features/menu_photos/`, `/menu-photos` from the queue); docs
 
 P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`

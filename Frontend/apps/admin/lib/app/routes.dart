@@ -36,6 +36,9 @@ abstract final class Routes {
   /// A05.
   static const verification = '/verification';
 
+  /// Caterers' menu photos to review (A14), beside the verification queue.
+  static const menuPhotos = '/menu-photos';
+
   /// A06.
   static const review = '/verification/:providerId';
 
@@ -96,6 +99,7 @@ abstract final class Routes {
     appearance: 'A12',
     verification: 'A05',
     review: 'A06',
+    menuPhotos: 'A05',
     level2: 'A07',
     providers: 'A08',
     '/providers/:id': 'A08',

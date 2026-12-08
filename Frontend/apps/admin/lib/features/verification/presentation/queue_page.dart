@@ -35,7 +35,18 @@ class _QueuePageState extends State<QueuePage> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      PageHeader(title: context.t.verifyQueueTitle),
+      PageHeader(
+        title: context.t.verifyQueueTitle,
+        actions: [
+          PaoButton(
+            label: context.t.menuPhotosTitle,
+            icon: Icons.restaurant_menu,
+            variant: PaoButtonVariant.outline,
+            expand: false,
+            onPressed: () => context.go(Routes.menuPhotos),
+          ),
+        ],
+      ),
       SectionStrip(
         repo: widget.repo,
         selected: _item,

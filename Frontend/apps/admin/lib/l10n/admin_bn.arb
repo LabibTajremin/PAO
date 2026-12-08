@@ -708,5 +708,13 @@
   "licenceStatusPending": "অপেক্ষায়",
   "licenceStatusApproved": "অনুমোদিত",
   "licenceStatusRejected": "বাতিল",
-  "catalogModelShopping": "বাজারের তালিকা"
+  "catalogModelShopping": "বাজারের তালিকা",
+  "menuPhotosTitle": "মেনুর ছবি",
+  "menuPhotosSubtitle": "অনুমোদনের পরেই কাস্টমাররা ক্যাটারারের ছবি দেখেন",
+  "menuPhotosEmpty": "এখানে কোনো মেনুর ছবি নেই",
+  "menuPhotoPending": "অপেক্ষমাণ",
+  "menuPhotoApproved": "অনুমোদিত",
+  "menuPhotoRejected": "অনুমোদিত হয়নি",
+  "menuPhotoRejectTitle": "এই মেনুর ছবি বাতিল করুন",
+  "menuPhotoUploaded": "আপলোড {date}"
 }

@@ -134,4 +134,5 @@ tables, detail drawers), same tokens and accent theme. Screens follow PRD §8.3.
 | A10 | Bookings monitor + timeline | `booking:read:any` | A-06 |
 | A11 | Complaints queue | `complaint:manage` | A-07 |
 | A12 | Settings, admin users, roles, audit log | `settings:manage`, `admin_user:manage`, `audit:read` | A-08, A-10 |
+| A14 | Menu photo review (`/menu-photos`, opened from A05): Pending / Approved / Not approved, approve or reject with a reason (P33) | `verification:review` | — |
 | — | Merchant payments queue (confirm, reject with reason) and merchant ledger, `/billing/*`; no screen ID, the permission gates the menu and routes | `billing:manage` | ADR-0035 |

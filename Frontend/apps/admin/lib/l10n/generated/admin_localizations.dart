@@ -4350,6 +4350,54 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Shopping list'**
   String get catalogModelShopping;
+
+  /// Button and title of A14, the menu photo review.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu photos'**
+  String get menuPhotosTitle;
+
+  /// A14 subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see a caterer\'s photo only after it is approved'**
+  String get menuPhotosSubtitle;
+
+  /// A14 empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu photos here'**
+  String get menuPhotosEmpty;
+
+  /// Menu photo status.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get menuPhotoPending;
+
+  /// Menu photo status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get menuPhotoApproved;
+
+  /// Menu photo status; the partner sees the same words.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get menuPhotoRejected;
+
+  /// Reason dialog title on A14.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this menu photo'**
+  String get menuPhotoRejectTitle;
+
+  /// Upload day of a menu photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded {date}'**
+  String menuPhotoUploaded(String date);
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

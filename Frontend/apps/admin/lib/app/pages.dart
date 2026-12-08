@@ -25,6 +25,8 @@ import 'package:pao_admin/features/level2/data/api_level2_repository.dart';
 import 'package:pao_admin/features/level2/presentation/level2_page.dart';
 import 'package:pao_admin/features/licences/licence_review_repository.dart';
 import 'package:pao_admin/features/licences/licence_types_page.dart';
+import 'package:pao_admin/features/menu_photos/menu_photo_repository.dart';
+import 'package:pao_admin/features/menu_photos/menu_photos_page.dart';
 import 'package:pao_admin/features/orders/order_detail_page.dart';
 import 'package:pao_admin/features/orders/orders_page.dart';
 import 'package:pao_admin/features/providers/presentation/provider_detail_page.dart';
@@ -73,6 +75,13 @@ List<RouteBase> consoleRoutes(AppServices s) => [
   _page(
     Routes.verification,
     (_) => QueuePage(repo: ApiVerificationRepository(s.api)),
+  ),
+  _page(
+    Routes.menuPhotos,
+    (_) => MenuPhotosPage(
+      repo: ApiMenuPhotoRepository(s.api),
+      permissions: s.permissions,
+    ),
   ),
   _page(Routes.review, (state) {
     final id = state.pathParameters['providerId']!;

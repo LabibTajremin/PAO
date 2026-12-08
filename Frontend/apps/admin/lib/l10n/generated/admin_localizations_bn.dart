@@ -2296,4 +2296,31 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get catalogModelShopping => 'বাজারের তালিকা';
+
+  @override
+  String get menuPhotosTitle => 'মেনুর ছবি';
+
+  @override
+  String get menuPhotosSubtitle =>
+      'অনুমোদনের পরেই কাস্টমাররা ক্যাটারারের ছবি দেখেন';
+
+  @override
+  String get menuPhotosEmpty => 'এখানে কোনো মেনুর ছবি নেই';
+
+  @override
+  String get menuPhotoPending => 'অপেক্ষমাণ';
+
+  @override
+  String get menuPhotoApproved => 'অনুমোদিত';
+
+  @override
+  String get menuPhotoRejected => 'অনুমোদিত হয়নি';
+
+  @override
+  String get menuPhotoRejectTitle => 'এই মেনুর ছবি বাতিল করুন';
+
+  @override
+  String menuPhotoUploaded(String date) {
+    return 'আপলোড $date';
+  }
 }

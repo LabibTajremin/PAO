@@ -2314,4 +2314,31 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get catalogModelShopping => 'Shopping list';
+
+  @override
+  String get menuPhotosTitle => 'Menu photos';
+
+  @override
+  String get menuPhotosSubtitle =>
+      'Customers see a caterer\'s photo only after it is approved';
+
+  @override
+  String get menuPhotosEmpty => 'No menu photos here';
+
+  @override
+  String get menuPhotoPending => 'Pending';
+
+  @override
+  String get menuPhotoApproved => 'Approved';
+
+  @override
+  String get menuPhotoRejected => 'Not approved';
+
+  @override
+  String get menuPhotoRejectTitle => 'Reject this menu photo';
+
+  @override
+  String menuPhotoUploaded(String date) {
+    return 'Uploaded $date';
+  }
 }

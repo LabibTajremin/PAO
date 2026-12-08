@@ -3136,5 +3136,42 @@
   "catalogModelShopping": "Shopping list",
   "@catalogModelShopping": {
     "description": "Service model shopping_list (Bazar, ADR-0051)"
+  },
+  "menuPhotosTitle": "Menu photos",
+  "@menuPhotosTitle": {
+    "description": "Button and title of A14, the menu photo review."
+  },
+  "menuPhotosSubtitle": "Customers see a caterer's photo only after it is approved",
+  "@menuPhotosSubtitle": {
+    "description": "A14 subtitle."
+  },
+  "menuPhotosEmpty": "No menu photos here",
+  "@menuPhotosEmpty": {
+    "description": "A14 empty state."
+  },
+  "menuPhotoPending": "Pending",
+  "@menuPhotoPending": {
+    "description": "Menu photo status."
+  },
+  "menuPhotoApproved": "Approved",
+  "@menuPhotoApproved": {
+    "description": "Menu photo status."
+  },
+  "menuPhotoRejected": "Not approved",
+  "@menuPhotoRejected": {
+    "description": "Menu photo status; the partner sees the same words."
+  },
+  "menuPhotoRejectTitle": "Reject this menu photo",
+  "@menuPhotoRejectTitle": {
+    "description": "Reason dialog title on A14."
+  },
+  "menuPhotoUploaded": "Uploaded {date}",
+  "@menuPhotoUploaded": {
+    "description": "Upload day of a menu photo.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
