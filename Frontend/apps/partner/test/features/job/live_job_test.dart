@@ -9,6 +9,7 @@ import 'package:pao_partner/features/job/presentation/live_job_page.dart';
 import 'package:pao_partner/features/job/presentation/rate_customer_page.dart';
 import 'package:pao_partner/features/job/presentation/start_code_page.dart';
 import 'package:pao_partner/features/requests/presentation/request_page.dart';
+import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
 import 'job_fixtures.dart';
@@ -184,9 +185,29 @@ void main() {
 
   testWidgets('a completed job leads to rating once', (tester) async {
     final h = await openJob(tester, booking(status: 'completed'));
+    h.http.onGet(
+      '/v1/provider/profile',
+      (s) => s.reply(200, {
+        'id': 'p1',
+        'name': 'Rina',
+        'phone': '+8801712345678',
+        'status': 'active',
+        'level': 1,
+        'badge': 'verified',
+        'online': false,
+        'language': 'en',
+        'gender': 'female',
+        'services': <Object>[],
+        'experienceYears': 2,
+      }),
+    );
     await tester.tap(find.text('Rate customer'));
     await h.settle(tester);
     expect(find.byType(RateCustomerPage), findsOneWidget);
+    expect(
+      tester.widget<PaoArtwork>(find.byType(PaoArtwork)).slot,
+      'success.job.female',
+    );
     h.http.onGet(
       _job,
       (s) => s.reply(200, booking(status: 'completed', reviewedByMe: true)),

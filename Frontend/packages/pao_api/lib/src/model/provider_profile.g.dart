@@ -27,6 +27,8 @@ abstract class _$ProviderProfileCWProxy {
 
   ProviderProfile language(Language language);
 
+  ProviderProfile gender(Gender? gender);
+
   ProviderProfile services(List<ServiceRef> services);
 
   ProviderProfile experienceYears(int experienceYears);
@@ -56,6 +58,7 @@ abstract class _$ProviderProfileCWProxy {
     Badge badge,
     bool online,
     Language language,
+    Gender? gender,
     List<ServiceRef> services,
     int experienceYears,
     Point? homeBase,
@@ -102,6 +105,9 @@ class _$ProviderProfileCWProxyImpl implements _$ProviderProfileCWProxy {
   ProviderProfile language(Language language) => call(language: language);
 
   @override
+  ProviderProfile gender(Gender? gender) => call(gender: gender);
+
+  @override
   ProviderProfile services(List<ServiceRef> services) =>
       call(services: services);
 
@@ -140,6 +146,7 @@ class _$ProviderProfileCWProxyImpl implements _$ProviderProfileCWProxy {
     Object? badge = const $CopyWithPlaceholder(),
     Object? online = const $CopyWithPlaceholder(),
     Object? language = const $CopyWithPlaceholder(),
+    Object? gender = const $CopyWithPlaceholder(),
     Object? services = const $CopyWithPlaceholder(),
     Object? experienceYears = const $CopyWithPlaceholder(),
     Object? homeBase = const $CopyWithPlaceholder(),
@@ -187,6 +194,10 @@ class _$ProviderProfileCWProxyImpl implements _$ProviderProfileCWProxy {
           ? _value.language
           // ignore: cast_nullable_to_non_nullable
           : language as Language,
+      gender: gender == const $CopyWithPlaceholder()
+          ? _value.gender
+          // ignore: cast_nullable_to_non_nullable
+          : gender as Gender?,
       services: services == const $CopyWithPlaceholder() || services == null
           ? _value.services
           // ignore: cast_nullable_to_non_nullable
@@ -258,6 +269,10 @@ ProviderProfile _$ProviderProfileFromJson(Map<String, dynamic> json) =>
           'language',
           (v) => $enumDecode(_$LanguageEnumMap, v),
         ),
+        gender: $checkedConvert(
+          'gender',
+          (v) => $enumDecodeNullable(_$GenderEnumMap, v),
+        ),
         services: $checkedConvert(
           'services',
           (v) => (v as List<dynamic>)
@@ -296,6 +311,7 @@ Map<String, dynamic> _$ProviderProfileToJson(ProviderProfile instance) =>
       'badge': _$BadgeEnumMap[instance.badge]!,
       'online': instance.online,
       'language': _$LanguageEnumMap[instance.language]!,
+      'gender': ?_$GenderEnumMap[instance.gender],
       'services': instance.services.map((e) => e.toJson()).toList(),
       'experienceYears': instance.experienceYears,
       'homeBase': ?instance.homeBase?.toJson(),
@@ -317,3 +333,9 @@ const _$BadgeEnumMap = {
 };
 
 const _$LanguageEnumMap = {Language.en: 'en', Language.bn: 'bn'};
+
+const _$GenderEnumMap = {
+  Gender.female: 'female',
+  Gender.male: 'male',
+  Gender.other: 'other',
+};

@@ -83,6 +83,7 @@ ProviderProfile:
     badge: { $ref: "#/Badge" }
     online: { type: boolean }
     language: { $ref: "./common.yaml#/Language" }
+    gender: { $ref: "./common.yaml#/Gender", description: Absent before the personal step; picks the success illustration. }
     services: { type: array, items: { $ref: "#/ServiceRef" } }
     experienceYears: { type: integer }
     homeBase: { $ref: "./common.yaml#/Point" }

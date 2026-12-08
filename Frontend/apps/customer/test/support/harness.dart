@@ -124,6 +124,7 @@ Map<String, Object?> profile({String name = 'Nusrat Jahan'}) => {
   'name': name,
   'phone': '+8801712345678',
   'language': 'en',
+  'gender': 'female',
 };
 
 /// Services over a mocked API, with helpers to sign in.

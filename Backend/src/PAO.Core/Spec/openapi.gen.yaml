@@ -6886,6 +6886,9 @@ components:
           type: boolean
         language:
           $ref: '#/components/schemas/Language'
+        gender:
+          $ref: '#/components/schemas/Gender'
+          description: Absent before the personal step; picks the success illustration.
         services:
           type: array
           items:

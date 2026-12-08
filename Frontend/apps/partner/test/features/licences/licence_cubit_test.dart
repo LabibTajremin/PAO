@@ -41,6 +41,7 @@ void main() {
       launcher: s.launcher,
       photos: s.photos,
       push: s.push,
+      callMedia: s.callMedia,
     );
     expect(services.licenceReader, isA<MlKitLicenceReader>());
   });

@@ -26,6 +26,7 @@ public sealed class MerchantViewsBuilder(MerchantProfiles profiles, MerchantPres
             Badge = MerchantRules.Badge(m.Level),
             Online = online,
             Language = m.Language,
+            Gender = m.Gender.Length == 0 ? null : m.Gender,
             Services = services,
             ExperienceYears = m.ExperienceYears,
             HomeBase = m.HomeBase,

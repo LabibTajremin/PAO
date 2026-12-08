@@ -39,11 +39,11 @@ it first and continues from **Current task**. Moving between accounts: `HANDOFF.
 | P27 Motion | done | — | update round 2026-11 |
 | P28 Design polish & handover | done | — | update round 2026-11 |
 | P29 Brand (redesign) | done | 17993a7 | redesign 2026-12, ADR-0043, ADR-0044 |
-| P30 Sign-in, onboarding, identity | in_progress | — | redesign 2026-12 |
+| P30 Sign-in, onboarding, identity | in_review | — | redesign 2026-12 |
 | P31 Licences | done | — | redesign 2026-12, ADR-0050 |
 | P32 Home, Activities, Inbox | done | — | redesign 2026-12 (owner priority), ADR-0046, 0047, 0049 |
 | P33 Bazar & Catering | done | — | redesign 2026-12 |
-| P34 Calls & heads-up | in_progress | — | redesign 2026-12 |
+| P34 Calls & heads-up | in_review | — | redesign 2026-12 |
 
 Status values: `todo` → `in_progress` → `in_review` (PR open) → `done` (merged).
 
@@ -100,7 +100,8 @@ P30 progress:
 - [x] 2 Onboarding slides (C02, C31, C32, M02–M02c)
 - [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
 - [x] 4 On-device OCR fills name, date of birth, NID number, present and permanent address (item 32); all editable; NID optional (Bangla address via Tesseract, ADR-0048; CI e2e green on a94f607)
-- [ ] 5 Gender on the customer profile; success illustration follows it
+- [x] 5 Gender on the customer profile; success illustration follows it (`success.booking.female`,
+  `success.job.female` painted in Figma `dKcZVXiiRfJCtRG7nzdsWY`; `ProviderProfile.gender`)
 - [x] 6 Item 30: service paintings everywhere (`PaoServiceArt` via `PaoIconTile.service`, Figma `ServiceArt`); M08 illustrated cards
 
 P29 progress (done, CI green on 17993a7):

@@ -22,6 +22,8 @@ const paoArtworkSlots = <String, Size>{
   'offline': Size(720, 540),
   'success.booking': Size(720, 720),
   'success.job': Size(720, 720),
+  'success.booking.female': Size(720, 720),
+  'success.job.female': Size(720, 720),
   'partner.home.earnings': Size(256, 256),
   'partner.home.jobs': Size(256, 256),
   'partner.home.documents': Size(256, 256),

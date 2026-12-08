@@ -27,6 +27,9 @@ public sealed record MerchantProfileView
     public required bool Online { get; init; }
     /// <summary>The language.</summary>
     public required string Language { get; init; }
+    /// <summary>The gender; absent before the personal step. The app picks its illustrations by it.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Gender { get; init; }
     /// <summary>The services offered.</summary>
     public required IReadOnlyList<ServiceRefView> Services { get; init; }
     /// <summary>Years of experience.</summary>

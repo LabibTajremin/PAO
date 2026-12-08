@@ -8,6 +8,7 @@ import 'package:pao_customer/features/connectivity/presentation/stale_notice.dar
 import 'package:pao_customer/features/home/presentation/home_page.dart';
 import 'package:pao_customer/features/live/presentation/live_page.dart';
 import 'package:pao_customer/features/providers/presentation/providers_page.dart';
+import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
 import 'booking_fixtures.dart';
@@ -60,6 +61,10 @@ void main() {
     expect(find.byType(ConfirmedPage), findsOneWidget);
     expect(find.text('Saturday 10 October 2026, 10:00 AM'), findsOneWidget);
     expect(find.text('Item x2 × 1'), findsOneWidget);
+    expect(
+      tester.widget<PaoArtwork>(find.byType(PaoArtwork)).slot,
+      'success.booking.female',
+    );
     await h.callAndHangUp(tester, 'Rahim Uddin');
     await tester.tap(find.text('View booking'));
     await h.settle(tester);

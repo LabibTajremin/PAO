@@ -93,7 +93,13 @@ class _Body extends StatelessWidget {
       Center(
         child: SizedBox(
           width: 200,
-          child: LookArtwork(services.look.look, 'success.booking'),
+          child: LookArtwork(
+            services.look.look,
+            genderedSlot(
+              'success.booking',
+              services.gate.profile?.gender?.value,
+            ),
+          ),
         ),
       ),
       const Center(child: PaoSuccessMark(size: 48)),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pao_api/pao_api.dart' show ReviewTag;
+import 'package:pao_api/pao_api.dart' show ProviderApi, ReviewTag;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
@@ -33,6 +33,12 @@ class RateCustomerPage extends StatefulWidget {
 class _RateCustomerPageState extends State<RateCustomerPage> {
   final _comment = TextEditingController();
 
+  // The painting follows the partner's gender; until the profile answers, or
+  // if it fails, the default one shows in the same box.
+  late final Future<String?> _gender = ProviderApi(widget.services.api)
+      .getProviderProfile()
+      .then((r) => r.data?.gender?.value, onError: (_) => null);
+
   @override
   void dispose() {
     _comment.dispose();
@@ -61,7 +67,13 @@ class _RateCustomerPageState extends State<RateCustomerPage> {
         Center(
           child: SizedBox(
             width: 200,
-            child: LookArtwork(widget.services.look.look, 'success.job'),
+            child: FutureBuilder<String?>(
+              future: _gender,
+              builder: (_, g) => LookArtwork(
+                widget.services.look.look,
+                genderedSlot('success.job', g.data),
+              ),
+            ),
           ),
         ),
         const Center(child: PaoSuccessMark(size: 48)),

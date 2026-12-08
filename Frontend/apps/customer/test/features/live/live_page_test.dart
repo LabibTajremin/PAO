@@ -225,7 +225,7 @@ void main() {
   testWidgets('a code that cannot be loaded can be retried', (tester) async {
     final h = await _live(
       tester,
-      booking(provider: party(phone: null)),
+      booking(provider: party(phone: null, photo: 'http://img.test/rahim.jpg')),
       code: false,
     );
     // Calls go through PAO, so a provider without a shared number is callable.

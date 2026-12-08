@@ -110,10 +110,8 @@ Now P34 (calls and heads-up notifications).
 1. P30 task 4 + item 32 done (ADR-0048; CI e2e and Android builds green on a94f607).
 2. P32 task 3 (Activities, C18b) done in e432c2f: `serviceId` on BookingSummary, grouped
    `PagedView` (`groupOf`), category chips on the past tab.
-3. **P30 task 5 is BLOCKED on art:** there are no male/female variants of `success.booking`
-   and `success.job`. The owner (or an account with Figma) must draw them first. Then
-   `design/illustrations/plate.sh <slot> <png>` for new slots (ADR-0044), and pick the slot
-   from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
+3. P30 task 5 done: `success.booking.female` / `success.job.female` painted with Figma AI,
+   plated with `design/illustrations/plate.sh`; the apps pick them with `genderedSlot`.
 4. P32 done: Inbox C75 (customer `features/inbox/`), A16 (admin `features/campaigns/`),
    backend `notification.inbox_*`, job `notification.send_campaigns` (ADR-0049).
 5. P31 done: backend, admin and customer by session 017puikxgNW46HBxi3ir8f73; partner (M31 list,
