@@ -744,6 +744,18 @@ abstract class PaoL10n {
   /// In en, this message translates to:
   /// **'Inbox'**
   String get navInbox;
+
+  /// API error RECEIPT_REQUIRED.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the bazar receipt before you finish the job.'**
+  String get errorReceiptRequired;
+
+  /// API error ALREADY_DECIDED.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo was already reviewed.'**
+  String get errorAlreadyDecided;
 }
 
 class _PaoL10nDelegate extends LocalizationsDelegate<PaoL10n> {

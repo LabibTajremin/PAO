@@ -60,7 +60,7 @@ P33 progress (ADR-0051):
 - [x] 1 Backend: shopping lists + receipt, caterer profiles, menu photos + review, caterer search
 - [x] 2 Customer C71 Bazar list (items, budget, list photo; list and receipt on the booking)
 - [x] 3 Customer C72 caterer search (office/party, day) and C73 caterer profile with Order
-- [ ] 4 Partner M38 caterer setup, M39 menu photos, Bazar list and receipt on the job
+- [x] 4 Partner M38 caterer setup, M39 menu photos, Bazar list and receipt on the job
 - [ ] 5 Admin A14 menu photo review; docs
 
 P32 progress (started ahead of order at the owner's request, 2026-12-07):

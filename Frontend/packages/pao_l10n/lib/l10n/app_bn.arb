@@ -107,5 +107,7 @@
   "homeBadgeNew": "নতুন",
   "homeAll": "সব",
   "navActivities": "অ্যাক্টিভিটি",
-  "navInbox": "ইনবক্স"
+  "navInbox": "ইনবক্স",
+  "errorReceiptRequired": "কাজ শেষ করার আগে বাজারের রসিদ যোগ করুন।",
+  "errorAlreadyDecided": "এই ছবিটি আগেই যাচাই করা হয়েছে।"
 }

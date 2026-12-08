@@ -7,10 +7,13 @@ import 'package:pao_api/pao_api.dart'
         BookingStatus,
         ExtrasProposalStatusEnum,
         ProviderCancelInputReasonEnum,
-        TimelineEntryActorEnum;
+        ServiceModel;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_partner/app/routes.dart';
+import 'package:pao_partner/features/bazar/domain/shopping_repository.dart';
+import 'package:pao_partner/features/bazar/presentation/shopping_card.dart';
+import 'package:pao_partner/features/job/presentation/closed_job.dart';
 import 'package:pao_partner/features/job/presentation/customer_card.dart';
 import 'package:pao_partner/features/job/presentation/job_cubit.dart';
 import 'package:pao_partner/features/job/presentation/job_items.dart';
@@ -44,7 +47,12 @@ const Set<BookingStatus> _closed = {
 /// action.
 class LiveJobBody extends StatelessWidget {
   /// Creates the body; [state] holds a loaded job.
-  const LiveJobBody({required this.state, required this.launcher, super.key});
+  const LiveJobBody({
+    required this.state,
+    required this.launcher,
+    this.shopping,
+    super.key,
+  });
 
   /// The job and the action in flight.
   final JobState state;
@@ -52,10 +60,13 @@ class LiveJobBody extends StatelessWidget {
   /// Maps and dialler.
   final Launcher launcher;
 
+  /// The Bazar list of a shopping job (ADR-0051).
+  final ShoppingRepository? shopping;
+
   @override
   Widget build(BuildContext context) {
     final b = state.booking!;
-    if (_closed.contains(b.status)) return _Closed(booking: b);
+    if (_closed.contains(b.status)) return ClosedJob(booking: b);
     final pending = b.pendingExtras;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -73,6 +84,14 @@ class LiveJobBody extends StatelessWidget {
         CustomerCard(booking: b, launcher: launcher),
         const SizedBox(height: PaoSpace.md),
         JobItems(items: b.items, total: b.total),
+        if (shopping case final repo?
+            when b.serviceModel == ServiceModel.shoppingList)
+          ShoppingCard(
+            repository: repo,
+            bookingId: b.id,
+            shopping: b.status == BookingStatus.inProgress,
+            onReceipt: context.read<JobCubit>().refresh,
+          ),
         if (pending?.status == ExtrasProposalStatusEnum.pending)
           Text(
             context.t.jobExtrasWaiting(
@@ -133,7 +152,7 @@ class LiveJobBody extends StatelessWidget {
         label: t.jobActionOpenRequest,
         onPressed: () => context.go(Routes.requestOf(b.id)),
       ),
-      _ => _home(context),
+      _ => closedHome(context),
     };
   }
 
@@ -162,34 +181,5 @@ class LiveJobBody extends StatelessWidget {
       ),
     );
     if (choice != null) await cubit.cancel(choice.$1, choice.$2);
-  }
-}
-
-Widget _home(BuildContext context) => PaoButton(
-  label: context.t.jobBackHome,
-  onPressed: () => context.go(Routes.home),
-);
-
-class _Closed extends StatelessWidget {
-  const _Closed({required this.booking});
-
-  final Booking booking;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final cancel = booking.timeline
-        .where((e) => e.status == BookingStatus.cancelled)
-        .lastOrNull;
-    return PaoMessageState(
-      icon: Icons.event_busy_outlined,
-      title: cancel == null ? t.jobClosedTitle : t.jobCancelledTitle,
-      message: switch (cancel?.actor) {
-        null => null,
-        TimelineEntryActorEnum.customer => t.jobCancelledByCustomer,
-        _ => t.jobCancelledOther,
-      },
-      action: _home(context),
-    );
   }
 }

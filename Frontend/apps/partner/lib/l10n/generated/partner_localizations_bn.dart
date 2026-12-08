@@ -1655,4 +1655,95 @@ class PartnerL10nBn extends PartnerL10n {
   String homeLicenceExpiring(String licence, String date) {
     return 'আপনার $licence-এর মেয়াদ $date তারিখে শেষ হবে। নবায়ন করুন, যাতে গ্রাহকেরা কোনো সতর্কবার্তা না দেখেন।';
   }
+
+  @override
+  String get catSetupTitle => 'ক্যাটারিং';
+
+  @override
+  String get catSaved => 'ক্যাটারিং সেটআপ সেভ হয়েছে।';
+
+  @override
+  String get catNew =>
+      'ক্যাটারিং সেট আপ করুন, যাতে অফিস লাঞ্চ ও পার্টির জন্য গ্রাহকরা আপনাকে খুঁজে পান।';
+
+  @override
+  String get catOffice => 'অফিস লাঞ্চ বক্স';
+
+  @override
+  String get catParty => 'পার্টি ও অনুষ্ঠান';
+
+  @override
+  String get catPickType => 'অফিস, পার্টি বা দুটোই বেছে নিন।';
+
+  @override
+  String get catDays => 'যেসব দিনে রান্না করেন';
+
+  @override
+  String catRadius(String km) {
+    return '$km কিমির মধ্যে ডেলিভারি';
+  }
+
+  @override
+  String get catMinBoxes => 'সবচেয়ে ছোট অফিস অর্ডার (বক্স)';
+
+  @override
+  String get catBadBoxes => '১ থেকে ১,০০০ বক্স লিখুন।';
+
+  @override
+  String get catMinGuests => 'সবচেয়ে ছোট পার্টি (অতিথি)';
+
+  @override
+  String get catBadGuests => '১ থেকে ২,০০০ অতিথি লিখুন।';
+
+  @override
+  String get catSave => 'সেভ করুন';
+
+  @override
+  String get catPhotosTitle => 'মেনুর ছবি';
+
+  @override
+  String get catPhotosHint =>
+      'PAO প্রতিটি ছবি আগে যাচাই করে। গ্রাহকরা শুধু অনুমোদিত ছবি দেখেন।';
+
+  @override
+  String get catApproved => 'অনুমোদিত';
+
+  @override
+  String get catRejected => 'অনুমোদিত নয়';
+
+  @override
+  String get catPending => 'যাচাই চলছে';
+
+  @override
+  String get bazTitle => 'বাজারের তালিকা';
+
+  @override
+  String bazBudget(String amount) {
+    return 'বাজেট $amount';
+  }
+
+  @override
+  String bazReceiptDone(String amount) {
+    return 'রসিদ $amount যোগ হয়েছে';
+  }
+
+  @override
+  String get bazAddReceipt => 'রসিদ যোগ করুন';
+
+  @override
+  String get bazReceiptTitle => 'বাজারের রসিদ';
+
+  @override
+  String get bazAmount => 'পরিশোধিত টাকা';
+
+  @override
+  String bazBadAmount(String amount) {
+    return '৳১ থেকে বাজেট $amount পর্যন্ত লিখুন।';
+  }
+
+  @override
+  String get bazPhotos => 'রসিদের ছবি (সর্বোচ্চ ৫টি)';
+
+  @override
+  String get bazSave => 'রসিদ সেভ করুন';
 }

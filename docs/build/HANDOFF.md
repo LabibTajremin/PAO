@@ -126,7 +126,9 @@ Baton: session 01HfuAeaZrB754W4xDetdyWx (taken back 2026-12-08 00:05 UTC: sessio
    service footer opens them for meal/guest scheduled-delivery services).
    Integration tests need S3; without MinIO a tiny in-memory stand-in on 127.0.0.1:9000
    is enough for the Bazar/cross-account tests (the artwork and upload-rule tests need real S3).
-   Next: partner M38/M39 and the Bazar receipt, then admin A14.
+   Partner done: M38/M39 (`features/catering/`, profile routes `catering`, `catering/photos`)
+   and the Bazar card and receipt on the live job (`features/bazar/`, job part `receipt`).
+   Next: admin A14 menu photo review, then docs and the P33 report.
 
 ### Needs the owner
 - Offer codes in the inbox are copied, but booking does not yet take a code (ADR-0049 point 6,

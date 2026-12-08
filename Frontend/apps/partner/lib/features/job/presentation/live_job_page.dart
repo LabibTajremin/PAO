@@ -5,6 +5,7 @@ import 'package:pao_api/pao_api.dart' show Booking, BookingStatus;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
+import 'package:pao_partner/features/bazar/data/api_shopping_repository.dart';
 import 'package:pao_partner/features/job/data/api_job_repository.dart';
 import 'package:pao_partner/features/job/presentation/job_cubit.dart';
 import 'package:pao_partner/features/job/presentation/live_job_body.dart';
@@ -43,8 +44,11 @@ class LiveJobPage extends StatelessWidget {
             child: ViewStateView<Booking>(
               state: s.view,
               onRetry: cubit.load,
-              builder: (_, _) =>
-                  LiveJobBody(state: s, launcher: services.launcher),
+              builder: (_, _) => LiveJobBody(
+                state: s,
+                launcher: services.launcher,
+                shopping: ApiShoppingRepository(services.api),
+              ),
             ),
           ),
         );

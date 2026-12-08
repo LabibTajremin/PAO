@@ -3001,6 +3001,168 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Your {licence} expires on {date}. Renew it so customers see no warning.'**
   String homeLicenceExpiring(String licence, String date);
+
+  /// M38 title and profile menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Catering'**
+  String get catSetupTitle;
+
+  /// M38 saved snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Catering setup saved.'**
+  String get catSaved;
+
+  /// M38 banner before the first save
+  ///
+  /// In en, this message translates to:
+  /// **'Set up catering so customers can find you for office lunches and parties.'**
+  String get catNew;
+
+  /// M38 office switch
+  ///
+  /// In en, this message translates to:
+  /// **'Office lunch boxes'**
+  String get catOffice;
+
+  /// M38 party switch
+  ///
+  /// In en, this message translates to:
+  /// **'Parties and events'**
+  String get catParty;
+
+  /// M38 error when no type is on
+  ///
+  /// In en, this message translates to:
+  /// **'Choose office, party or both.'**
+  String get catPickType;
+
+  /// M38 days heading
+  ///
+  /// In en, this message translates to:
+  /// **'Days you cook'**
+  String get catDays;
+
+  /// M38 radius label
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver within {km} km'**
+  String catRadius(String km);
+
+  /// M38 minimum boxes field
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest office order (boxes)'**
+  String get catMinBoxes;
+
+  /// M38 minimum boxes error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 1,000 boxes.'**
+  String get catBadBoxes;
+
+  /// M38 minimum guests field
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest party (guests)'**
+  String get catMinGuests;
+
+  /// M38 minimum guests error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 2,000 guests.'**
+  String get catBadGuests;
+
+  /// M38 save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get catSave;
+
+  /// M39 title and link from M38
+  ///
+  /// In en, this message translates to:
+  /// **'Menu photos'**
+  String get catPhotosTitle;
+
+  /// M39 explanation
+  ///
+  /// In en, this message translates to:
+  /// **'PAO checks every photo first. Customers see approved photos only.'**
+  String get catPhotosHint;
+
+  /// M39 photo status
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get catApproved;
+
+  /// M39 photo status
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get catRejected;
+
+  /// M39 photo status
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get catPending;
+
+  /// Bazar list card on a job
+  ///
+  /// In en, this message translates to:
+  /// **'Bazar list'**
+  String get bazTitle;
+
+  /// Customer budget for the list
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount}'**
+  String bazBudget(String amount);
+
+  /// Receipt already recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {amount} added'**
+  String bazReceiptDone(String amount);
+
+  /// Opens the receipt form
+  ///
+  /// In en, this message translates to:
+  /// **'Add receipt'**
+  String get bazAddReceipt;
+
+  /// Receipt page title
+  ///
+  /// In en, this message translates to:
+  /// **'Bazar receipt'**
+  String get bazReceiptTitle;
+
+  /// Receipt amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get bazAmount;
+
+  /// Receipt amount error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter ৳1 up to the budget of {amount}.'**
+  String bazBadAmount(String amount);
+
+  /// Receipt photos heading
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos (up to 5)'**
+  String get bazPhotos;
+
+  /// Receipt save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save receipt'**
+  String get bazSave;
 }
 
 class _PartnerL10nDelegate extends LocalizationsDelegate<PartnerL10n> {

@@ -378,4 +378,11 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String get navInbox => 'Inbox';
+
+  @override
+  String get errorReceiptRequired =>
+      'Add the bazar receipt before you finish the job.';
+
+  @override
+  String get errorAlreadyDecided => 'This photo was already reviewed.';
 }

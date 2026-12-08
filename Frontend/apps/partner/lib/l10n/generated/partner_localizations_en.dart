@@ -1664,4 +1664,95 @@ class PartnerL10nEn extends PartnerL10n {
   String homeLicenceExpiring(String licence, String date) {
     return 'Your $licence expires on $date. Renew it so customers see no warning.';
   }
+
+  @override
+  String get catSetupTitle => 'Catering';
+
+  @override
+  String get catSaved => 'Catering setup saved.';
+
+  @override
+  String get catNew =>
+      'Set up catering so customers can find you for office lunches and parties.';
+
+  @override
+  String get catOffice => 'Office lunch boxes';
+
+  @override
+  String get catParty => 'Parties and events';
+
+  @override
+  String get catPickType => 'Choose office, party or both.';
+
+  @override
+  String get catDays => 'Days you cook';
+
+  @override
+  String catRadius(String km) {
+    return 'Deliver within $km km';
+  }
+
+  @override
+  String get catMinBoxes => 'Smallest office order (boxes)';
+
+  @override
+  String get catBadBoxes => 'Enter 1 to 1,000 boxes.';
+
+  @override
+  String get catMinGuests => 'Smallest party (guests)';
+
+  @override
+  String get catBadGuests => 'Enter 1 to 2,000 guests.';
+
+  @override
+  String get catSave => 'Save';
+
+  @override
+  String get catPhotosTitle => 'Menu photos';
+
+  @override
+  String get catPhotosHint =>
+      'PAO checks every photo first. Customers see approved photos only.';
+
+  @override
+  String get catApproved => 'Approved';
+
+  @override
+  String get catRejected => 'Not approved';
+
+  @override
+  String get catPending => 'Pending review';
+
+  @override
+  String get bazTitle => 'Bazar list';
+
+  @override
+  String bazBudget(String amount) {
+    return 'Budget $amount';
+  }
+
+  @override
+  String bazReceiptDone(String amount) {
+    return 'Receipt $amount added';
+  }
+
+  @override
+  String get bazAddReceipt => 'Add receipt';
+
+  @override
+  String get bazReceiptTitle => 'Bazar receipt';
+
+  @override
+  String get bazAmount => 'Amount paid';
+
+  @override
+  String bazBadAmount(String amount) {
+    return 'Enter ৳1 up to the budget of $amount.';
+  }
+
+  @override
+  String get bazPhotos => 'Receipt photos (up to 5)';
+
+  @override
+  String get bazSave => 'Save receipt';
 }

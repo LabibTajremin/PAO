@@ -2255,5 +2255,133 @@
         "type": "String"
       }
     }
+  },
+  "catSetupTitle": "Catering",
+  "@catSetupTitle": {
+    "description": "M38 title and profile menu entry"
+  },
+  "catSaved": "Catering setup saved.",
+  "@catSaved": {
+    "description": "M38 saved snackbar"
+  },
+  "catNew": "Set up catering so customers can find you for office lunches and parties.",
+  "@catNew": {
+    "description": "M38 banner before the first save"
+  },
+  "catOffice": "Office lunch boxes",
+  "@catOffice": {
+    "description": "M38 office switch"
+  },
+  "catParty": "Parties and events",
+  "@catParty": {
+    "description": "M38 party switch"
+  },
+  "catPickType": "Choose office, party or both.",
+  "@catPickType": {
+    "description": "M38 error when no type is on"
+  },
+  "catDays": "Days you cook",
+  "@catDays": {
+    "description": "M38 days heading"
+  },
+  "catRadius": "Deliver within {km} km",
+  "@catRadius": {
+    "description": "M38 radius label",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "catMinBoxes": "Smallest office order (boxes)",
+  "@catMinBoxes": {
+    "description": "M38 minimum boxes field"
+  },
+  "catBadBoxes": "Enter 1 to 1,000 boxes.",
+  "@catBadBoxes": {
+    "description": "M38 minimum boxes error"
+  },
+  "catMinGuests": "Smallest party (guests)",
+  "@catMinGuests": {
+    "description": "M38 minimum guests field"
+  },
+  "catBadGuests": "Enter 1 to 2,000 guests.",
+  "@catBadGuests": {
+    "description": "M38 minimum guests error"
+  },
+  "catSave": "Save",
+  "@catSave": {
+    "description": "M38 save button"
+  },
+  "catPhotosTitle": "Menu photos",
+  "@catPhotosTitle": {
+    "description": "M39 title and link from M38"
+  },
+  "catPhotosHint": "PAO checks every photo first. Customers see approved photos only.",
+  "@catPhotosHint": {
+    "description": "M39 explanation"
+  },
+  "catApproved": "Approved",
+  "@catApproved": {
+    "description": "M39 photo status"
+  },
+  "catRejected": "Not approved",
+  "@catRejected": {
+    "description": "M39 photo status"
+  },
+  "catPending": "Pending review",
+  "@catPending": {
+    "description": "M39 photo status"
+  },
+  "bazTitle": "Bazar list",
+  "@bazTitle": {
+    "description": "Bazar list card on a job"
+  },
+  "bazBudget": "Budget {amount}",
+  "@bazBudget": {
+    "description": "Customer budget for the list",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazReceiptDone": "Receipt {amount} added",
+  "@bazReceiptDone": {
+    "description": "Receipt already recorded",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazAddReceipt": "Add receipt",
+  "@bazAddReceipt": {
+    "description": "Opens the receipt form"
+  },
+  "bazReceiptTitle": "Bazar receipt",
+  "@bazReceiptTitle": {
+    "description": "Receipt page title"
+  },
+  "bazAmount": "Amount paid",
+  "@bazAmount": {
+    "description": "Receipt amount field"
+  },
+  "bazBadAmount": "Enter ৳1 up to the budget of {amount}.",
+  "@bazBadAmount": {
+    "description": "Receipt amount error",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazPhotos": "Receipt photos (up to 5)",
+  "@bazPhotos": {
+    "description": "Receipt photos heading"
+  },
+  "bazSave": "Save receipt",
+  "@bazSave": {
+    "description": "Receipt save button"
   }
 }

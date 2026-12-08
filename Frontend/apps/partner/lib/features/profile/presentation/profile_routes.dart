@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
+import 'package:pao_partner/features/catering/presentation/menu_photos_page.dart';
+import 'package:pao_partner/features/catering/presentation/setup_page.dart';
 import 'package:pao_partner/features/licences/presentation/licence_form_page.dart';
 import 'package:pao_partner/features/profile/presentation/appearance_page.dart';
 import 'package:pao_partner/features/profile/presentation/documents_page.dart';
@@ -13,7 +15,8 @@ import 'package:pao_partner/features/profile/presentation/public_profile_page.da
 import 'package:pao_partner/features/profile/presentation/reviews_page.dart';
 import 'package:pao_partner/features/profile/presentation/services_page.dart';
 
-/// The profile tab (M28) and its sub-pages (M29–M35), shown over the tabs.
+/// The profile tab (M28) and its sub-pages (M29–M35, M38, M39), shown over
+/// the tabs.
 GoRoute profileRoute(AppServices s, GlobalKey<NavigatorState> root) {
   GoRoute sub(String path, Widget page) =>
       GoRoute(path: path, parentNavigatorKey: root, builder: (_, _) => page);
@@ -37,6 +40,12 @@ GoRoute profileRoute(AppServices s, GlobalKey<NavigatorState> root) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: 'catering',
+        parentNavigatorKey: root,
+        builder: (_, _) => SetupPage(services: s),
+        routes: [sub('photos', MenuPhotosPage(services: s))],
       ),
       sub('level', LevelPage(services: s)),
       sub('services', ServicesPage(services: s)),

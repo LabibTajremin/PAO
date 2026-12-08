@@ -4,6 +4,7 @@ import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
 import 'package:pao_partner/features/auth/presentation/otp_page.dart';
 import 'package:pao_partner/features/auth/presentation/phone_page.dart';
+import 'package:pao_partner/features/bazar/presentation/receipt_page.dart';
 import 'package:pao_partner/features/billing/presentation/billing_page.dart';
 import 'package:pao_partner/features/billing/presentation/pay_page.dart';
 import 'package:pao_partner/features/delivery/presentation/order_page.dart';
@@ -73,6 +74,7 @@ List<RouteBase> workRoutes(AppServices s) {
     job('live', (id) => LiveJobPage(services: s, bookingId: id)),
     job('start', (id) => StartCodePage(services: s, bookingId: id)),
     job('extras', (id) => ExtrasPage(services: s, bookingId: id)),
+    job('receipt', (id) => ReceiptPage(services: s, bookingId: id)),
     job('complete', (id) => CompletePage(services: s, bookingId: id)),
     job('rate', (id) => RateCustomerPage(services: s, bookingId: id)),
     job('report', (id) => ReportPage(services: s, bookingId: id)),

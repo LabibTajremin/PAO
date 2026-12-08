@@ -374,4 +374,10 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String get navInbox => 'ইনবক্স';
+
+  @override
+  String get errorReceiptRequired => 'কাজ শেষ করার আগে বাজারের রসিদ যোগ করুন।';
+
+  @override
+  String get errorAlreadyDecided => 'এই ছবিটি আগেই যাচাই করা হয়েছে।';
 }

@@ -454,5 +454,13 @@
   "navInbox": "Inbox",
   "@navInbox": {
     "description": "Customer bottom tab for offers and messages (item 18, C75)"
+  },
+  "errorReceiptRequired": "Add the bazar receipt before you finish the job.",
+  "@errorReceiptRequired": {
+    "description": "API error RECEIPT_REQUIRED."
+  },
+  "errorAlreadyDecided": "This photo was already reviewed.",
+  "@errorAlreadyDecided": {
+    "description": "API error ALREADY_DECIDED."
   }
 }
