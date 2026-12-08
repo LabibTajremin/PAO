@@ -140,6 +140,7 @@ class _Loaded extends StatelessWidget {
           for (final s in subs)
             SubServiceTile(
               sub: s,
+              serviceIconKey: service.iconKey,
               quantity: selection.items[s.id] ?? 0,
               onChanged: (q) => cubit.quantity(s.id, q),
             ),

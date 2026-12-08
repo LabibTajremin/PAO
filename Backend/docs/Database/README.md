@@ -78,6 +78,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0005_home_layout.sql` | `catalog.home_tiles`: the admin's order, switches and badges for both apps' home tiles, with the partner tiles of M15 seeded (ADR-0046). |
 | `catalog/0004_service_schedule.sql` | The `scheduled_delivery` service model and `services.schedule`, the ordering rules an admin sets (ADR-0041). |
 | `catalog/0007_shopping_list.sql` | The `shopping_list` service model: a shopper buys the customer's own bazar list (ADR-0051). |
+| `catalog/0008_sub_service_icons.sql` | A sub-service's own painting (`icon_key`) or uploaded icon (`icon_url`), shown instead of its service's (ADR-0052). |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |

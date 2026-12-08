@@ -63,6 +63,13 @@ P33 progress (ADR-0051):
 - [x] 4 Partner M38 caterer setup, M39 menu photos, Bazar list and receipt on the job
 - [x] 5 Admin A14 menu photo review (`apps/admin/lib/features/menu_photos/`, `/menu-photos` from the queue); docs
 
+Owner request 2026-12-08, illustration icons (ADR-0052):
+- [x] 82 service paintings in `pao_ui/assets/services/`, picked first in the admin icon picker
+- [x] Sub-service `iconKey`/`iconUrl` (`catalog/0008`), seeded for all 36; shown on C10 and search
+- [x] Opaque PNG/WebP uploads accepted (shown on a white plate); mock-ups in Figma `dKcZVXiiRfJCtRG7nzdsWY`
+- [ ] Admin insights panel (providers per category, today, missed requests, online hours, busy
+  hours, area supply vs demand): Figma first, then backend and admin
+
 P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
 - [x] 2 Admin A15 at `/catalog/home-layout`: drag order, show-on-home switch, badges, live preview

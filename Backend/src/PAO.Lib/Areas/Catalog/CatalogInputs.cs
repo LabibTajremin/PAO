@@ -67,6 +67,10 @@ public sealed record SubServiceInput
     public required string Unit { get; init; }
     /// <summary>The maximum quantity; 1 when absent.</summary>
     public int? MaxQuantity { get; init; }
+    /// <summary>The library painting; null uses the service's.</summary>
+    public string? IconKey { get; init; }
+    /// <summary>An uploaded painting (ADR-0039).</summary>
+    public string? IconUrl { get; init; }
     /// <summary>The first price in paisa; required on create, ignored on update.</summary>
     public long? InitialPrice { get; init; }
     /// <summary>Whether published.</summary>

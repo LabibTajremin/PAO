@@ -15,7 +15,6 @@ String? iconFailureText(BuildContext context, AppFailure? failure) {
     'icon_unreadable' => t.iconErrorUnreadable,
     'icon_not_square' => t.iconErrorNotSquare,
     'icon_too_small' => t.iconErrorTooSmall,
-    'icon_opaque' => t.iconErrorOpaque,
     'icon_link_failed' => t.iconErrorLink,
     _ => context.failureText(failure),
   };

@@ -78,6 +78,8 @@ public sealed class CatalogMappingProfile : IMappingProfile
             Price = s.Price,
             PriceVersionId = s.PriceVersionId,
             MaxQuantity = s.MaxQuantity,
+            IconKey = s.IconKey,
+            IconUrl = s.IconUrl,
             Published = s.Published,
         })
         .Add<ServiceNode, ServiceView>((s, m) => new ServiceView
@@ -146,6 +148,8 @@ public sealed class CatalogMappingProfile : IMappingProfile
             Exclusions = p.Input.Exclusions ?? [],
             Unit = p.Input.Unit,
             MaxQuantity = p.Input.MaxQuantity ?? 1,
+            IconKey = p.Input.IconKey,
+            IconUrl = p.Input.IconUrl,
             SortOrder = 0,
             Published = p.Input.Published ?? false,
         });
@@ -160,6 +164,8 @@ public sealed class CatalogMappingProfile : IMappingProfile
         Exclusions = Texts(s.Exclusions),
         Unit = s.Unit,
         MaxQuantity = s.MaxQuantity,
+        IconKey = s.IconKey,
+        IconUrl = s.IconUrl,
         SortOrder = s.SortOrder,
         Published = s.Published,
         PriceVersionId = p.Id,

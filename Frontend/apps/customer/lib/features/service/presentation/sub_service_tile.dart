@@ -16,8 +16,13 @@ class SubServiceTile extends StatelessWidget {
     required this.sub,
     required this.quantity,
     required this.onChanged,
+    this.serviceIconKey = paoFallbackIconKey,
     super.key,
   });
+
+  /// The service's icon, shown when the sub-service has no painting of its
+  /// own.
+  final String serviceIconKey;
 
   /// The sub-service.
   final SubService sub;
@@ -40,7 +45,13 @@ class SubServiceTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              spacing: PaoSpace.md,
               children: [
+                PaoIconTile.service(
+                  iconKey: sub.iconKey ?? serviceIconKey,
+                  iconUrl: sub.iconUrl,
+                  size: 56,
+                ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

@@ -75,6 +75,16 @@ void main() {
     await tester.tap(find.text('per hour').last);
     await tester.pumpAndSettle();
     await _tapIn(tester, _d(find.byType(Switch)));
+    await _tapIn(tester, _d(find.text('Choose icon')));
+    await tester.enterText(
+      find
+          .descendant(of: find.byType(Dialog), matching: find.byType(TextField))
+          .last,
+      'ceiling',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ceiling-fan'));
+    await tester.pumpAndSettle();
     h.http.onPost(_subs, (s) => s.reply(500, apiError('INTERNAL')));
     await _save(tester, h);
     expect(find.text('Our service had a problem. Please try again.'), findsOne);
@@ -91,6 +101,7 @@ void main() {
       'exclusions': <Object>[],
       'unit': 'hour',
       'initialPrice': 45050,
+      'iconKey': 'ceiling-fan',
       'published': true,
     });
   });
@@ -113,6 +124,7 @@ void main() {
       'exclusions': <Object>[],
       'unit': 'unit',
       'maxQuantity': 6,
+      'iconKey': 'ceiling-fan',
       'published': true,
     });
     await tester.tap(find.byTooltip('Edit sub-service').last);

@@ -15,6 +15,8 @@ public sealed record SeedSubService
     public required long PricePaisa { get; init; }
     /// <summary>The maximum quantity.</summary>
     public required int MaxQuantity { get; init; }
+    /// <summary>Its own painting; null shows the service's.</summary>
+    public string? Icon { get; init; }
 }
 
 /// <summary>A service of the seed catalog.</summary>

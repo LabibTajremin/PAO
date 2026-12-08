@@ -32,6 +32,13 @@ public static class CatalogRules
     public static bool IsValidSubService(Text name, string unit, int maxQuantity) =>
         ValidName(name) && Units.Contains(unit) && maxQuantity >= 1;
 
+    /// <summary>
+    /// Reports whether an icon key is absent or names a library painting: lowercase words joined
+    /// by hyphens, as the apps' asset names are (ADR-0052).
+    /// </summary>
+    public static bool IsIconKeyOrAbsent(string? key) =>
+        key is null || (key.Length is >= 1 and <= 40 && key.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '-'));
+
     /// <summary>Reports whether an amount in paisa can be a price.</summary>
     public static bool IsValidPrice(long amount) => amount >= 0;
 

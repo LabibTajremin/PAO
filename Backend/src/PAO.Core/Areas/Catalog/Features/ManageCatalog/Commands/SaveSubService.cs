@@ -18,9 +18,10 @@ public sealed record UpdateSubService(Guid Id, SubServiceInput Input) : ICommand
 public sealed class CreateSubServiceValidator : AbstractValidator<CreateSubService>
 {
     /// <summary>Declares the rules.</summary>
-    public CreateSubServiceValidator()
+    public CreateSubServiceValidator(IconAddress icons)
     {
         RuleFor(r => r.Input).Must(SubServiceRules.Valid).WithMessage(CatalogReasons.Invalid);
+        RuleFor(r => r.Input.IconUrl).Must(icons.IsStoredOrAbsent).WithMessage(CatalogReasons.IconNotStored);
         RuleFor(r => r.Input.InitialPrice).Must(p => p is { } amount && CatalogRules.IsValidPrice(amount))
             .WithMessage(CatalogReasons.PriceNegative).OverridePropertyName("amount");
     }
@@ -30,14 +31,19 @@ public sealed class CreateSubServiceValidator : AbstractValidator<CreateSubServi
 public sealed class UpdateSubServiceValidator : AbstractValidator<UpdateSubService>
 {
     /// <summary>Declares the rules.</summary>
-    public UpdateSubServiceValidator() => RuleFor(r => r.Input).Must(SubServiceRules.Valid).WithMessage(CatalogReasons.Invalid);
+    public UpdateSubServiceValidator(IconAddress icons)
+    {
+        RuleFor(r => r.Input).Must(SubServiceRules.Valid).WithMessage(CatalogReasons.Invalid);
+        RuleFor(r => r.Input.IconUrl).Must(icons.IsStoredOrAbsent).WithMessage(CatalogReasons.IconNotStored);
+    }
 }
 
 /// <summary>The sub-service rules both validators apply.</summary>
 public static class SubServiceRules
 {
-    /// <summary>Names, a known unit and a positive maximum.</summary>
-    public static bool Valid(SubServiceInput input) => CatalogRules.IsValidSubService(input.Name, input.Unit, input.MaxQuantity ?? 1);
+    /// <summary>Names, a known unit, a positive maximum and, if given, a well-formed icon key.</summary>
+    public static bool Valid(SubServiceInput input) =>
+        CatalogRules.IsValidSubService(input.Name, input.Unit, input.MaxQuantity ?? 1) && CatalogRules.IsIconKeyOrAbsent(input.IconKey);
 }
 
 /// <summary>Creates the sub-service and its first price version together.</summary>

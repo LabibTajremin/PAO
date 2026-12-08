@@ -837,6 +837,8 @@ Created in `catalog/0001_init.sql`.
 | `created_at` | timestamp with time zone | no | `now()` |
 | `updated_at` | timestamp with time zone | no | `now()` |
 | `search_text` | text | yes | `generated` |
+| `icon_key` | text | yes | — |
+| `icon_url` | text | yes | — |
 
 Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (current_price_version_id) REFERENCES catalog.price_versions(id)`; FK `FOREIGN KEY (service_id) REFERENCES catalog.services(id)`.
 

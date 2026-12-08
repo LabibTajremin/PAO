@@ -145,8 +145,8 @@ public sealed class IconFileTests
         }));
         Assert.Equal(CatalogReasons.IconNotSquare, Reason(() => RasterIcon.Check(IconTypes.Png, Png(96, 120, 6))));
         Assert.Equal(CatalogReasons.IconTooSmall, Reason(() => RasterIcon.Check(IconTypes.Png, Png(64, 64, 6))));
-        Assert.Equal(CatalogReasons.IconOpaque, Reason(() => RasterIcon.Check(IconTypes.Png, Png(96, 96, 2))));
-        Assert.Equal(CatalogReasons.IconOpaque, Reason(() => RasterIcon.Check(IconTypes.Webp, Lossless(96, 96, false))));
+        RasterIcon.Check(IconTypes.Png, Png(96, 96, 2));
+        RasterIcon.Check(IconTypes.Webp, Lossless(96, 96, false));
         var lossy = Webp("VP8 ", f =>
         {
             BinaryPrimitives.WriteUInt16LittleEndian(f.AsSpan(26), 96);

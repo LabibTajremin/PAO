@@ -40,12 +40,12 @@ public sealed class CatalogWriteRepository(PaoDbContext db, OutboxWriter outbox,
     /// <summary>Creates or updates a sub-service; its price changes only through <see cref="AddPrice"/>.</summary>
     public Task SaveSubService(SubServiceNode s, CancellationToken cancellationToken) => db.Database.ExecuteSqlAsync($"""
         INSERT INTO catalog.sub_services (id, service_id, name_en, name_bn, description, inclusions, exclusions, unit,
-            max_quantity, sort_order, published, created_at, updated_at)
+            max_quantity, icon_key, icon_url, sort_order, published, created_at, updated_at)
         VALUES ({s.Id}, {s.ServiceId}, {s.Name.En}, {s.Name.Bn}, {ToJson(s.Description)}::jsonb, {ToJson(s.Inclusions)}::jsonb,
-            {ToJson(s.Exclusions)}::jsonb, {s.Unit}, {s.MaxQuantity}, {s.SortOrder}, {s.Published}, {clock.Now}, {clock.Now})
+            {ToJson(s.Exclusions)}::jsonb, {s.Unit}, {s.MaxQuantity}, {s.IconKey}, {s.IconUrl}, {s.SortOrder}, {s.Published}, {clock.Now}, {clock.Now})
         ON CONFLICT (id) DO UPDATE SET service_id = excluded.service_id, name_en = excluded.name_en, name_bn = excluded.name_bn,
             description = excluded.description, inclusions = excluded.inclusions, exclusions = excluded.exclusions,
-            unit = excluded.unit, max_quantity = excluded.max_quantity, sort_order = excluded.sort_order,
+            unit = excluded.unit, max_quantity = excluded.max_quantity, icon_key = excluded.icon_key, icon_url = excluded.icon_url, sort_order = excluded.sort_order,
             published = excluded.published, updated_at = excluded.updated_at
         """, cancellationToken);
 

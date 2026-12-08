@@ -73,7 +73,10 @@ void main() {
       _search,
       (s) => s.reply(200, {
         'services': [service()],
-        'subServices': [sub(fanId, 'Fan repair')],
+        'subServices': [
+          sub(fanId, 'Fan repair'),
+          sub('${fanId}x', 'Fan installation', icon: 'ceiling-fan'),
+        ],
       }),
     );
     await h.pumpApp(tester, Routes.search);
@@ -84,7 +87,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await h.settle(tester);
     expect(h.sent.last.queryParameters, {'q': 'fan'});
-    expect(find.text('৳500 per unit'), findsOneWidget);
+    expect(find.text('৳500 per unit'), findsNWidgets(2));
+    expect(
+      tester.widget<PaoServiceArt>(find.byType(PaoServiceArt).last).iconKey,
+      'ceiling-fan',
+    );
     await tester.tap(find.text('Fan repair'));
     await h.settle(tester);
     expect(

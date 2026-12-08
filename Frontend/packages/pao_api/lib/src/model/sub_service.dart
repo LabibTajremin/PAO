@@ -41,6 +41,10 @@ class SubService {
 
     this.maxQuantity,
 
+    this.iconKey,
+
+    this.iconUrl,
+
     required this.published,
   });
 
@@ -76,6 +80,14 @@ class SubService {
   @JsonKey(name: r'maxQuantity', required: false, includeIfNull: false)
   final int? maxQuantity;
 
+  /// Its own painting from the library (ADR-0052); absent shows the service's.
+  @JsonKey(name: r'iconKey', required: false, includeIfNull: false)
+  final String? iconKey;
+
+  /// A painting the admin uploaded (ADR-0039); shown instead of iconKey.
+  @JsonKey(name: r'iconUrl', required: false, includeIfNull: false)
+  final String? iconUrl;
+
   @JsonKey(name: r'published', required: true, includeIfNull: false)
   final bool published;
 
@@ -95,6 +107,8 @@ class SubService {
                 price,
                 priceVersionId,
                 maxQuantity,
+                iconKey,
+                iconUrl,
                 published,
               ],
               [
@@ -108,6 +122,8 @@ class SubService {
                 other.price,
                 other.priceVersionId,
                 other.maxQuantity,
+                other.iconKey,
+                other.iconUrl,
                 other.published,
               ],
             );
@@ -127,6 +143,8 @@ class SubService {
         price,
         priceVersionId,
         maxQuantity,
+        iconKey,
+        iconUrl,
         published,
       ]);
 

@@ -49,6 +49,9 @@ public sealed class CatalogRuleTests
         Assert.True(CatalogRules.IsValidSubService(Name, "unit", 1));
         Assert.False(CatalogRules.IsValidSubService(Name, "litre", 1));
         Assert.False(CatalogRules.IsValidSubService(Name, "job", 0));
+        Assert.True(CatalogRules.IsIconKeyOrAbsent(null));
+        Assert.True(CatalogRules.IsIconKeyOrAbsent("ceiling-fan2"));
+        Assert.All(["", "Fan", "fan_install", new string('a', 41)], k => Assert.False(CatalogRules.IsIconKeyOrAbsent(k)));
         Assert.True(CatalogRules.IsValidPrice(0));
         Assert.False(CatalogRules.IsValidPrice(-1));
         Assert.Equal(["on_demand", "duration_hire", "listing", "partner_referral", "scheduled_delivery", "shopping_list"], CatalogRules.Models);

@@ -3418,7 +3418,7 @@ abstract class AdminL10n {
   /// Rules under the icon field
   ///
   /// In en, this message translates to:
-  /// **'A library icon, or your own: SVG up to 100 KB, or a square PNG or WebP with a transparent background, at least 96 × 96 and up to 200 KB. Apps draw it in the accent colour.'**
+  /// **'A library icon, or your own: a square PNG or WebP painting, at least 96 × 96 and up to 200 KB, shown on a white circle; or an SVG up to 100 KB, drawn in the accent colour.'**
   String get iconRules;
 
   /// Icon picker tab

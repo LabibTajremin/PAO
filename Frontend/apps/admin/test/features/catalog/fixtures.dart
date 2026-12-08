@@ -54,9 +54,11 @@ Map<String, Object?> subService({
   String name = 'Ceiling fan installation',
   bool published = true,
   int? maxQuantity = 4,
+  String? icon,
 }) => {
   'id': id,
   'serviceId': serviceId,
+  'iconKey': ?icon,
   'name': named(name),
   'description': named('Mount and wire one fan'),
   'inclusions': [named('Wiring check')],
@@ -88,7 +90,7 @@ Map<String, Object?> service({
   'subServices':
       subs ??
       [
-        subService(),
+        subService(icon: 'ceiling-fan'),
         subService(
           id: 'a0000000-0000-4000-8000-000000000002',
           name: 'Socket repair',

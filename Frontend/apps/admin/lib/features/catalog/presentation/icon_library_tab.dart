@@ -3,8 +3,9 @@ import 'package:pao_admin/features/catalog/domain/catalog_repository.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-/// The library icons, searchable, drawn in the accent colour as the apps do.
-/// Tapping one picks its key.
+/// The library, searchable: the paintings first (named after what they show,
+/// ADR-0052), then the one-colour icons drawn in the accent colour as the
+/// apps do. Tapping one picks its key.
 class IconLibraryTab extends StatefulWidget {
   /// Creates the tab.
   const IconLibraryTab({required this.icons, super.key});
@@ -18,9 +19,10 @@ class IconLibraryTab extends StatefulWidget {
 
 class _IconLibraryTabState extends State<IconLibraryTab> {
   // The apps ship the same keys, so the picker still works if the list fails.
-  late final Future<List<String>> _keys = widget.icons.iconLibrary().onError(
-    (_, _) => paoIconKeys,
-  );
+  late final Future<List<String>> _keys = widget.icons
+      .iconLibrary()
+      .onError((_, _) => paoIconKeys)
+      .then((icons) => {...paoServicePaintings, ...icons}.toList());
   final _search = TextEditingController();
 
   @override

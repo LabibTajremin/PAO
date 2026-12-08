@@ -6,7 +6,8 @@ namespace PAO.Core.Areas.Catalog.Services.Icons;
 
 /// <summary>
 /// The icon rules for PNG and WebP (ADR-0039): square, at least
-/// <see cref="IconTypes.MinRasterSide"/> pixels a side, with transparency.
+/// <see cref="IconTypes.MinRasterSide"/> pixels a side. Paintings are opaque and
+/// apps show them on a white plate (ADR-0052), so transparency is not required.
 /// </summary>
 public static class RasterIcon
 {
@@ -16,6 +17,5 @@ public static class RasterIcon
         var header = ImageHeaders.Read(contentType, file) ?? throw new DomainException(CatalogReasons.IconUnreadable);
         CatalogChanges.Check(header.Width == header.Height, CatalogReasons.IconNotSquare);
         CatalogChanges.Check(header.Width >= IconTypes.MinRasterSide, CatalogReasons.IconTooSmall);
-        CatalogChanges.Check(header.HasAlpha, CatalogReasons.IconOpaque);
     }
 }

@@ -35,6 +35,10 @@ class SubServiceInput {
 
     this.maxQuantity,
 
+    this.iconKey,
+
+    this.iconUrl,
+
     this.initialPrice,
 
     this.published,
@@ -62,6 +66,12 @@ class SubServiceInput {
   @JsonKey(name: r'maxQuantity', required: false, includeIfNull: false)
   final int? maxQuantity;
 
+  @JsonKey(name: r'iconKey', required: false, includeIfNull: false)
+  final String? iconKey;
+
+  @JsonKey(name: r'iconUrl', required: false, includeIfNull: false)
+  final String? iconUrl;
+
   /// Amount in paisa (1 BDT = 100 paisa). Never a float (04-decisions.md E9).
   @JsonKey(name: r'initialPrice', required: false, includeIfNull: false)
   final int? initialPrice;
@@ -82,6 +92,8 @@ class SubServiceInput {
                 exclusions,
                 unit,
                 maxQuantity,
+                iconKey,
+                iconUrl,
                 initialPrice,
                 published,
               ],
@@ -93,6 +105,8 @@ class SubServiceInput {
                 other.exclusions,
                 other.unit,
                 other.maxQuantity,
+                other.iconKey,
+                other.iconUrl,
                 other.initialPrice,
                 other.published,
               ],
@@ -110,6 +124,8 @@ class SubServiceInput {
         exclusions,
         unit,
         maxQuantity,
+        iconKey,
+        iconUrl,
         initialPrice,
         published,
       ]);

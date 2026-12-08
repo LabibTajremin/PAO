@@ -22,6 +22,8 @@ SubService:
     price: { $ref: "./common.yaml#/Money" }
     priceVersionId: { type: string, format: uuid }
     maxQuantity: { type: integer, minimum: 1, example: 10 }
+    iconKey: { type: string, maxLength: 40, pattern: "^[a-z0-9-]+$", example: ceiling-fan, description: "Its own painting from the library (ADR-0052); absent shows the service's." }
+    iconUrl: { type: string, format: uri, maxLength: 500, description: "A painting the admin uploaded (ADR-0039); shown instead of iconKey." }
     published: { type: boolean }
 Service:
   type: object
@@ -131,6 +133,8 @@ SubServiceInput:
     exclusions: { type: array, items: { $ref: "./common.yaml#/LocalizedText" } }
     unit: { $ref: "#/PriceUnit" }
     maxQuantity: { type: integer, minimum: 1, example: 10 }
+    iconKey: { type: string, maxLength: 40, pattern: "^[a-z0-9-]+$", example: ceiling-fan }
+    iconUrl: { type: string, format: uri, maxLength: 500 }
     initialPrice: { $ref: "./common.yaml#/Money" }
     published: { type: boolean, example: true }
 PriceInput:

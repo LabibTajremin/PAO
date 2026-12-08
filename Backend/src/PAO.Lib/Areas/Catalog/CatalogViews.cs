@@ -27,6 +27,10 @@ public sealed record SubServiceView
     public required Guid PriceVersionId { get; init; }
     /// <summary>The maximum quantity.</summary>
     public required int MaxQuantity { get; init; }
+    /// <summary>Its own painting from the library; null shows the service's.</summary>
+    public string? IconKey { get; init; }
+    /// <summary>An uploaded painting, shown instead of the library one.</summary>
+    public string? IconUrl { get; init; }
     /// <summary>Whether published.</summary>
     public required bool Published { get; init; }
 }

@@ -88,7 +88,7 @@ public sealed class IconApiTests(MigratedDatabase database) : IClassFixture<Migr
         Assert.EndsWith(".png", png.Body.GetProperty("iconUrl").GetString(), StringComparison.Ordinal);
         Assert.Equal("icon_not_square", Reason((await Upload(IconTypes.Png, Png(128, 96, 6))).Body));
         Assert.Equal("icon_too_small", Reason((await Upload(IconTypes.Png, Png(48, 48, 6))).Body));
-        Assert.Equal("icon_opaque", Reason((await Upload(IconTypes.Png, Png(128, 128, 2))).Body));
+        Assert.Equal(HttpStatusCode.Created, (await Upload(IconTypes.Png, Png(128, 128, 2))).Status);
         Assert.Equal("icon_unreadable", Reason((await Upload(IconTypes.Webp, Png(128, 128, 6))).Body));
         Assert.Equal("icon_unreadable", Reason((await Upload(IconTypes.Svg, Encoding.UTF8.GetBytes("<html/>"))).Body));
         Assert.Equal("icon_too_large", Reason((await Upload(IconTypes.Svg, new byte[IconTypes.MaxSvgBytes + 1])).Body));

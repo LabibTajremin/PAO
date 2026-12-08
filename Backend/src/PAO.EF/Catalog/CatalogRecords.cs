@@ -79,6 +79,10 @@ public sealed class SubServiceRecord
     public required string Unit { get; set; }
     /// <summary>The maximum quantity.</summary>
     public int MaxQuantity { get; set; }
+    /// <summary>Its own painting from the library; null shows the service's.</summary>
+    public string? IconKey { get; set; }
+    /// <summary>An uploaded painting, shown instead of the library one.</summary>
+    public string? IconUrl { get; set; }
     /// <summary>The sort order.</summary>
     public int SortOrder { get; set; }
     /// <summary>Whether published.</summary>

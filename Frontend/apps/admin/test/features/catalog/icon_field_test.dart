@@ -147,7 +147,7 @@ void main() {
   testWidgets('a refused or unknown file keeps the picker open with why', (
     tester,
   ) async {
-    h.http.onPost(_icons, (s) => s.reply(422, _refused('icon_opaque')));
+    h.http.onPost(_icons, (s) => s.reply(422, _refused('icon_too_small')));
     var files = [
       XFile.fromData(Uint8List(8), name: 'a.png', mimeType: 'image/png'),
       XFile.fromData(Uint8List(8), name: 'a.gif', path: 'a.gif'),
@@ -157,7 +157,7 @@ void main() {
     await open(tester, 'Upload');
     await tester.tap(find.text('Choose a file'));
     await tester.pumpAndSettle();
-    expect(find.text('The image needs a transparent background.'), findsOne);
+    expect(find.text('The image must be at least 96 × 96.'), findsOne);
     await tester.tap(find.text('Choose a file'));
     await tester.pumpAndSettle();
     expect(find.text('This is not a readable SVG, PNG or WebP.'), findsOne);

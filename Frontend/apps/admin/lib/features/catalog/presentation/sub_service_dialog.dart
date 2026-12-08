@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_cubits.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_labels.dart';
+import 'package:pao_admin/features/catalog/presentation/icon_field.dart';
 import 'package:pao_admin/features/catalog/presentation/localized_fields.dart';
 import 'package:pao_admin/features/catalog/presentation/localized_list.dart';
 import 'package:pao_admin/features/catalog/presentation/sub_service_draft.dart';
@@ -82,6 +83,11 @@ class _SubServiceDialogState extends State<_SubServiceDialog> {
         input: _draft.name,
         label: t.catalogName,
         errors: _draft.errors,
+      ),
+      IconField(
+        keyController: _draft.icon,
+        url: _draft.iconUrl,
+        icons: widget.cubit.repository,
       ),
       LocalizedFields(
         input: _draft.description,

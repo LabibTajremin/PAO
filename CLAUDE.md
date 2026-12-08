@@ -56,3 +56,4 @@ These rules apply to every session. Read them fully; they are short on purpose.
 ## Working with the owner
 
 - Before starting any task, tell the user roughly how long it will take and what it covers, then start.
+- Any design change goes into Figma first, so the owner can see it, and is coded only after.

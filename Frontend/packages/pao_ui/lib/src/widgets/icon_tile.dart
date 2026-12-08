@@ -11,9 +11,9 @@ class PaoIconTile extends StatelessWidget {
     : iconKey = null,
       iconUrl = null;
 
-  /// Creates a tile for a category or service: its painting
-  /// ([PaoServiceArt]) when the app ships one and the admin has not uploaded
-  /// an icon, else the one-colour icon ([PaoServiceIcon]).
+  /// Creates a tile for a category or service: an uploaded painting (a
+  /// raster [iconUrl]) or the shipped one ([PaoServiceArt]) on a plate, else
+  /// the one-colour icon ([PaoServiceIcon]), e.g. an uploaded SVG.
   const PaoIconTile.service({
     required String this.iconKey,
     this.iconUrl,
@@ -36,7 +36,11 @@ class PaoIconTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final key = iconKey;
-    if (key != null && iconUrl == null && PaoServiceArt.has(key)) {
+    final url = iconUrl;
+    if (key != null && url != null && isPaintingUrl(url)) {
+      return PaoServiceArt(key, url: url, size: size);
+    }
+    if (key != null && url == null && PaoServiceArt.has(key)) {
       return PaoServiceArt(key, size: size);
     }
     final c = context.pao;

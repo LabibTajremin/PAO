@@ -27,6 +27,10 @@ abstract class _$SubServiceCWProxy {
 
   SubService maxQuantity(int? maxQuantity);
 
+  SubService iconKey(String? iconKey);
+
+  SubService iconUrl(String? iconUrl);
+
   SubService published(bool published);
 
   /// Creates a new instance with the provided field values.
@@ -48,6 +52,8 @@ abstract class _$SubServiceCWProxy {
     int price,
     String priceVersionId,
     int? maxQuantity,
+    String? iconKey,
+    String? iconUrl,
     bool published,
   });
 }
@@ -94,6 +100,12 @@ class _$SubServiceCWProxyImpl implements _$SubServiceCWProxy {
   SubService maxQuantity(int? maxQuantity) => call(maxQuantity: maxQuantity);
 
   @override
+  SubService iconKey(String? iconKey) => call(iconKey: iconKey);
+
+  @override
+  SubService iconUrl(String? iconUrl) => call(iconUrl: iconUrl);
+
+  @override
   SubService published(bool published) => call(published: published);
 
   /// Creates a new instance with the provided field values.
@@ -116,6 +128,8 @@ class _$SubServiceCWProxyImpl implements _$SubServiceCWProxy {
     Object? price = const $CopyWithPlaceholder(),
     Object? priceVersionId = const $CopyWithPlaceholder(),
     Object? maxQuantity = const $CopyWithPlaceholder(),
+    Object? iconKey = const $CopyWithPlaceholder(),
+    Object? iconUrl = const $CopyWithPlaceholder(),
     Object? published = const $CopyWithPlaceholder(),
   }) {
     return SubService(
@@ -161,6 +175,14 @@ class _$SubServiceCWProxyImpl implements _$SubServiceCWProxy {
           ? _value.maxQuantity
           // ignore: cast_nullable_to_non_nullable
           : maxQuantity as int?,
+      iconKey: iconKey == const $CopyWithPlaceholder()
+          ? _value.iconKey
+          // ignore: cast_nullable_to_non_nullable
+          : iconKey as String?,
+      iconUrl: iconUrl == const $CopyWithPlaceholder()
+          ? _value.iconUrl
+          // ignore: cast_nullable_to_non_nullable
+          : iconUrl as String?,
       published: published == const $CopyWithPlaceholder() || published == null
           ? _value.published
           // ignore: cast_nullable_to_non_nullable
@@ -223,6 +245,8 @@ SubService _$SubServiceFromJson(
     price: $checkedConvert('price', (v) => (v as num).toInt()),
     priceVersionId: $checkedConvert('priceVersionId', (v) => v as String),
     maxQuantity: $checkedConvert('maxQuantity', (v) => (v as num?)?.toInt()),
+    iconKey: $checkedConvert('iconKey', (v) => v as String?),
+    iconUrl: $checkedConvert('iconUrl', (v) => v as String?),
     published: $checkedConvert('published', (v) => v as bool),
   );
   return val;
@@ -240,6 +264,8 @@ Map<String, dynamic> _$SubServiceToJson(SubService instance) =>
       'price': instance.price,
       'priceVersionId': instance.priceVersionId,
       'maxQuantity': ?instance.maxQuantity,
+      'iconKey': ?instance.iconKey,
+      'iconUrl': ?instance.iconUrl,
       'published': instance.published,
     };
 
