@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart' hide Badge;
 import 'package:intl/intl.dart';
 import 'package:pao_api/pao_api.dart' show Badge, BookingParty;
+import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/shared/formats.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
 /// The provider on booking screens: photo, name, badge, rating and, once the
-/// booking is accepted, a call button (C12, C48, C49).
+/// booking is accepted, the free in-app call button (C12, C48, C49, P34).
 class PartyCard extends StatelessWidget {
   /// Creates the card.
   const PartyCard({
@@ -46,24 +47,29 @@ class PartyCard extends StatelessWidget {
   /// Number of reviews.
   final int? ratingCount;
 
-  /// Opens the dialler; no button without it.
+  /// Opens the call screen; no button without it.
   final VoidCallback? onCall;
 
   @override
   Widget build(BuildContext context) {
     final url = photoUrl;
+    final call = onCall;
+    final photo = url == null ? null : NetworkImage(url);
     return PaoCard(
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          PaoAvatar(name: name, image: url == null ? null : NetworkImage(url)),
-          const SizedBox(width: PaoSpace.md),
-          Expanded(child: _Details(card: this)),
-          if (onCall != null)
-            IconButton.filledTonal(
-              tooltip: context.t.liveCall,
-              icon: const Icon(Icons.call_outlined),
-              onPressed: onCall,
-            ),
+          Row(
+            children: [
+              PaoAvatar(name: name, image: photo),
+              const SizedBox(width: PaoSpace.md),
+              Expanded(child: _Details(card: this)),
+            ],
+          ),
+          if (call != null) ...[
+            const SizedBox(height: PaoSpace.lg),
+            CallButton(name: name, onPressed: call),
+          ],
         ],
       ),
     );

@@ -12,6 +12,7 @@ EF models: `src/PAO.EF/Booking/BookingRecords.cs` and `SubscriptionRecords.cs`.
 | `booking.subscriptions` | `database/changes/booking/0004_subscriptions.sql` |
 | `booking.subscription_dates` | `database/changes/booking/0004_subscriptions.sql` |
 | `booking.shopping_lists` | `database/changes/booking/0005_shopping_lists.sql` |
+| `booking.calls` | `database/changes/booking/0006_calls.sql` |
 | `booking.outbox` | `database/changes/booking/0001_init.sql` |
 | `booking.processed_events` | `database/changes/booking/0001_init.sql` |
 
@@ -22,3 +23,4 @@ EF models: `src/PAO.EF/Booking/BookingRecords.cs` and `SubscriptionRecords.cs`.
 | `SubscriptionRows` | converts subscription rows to the stored model and back; lines as jsonb |
 | `BookingQueries` | one booking in four queries, party lists, the monitor, due requests, earnings per Dhaka day and jobs, merchant stats |
 | `ShoppingListRepository` | `booking.shopping_lists` (ADR-0051): add (a retried order keeps the first list), one list, the receipt, and the transaction the receipt and the booking total share |
+| `CallRepository` | `booking.calls` (ADR-0053): add a ringing call with its `CallStarted` event, one call, a booking's latest 50, and a guarded move (`ringing`→`answered`/`missed`/`declined`, `answered`→`ended`) with its event in the same commit |

@@ -4,21 +4,26 @@ import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-/// Customer name, address, call and directions (P-07); the phone and exact
-/// address arrive only after acceptance (PRD §5 step 6).
+/// Customer name, address, directions and the free in-app call (P-07, P34);
+/// the exact address arrives only after acceptance (PRD §5 step 6) and the
+/// phone number is never shown.
 class CustomerCard extends StatelessWidget {
   /// Creates the card.
   const CustomerCard({
     required this.booking,
     required this.launcher,
+    this.onCall,
     super.key,
   });
 
   /// The job.
   final Booking booking;
 
-  /// Maps and dialler.
+  /// Maps.
   final Launcher launcher;
+
+  /// Opens the call screen while the job is active.
+  final VoidCallback? onCall;
 
   @override
   Widget build(BuildContext context) {
@@ -34,36 +39,24 @@ class CustomerCard extends StatelessWidget {
             title: customer?.name ?? context.t.jobCustomer,
             subtitle: lines.join(', '),
           ),
-          const SizedBox(height: PaoSpace.md),
-          Row(children: _buttons(context)),
+          if (booking.address.location case final at?) ...[
+            const SizedBox(height: PaoSpace.md),
+            PaoButton(
+              label: context.t.jobActionNavigate,
+              icon: Icons.directions_outlined,
+              variant: PaoButtonVariant.soft,
+              onPressed: () => launcher.directions(at.lat, at.lng),
+            ),
+          ],
+          if (onCall case final call?) ...[
+            const SizedBox(height: PaoSpace.md),
+            CallButton(
+              name: customer?.name ?? context.t.jobCustomer,
+              onPressed: call,
+            ),
+          ],
         ],
       ),
     );
-  }
-
-  List<Widget> _buttons(BuildContext context) {
-    final phone = booking.customer?.phone;
-    final at = booking.address.location;
-    return [
-      if (at != null)
-        Expanded(
-          child: PaoButton(
-            label: context.t.jobActionNavigate,
-            icon: Icons.directions_outlined,
-            variant: PaoButtonVariant.soft,
-            onPressed: () => launcher.directions(at.lat, at.lng),
-          ),
-        ),
-      if (at != null && phone != null) const SizedBox(width: PaoSpace.sm),
-      if (phone != null)
-        Expanded(
-          child: PaoButton(
-            label: context.t.jobActionCall,
-            icon: Icons.call_outlined,
-            variant: PaoButtonVariant.outline,
-            onPressed: () => launcher.call(phone),
-          ),
-        ),
-    ];
   }
 }

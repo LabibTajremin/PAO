@@ -1,0 +1,25 @@
+# Free in-app calls between the two sides of an active booking (P34, ADR-0053).
+Call:
+  type: object
+  required: [id, bookingId, callerSide, status, startedAt]
+  properties:
+    id: { type: string, format: uuid }
+    bookingId: { type: string, format: uuid }
+    callerSide: { type: string, enum: [customer, provider] }
+    status: { type: string, enum: [ringing, answered, ended, missed, declined] }
+    startedAt: { type: string, format: date-time }
+    answeredAt: { type: string, format: date-time }
+    endedAt: { type: string, format: date-time }
+CallSession:
+  type: object
+  required: [details, url, token]
+  properties:
+    # Not `call`: the generated Dart model's copyWith proxy already has a call() method.
+    details: { $ref: "#/Call" }
+    url: { type: string, description: "The LiveKit server address (wss://)." }
+    token: { type: string, description: "A LiveKit access token for this call's room only." }
+CallList:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/Call" } }

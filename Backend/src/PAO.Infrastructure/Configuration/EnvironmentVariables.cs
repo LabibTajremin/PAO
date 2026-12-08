@@ -44,6 +44,9 @@ public static class EnvironmentVariables
         ["FCM_CREDENTIALS_FILE"] = "Push:FcmCredentialsFile",
         ["FCM_CREDENTIALS_JSON"] = "Push:FcmCredentialsJson",
         ["JOBS_IN_API"] = "Jobs:RunInApi",
+        ["LIVEKIT_URL"] = "Calls:Url",
+        ["LIVEKIT_API_KEY"] = "Calls:ApiKey",
+        ["LIVEKIT_API_SECRET"] = "Calls:ApiSecret",
     };
 
     /// <summary>Returns the configuration values the set variables of `environment` define.</summary>

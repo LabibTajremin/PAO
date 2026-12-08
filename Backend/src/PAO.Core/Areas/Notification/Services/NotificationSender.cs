@@ -46,6 +46,12 @@ public sealed class NotificationSender(NotificationRepository repository, IPushS
         {
             data["bookingId"] = booking.ToString();
         }
+        if (m.Data.TryGetValue("callId", out var call))
+        {
+            // The incoming-call screen opens from the tap alone, so it needs who is calling.
+            data["callId"] = call;
+            data["title"] = text.Title;
+        }
         var push = new PushMessage(text.Title, text.Body, data);
         foreach (var token in await repository.Tokens(m.Recipient, m.App, cancellationToken))
         {

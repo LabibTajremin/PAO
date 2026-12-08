@@ -462,5 +462,126 @@
   "errorAlreadyDecided": "This photo was already reviewed.",
   "@errorAlreadyDecided": {
     "description": "API error ALREADY_DECIDED."
+  },
+  "callStart": "Call {name}, free",
+  "@callStart": {
+    "description": "Button on booking and job screens that starts an in-app call (P34).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callPrivacy": "Free in-app call. Your number stays private.",
+  "@callPrivacy": {
+    "description": "Note under the call button and on the call screen."
+  },
+  "callConnecting": "Connecting…",
+  "@callConnecting": {
+    "description": "Call screen status while joining."
+  },
+  "callRinging": "Ringing…",
+  "@callRinging": {
+    "description": "Call screen status while the other side rings."
+  },
+  "callIncoming": "Incoming PAO call",
+  "@callIncoming": {
+    "description": "Header of the incoming-call screen (M40)."
+  },
+  "callMute": "Mute",
+  "@callMute": {
+    "description": "Call control."
+  },
+  "callSpeaker": "Speaker",
+  "@callSpeaker": {
+    "description": "Call control."
+  },
+  "callHangUp": "End",
+  "@callHangUp": {
+    "description": "Call control that hangs up."
+  },
+  "callAnswer": "Answer",
+  "@callAnswer": {
+    "description": "Incoming-call button."
+  },
+  "callDecline": "Decline",
+  "@callDecline": {
+    "description": "Incoming-call button."
+  },
+  "callEndedHungUp": "Call ended",
+  "@callEndedHungUp": {
+    "description": "Last status on the call screen."
+  },
+  "callEndedUnanswered": "No answer",
+  "@callEndedUnanswered": {
+    "description": "Last status when nobody answered."
+  },
+  "callEndedDeclined": "Call not answered",
+  "@callEndedDeclined": {
+    "description": "Last status when the other side declined."
+  },
+  "callEndedFailed": "Couldn't connect the call. Check your internet.",
+  "@callEndedFailed": {
+    "description": "Last status when the call failed."
+  },
+  "callLogTitle": "Calls",
+  "@callLogTitle": {
+    "description": "Heading of the call log on a booking."
+  },
+  "callLogMine": "You called",
+  "@callLogMine": {
+    "description": "Call log row placed by this side."
+  },
+  "callLogTheirs": "They called",
+  "@callLogTheirs": {
+    "description": "Call log row placed by the other side."
+  },
+  "callLogMissed": "Missed",
+  "@callLogMissed": {
+    "description": "Call log status."
+  },
+  "callLogDeclined": "Not answered",
+  "@callLogDeclined": {
+    "description": "Call log status."
+  },
+  "callLogDuration": "{minutes} min {seconds} s",
+  "@callLogDuration": {
+    "description": "Talk time in the call log.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "headsUpTitle": "Turn on pop-up alerts",
+  "@headsUpTitle": {
+    "description": "Title of the heads-up permission screen (C60b, M37)."
+  },
+  "headsUpBody": "Calls and booking updates should pop up at the top of your screen, so you never miss one. Right now they arrive silently.",
+  "@headsUpBody": {
+    "description": "Body of the heads-up permission screen."
+  },
+  "headsUpStep1": "1. Tap Open settings",
+  "@headsUpStep1": {
+    "description": "Step on the heads-up screen."
+  },
+  "headsUpStep2": "2. Turn on Allow notifications",
+  "@headsUpStep2": {
+    "description": "Step on the heads-up screen."
+  },
+  "headsUpStep3": "3. Under Calls and Bookings, choose Pop on screen",
+  "@headsUpStep3": {
+    "description": "Step on the heads-up screen."
+  },
+  "headsUpOpen": "Open settings",
+  "@headsUpOpen": {
+    "description": "Heads-up screen button."
+  },
+  "headsUpLater": "Not now",
+  "@headsUpLater": {
+    "description": "Heads-up screen dismiss button."
   }
 }

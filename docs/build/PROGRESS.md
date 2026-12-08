@@ -56,6 +56,12 @@ Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing li
 Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
 one PR into `main`. The agent never merges.
 
+P34 progress (ADR-0053):
+- [x] 1 Backend: `booking.calls`, LiveKit token per active booking, call log, `call_from_*` push on `pao_calls`
+- [x] 2 Apps: call button (no numbers), C74 call screen, M40 incoming call, call log on the booking/job
+  (`pao_core/lib/src/calls/`); mic and full-screen-intent permissions
+- [x] 3 Heads-up: `PushService.headsUp()`, C60b/M37 guide (`HeadsUpPage`) from the inbox strip
+
 P33 progress (ADR-0051):
 - [x] 1 Backend: shopping lists + receipt, caterer profiles, menu photos + review, caterer search
 - [x] 2 Customer C71 Bazar list (items, budget, list photo; list and receipt on the booking)

@@ -18,6 +18,10 @@ import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_calls.dart';
+
+export 'fake_calls.dart';
+
 /// A fixed GPS fix in Banani.
 class FakeLocation implements LocationService {
   /// What [current] returns; null means location is off.
@@ -67,6 +71,9 @@ class FakePush implements PushService {
 
   @override
   Future<bool> allowed() async => on;
+
+  @override
+  Future<bool> headsUp() async => on;
 
   @override
   Future<void> openSettings() async => settingsOpened++;
@@ -121,7 +128,14 @@ Map<String, Object?> profile({String name = 'Nusrat Jahan'}) => {
 
 /// Services over a mocked API, with helpers to sign in.
 class Harness {
-  Harness._(this.services, this.http, this.launched, this.picker, this.sent);
+  Harness._(
+    this.services,
+    this.http,
+    this.launched,
+    this.picker,
+    this.sent,
+    this.media,
+  );
 
   /// App services under test.
   final AppServices services;
@@ -137,6 +151,9 @@ class Harness {
 
   /// Every request sent, to assert bodies.
   final List<RequestOptions> sent;
+
+  /// The audio of every call placed or answered.
+  final FakeCallMedia media;
 
   /// The JSON body of the last request to [path].
   Object? bodyOf(String path) {
@@ -176,6 +193,7 @@ class Harness {
     );
     final launched = <Uri>[];
     final picker = FakePicker();
+    final media = FakeCallMedia();
     final services = AppServices(
       sessions: SessionManager(MemorySessionStore()),
       permissions: PermissionService(dio),
@@ -193,10 +211,11 @@ class Harness {
       photos: PhotoSource(picker),
       push: FakePush(),
       nidReader: FakeNidReader(),
+      callMedia: () => media,
       places: places,
       clock: () => now ?? DateTime.utc(2026, 10, 9, 4),
     );
-    return Harness._(services, http, launched, picker, sent);
+    return Harness._(services, http, launched, picker, sent, media);
   }
 
   /// Signs in with [screens], loading permissions and the gate in real async;

@@ -46,6 +46,7 @@ public static class TestSettings
         Push = new PushOptions(),
         Jobs = new JobsOptions(),
         Http = new HttpOptions { Address = "127.0.0.1:0", MetricsAddress = "127.0.0.1:0" },
+        Calls = new CallsOptions { Url = "wss://calls.example", ApiKey = "test-key", ApiSecret = new string('s', 32) },
     };
 
     /// <summary>The environment variables that produce settings like <see cref="Create"/>.</summary>

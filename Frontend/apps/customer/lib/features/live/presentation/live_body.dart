@@ -10,6 +10,7 @@ import 'package:pao_customer/features/booking/presentation/bill.dart';
 import 'package:pao_customer/features/booking/presentation/provider_card.dart';
 import 'package:pao_customer/features/booking/presentation/track_cubit.dart';
 import 'package:pao_customer/features/booking/presentation/waiting_views.dart';
+import 'package:pao_customer/features/calls/call_provider.dart';
 import 'package:pao_customer/features/connectivity/presentation/stale_notice.dart';
 import 'package:pao_customer/features/live/presentation/live_sections.dart';
 import 'package:pao_customer/features/live/presentation/start_code_card.dart';
@@ -26,7 +27,7 @@ class LiveBody extends StatelessWidget {
   /// The tracked booking.
   final TrackState state;
 
-  /// App services, for the dialler.
+  /// App services, for calls.
   final AppServices services;
 
   @override
@@ -34,7 +35,6 @@ class LiveBody extends StatelessWidget {
     final b = state.booking!;
     if (b.status == BookingStatus.cancelled) return const CancelledView();
     final provider = b.provider;
-    final phone = provider?.phone;
     final pending = b.pendingExtras?.status == ExtrasProposalStatusEnum.pending;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -56,7 +56,7 @@ class LiveBody extends StatelessWidget {
         if (provider != null)
           PartyCard.party(
             provider,
-            onCall: phone == null ? null : () => services.launcher.call(phone),
+            onCall: () => callProvider(context, services, b),
           ),
         const SizedBox(height: PaoSpace.md),
         AddressRow(booking: b),

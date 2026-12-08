@@ -5,6 +5,7 @@ import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/app/services.dart';
 import 'package:pao_customer/features/bookings/data/api_bookings_repository.dart';
 import 'package:pao_customer/features/bookings/presentation/booking_detail_view.dart';
+import 'package:pao_customer/features/calls/call_provider.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -44,7 +45,8 @@ class BookingDetailPage extends StatelessWidget {
                 onRetry: cubit.load,
                 builder: (_, booking) => BookingDetailView(
                   booking: booking,
-                  launcher: services.launcher,
+                  onCall: (b) => callProvider(context, services, b),
+                  calls: () => services.calls.log(bookingId),
                   shoppingList: () => repo.shoppingList(bookingId),
                 ),
               ),

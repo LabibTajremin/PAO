@@ -75,6 +75,9 @@ lib/src/model/booking_list.dart
 lib/src/model/booking_party.dart
 lib/src/model/booking_status.dart
 lib/src/model/booking_summary.dart
+lib/src/model/call.dart
+lib/src/model/call_list.dart
+lib/src/model/call_session.dart
 lib/src/model/campaign.dart
 lib/src/model/campaign_input.dart
 lib/src/model/campaign_list.dart

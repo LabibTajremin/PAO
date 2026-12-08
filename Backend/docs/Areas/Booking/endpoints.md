@@ -18,8 +18,11 @@ Errors map through `BookingErrorMap`.
 | `EarningsController` | `GET /v1/provider/earnings/summary`, `…/jobs` | `[Merchant(Permission = "earnings:read:own")]` |
 | `CustomerShoppingController` | `POST /v1/customer/bazar-orders`, `GET /v1/customer/bookings/{bookingId}/shopping-list` | `[Customer(Permission = "booking:create" / "booking:read:own")]` |
 | `ProviderShoppingController` | `GET /v1/provider/jobs/{bookingId}/shopping-list`, `PUT …/shopping-receipt` | `[Merchant(Permission = "job:read:own" / "job:progress")]` |
+| `CustomerCallsController` | `POST\|GET /v1/customer/bookings/{bookingId}/calls`, `POST /v1/customer/calls/{callId}/answer\|end` | `[Customer(Permission = "booking:read:own")]` |
+| `ProviderCallsController` | `POST\|GET /v1/provider/jobs/{bookingId}/calls`, `POST /v1/provider/calls/{callId}/answer\|end` | `[Merchant(Permission = "job:read:own")]` |
 | `CaterersController` | `GET /v1/customer/caterers`, `GET …/{providerId}` | `[Customer(Permission = "provider:browse")]` |
 
 Reviews and reports on bookings belong to Rating and Admin.
 
 Bazar orders and caterer search are in `BazarCateringControllers` (ADR-0051).
+In-app calls are in `CallControllers` (ADR-0053).

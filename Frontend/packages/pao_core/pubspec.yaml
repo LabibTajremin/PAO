@@ -25,6 +25,8 @@ dependencies:
   google_mlkit_text_recognition: ^1.0.3
   image: ^4.10.1
   image_picker: ^1.2.4
+  intl: ^0.20.3
+  livekit_client: ^2.15.0
   pao_l10n:
     path: ../pao_l10n
   pao_ui:

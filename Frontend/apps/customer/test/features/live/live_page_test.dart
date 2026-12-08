@@ -63,8 +63,7 @@ void main() {
     expect(find.text('House 12, Road 5'), findsOneWidget);
     expect(secure, ['true']);
     expect(h.services.prefs.string('pao.startCode.b1'), '4821');
-    await tester.tap(find.byIcon(Icons.call_outlined));
-    expect(h.launched.single.toString(), 'tel:01711111111');
+    await h.callAndHangUp(tester, 'Rahim Uddin');
     h.http.onGet(
       bookingPath,
       (s) => s.reply(200, booking(status: 'on_the_way')),
@@ -229,7 +228,8 @@ void main() {
       booking(provider: party(phone: null)),
       code: false,
     );
-    expect(find.byIcon(Icons.call_outlined), findsNothing);
+    // Calls go through PAO, so a provider without a shared number is callable.
+    expect(find.text('Call Rahim Uddin, free'), findsOneWidget);
     expect(
       find.text('This was already changed. Refresh and try again.'),
       findsOneWidget,

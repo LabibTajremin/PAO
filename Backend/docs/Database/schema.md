@@ -1006,6 +1006,22 @@ Keys: PK `PRIMARY KEY (subscription_id, date)`; FK `FOREIGN KEY (subscription_id
 | `subscription_dates_date_idx` | `(date)` | — | Dates across subscriptions for a day, for the delivery sweep and support. |
 
 
+### booking.calls
+Free in-app calls between the two sides of an active booking; the room is `call-<id>` (ADR-0053). Created in `booking/0006_calls.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `booking_id` | uuid | no | — |
+| `caller_id` | uuid | no | — |
+| `callee_id` | uuid | no | — |
+| `caller_side` | text | no | — |
+| `status` | text | no | — |
+| `started_at` | timestamp with time zone | no | — |
+| `answered_at` | timestamp with time zone | yes | — |
+| `ended_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (booking_id) REFERENCES booking.bookings(id) ON DELETE CASCADE`. Checks: `caller_side IN ('customer', 'provider')`, `status IN ('ringing', 'answered', 'ended', 'missed', 'declined')`. Index `calls_booking_started_idx (booking_id, started_at DESC)`.
 ### booking.shopping_lists
 The list, budget and receipt of a Bazar order; the booking row keeps the total (ADR-0051). Created in `booking/0005_shopping_lists.sql`.
 

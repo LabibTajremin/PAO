@@ -1,5 +1,6 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using PAO.Infrastructure.Calls;
 using PAO.Infrastructure.Configuration;
 using PAO.Infrastructure.Crypto;
 using PAO.Infrastructure.Data;
@@ -28,6 +29,7 @@ public static class CustomServicesRegistration
         services.AddSingleton<ReferenceDataCache>();
         services.AddSingleton<PaoMetrics>();
         services.AddSingleton<OutboxWriter>();
+        services.AddSingleton<LiveKitTokens>();
         services.AddSingleton<IdempotentEventHandler>();
         services.AddSingleton(new ObjectStore(settings.Storage));
         AddRedis(services, settings);

@@ -106,6 +106,14 @@ abstract final class Routes {
   /// All reviews of the provider [id].
   static String providerReviewsOf(String id) => '/providers/$id/reviews';
 
+  /// A call ringing this phone (M40-style, P34); not a screen of its own in
+  /// the RBAC list because it opens only from the call's notification.
+  static const incomingCall = '/calls/:id';
+
+  /// The incoming call [id] from [caller].
+  static String incomingCallOf(String id, String caller) =>
+      Uri(path: '/calls/$id', queryParameters: {'caller': caller}).toString();
+
   /// Scheduled-delivery orders (P25).
   static const subscriptions = '/subscriptions';
 

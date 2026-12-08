@@ -33,6 +33,7 @@ public static class RepositoriesRegistration
         .AddScoped<BannerRepository>()
         .AddScoped<LicenceRepository>()
         .AddScoped<ShoppingListRepository>()
+        .AddScoped<CallRepository>()
         .AddScoped<CateringRepository>()
         .AddScoped<LicenceTypeRepository>()
         .AddScoped<HomeLayoutRepository>()

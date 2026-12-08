@@ -18,6 +18,10 @@ abstract interface class PushService {
   /// Whether the phone lets PAO show notifications.
   Future<bool> allowed();
 
+  /// Whether calls and booking updates pop up as banners rather than arrive
+  /// silently (C60b, M37).
+  Future<bool> headsUp();
+
   /// Opens the phone's settings for this app, where notifications can be
   /// turned back on.
   Future<void> openSettings();
@@ -79,7 +83,7 @@ class FcmPushService implements PushService {
       (m.messageId ?? '${n.title}${n.body}').hashCode,
       n.title,
       n.body,
-      n.android?.channelId ?? pushChannels.first.id,
+      n.android?.channelId ?? defaultPushChannel,
       m.data,
     );
   }
@@ -96,6 +100,20 @@ class FcmPushService implements PushService {
     AuthorizationStatus.authorized || AuthorizationStatus.provisional => true,
     _ => false,
   };
+
+  @override
+  Future<bool> headsUp() async {
+    final settings = await _messaging.getNotificationSettings();
+    final allowed = switch (settings.authorizationStatus) {
+      AuthorizationStatus.authorized || AuthorizationStatus.provisional => true,
+      _ => false,
+    };
+    // iOS reports banners as `alert`; Android leaves it notSupported.
+    if (!allowed || settings.alert == AppleNotificationSetting.disabled) {
+      return false;
+    }
+    return await _local?.headsUp() ?? true;
+  }
 
   @override
   Future<void> openSettings() => _settings();
@@ -135,6 +153,9 @@ class NoPushService implements PushService {
 
   @override
   Future<bool> allowed() async => true;
+
+  @override
+  Future<bool> headsUp() async => true;
 
   @override
   Future<void> openSettings() async {}

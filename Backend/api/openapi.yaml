@@ -138,6 +138,12 @@ paths:
     $ref: ./paths/customer-bookings.yaml#/review
   /v1/customer/bookings/{bookingId}/reports:
     $ref: ./paths/customer-bookings.yaml#/report
+  /v1/customer/bookings/{bookingId}/calls:
+    $ref: ./paths/calls.yaml#/customerCalls
+  /v1/customer/calls/{callId}/answer:
+    $ref: ./paths/calls.yaml#/customerCallAnswer
+  /v1/customer/calls/{callId}/end:
+    $ref: ./paths/calls.yaml#/customerCallEnd
   /v1/customer/bookings/{bookingId}/shopping-list:
     $ref: ./paths/bazar-catering.yaml#/customerShoppingList
   /v1/customer/subscriptions:
@@ -270,6 +276,12 @@ paths:
     $ref: ./paths/provider-jobs.yaml#/jobReport
   /v1/provider/jobs/{bookingId}/receipt:
     $ref: ./paths/provider-earnings.yaml#/receipt
+  /v1/provider/jobs/{bookingId}/calls:
+    $ref: ./paths/calls.yaml#/providerCalls
+  /v1/provider/calls/{callId}/answer:
+    $ref: ./paths/calls.yaml#/providerCallAnswer
+  /v1/provider/calls/{callId}/end:
+    $ref: ./paths/calls.yaml#/providerCallEnd
   /v1/provider/jobs/{bookingId}/shopping-list:
     $ref: ./paths/bazar-catering.yaml#/providerShoppingList
   /v1/provider/jobs/{bookingId}/shopping-receipt:

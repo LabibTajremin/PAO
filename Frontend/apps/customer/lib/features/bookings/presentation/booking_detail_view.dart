@@ -13,10 +13,11 @@ import 'package:pao_ui/pao_ui.dart';
 
 /// The loaded content of C19 and C57.
 class BookingDetailView extends StatelessWidget {
-  /// Creates the view of [booking]; [launcher] calls the provider.
+  /// Creates the view of [booking]; [onCall] calls the provider.
   const BookingDetailView({
     required this.booking,
-    required this.launcher,
+    required this.onCall,
+    this.calls,
     this.shoppingList,
     super.key,
   });
@@ -24,8 +25,11 @@ class BookingDetailView extends StatelessWidget {
   /// The booking.
   final Booking booking;
 
-  /// The dialler.
-  final Launcher launcher;
+  /// Opens the call screen for the booking.
+  final void Function(Booking booking) onCall;
+
+  /// Reads the booking's calls (P34).
+  final Future<List<CallEntry>> Function()? calls;
 
   /// Reads a Bazar order's list (C71).
   final Future<ShoppingList> Function()? shoppingList;
@@ -47,9 +51,12 @@ class BookingDetailView extends StatelessWidget {
           _Heading(context.t.bookingsProvider),
           BookingProviderCard(
             provider: provider,
-            launcher: launcher,
-            live: liveStatuses.contains(b.status),
+            onCall: liveStatuses.contains(b.status) ? () => onCall(b) : null,
           ),
+        ],
+        if (calls case final load?) ...[
+          const SizedBox(height: PaoSpace.lg),
+          CallLogLoader(load: load),
         ],
         _Heading(context.t.bookingsAddress),
         Text([?b.address.line1, ?b.address.line2, b.address.area].join(', ')),

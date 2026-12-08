@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
 import 'package:pao_partner/features/auth/presentation/otp_page.dart';
@@ -56,6 +57,16 @@ List<RouteBase> entryRoutes(AppServices s) => [
   _page(Routes.billing, (_) => BillingPage(services: s)),
   _page(Routes.pay, (_) => PayPage(services: s)),
   _page(Routes.orders, (_) => OrdersPage(services: s)),
+  _page(
+    Routes.incomingCall,
+    (st) => CallPage.ringing(
+      api: s.calls,
+      media: s.callMedia(),
+      callId: st.pathParameters['id']!,
+      name: st.uri.queryParameters['caller'] ?? '',
+      about: '',
+    ),
+  ),
   _page(
     Routes.order,
     (st) => OrderPage(services: s, subscriptionId: st.pathParameters['id']!),

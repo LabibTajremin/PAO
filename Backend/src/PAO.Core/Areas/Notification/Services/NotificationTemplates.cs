@@ -43,6 +43,10 @@ public static partial class NotificationTemplates
         ["delivery_declined"] = (new("Delivery not possible", "There is no {{service}} delivery on {{date}} for order {{number}}."), new("ডেলিভারি হবে না", "অর্ডার {{number}}-এর {{date}} তারিখে {{service}} ডেলিভারি হবে না।")),
         ["delivery_tomorrow"] = (new("Delivery tomorrow", "{{service}} arrives on {{date}} between {{window}}. Pay cash on delivery."), new("আগামীকাল ডেলিভারি", "{{date}} তারিখে {{window}}-এর মধ্যে {{service}} পৌঁছাবে। ডেলিভারির সময় নগদে পরিশোধ করুন।")),
         ["deliveries_tomorrow"] = (new("Delivery to prepare", "{{service}} for {{customer}} on {{date}}, {{window}} ({{number}})."), new("ডেলিভারির প্রস্তুতি", "{{date}}, {{window}}: {{customer}}-এর জন্য {{service}} ({{number}})।")),
+        ["call_from_provider"] = (new("{{provider}} is calling", "About booking {{number}}. Open PAO to answer."), new("{{provider}} কল করছেন", "বুকিং {{number}} নিয়ে। ধরতে PAO খুলুন।")),
+        ["call_from_customer"] = (new("{{customer}} is calling", "About job {{number}}. Open PAO Partner to answer."), new("{{customer}} কল করছেন", "কাজ {{number}} নিয়ে। ধরতে PAO Partner খুলুন।")),
+        ["missed_call_from_provider"] = (new("Missed call", "You missed a call from {{provider}} about booking {{number}}."), new("মিসড কল", "বুকিং {{number}} নিয়ে {{provider}}-এর কল ধরতে পারেননি।")),
+        ["missed_call_from_customer"] = (new("Missed call", "You missed a call from {{customer}} about job {{number}}."), new("মিসড কল", "কাজ {{number}} নিয়ে {{customer}}-এর কল ধরতে পারেননি।")),
         ["complaint_resolved"] = (new("Report resolved", "Your report {{ticket}} has been resolved."), new("অভিযোগের সমাধান", "আপনার অভিযোগ {{ticket}}-এর সমাধান হয়েছে।")),
     };
 

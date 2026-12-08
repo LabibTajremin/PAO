@@ -11,7 +11,7 @@ namespace PAO.IntegrationTests.Areas;
 /// <summary>`migrate create-admin` and `migrate reencrypt` (ADR-0036).</summary>
 public sealed class LaunchCommandTests(MigratedDatabase database) : IClassFixture<MigratedDatabase>
 {
-    // Production refuses the console SMS and log push adapters; FCM credentials are read only on first push.
+    // Production refuses the console SMS and log push adapters and the dev LiveKit keys; FCM credentials are read only on first push.
     private Hashtable Prod()
     {
         var env = Hosts.Environment(database.Url, "prod");
@@ -20,6 +20,9 @@ public sealed class LaunchCommandTests(MigratedDatabase database) : IClassFixtur
         env["SSLWIRELESS_SID"] = "sid";
         env["PUSH_ADAPTER"] = "fcm";
         env["FCM_CREDENTIALS_JSON"] = "{}";
+        env["LIVEKIT_URL"] = "wss://calls.example";
+        env["LIVEKIT_API_KEY"] = "key";
+        env["LIVEKIT_API_SECRET"] = new string('s', 32);
         return env;
     }
 

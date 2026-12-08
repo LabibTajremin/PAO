@@ -39,6 +39,9 @@ import 'package:pao_api/src/model/booking_item_input.dart';
 import 'package:pao_api/src/model/booking_list.dart';
 import 'package:pao_api/src/model/booking_party.dart';
 import 'package:pao_api/src/model/booking_summary.dart';
+import 'package:pao_api/src/model/call.dart';
+import 'package:pao_api/src/model/call_list.dart';
+import 'package:pao_api/src/model/call_session.dart';
 import 'package:pao_api/src/model/campaign.dart';
 import 'package:pao_api/src/model/campaign_input.dart';
 import 'package:pao_api/src/model/campaign_list.dart';
@@ -332,6 +335,12 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'BookingSummary':
       return BookingSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Call':
+      return Call.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CallList':
+      return CallList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CallSession':
+      return CallSession.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Campaign':
       return Campaign.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CampaignInput':

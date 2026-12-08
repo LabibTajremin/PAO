@@ -87,6 +87,24 @@ public static class ConfigValidator
         Require(problems, "S3_SECRET_KEY", s.Storage.SecretKey);
         Require(problems, "S3_BUCKET_PRIVATE", s.Storage.BucketPrivate);
         Require(problems, "S3_BUCKET_PUBLIC", s.Storage.BucketPublic);
+        CheckCalls(s, problems);
+    }
+
+    // The checked-in development keys are LiveKit's public `--dev` pair, so a shared
+    // deployment must bring its own: a real secret and a TLS address the phones can trust.
+    private static void CheckCalls(PaoSettings s, List<string> problems)
+    {
+        var shared = s.App.Environment is AppEnvironments.Staging or AppEnvironments.Prod;
+        var url = s.Calls.Url;
+        if (!(url.StartsWith("wss://", StringComparison.Ordinal) || (!shared && url.StartsWith("ws://", StringComparison.Ordinal))))
+        {
+            problems.Add(shared ? "LIVEKIT_URL must be a wss:// address" : "LIVEKIT_URL must be a ws:// or wss:// address");
+        }
+        Require(problems, "LIVEKIT_API_KEY", s.Calls.ApiKey);
+        if (s.Calls.ApiSecret.Length < (shared ? 32 : 1))
+        {
+            problems.Add(shared ? "LIVEKIT_API_SECRET must be at least 32 characters" : "LIVEKIT_API_SECRET is required");
+        }
     }
 
     private static void CheckKeys(PaoSettings s, List<string> problems)

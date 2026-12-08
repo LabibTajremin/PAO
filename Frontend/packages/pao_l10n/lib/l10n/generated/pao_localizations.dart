@@ -756,6 +756,168 @@ abstract class PaoL10n {
   /// In en, this message translates to:
   /// **'This photo was already reviewed.'**
   String get errorAlreadyDecided;
+
+  /// Button on booking and job screens that starts an in-app call (P34).
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}, free'**
+  String callStart(String name);
+
+  /// Note under the call button and on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Free in-app call. Your number stays private.'**
+  String get callPrivacy;
+
+  /// Call screen status while joining.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get callConnecting;
+
+  /// Call screen status while the other side rings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ringing…'**
+  String get callRinging;
+
+  /// Header of the incoming-call screen (M40).
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming PAO call'**
+  String get callIncoming;
+
+  /// Call control.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get callMute;
+
+  /// Call control.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker'**
+  String get callSpeaker;
+
+  /// Call control that hangs up.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get callHangUp;
+
+  /// Incoming-call button.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get callAnswer;
+
+  /// Incoming-call button.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get callDecline;
+
+  /// Last status on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Call ended'**
+  String get callEndedHungUp;
+
+  /// Last status when nobody answered.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get callEndedUnanswered;
+
+  /// Last status when the other side declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Call not answered'**
+  String get callEndedDeclined;
+
+  /// Last status when the call failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect the call. Check your internet.'**
+  String get callEndedFailed;
+
+  /// Heading of the call log on a booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get callLogTitle;
+
+  /// Call log row placed by this side.
+  ///
+  /// In en, this message translates to:
+  /// **'You called'**
+  String get callLogMine;
+
+  /// Call log row placed by the other side.
+  ///
+  /// In en, this message translates to:
+  /// **'They called'**
+  String get callLogTheirs;
+
+  /// Call log status.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get callLogMissed;
+
+  /// Call log status.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get callLogDeclined;
+
+  /// Talk time in the call log.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min {seconds} s'**
+  String callLogDuration(int minutes, int seconds);
+
+  /// Title of the heads-up permission screen (C60b, M37).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on pop-up alerts'**
+  String get headsUpTitle;
+
+  /// Body of the heads-up permission screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls and booking updates should pop up at the top of your screen, so you never miss one. Right now they arrive silently.'**
+  String get headsUpBody;
+
+  /// Step on the heads-up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Tap Open settings'**
+  String get headsUpStep1;
+
+  /// Step on the heads-up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Turn on Allow notifications'**
+  String get headsUpStep2;
+
+  /// Step on the heads-up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Under Calls and Bookings, choose Pop on screen'**
+  String get headsUpStep3;
+
+  /// Heads-up screen button.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get headsUpOpen;
+
+  /// Heads-up screen dismiss button.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get headsUpLater;
 }
 
 class _PaoL10nDelegate extends LocalizationsDelegate<PaoL10n> {

@@ -385,4 +385,92 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String get errorAlreadyDecided => 'This photo was already reviewed.';
+
+  @override
+  String callStart(String name) {
+    return 'Call $name, free';
+  }
+
+  @override
+  String get callPrivacy => 'Free in-app call. Your number stays private.';
+
+  @override
+  String get callConnecting => 'Connecting…';
+
+  @override
+  String get callRinging => 'Ringing…';
+
+  @override
+  String get callIncoming => 'Incoming PAO call';
+
+  @override
+  String get callMute => 'Mute';
+
+  @override
+  String get callSpeaker => 'Speaker';
+
+  @override
+  String get callHangUp => 'End';
+
+  @override
+  String get callAnswer => 'Answer';
+
+  @override
+  String get callDecline => 'Decline';
+
+  @override
+  String get callEndedHungUp => 'Call ended';
+
+  @override
+  String get callEndedUnanswered => 'No answer';
+
+  @override
+  String get callEndedDeclined => 'Call not answered';
+
+  @override
+  String get callEndedFailed =>
+      'Couldn\'t connect the call. Check your internet.';
+
+  @override
+  String get callLogTitle => 'Calls';
+
+  @override
+  String get callLogMine => 'You called';
+
+  @override
+  String get callLogTheirs => 'They called';
+
+  @override
+  String get callLogMissed => 'Missed';
+
+  @override
+  String get callLogDeclined => 'Not answered';
+
+  @override
+  String callLogDuration(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String get headsUpTitle => 'Turn on pop-up alerts';
+
+  @override
+  String get headsUpBody =>
+      'Calls and booking updates should pop up at the top of your screen, so you never miss one. Right now they arrive silently.';
+
+  @override
+  String get headsUpStep1 => '1. Tap Open settings';
+
+  @override
+  String get headsUpStep2 => '2. Turn on Allow notifications';
+
+  @override
+  String get headsUpStep3 =>
+      '3. Under Calls and Bookings, choose Pop on screen';
+
+  @override
+  String get headsUpOpen => 'Open settings';
+
+  @override
+  String get headsUpLater => 'Not now';
 }

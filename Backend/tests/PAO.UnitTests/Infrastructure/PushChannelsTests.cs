@@ -9,6 +9,7 @@ public sealed class PushChannelsTests
     [Theory]
     [InlineData("booking_requested", PushChannels.Bookings, "time-sensitive")]
     [InlineData("booking_cancelled", PushChannels.Bookings, "time-sensitive")]
+    [InlineData("call_from_customer", PushChannels.Calls, "time-sensitive")]
     [InlineData("payment_confirmed", PushChannels.Account, "active")]
     [InlineData("document_expiring", PushChannels.Account, "active")]
     [InlineData("admin_broadcast", PushChannels.General, "active")]

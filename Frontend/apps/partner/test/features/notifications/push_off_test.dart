@@ -3,9 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/harness.dart';
 
 void main() {
-  testWidgets('the inbox offers settings when notifications are blocked', (
-    tester,
-  ) async {
+  testWidgets('the inbox explains how to make alerts pop up when they are '
+      'silent, then opens settings (M37)', (tester) async {
     final h = await Harness.create();
     h.push.on = false;
     h.http.onGet(
@@ -15,6 +14,10 @@ void main() {
     await h.signIn(tester);
     await h.pumpApp(tester, '/notifications');
     await tester.tap(find.text('Turn on'));
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on pop-up alerts'), findsOneWidget);
+    await tester.tap(find.text('Open settings'));
+    await tester.pumpAndSettle();
     expect(h.push.settingsOpened, 1);
   });
 }

@@ -10,10 +10,16 @@ const _liveTypes = {
 };
 
 /// The screen a notification opens, from its `type` and `bookingId` (the
-/// push data and inbox fields set by the notification module, C60).
+/// push data and inbox fields set by the notification module, C60); a
+/// ringing call opens the call screen.
 String pushRoute(Map<String, Object?> data) {
   final id = data['bookingId'];
   final type = data['type'];
+  final call = data['callId'];
+  // A ringing call opens straight to answer or decline (P34).
+  if (type == 'call_from_provider' && call is String) {
+    return Routes.incomingCallOf(call, '${data['title'] ?? ''}');
+  }
   if (id is! String || id.isEmpty) return Routes.notifications;
   if (_liveTypes.contains(type)) return Routes.booking(id, 'live');
   return switch (type) {

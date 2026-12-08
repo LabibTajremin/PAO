@@ -59,6 +59,7 @@ public static class PaoConfiguration
         Push = Section<PushOptions>(configuration, PushOptions.Section),
         Jobs = Section<JobsOptions>(configuration, JobsOptions.Section),
         Http = Section<HttpOptions>(configuration, HttpOptions.Section),
+        Calls = Section<CallsOptions>(configuration, CallsOptions.Section),
     };
 
     private static T Section<T>(IConfiguration configuration, string name)
@@ -95,6 +96,8 @@ public sealed record PaoSettings
     public required JobsOptions Jobs { get; init; }
     /// <summary>The http.</summary>
     public required HttpOptions Http { get; init; }
+    /// <summary>The calls.</summary>
+    public CallsOptions Calls { get; init; } = new();
 
     /// <summary>The fields safe to log at start; secrets never appear.</summary>
     public IReadOnlyDictionary<string, string> LogFields() => new Dictionary<string, string>

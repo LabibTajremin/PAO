@@ -62,8 +62,7 @@ void main() {
       find.text('Pay the provider in cash when the job is done.'),
       findsOneWidget,
     );
-    await tester.tap(find.byTooltip('Call provider'));
-    expect(h.launched.single.toString(), 'tel:+8801711111111');
+    await h.callAndHangUp(tester, 'Rahim Uddin', booking: bookingId);
     await _tapAndBack(tester, h, 'Track live');
     expect(find.byType(LivePage), findsOneWidget);
     await _open(tester, h, booking());

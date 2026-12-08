@@ -28,6 +28,10 @@ public static class BookingEvents
     public const string BookingCompleted = "booking.BookingCompleted";
     /// <summary>The `"booking.BookingCancelled"` value.</summary>
     public const string BookingCancelled = "booking.BookingCancelled";
+    /// <summary>The `"booking.CallStarted"` value.</summary>
+    public const string CallStarted = "booking.CallStarted";
+    /// <summary>The `"booking.CallMissed"` value.</summary>
+    public const string CallMissed = "booking.CallMissed";
 }
 
 /// <summary>

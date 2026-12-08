@@ -16,16 +16,15 @@ import 'job_fixtures.dart';
 const _job = '/v1/provider/jobs/b1';
 
 void main() {
-  testWidgets('an accepted job hands off to maps and the dialler, then moves '
-      'on the way', (tester) async {
+  testWidgets('an accepted job hands off to maps, calls the customer free, '
+      'then moves on the way', (tester) async {
     final h = await openJob(tester, booking());
     expect(find.text('Nusrat Jahan'), findsOneWidget);
     expect(find.text('House 12, Road 5, Banani'), findsOneWidget);
     await tester.tap(find.text('Directions'));
-    await tester.tap(find.text('Call'));
     await h.settle(tester);
-    expect(h.launched.first.queryParameters['destination'], '23.79,90.4');
-    expect(h.launched.last.toString(), 'tel:01711111111');
+    expect(h.launched.single.queryParameters['destination'], '23.79,90.4');
+    await h.callAndHangUp(tester, 'Nusrat Jahan');
     h.http.onPost(
       '$_job/on-the-way',
       (s) => s.reply(200, booking(status: 'on_the_way')),
@@ -47,7 +46,7 @@ void main() {
   testWidgets('arrived opens the start code; a right code returns to the '
       'started job', (tester) async {
     final h = await openJob(tester, booking(status: 'arrived', party: null));
-    expect(find.text('Call'), findsNothing);
+    expect(find.text('Call Customer, free'), findsOneWidget);
     await tester.tap(find.text('Enter start code'));
     await h.settle(tester);
     expect(find.byType(StartCodePage), findsOneWidget);

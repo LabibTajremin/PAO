@@ -84,6 +84,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |
 | `booking/0004_subscriptions.sql` | `booking.subscriptions` and `booking.subscription_dates` for scheduled delivery; dates are computed, only exceptions are stored (ADR-0041). |
 | `booking/0005_shopping_lists.sql` | `booking.shopping_lists`: the list, budget and receipt of a Bazar order (ADR-0051). |
+| `booking/0006_calls.sql` | `booking.calls`: free in-app calls between the two sides of an active booking (ADR-0053). |
 | `rating/0001_init.sql` | Rating: two-way reviews and incrementally updated aggregates (C-11, P-09). |
 | `notification/0001_init.sql` | Notification: in-app inbox and device tokens (C-13, P-12). |
 | `notification/0002_inbox.sql` | Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049). |

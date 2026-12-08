@@ -17,6 +17,8 @@ import 'package:pao_partner/app/services.dart';
 import 'package:pao_ui/pao_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_calls.dart';
+
 /// A fixed GPS fix in Banani.
 class FakeLocation implements LocationService {
   /// What [current] returns; null means location is off.
@@ -59,6 +61,9 @@ class FakePush implements PushService {
   Future<bool> allowed() async => on;
 
   @override
+  Future<bool> headsUp() async => on;
+
+  @override
   Future<void> openSettings() async => settingsOpened++;
 
   @override
@@ -98,7 +103,14 @@ Map<String, Object?> verification({bool cleared = true, int level = 1}) => {
 
 /// Services over a mocked API, with helpers to sign in.
 class Harness {
-  Harness._(this.services, this.http, this.launched, this.picker, this.sent);
+  Harness._(
+    this.services,
+    this.http,
+    this.launched,
+    this.picker,
+    this.sent,
+    this.media,
+  );
 
   /// App services under test.
   final AppServices services;
@@ -114,6 +126,9 @@ class Harness {
 
   /// Every request sent, to assert bodies.
   final List<RequestOptions> sent;
+
+  /// Call audio for every call the app opens.
+  final FakeCallMedia media;
 
   /// The JSON body of the last request to [path].
   Object? bodyOf(String path) {
@@ -149,6 +164,7 @@ class Harness {
     );
     final launched = <Uri>[];
     final picker = FakePicker();
+    final media = FakeCallMedia();
     final services = AppServices(
       sessions: SessionManager(MemorySessionStore()),
       permissions: PermissionService(dio),
@@ -166,9 +182,10 @@ class Harness {
       photos: PhotoSource(picker),
       push: FakePush(),
       licenceReader: FakeLicenceReader(),
+      callMedia: () => media,
       clock: () => now ?? DateTime.utc(2026, 10, 9, 4),
     );
-    return Harness._(services, http, launched, picker, sent);
+    return Harness._(services, http, launched, picker, sent, media);
   }
 
   /// Signs in with [screens], loading permissions and the gate in real async.
@@ -212,6 +229,27 @@ class Harness {
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
     await tester.pumpAndSettle();
+  }
+
+  /// Taps the free call button for [name], checks the call rings, then hangs
+  /// up and waits for the call screen to close (P34).
+  Future<void> callAndHangUp(WidgetTester tester, String name) async {
+    http
+      ..onPost('/v1/provider/jobs/b1/calls', (s) => s.reply(201, sessionJson()))
+      ..onPost(
+        '/v1/provider/calls/c1/end',
+        (s) => s.reply(200, callJson(status: 'missed')),
+      );
+    final button = find.text('Call $name, free');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await settle(tester);
+    expect(find.text('Ringing…'), findsOneWidget);
+    expect(media.calls.last, 'join wss://calls.test tok');
+    await tester.tap(find.bySemanticsLabel('End'));
+    await settle(tester);
+    expect(sent.last.path, '/v1/provider/calls/c1/end');
+    await waitForClose(tester);
   }
 
   /// Navigates the running app.

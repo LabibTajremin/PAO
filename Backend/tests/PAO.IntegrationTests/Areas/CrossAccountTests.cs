@@ -6,7 +6,7 @@ using static PAO.IntegrationTests.Areas.BookingWorld;
 namespace PAO.IntegrationTests.Areas;
 
 /// <summary>The ids one account owns in the sweep.</summary>
-public sealed record OwnedIds(Guid Address, Guid Booking, Guid Completed, Guid CustomerNote, Guid ProviderNote, Guid CustomerUpload, Guid ProviderUpload, Guid Subscription, Guid InboxMessage, Guid MenuPhoto);
+public sealed record OwnedIds(Guid Address, Guid Booking, Guid Completed, Guid CustomerNote, Guid ProviderNote, Guid CustomerUpload, Guid ProviderUpload, Guid Subscription, Guid InboxMessage, Guid MenuPhoto, Guid Call);
 
 /// <summary>
 /// Insecure direct object references (ASVS V4.2.1): every customer and provider route of the
@@ -40,6 +40,14 @@ public sealed partial class CrossAccountTests : IAsyncLifetime
         ["GET /v1/customer/bookings/{bookingId}/receipt"] = (o => $"/v1/customer/bookings/{o.Booking}/receipt", null),
         ["POST /v1/customer/bookings/{bookingId}/review"] = (o => $"/v1/customer/bookings/{o.Completed}/review", new { stars = 5 }),
         ["POST /v1/customer/bookings/{bookingId}/reports"] = (o => $"/v1/customer/bookings/{o.Booking}/reports", Report),
+        ["POST /v1/customer/bookings/{bookingId}/calls"] = (o => $"/v1/customer/bookings/{o.Booking}/calls", null),
+        ["GET /v1/customer/bookings/{bookingId}/calls"] = (o => $"/v1/customer/bookings/{o.Booking}/calls", null),
+        ["POST /v1/customer/calls/{callId}/answer"] = (o => $"/v1/customer/calls/{o.Call}/answer", null),
+        ["POST /v1/customer/calls/{callId}/end"] = (o => $"/v1/customer/calls/{o.Call}/end", null),
+        ["POST /v1/provider/jobs/{bookingId}/calls"] = Job("calls"),
+        ["GET /v1/provider/jobs/{bookingId}/calls"] = (o => $"/v1/provider/jobs/{o.Booking}/calls", null),
+        ["POST /v1/provider/calls/{callId}/answer"] = (o => $"/v1/provider/calls/{o.Call}/answer", null),
+        ["POST /v1/provider/calls/{callId}/end"] = (o => $"/v1/provider/calls/{o.Call}/end", null),
         ["GET /v1/customer/bookings/{bookingId}/shopping-list"] = (o => $"/v1/customer/bookings/{o.Booking}/shopping-list", null),
         ["POST /v1/customer/inbox/{messageId}/read"] = (o => $"/v1/customer/inbox/{o.InboxMessage}/read", null),
         ["POST /v1/customer/notifications/{notificationId}/read"] = (o => $"/v1/customer/notifications/{o.CustomerNote}/read", null),
@@ -117,12 +125,13 @@ public sealed partial class CrossAccountTests : IAsyncLifetime
         var completed = await w.Completed("idor-done");
         var booking = await w.Book("idor-booking");
         Assert.Equal(HttpStatusCode.OK, (await w.Job(booking, "accept")).Status);
+        var call = Guid.Parse((await w.AsCustomer(HttpMethod.Post, $"/v1/customer/bookings/{booking}/calls")).Body.GetProperty("details").GetProperty("id").GetString()!);
         await w.Relay();
         var owned = new OwnedIds(
             w.AddressId, booking, completed,
             await FirstNotification(w.Customer.Token, "customer"), await FirstNotification(w.Provider.Token, "provider"),
             await api.Avatar(w.Customer.Token, "customer"), await api.Avatar(w.Provider.Token, "provider"), await Subscription(w),
-            await InboxMessage(w), await MenuPhoto(w));
+            await InboxMessage(w), await MenuPhoto(w), call);
         var strangers = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["customer"] = (await NewCustomer(api, "01812345699")).Customer.Token,

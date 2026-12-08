@@ -51,6 +51,14 @@ abstract final class Routes {
   /// One enrolment step.
   static String enrolStep(String step) => '/enrol/$step';
 
+  /// A call ringing this phone (M40, P34); not in the RBAC screen list
+  /// because it opens only from the call's notification.
+  static const incomingCall = '/calls/:id';
+
+  /// The incoming call [id] from [caller].
+  static String incomingCallOf(String id, String caller) =>
+      Uri(path: '/calls/$id', queryParameters: {'caller': caller}).toString();
+
   /// Scheduled-delivery orders (P25).
   static const orders = '/orders';
 

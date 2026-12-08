@@ -23,6 +23,11 @@ class _Local implements LocalNotifier {
     String channel,
     Map<String, Object?> data,
   ) async => shown.add((id, title, channel, data));
+
+  bool popUp = true;
+
+  @override
+  Future<bool> headsUp() async => popUp;
 }
 
 _Messaging _messaging() {
@@ -149,6 +154,70 @@ void main() {
     expect(await off.allowed(), isTrue);
     await off.openSettings();
   });
+
+  test(
+    'heads-up needs permission, iOS banners and the local channels',
+    () async {
+      final m = _messaging();
+      NotificationSettings settings(
+        AuthorizationStatus status,
+        AppleNotificationSetting alert,
+      ) => NotificationSettings(
+        alert: alert,
+        announcement: AppleNotificationSetting.disabled,
+        authorizationStatus: status,
+        badge: AppleNotificationSetting.enabled,
+        carPlay: AppleNotificationSetting.disabled,
+        lockScreen: AppleNotificationSetting.enabled,
+        notificationCenter: AppleNotificationSetting.enabled,
+        showPreviews: AppleShowPreviewSetting.always,
+        timeSensitive: AppleNotificationSetting.disabled,
+        criticalAlert: AppleNotificationSetting.disabled,
+        sound: AppleNotificationSetting.enabled,
+        providesAppNotificationSettings: AppleNotificationSetting.disabled,
+      );
+      final local = _Local();
+      final push = FcmPushService(
+        m,
+        openedApp: const Stream.empty(),
+        local: local,
+      );
+      final bare = FcmPushService(m, openedApp: const Stream.empty());
+      for (final (status, alert, popUp, expected) in [
+        (
+          AuthorizationStatus.denied,
+          AppleNotificationSetting.enabled,
+          true,
+          false,
+        ),
+        (
+          AuthorizationStatus.authorized,
+          AppleNotificationSetting.disabled,
+          true,
+          false,
+        ),
+        (
+          AuthorizationStatus.authorized,
+          AppleNotificationSetting.notSupported,
+          false,
+          false,
+        ),
+        (
+          AuthorizationStatus.provisional,
+          AppleNotificationSetting.enabled,
+          true,
+          true,
+        ),
+      ]) {
+        when(m.getNotificationSettings)
+            .thenAnswer((_) async => settings(status, alert));
+        local.popUp = popUp;
+        expect(await push.headsUp(), expected);
+      }
+      expect(await bare.headsUp(), isTrue);
+      expect(await const NoPushService().headsUp(), isTrue);
+    },
+  );
 
   test('without a local notifier start only sets the iOS options', () async {
     final m = _messaging();

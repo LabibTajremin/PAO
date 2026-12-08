@@ -9,6 +9,9 @@ public static class PushChannels
     /// <summary>Booking and job status, new requests.</summary>
     public const string Bookings = "pao_bookings";
 
+    /// <summary>Incoming in-app calls (ADR-0053): their own channel, so phones can ring for them.</summary>
+    public const string Calls = "pao_calls";
+
     /// <summary>Billing and verification.</summary>
     public const string Account = "pao_account";
 
@@ -37,6 +40,10 @@ public static class PushChannels
         ["delivery_declined"] = Bookings,
         ["delivery_tomorrow"] = Bookings,
         ["deliveries_tomorrow"] = Bookings,
+        ["call_from_provider"] = Calls,
+        ["call_from_customer"] = Calls,
+        ["missed_call_from_provider"] = Bookings,
+        ["missed_call_from_customer"] = Bookings,
         ["level_changed"] = Account,
         ["document_rejected"] = Account,
         ["document_expired"] = Account,
@@ -56,8 +63,8 @@ public static class PushChannels
     public static string For(string? type) => type is not null && ByType.TryGetValue(type, out var channel) ? channel : General;
 
     /// <summary>
-    /// The iOS interruption level: booking events break through Focus as time sensitive,
-    /// the rest are ordinary alerts.
+    /// The iOS interruption level: booking events and calls break through Focus as time
+    /// sensitive, the rest are ordinary alerts.
     /// </summary>
-    public static string InterruptionLevel(string channel) => channel == Bookings ? "time-sensitive" : "active";
+    public static string InterruptionLevel(string channel) => channel is Bookings or Calls ? "time-sensitive" : "active";
 }

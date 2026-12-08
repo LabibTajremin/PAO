@@ -25,6 +25,7 @@ SubServiceId: { name: subServiceId, in: path, required: true, schema: { type: st
 ProviderId: { name: providerId, in: path, required: true, schema: { type: string, format: uuid } }
 CustomerId: { name: customerId, in: path, required: true, schema: { type: string, format: uuid } }
 BookingId: { name: bookingId, in: path, required: true, schema: { type: string, format: uuid } }
+CallId: { name: callId, in: path, required: true, schema: { type: string, format: uuid } }
 NotificationId: { name: notificationId, in: path, required: true, schema: { type: string, format: uuid } }
 MessageId: { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
 MediaId: { name: mediaId, in: path, required: true, schema: { type: string, format: uuid } }
