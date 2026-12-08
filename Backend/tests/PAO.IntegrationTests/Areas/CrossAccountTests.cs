@@ -6,7 +6,7 @@ using static PAO.IntegrationTests.Areas.BookingWorld;
 namespace PAO.IntegrationTests.Areas;
 
 /// <summary>The ids one account owns in the sweep.</summary>
-public sealed record OwnedIds(Guid Address, Guid Booking, Guid Completed, Guid CustomerNote, Guid ProviderNote, Guid CustomerUpload, Guid ProviderUpload, Guid Subscription);
+public sealed record OwnedIds(Guid Address, Guid Booking, Guid Completed, Guid CustomerNote, Guid ProviderNote, Guid CustomerUpload, Guid ProviderUpload, Guid Subscription, Guid InboxMessage, Guid MenuPhoto);
 
 /// <summary>
 /// Insecure direct object references (ASVS V4.2.1): every customer and provider route of the
@@ -40,6 +40,8 @@ public sealed partial class CrossAccountTests : IAsyncLifetime
         ["GET /v1/customer/bookings/{bookingId}/receipt"] = (o => $"/v1/customer/bookings/{o.Booking}/receipt", null),
         ["POST /v1/customer/bookings/{bookingId}/review"] = (o => $"/v1/customer/bookings/{o.Completed}/review", new { stars = 5 }),
         ["POST /v1/customer/bookings/{bookingId}/reports"] = (o => $"/v1/customer/bookings/{o.Booking}/reports", Report),
+        ["GET /v1/customer/bookings/{bookingId}/shopping-list"] = (o => $"/v1/customer/bookings/{o.Booking}/shopping-list", null),
+        ["POST /v1/customer/inbox/{messageId}/read"] = (o => $"/v1/customer/inbox/{o.InboxMessage}/read", null),
         ["POST /v1/customer/notifications/{notificationId}/read"] = (o => $"/v1/customer/notifications/{o.CustomerNote}/read", null),
         ["POST /v1/customer/uploads/{mediaId}/confirm"] = (o => $"/v1/customer/uploads/{o.CustomerUpload}/confirm", null),
         ["GET /v1/provider/jobs/{bookingId}"] = (o => $"/v1/provider/jobs/{o.Booking}", null),
@@ -54,6 +56,9 @@ public sealed partial class CrossAccountTests : IAsyncLifetime
         ["POST /v1/provider/jobs/{bookingId}/review"] = (o => $"/v1/provider/jobs/{o.Completed}/review", new { stars = 4 }),
         ["POST /v1/provider/jobs/{bookingId}/reports"] = Job("reports", Report),
         ["GET /v1/provider/jobs/{bookingId}/receipt"] = (o => $"/v1/provider/jobs/{o.Booking}/receipt", null),
+        ["GET /v1/provider/jobs/{bookingId}/shopping-list"] = (o => $"/v1/provider/jobs/{o.Booking}/shopping-list", null),
+        ["PUT /v1/provider/jobs/{bookingId}/shopping-receipt"] = (o => $"/v1/provider/jobs/{o.Booking}/shopping-receipt", new { amountPaisa = 10_000, mediaIds = new[] { Proposal } }),
+        ["DELETE /v1/provider/catering/photos/{photoId}"] = (o => $"/v1/provider/catering/photos/{o.MenuPhoto}", null),
         ["POST /v1/provider/notifications/{notificationId}/read"] = (o => $"/v1/provider/notifications/{o.ProviderNote}/read", null),
         ["GET /v1/customer/subscriptions/{subscriptionId}"] = (o => $"/v1/customer/subscriptions/{o.Subscription}", null),
         ["POST /v1/customer/subscriptions/{subscriptionId}/pause"] = (o => $"/v1/customer/subscriptions/{o.Subscription}/pause", null),
@@ -116,7 +121,8 @@ public sealed partial class CrossAccountTests : IAsyncLifetime
         var owned = new OwnedIds(
             w.AddressId, booking, completed,
             await FirstNotification(w.Customer.Token, "customer"), await FirstNotification(w.Provider.Token, "provider"),
-            await api.Avatar(w.Customer.Token, "customer"), await api.Avatar(w.Provider.Token, "provider"), await Subscription(w));
+            await api.Avatar(w.Customer.Token, "customer"), await api.Avatar(w.Provider.Token, "provider"), await Subscription(w),
+            await InboxMessage(w), await MenuPhoto(w));
         var strangers = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["customer"] = (await NewCustomer(api, "01812345699")).Customer.Token,
@@ -153,6 +159,27 @@ public sealed partial class CrossAccountTests : IAsyncLifetime
                 '+8801812345602', 'Rafiq', '+8801712345601', '{w.AddressId}', 'Banani', 'House 12', 23.79, 90.40, '[]',
                 0, 'meals', 'daily', '12:00', '13:00', '20:00', '{Later}', 'requested', 'idor-subscription')
             """);
+        return id;
+    }
+
+    /// <summary>An offer in the customer's inbox, written straight to the tables.</summary>
+    private async Task<Guid> InboxMessage(BookingWorld w)
+    {
+        var (campaign, id) = (Guid.CreateVersion7(), Guid.CreateVersion7());
+        await api.Sql($"""
+            INSERT INTO notification.inbox_campaigns (id, kind, title, body, audience, customer_id, send_at, status, created_by)
+            VALUES ('{campaign}', 'message', 'Hello', 'Welcome', 'one', '{w.Customer.Id}', now(), 'sent', '{w.Customer.Id}');
+            INSERT INTO notification.inbox_messages (id, recipient_id, campaign_id, kind, title, body)
+            VALUES ('{id}', '{w.Customer.Id}', '{campaign}', 'message', 'Hello', 'Welcome');
+            """);
+        return id;
+    }
+
+    /// <summary>A pending menu photo of the provider, written straight to the table.</summary>
+    private async Task<Guid> MenuPhoto(BookingWorld w)
+    {
+        var id = Guid.CreateVersion7();
+        await api.Sql($"INSERT INTO provider.menu_photos (id, provider_id, media_id) VALUES ('{id}', '{w.Provider.Id}', '{Guid.CreateVersion7()}')");
         return id;
     }
 
