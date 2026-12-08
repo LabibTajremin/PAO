@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
 using PAO.EF;
 using PAO.EF.Booking;
 using PAO.Infrastructure.Data;
@@ -25,7 +24,4 @@ public sealed class ShoppingListRepository(PaoDbContext db, IClock clock)
         UPDATE booking.shopping_lists SET receipt_paisa = {amountPaisa}, receipt_media_ids = {mediaIds}, updated_at = {clock.Now}
         WHERE booking_id = {bookingId}
         """, cancellationToken);
-
-    /// <summary>A transaction the receipt and the booking total are saved in together.</summary>
-    public Task<IDbContextTransaction> Begin(CancellationToken cancellationToken) => db.Database.BeginTransactionAsync(cancellationToken);
 }

@@ -153,7 +153,7 @@ public sealed class CatalogApiTests(MigratedDatabase database) : IClassFixture<M
         Assert.True(salon.WomenProvidersOnly);
         Assert.Equal(ServiceModel.OnDemand, salon.Model);
         Assert.Equal(2, salon.Level2Checklist.Count);
-        Assert.Equal(9, (await Contract(scope).ListServices(CancellationToken.None)).Count);
+        Assert.Equal(10, (await Contract(scope).ListServices(CancellationToken.None)).Count);
     }
 
     [Fact]

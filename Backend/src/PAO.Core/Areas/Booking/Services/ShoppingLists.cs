@@ -72,17 +72,14 @@ public sealed class ShoppingLists(ShoppingListRepository repository, BookingAcce
         {
             await peers.Attach(providerId, photo, MediaPurpose.Receipt, cancellationToken);
         }
-        await using (var tx = await repository.Begin(cancellationToken))
+        // The command's transaction saves the total and the receipt together.
+        await access.AsProvider(bookingId, providerId, b =>
         {
-            await access.AsProvider(bookingId, providerId, b =>
-            {
-                BookingAccess.Refuse(b.Status == BookingStatus.InProgress ? null : BookingReasons.InvalidTransition);
-                b.TotalPaisa = BookingStates.Total(b.Lines) + input.AmountPaisa;
-                return null;
-            }, cancellationToken);
-            await repository.SaveReceipt(bookingId, input.AmountPaisa, [.. photos], cancellationToken);
-            await tx.CommitAsync(cancellationToken);
-        }
+            BookingAccess.Refuse(b.Status == BookingStatus.InProgress ? null : BookingReasons.InvalidTransition);
+            b.TotalPaisa = BookingStates.Total(b.Lines) + input.AmountPaisa;
+            return null;
+        }, cancellationToken);
+        await repository.SaveReceipt(bookingId, input.AmountPaisa, [.. photos], cancellationToken);
         return await View(providerId, await Stored(bookingId, cancellationToken), cancellationToken);
     }
 

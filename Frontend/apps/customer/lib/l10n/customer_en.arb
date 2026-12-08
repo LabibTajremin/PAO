@@ -2333,5 +2333,230 @@
   "provLicenceWarnBack": "Choose another partner",
   "@provLicenceWarnBack": {
     "description": "Button that returns to the partner list"
+  },
+  "bazarListTitle": "Your bazar list",
+  "@bazarListTitle": {
+    "description": "C71 section heading"
+  },
+  "bazarListHint": "The shopper buys these and pays the shop. You pay the shopper fee plus the receipt, never more than your budget.",
+  "@bazarListHint": {
+    "description": "C71 explanation"
+  },
+  "bazarItemLabel": "Item",
+  "@bazarItemLabel": {
+    "description": "C71 item field"
+  },
+  "bazarItemHint": "Rui fish",
+  "@bazarItemHint": {
+    "description": "C71 item example"
+  },
+  "bazarQtyLabel": "Quantity",
+  "@bazarQtyLabel": {
+    "description": "C71 quantity field"
+  },
+  "bazarQtyHint": "1 kg",
+  "@bazarQtyHint": {
+    "description": "C71 quantity example"
+  },
+  "bazarAdd": "Add item",
+  "@bazarAdd": {
+    "description": "C71 add button"
+  },
+  "bazarRemove": "Remove {item}",
+  "@bazarRemove": {
+    "description": "C71 remove an item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCount": "{count} of {max} items",
+  "@bazarCount": {
+    "description": "C71 item count",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarEmpty": "Add at least one item.",
+  "@bazarEmpty": {
+    "description": "C71 empty list"
+  },
+  "bazarBudgetLabel": "Budget",
+  "@bazarBudgetLabel": {
+    "description": "C71 budget field"
+  },
+  "bazarBudgetHelp": "{min} to {max}. The shopper won't spend more.",
+  "@bazarBudgetHelp": {
+    "description": "C71 budget help",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarBudgetInvalid": "Enter a budget from {min} to {max}.",
+  "@bazarBudgetInvalid": {
+    "description": "C71 budget error",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarPhotoTitle": "Photo of a handwritten list (optional)",
+  "@bazarPhotoTitle": {
+    "description": "C71 photo heading"
+  },
+  "bazarPhotoFailed": "Upload failed. Tap to try again.",
+  "@bazarPhotoFailed": {
+    "description": "C71 photo upload failed"
+  },
+  "bazarPhotoRemove": "Remove photo",
+  "@bazarPhotoRemove": {
+    "description": "C71 remove photo"
+  },
+  "bazarBillNote": "Plus the receipt amount, up to {budget}. Pay in cash when the shopper delivers.",
+  "@bazarBillNote": {
+    "description": "C71 note under the bill",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCardTitle": "Bazar list",
+  "@bazarCardTitle": {
+    "description": "C71 list on the booking detail"
+  },
+  "bazarCardBudget": "Budget {amount}",
+  "@bazarCardBudget": {
+    "description": "C71 budget on the booking detail",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCardReceipt": "Receipt {amount}",
+  "@bazarCardReceipt": {
+    "description": "C71 receipt amount recorded by the shopper",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCardNoReceipt": "The shopper adds the receipt after buying.",
+  "@bazarCardNoReceipt": {
+    "description": "C71 receipt not recorded yet"
+  },
+  "bazarCardListPhoto": "Your list photo",
+  "@bazarCardListPhoto": {
+    "description": "C71 handwritten list photo"
+  },
+  "bazarCardReceiptPhotos": "Receipt photos",
+  "@bazarCardReceiptPhotos": {
+    "description": "C71 receipt photos"
+  },
+  "cateringTitle": "Find a caterer",
+  "@cateringTitle": {
+    "description": "C72 title"
+  },
+  "cateringOffice": "Office",
+  "@cateringOffice": {
+    "description": "C72 office tab"
+  },
+  "cateringParty": "Party",
+  "@cateringParty": {
+    "description": "C72 party tab"
+  },
+  "cateringAnyDay": "Any day",
+  "@cateringAnyDay": {
+    "description": "C72 day chip for any day"
+  },
+  "cateringEmptyTitle": "No caterer reaches you yet",
+  "@cateringEmptyTitle": {
+    "description": "C72 empty title"
+  },
+  "cateringEmptyBody": "Try another day, or switch between office and party.",
+  "@cateringEmptyBody": {
+    "description": "C72 empty body"
+  },
+  "cateringFrom": "From {price}",
+  "@cateringFrom": {
+    "description": "C72 lowest catalog price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringDays": "Cooks on {days}",
+  "@cateringDays": {
+    "description": "C73 days served",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringEveryDay": "every day",
+  "@cateringEveryDay": {
+    "description": "C73 all seven days"
+  },
+  "cateringRadius": "Delivers within {km} km",
+  "@cateringRadius": {
+    "description": "C73 delivery radius",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringMinBoxes": "Office orders from {count} boxes",
+  "@cateringMinBoxes": {
+    "description": "C73 office minimum",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringMinGuests": "Parties from {count} guests",
+  "@cateringMinGuests": {
+    "description": "C73 party minimum",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringMenu": "Menu photos",
+  "@cateringMenu": {
+    "description": "C73 approved menu photos"
+  },
+  "cateringNoPhotos": "No menu photos yet.",
+  "@cateringNoPhotos": {
+    "description": "C73 no approved photos"
+  },
+  "cateringOrder": "Order",
+  "@cateringOrder": {
+    "description": "C73 order button"
+  },
+  "cateringPrices": "Prices",
+  "@cateringPrices": {
+    "description": "C73 catalog prices heading"
   }
 }

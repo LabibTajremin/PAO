@@ -103,15 +103,25 @@ class SetupCubit extends Cubit<SetupState> {
         (at == null || !schedulable(at, _now()));
   }
 
-  /// Requests the booking with [note].
-  Future<void> confirm(String note) async {
+  /// Whether the service is a Bazar order, which also needs its list.
+  bool get shopping =>
+      state.options?.service.serviceModel == ServiceModel.shoppingList;
+
+  /// Requests the booking with [note]; a Bazar order sends [list] with it.
+  Future<void> confirm(String note, {ShoppingListInput? list}) async {
     if (_badTime) return emit(state.copyWith(invalidTime: true));
     final request = _request(note.trim());
-    final body = jsonEncode(request.toJson());
+    final bazar = list == null
+        ? null
+        : BazarOrderInput(booking: request, list: list);
+    final body = jsonEncode(bazar?.toJson() ?? request.toJson());
     if (_attempt?.$1 != body) _attempt = (body, _newKey());
     emit(state.copyWith(busy: true));
     try {
-      final booking = await _repo.create(request, key: _attempt!.$2);
+      final key = _attempt!.$2;
+      final booking = bazar == null
+          ? await _repo.create(request, key: key)
+          : await _repo.createBazar(bazar, key: key);
       _attempt = null;
       emit(state.copyWith(booking: booking));
     } on Object catch (e) {

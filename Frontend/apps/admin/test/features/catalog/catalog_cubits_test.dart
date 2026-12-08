@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pao_admin/features/catalog/presentation/catalog_labels.dart';
-import 'package:pao_admin/l10n/generated/admin_localizations.dart';
 import 'package:pao_admin/features/catalog/domain/catalog_repository.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_cubits.dart';
+import 'package:pao_admin/features/catalog/presentation/catalog_labels.dart';
+import 'package:pao_admin/l10n/generated/admin_localizations.dart';
 import 'package:pao_admin/shared/form_checks.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';

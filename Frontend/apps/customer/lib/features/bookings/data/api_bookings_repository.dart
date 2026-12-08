@@ -25,6 +25,10 @@ class ApiBookingsRepository implements BookingsRepository {
       (await _api.getCustomerBooking(bookingId: id)).data!;
 
   @override
+  Future<ShoppingList> shoppingList(String id) async =>
+      (await _api.getBookingShoppingList(bookingId: id)).data!;
+
+  @override
   Future<Receipt> receipt(String id) async =>
       (await _api.getCustomerReceipt(bookingId: id)).data!;
 

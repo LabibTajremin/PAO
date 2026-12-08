@@ -6,6 +6,7 @@ import 'package:pao_customer/app/routes.dart';
 import 'package:pao_customer/app/services.dart';
 import 'package:pao_customer/features/booking/data/api_booking_repository.dart';
 import 'package:pao_customer/features/booking/domain/booking_repository.dart';
+import 'package:pao_customer/features/booking/presentation/bazar_list_cubit.dart';
 import 'package:pao_customer/features/booking/presentation/setup_body.dart';
 import 'package:pao_customer/features/booking/presentation/setup_cubit.dart';
 import 'package:pao_customer/shared/booking_draft.dart';
@@ -16,13 +17,21 @@ import 'package:pao_ui/pao_ui.dart';
 /// timing, address, note and cash payment, then confirm.
 class SetupPage extends StatelessWidget {
   /// Creates the page for [draft]; null when the link carried no service.
-  const SetupPage({required this.services, required this.draft, super.key});
+  const SetupPage({
+    required this.services,
+    required this.draft,
+    this.repository,
+    super.key,
+  });
 
   /// App services.
   final AppServices services;
 
   /// What was chosen on the service and provider screens.
   final BookingDraft? draft;
+
+  /// The booking store; the API by default.
+  final BookingRepository? repository;
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +40,38 @@ class SetupPage extends StatelessWidget {
     return Scaffold(
       appBar: PaoAppBar(title: context.t.bookingSetupTitle),
       body: complete
-          ? BlocProvider(
-              create: (_) => SetupCubit(
-                ApiBookingRepository(services.api),
-                d,
-                now: services.now,
-              )..load().ignore(),
-              child: _Setup(services: services),
+          ? _Providers(
+              services: services,
+              draft: d,
+              repo: repository ?? ApiBookingRepository(services.api),
             )
           : const NothingToBook(),
     );
   }
+}
+
+class _Providers extends StatelessWidget {
+  const _Providers({
+    required this.services,
+    required this.draft,
+    required this.repo,
+  });
+
+  final AppServices services;
+  final BookingDraft draft;
+  final BookingRepository repo;
+
+  @override
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) =>
+            SetupCubit(repo, draft, now: services.now)..load().ignore(),
+      ),
+      BlocProvider(create: (_) => BazarListCubit(repo)),
+    ],
+    child: _Setup(services: services),
+  );
 }
 
 class _Setup extends StatelessWidget {
@@ -61,7 +91,7 @@ class _Setup extends StatelessWidget {
         onRetry: cubit.load,
         builder: (context, _) => cubit.lines.isEmpty
             ? const NothingToBook()
-            : SetupBody(state: s, now: services.now),
+            : SetupBody(state: s, now: services.now, photos: services.photos),
       );
     },
   );

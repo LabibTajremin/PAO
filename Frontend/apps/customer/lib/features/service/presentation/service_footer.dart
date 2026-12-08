@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_customer/app/routes.dart';
+import 'package:pao_customer/features/catering/domain/catering_repository.dart';
 import 'package:pao_customer/features/service/domain/selection.dart';
 import 'package:pao_customer/l10n/generated/customer_localizations.dart';
 import 'package:pao_customer/shared/l10n.dart';
@@ -67,7 +68,9 @@ class ServiceFooter extends StatelessWidget {
                   ? null
                   : () => context.push(
                       Uri(
-                        path: Routes.providersOf(service.id),
+                        path: isCatering(service)
+                            ? Routes.caterersOf(service.id)
+                            : Routes.providersOf(service.id),
                         queryParameters: draftOf(service, selection).toQuery(),
                       ).toString(),
                     ),

@@ -70,6 +70,18 @@ abstract final class Routes {
   /// A provider's public profile.
   static String providerOf(String id) => '/providers/$id';
 
+  /// C72, caterers for an office lunch or a party.
+  static const caterers = '/services/:id/caterers';
+
+  /// Caterers of the catering service [serviceId].
+  static String caterersOf(String serviceId) => '/services/$serviceId/caterers';
+
+  /// C73, one caterer's profile and menu.
+  static const caterer = '/caterers/:id';
+
+  /// The caterer [id].
+  static String catererOf(String id) => '/caterers/$id';
+
   /// A booking screen; [part] is `waiting`, `confirmed`, `live`, `extras`,
   /// `cancel`, `completed`, `rate`, `receipt` or `report`, or empty for the
   /// detail.

@@ -38,12 +38,20 @@ public sealed class BazarApiTests : IAsyncLifetime
 
     private object Order(object list) => new { booking = Booking(), list };
 
-    private static object List(long budget, Guid? photo = null, int count = 2) => new
+    // Without a photo the field is left out, as the apps send it; the contract has no null.
+    private static Dictionary<string, object> List(long budget, Guid? photo = null, int count = 2)
     {
-        items = Enumerable.Range(0, count).Select(i => new { name = i == 0 ? " Rui fish " : "Potato", quantity = i == 0 ? "1 kg" : "2 kg" }).ToArray(),
-        budgetPaisa = budget,
-        listMediaId = photo,
-    };
+        var list = new Dictionary<string, object>
+        {
+            ["items"] = Enumerable.Range(0, count).Select(i => new { name = i == 0 ? " Rui fish " : "Potato", quantity = i == 0 ? "1 kg" : "2 kg" }).ToArray(),
+            ["budgetPaisa"] = budget,
+        };
+        if (photo is { } id)
+        {
+            list["listMediaId"] = id;
+        }
+        return list;
+    }
 
     private Task<(HttpStatusCode Status, JsonElement Body)> Place(string key, object list) =>
         w.Send(HttpMethod.Post, "/v1/customer/bazar-orders", w.Customer.Token, Order(list), key);
@@ -57,16 +65,16 @@ public sealed class BazarApiTests : IAsyncLifetime
     [Fact]
     public async Task A_shopper_buys_the_list_within_the_budget_and_the_fee_alone_earns_commission()
     {
-        Assert.Equal("PROVIDER_UNAVAILABLE", Code(await w.Send(HttpMethod.Post, "/v1/customer/bookings", w.Customer.Token, Booking(), "plain")));
+        Assert.Equal("PROVIDER_UNAVAILABLE", Code(await w.Send(HttpMethod.Post, "/v1/customer/bookings", w.Customer.Token, Booking(), "plain-booking")));
         Assert.Equal("VALIDATION_FAILED", Code(await Place("bad-budget", List(5_000))));
         Assert.Equal("VALIDATION_FAILED", Code(await Place("bad-items", List(200_000, count: 0))));
         var avatar = await api.Avatar(w.Customer.Token, "customer");
         Assert.Equal("VALIDATION_FAILED", Code(await Place("bad-photo", List(200_000, avatar))));
         var photo = await api.Avatar(w.Customer.Token, "customer", "bazar_list");
-        var placed = await Place("order", List(200_000, photo));
+        var placed = await Place("bazar-order", List(200_000, photo));
         Assert.Equal(HttpStatusCode.Created, placed.Status);
         var id = Guid.Parse(placed.Body.GetProperty("id").GetString()!);
-        Assert.Equal(id, Guid.Parse((await Place("order", List(200_000, photo))).Body.GetProperty("id").GetString()!));
+        Assert.Equal(id, Guid.Parse((await Place("bazar-order", List(200_000, photo))).Body.GetProperty("id").GetString()!));
         var mine = (await w.AsCustomer(HttpMethod.Get, $"/v1/customer/bookings/{id}/shopping-list")).Body;
         Assert.Equal(("Rui fish", 200_000L, 0), (mine.GetProperty("items")[0].GetProperty("name").GetString(), mine.GetProperty("budgetPaisa").GetInt64(), mine.GetProperty("receiptPhotoUrls").GetArrayLength()));
         Assert.False(string.IsNullOrEmpty(mine.GetProperty("listPhotoUrl").GetString()));
@@ -93,7 +101,7 @@ public sealed class BazarApiTests : IAsyncLifetime
     [Fact]
     public async Task Only_a_party_to_a_Bazar_order_reads_its_list()
     {
-        var id = Guid.Parse((await Place("order", List(200_000))).Body.GetProperty("id").GetString()!);
+        var id = Guid.Parse((await Place("bazar-order", List(200_000))).Body.GetProperty("id").GetString()!);
         var (stranger, _) = await BookingWorld.NewCustomer(api, "01812345613");
         Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Get, $"/v1/customer/bookings/{id}/shopping-list", stranger.Token)).Status);
         Assert.Equal(HttpStatusCode.NotFound, (await w.AsProvider(HttpMethod.Get, $"/v1/provider/jobs/{Guid.NewGuid()}/shopping-list")).Status);

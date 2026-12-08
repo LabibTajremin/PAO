@@ -3235,6 +3235,240 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Choose another partner'**
   String get provLicenceWarnBack;
+
+  /// C71 section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your bazar list'**
+  String get bazarListTitle;
+
+  /// C71 explanation
+  ///
+  /// In en, this message translates to:
+  /// **'The shopper buys these and pays the shop. You pay the shopper fee plus the receipt, never more than your budget.'**
+  String get bazarListHint;
+
+  /// C71 item field
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get bazarItemLabel;
+
+  /// C71 item example
+  ///
+  /// In en, this message translates to:
+  /// **'Rui fish'**
+  String get bazarItemHint;
+
+  /// C71 quantity field
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get bazarQtyLabel;
+
+  /// C71 quantity example
+  ///
+  /// In en, this message translates to:
+  /// **'1 kg'**
+  String get bazarQtyHint;
+
+  /// C71 add button
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get bazarAdd;
+
+  /// C71 remove an item
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {item}'**
+  String bazarRemove(String item);
+
+  /// C71 item count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} items'**
+  String bazarCount(String count, String max);
+
+  /// C71 empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item.'**
+  String get bazarEmpty;
+
+  /// C71 budget field
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get bazarBudgetLabel;
+
+  /// C71 budget help
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max}. The shopper won\'t spend more.'**
+  String bazarBudgetHelp(String min, String max);
+
+  /// C71 budget error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a budget from {min} to {max}.'**
+  String bazarBudgetInvalid(String min, String max);
+
+  /// C71 photo heading
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a handwritten list (optional)'**
+  String get bazarPhotoTitle;
+
+  /// C71 photo upload failed
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed. Tap to try again.'**
+  String get bazarPhotoFailed;
+
+  /// C71 remove photo
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get bazarPhotoRemove;
+
+  /// C71 note under the bill
+  ///
+  /// In en, this message translates to:
+  /// **'Plus the receipt amount, up to {budget}. Pay in cash when the shopper delivers.'**
+  String bazarBillNote(String budget);
+
+  /// C71 list on the booking detail
+  ///
+  /// In en, this message translates to:
+  /// **'Bazar list'**
+  String get bazarCardTitle;
+
+  /// C71 budget on the booking detail
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount}'**
+  String bazarCardBudget(String amount);
+
+  /// C71 receipt amount recorded by the shopper
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {amount}'**
+  String bazarCardReceipt(String amount);
+
+  /// C71 receipt not recorded yet
+  ///
+  /// In en, this message translates to:
+  /// **'The shopper adds the receipt after buying.'**
+  String get bazarCardNoReceipt;
+
+  /// C71 handwritten list photo
+  ///
+  /// In en, this message translates to:
+  /// **'Your list photo'**
+  String get bazarCardListPhoto;
+
+  /// C71 receipt photos
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos'**
+  String get bazarCardReceiptPhotos;
+
+  /// C72 title
+  ///
+  /// In en, this message translates to:
+  /// **'Find a caterer'**
+  String get cateringTitle;
+
+  /// C72 office tab
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get cateringOffice;
+
+  /// C72 party tab
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get cateringParty;
+
+  /// C72 day chip for any day
+  ///
+  /// In en, this message translates to:
+  /// **'Any day'**
+  String get cateringAnyDay;
+
+  /// C72 empty title
+  ///
+  /// In en, this message translates to:
+  /// **'No caterer reaches you yet'**
+  String get cateringEmptyTitle;
+
+  /// C72 empty body
+  ///
+  /// In en, this message translates to:
+  /// **'Try another day, or switch between office and party.'**
+  String get cateringEmptyBody;
+
+  /// C72 lowest catalog price
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String cateringFrom(String price);
+
+  /// C73 days served
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks on {days}'**
+  String cateringDays(String days);
+
+  /// C73 all seven days
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get cateringEveryDay;
+
+  /// C73 delivery radius
+  ///
+  /// In en, this message translates to:
+  /// **'Delivers within {km} km'**
+  String cateringRadius(String km);
+
+  /// C73 office minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Office orders from {count} boxes'**
+  String cateringMinBoxes(String count);
+
+  /// C73 party minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Parties from {count} guests'**
+  String cateringMinGuests(String count);
+
+  /// C73 approved menu photos
+  ///
+  /// In en, this message translates to:
+  /// **'Menu photos'**
+  String get cateringMenu;
+
+  /// C73 no approved photos
+  ///
+  /// In en, this message translates to:
+  /// **'No menu photos yet.'**
+  String get cateringNoPhotos;
+
+  /// C73 order button
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get cateringOrder;
+
+  /// C73 catalog prices heading
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get cateringPrices;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

@@ -121,8 +121,12 @@ Baton: session 01HfuAeaZrB754W4xDetdyWx (taken back 2026-12-08 00:05 UTC: sessio
    Backend done by session 01HfuAeaZrB754W4xDetdyWx: `booking.shopping_lists`,
    `provider.caterer_profiles`, `provider.menu_photos`, the bazar-orders, shopping-receipt,
    catering, menu-photos and caterers endpoints (`Backend/api/paths/bazar-catering.yaml`).
-   Its integration tests (`BazarApiTests`, `CateringApiTests`) run only on CI (no local S3).
-   Next: customer C71/C72/C73, partner M38/M39 and the Bazar receipt, admin A14.
+   Customer done: C71 (`features/booking/presentation/bazar_*`, `shopping_list_card.dart`),
+   C72/C73 (`features/catering/`, routes `/services/:id/caterers`, `/caterers/:id`; the
+   service footer opens them for meal/guest scheduled-delivery services).
+   Integration tests need S3; without MinIO a tiny in-memory stand-in on 127.0.0.1:9000
+   is enough for the Bazar/cross-account tests (the artwork and upload-rule tests need real S3).
+   Next: partner M38/M39 and the Bazar receipt, then admin A14.
 
 ### Needs the owner
 - Offer codes in the inbox are copied, but booking does not yet take a code (ADR-0049 point 6,

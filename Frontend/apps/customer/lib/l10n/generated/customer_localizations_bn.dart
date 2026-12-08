@@ -1737,4 +1737,147 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get provLicenceWarnBack => 'অন্য পার্টনার বেছে নিন';
+
+  @override
+  String get bazarListTitle => 'আপনার বাজারের তালিকা';
+
+  @override
+  String get bazarListHint =>
+      'শপার এগুলো কিনে দোকানে টাকা দেবেন। আপনি দেবেন শপার ফি আর রসিদের টাকা, বাজেটের বেশি কখনো নয়।';
+
+  @override
+  String get bazarItemLabel => 'জিনিস';
+
+  @override
+  String get bazarItemHint => 'রুই মাছ';
+
+  @override
+  String get bazarQtyLabel => 'পরিমাণ';
+
+  @override
+  String get bazarQtyHint => '১ কেজি';
+
+  @override
+  String get bazarAdd => 'যোগ করুন';
+
+  @override
+  String bazarRemove(String item) {
+    return '$item বাদ দিন';
+  }
+
+  @override
+  String bazarCount(String count, String max) {
+    return '$maxটির মধ্যে $countটি জিনিস';
+  }
+
+  @override
+  String get bazarEmpty => 'অন্তত একটি জিনিস যোগ করুন।';
+
+  @override
+  String get bazarBudgetLabel => 'বাজেট';
+
+  @override
+  String bazarBudgetHelp(String min, String max) {
+    return '$min থেকে $max। শপার এর বেশি খরচ করবেন না।';
+  }
+
+  @override
+  String bazarBudgetInvalid(String min, String max) {
+    return '$min থেকে $max এর মধ্যে বাজেট দিন।';
+  }
+
+  @override
+  String get bazarPhotoTitle => 'হাতে লেখা তালিকার ছবি (ঐচ্ছিক)';
+
+  @override
+  String get bazarPhotoFailed => 'আপলোড হয়নি। আবার চেষ্টা করতে চাপুন।';
+
+  @override
+  String get bazarPhotoRemove => 'ছবি সরান';
+
+  @override
+  String bazarBillNote(String budget) {
+    return 'সাথে রসিদের টাকা, সর্বোচ্চ $budget। শপার পৌঁছে দিলে নগদে দিন।';
+  }
+
+  @override
+  String get bazarCardTitle => 'বাজারের তালিকা';
+
+  @override
+  String bazarCardBudget(String amount) {
+    return 'বাজেট $amount';
+  }
+
+  @override
+  String bazarCardReceipt(String amount) {
+    return 'রসিদ $amount';
+  }
+
+  @override
+  String get bazarCardNoReceipt => 'কেনার পর শপার রসিদ যোগ করবেন।';
+
+  @override
+  String get bazarCardListPhoto => 'আপনার তালিকার ছবি';
+
+  @override
+  String get bazarCardReceiptPhotos => 'রসিদের ছবি';
+
+  @override
+  String get cateringTitle => 'ক্যাটারার খুঁজুন';
+
+  @override
+  String get cateringOffice => 'অফিস';
+
+  @override
+  String get cateringParty => 'পার্টি';
+
+  @override
+  String get cateringAnyDay => 'যেকোনো দিন';
+
+  @override
+  String get cateringEmptyTitle => 'এখনো কোনো ক্যাটারার আপনার এলাকায় আসেন না';
+
+  @override
+  String get cateringEmptyBody =>
+      'অন্য দিন দেখুন, অথবা অফিস ও পার্টির মধ্যে বদলান।';
+
+  @override
+  String cateringFrom(String price) {
+    return '$price থেকে';
+  }
+
+  @override
+  String cateringDays(String days) {
+    return 'রান্না করেন $days';
+  }
+
+  @override
+  String get cateringEveryDay => 'প্রতিদিন';
+
+  @override
+  String cateringRadius(String km) {
+    return '$km কিমির মধ্যে ডেলিভারি';
+  }
+
+  @override
+  String cateringMinBoxes(String count) {
+    return 'অফিস অর্ডার কমপক্ষে $count বক্স';
+  }
+
+  @override
+  String cateringMinGuests(String count) {
+    return 'পার্টি কমপক্ষে $count জন অতিথি';
+  }
+
+  @override
+  String get cateringMenu => 'মেনুর ছবি';
+
+  @override
+  String get cateringNoPhotos => 'এখনো মেনুর ছবি নেই।';
+
+  @override
+  String get cateringOrder => 'অর্ডার করুন';
+
+  @override
+  String get cateringPrices => 'দাম';
 }

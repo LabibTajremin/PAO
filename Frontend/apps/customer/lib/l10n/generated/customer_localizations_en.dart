@@ -1747,4 +1747,147 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get provLicenceWarnBack => 'Choose another partner';
+
+  @override
+  String get bazarListTitle => 'Your bazar list';
+
+  @override
+  String get bazarListHint =>
+      'The shopper buys these and pays the shop. You pay the shopper fee plus the receipt, never more than your budget.';
+
+  @override
+  String get bazarItemLabel => 'Item';
+
+  @override
+  String get bazarItemHint => 'Rui fish';
+
+  @override
+  String get bazarQtyLabel => 'Quantity';
+
+  @override
+  String get bazarQtyHint => '1 kg';
+
+  @override
+  String get bazarAdd => 'Add item';
+
+  @override
+  String bazarRemove(String item) {
+    return 'Remove $item';
+  }
+
+  @override
+  String bazarCount(String count, String max) {
+    return '$count of $max items';
+  }
+
+  @override
+  String get bazarEmpty => 'Add at least one item.';
+
+  @override
+  String get bazarBudgetLabel => 'Budget';
+
+  @override
+  String bazarBudgetHelp(String min, String max) {
+    return '$min to $max. The shopper won\'t spend more.';
+  }
+
+  @override
+  String bazarBudgetInvalid(String min, String max) {
+    return 'Enter a budget from $min to $max.';
+  }
+
+  @override
+  String get bazarPhotoTitle => 'Photo of a handwritten list (optional)';
+
+  @override
+  String get bazarPhotoFailed => 'Upload failed. Tap to try again.';
+
+  @override
+  String get bazarPhotoRemove => 'Remove photo';
+
+  @override
+  String bazarBillNote(String budget) {
+    return 'Plus the receipt amount, up to $budget. Pay in cash when the shopper delivers.';
+  }
+
+  @override
+  String get bazarCardTitle => 'Bazar list';
+
+  @override
+  String bazarCardBudget(String amount) {
+    return 'Budget $amount';
+  }
+
+  @override
+  String bazarCardReceipt(String amount) {
+    return 'Receipt $amount';
+  }
+
+  @override
+  String get bazarCardNoReceipt => 'The shopper adds the receipt after buying.';
+
+  @override
+  String get bazarCardListPhoto => 'Your list photo';
+
+  @override
+  String get bazarCardReceiptPhotos => 'Receipt photos';
+
+  @override
+  String get cateringTitle => 'Find a caterer';
+
+  @override
+  String get cateringOffice => 'Office';
+
+  @override
+  String get cateringParty => 'Party';
+
+  @override
+  String get cateringAnyDay => 'Any day';
+
+  @override
+  String get cateringEmptyTitle => 'No caterer reaches you yet';
+
+  @override
+  String get cateringEmptyBody =>
+      'Try another day, or switch between office and party.';
+
+  @override
+  String cateringFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String cateringDays(String days) {
+    return 'Cooks on $days';
+  }
+
+  @override
+  String get cateringEveryDay => 'every day';
+
+  @override
+  String cateringRadius(String km) {
+    return 'Delivers within $km km';
+  }
+
+  @override
+  String cateringMinBoxes(String count) {
+    return 'Office orders from $count boxes';
+  }
+
+  @override
+  String cateringMinGuests(String count) {
+    return 'Parties from $count guests';
+  }
+
+  @override
+  String get cateringMenu => 'Menu photos';
+
+  @override
+  String get cateringNoPhotos => 'No menu photos yet.';
+
+  @override
+  String get cateringOrder => 'Order';
+
+  @override
+  String get cateringPrices => 'Prices';
 }

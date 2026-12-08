@@ -5,6 +5,7 @@ import 'package:pao_customer/features/bookings/domain/bookings_repository.dart';
 import 'package:pao_customer/features/bookings/presentation/bill_rows.dart';
 import 'package:pao_customer/features/bookings/presentation/booking_actions.dart';
 import 'package:pao_customer/features/bookings/presentation/booking_sections.dart';
+import 'package:pao_customer/features/bookings/presentation/shopping_list_card.dart';
 import 'package:pao_customer/features/bookings/presentation/status_labels.dart';
 import 'package:pao_customer/shared/formats.dart';
 import 'package:pao_customer/shared/l10n.dart';
@@ -16,6 +17,7 @@ class BookingDetailView extends StatelessWidget {
   const BookingDetailView({
     required this.booking,
     required this.launcher,
+    this.shoppingList,
     super.key,
   });
 
@@ -24,6 +26,9 @@ class BookingDetailView extends StatelessWidget {
 
   /// The dialler.
   final Launcher launcher;
+
+  /// Reads a Bazar order's list (C71).
+  final Future<ShoppingList> Function()? shoppingList;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +56,11 @@ class BookingDetailView extends StatelessWidget {
         if (b.note case final String note when note.isNotEmpty) ...[
           _Heading(context.t.bookingsNote),
           Text(note),
+        ],
+        if (shoppingList case final load?
+            when b.serviceModel == ServiceModel.shoppingList) ...[
+          const SizedBox(height: PaoSpace.xl),
+          ShoppingListCard(load: load),
         ],
         ..._timelineAndBill(context, b),
         const SizedBox(height: PaoSpace.xl),

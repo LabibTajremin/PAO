@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_customer/app/routes.dart';
 import 'package:pao_customer/app/services.dart';
+import 'package:pao_customer/features/catering/presentation/caterer_page.dart';
+import 'package:pao_customer/features/catering/presentation/caterers_page.dart';
 import 'package:pao_customer/features/home/presentation/services_page.dart';
 import 'package:pao_customer/features/location/presentation/address_page.dart';
 import 'package:pao_customer/features/providers/presentation/provider_profile_page.dart';
@@ -60,6 +62,22 @@ List<RouteBase> _providerRoutes(AppServices s) => [
   _page(
     Routes.provider,
     (st) => ProviderProfilePage(
+      services: s,
+      providerId: st.pathParameters['id']!,
+      query: st.uri.queryParameters,
+    ),
+  ),
+  _page(
+    Routes.caterers,
+    (st) => CaterersPage(
+      services: s,
+      serviceId: st.pathParameters['id']!,
+      query: st.uri.queryParameters,
+    ),
+  ),
+  _page(
+    Routes.caterer,
+    (st) => CatererPage(
       services: s,
       providerId: st.pathParameters['id']!,
       query: st.uri.queryParameters,

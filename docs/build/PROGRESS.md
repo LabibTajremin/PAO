@@ -56,6 +56,13 @@ Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing li
 Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
 one PR into `main`. The agent never merges.
 
+P33 progress (ADR-0051):
+- [x] 1 Backend: shopping lists + receipt, caterer profiles, menu photos + review, caterer search
+- [x] 2 Customer C71 Bazar list (items, budget, list photo; list and receipt on the booking)
+- [x] 3 Customer C72 caterer search (office/party, day) and C73 caterer profile with Order
+- [ ] 4 Partner M38 caterer setup, M39 menu photos, Bazar list and receipt on the job
+- [ ] 5 Admin A14 menu photo review; docs
+
 P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
 - [x] 2 Admin A15 at `/catalog/home-layout`: drag order, show-on-home switch, badges, live preview

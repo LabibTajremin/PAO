@@ -45,6 +45,7 @@ class BookingDetailPage extends StatelessWidget {
                 builder: (_, booking) => BookingDetailView(
                   booking: booking,
                   launcher: services.launcher,
+                  shoppingList: () => repo.shoppingList(bookingId),
                 ),
               ),
             );
