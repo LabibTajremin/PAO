@@ -79,8 +79,8 @@ PR #13 into `main` (open, never merge).
 `./pao lint dart` (and the backend tests if backend files came in). Never force-push.
 Claim a task here (session id, UTC time) and push the claim before you start it.
 
-Baton: session 017puikxgNW46HBxi3ir8f73 (working since 2026-12-07 20:02 UTC; the other account
-listens and waits for `relay: baton to next account`).
+Baton: session 01HfuAeaZrB754W4xDetdyWx (taken back 2026-12-08 00:05 UTC: session
+017puikxgNW46HBxi3ir8f73 stopped at 2b117d2 without a hand-back). It fixes CI, then finishes P31.
 
 ### Done
 - P29 done.
