@@ -1,4 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pao_admin/features/catalog/presentation/catalog_labels.dart';
+import 'package:pao_admin/l10n/generated/admin_localizations.dart';
 import 'package:pao_admin/features/catalog/domain/catalog_repository.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_cubits.dart';
 import 'package:pao_admin/shared/form_checks.dart';
@@ -69,6 +72,14 @@ class _Catalog implements CatalogRepository {
 }
 
 void main() {
+  test('every service model has a label', () {
+    final t = lookupAdminL10n(const Locale('en'));
+    expect(modelLabel(t, ServiceModel.shoppingList), 'Shopping list');
+    for (final m in ServiceModel.values) {
+      expect(modelLabel(t, m), isNotEmpty);
+    }
+  });
+
   test('a refused category save keeps the tree as it was', () async {
     final repo = _Catalog()..fail = const ApiFailure('CONFLICT', status: 409);
     final cubit = CatalogCubit(repo);

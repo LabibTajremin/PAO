@@ -4344,6 +4344,12 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Rejected'**
   String get licenceStatusRejected;
+
+  /// Service model shopping_list (Bazar, ADR-0051)
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get catalogModelShopping;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

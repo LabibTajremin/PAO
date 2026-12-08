@@ -3132,5 +3132,9 @@
   "licenceStatusRejected": "Rejected",
   "@licenceStatusRejected": {
     "description": "Licence review (A13, ADR-0050)"
+  },
+  "catalogModelShopping": "Shopping list",
+  "@catalogModelShopping": {
+    "description": "Service model shopping_list (Bazar, ADR-0051)"
   }
 }

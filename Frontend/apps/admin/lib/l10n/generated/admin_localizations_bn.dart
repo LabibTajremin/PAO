@@ -2293,4 +2293,7 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get licenceStatusRejected => 'বাতিল';
+
+  @override
+  String get catalogModelShopping => 'বাজারের তালিকা';
 }

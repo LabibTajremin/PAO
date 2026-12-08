@@ -707,5 +707,6 @@
   "licenceStatusMissing": "যোগ করা হয়নি",
   "licenceStatusPending": "অপেক্ষায়",
   "licenceStatusApproved": "অনুমোদিত",
-  "licenceStatusRejected": "বাতিল"
+  "licenceStatusRejected": "বাতিল",
+  "catalogModelShopping": "বাজারের তালিকা"
 }

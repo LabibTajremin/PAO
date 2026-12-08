@@ -2311,4 +2311,7 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get licenceStatusRejected => 'Rejected';
+
+  @override
+  String get catalogModelShopping => 'Shopping list';
 }
