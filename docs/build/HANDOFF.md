@@ -163,6 +163,21 @@ backend coverage gap (VerificationJobs.cs:77, CampaignRules.cs:117) now has test
   Docker Hub may answer 429: pull through `mirror.gcr.io/library/<image>` (and
   `mirror.gcr.io/openapitools/openapi-generator-cli:v7.16.0` for `./pao gen`), then
   `docker tag` it to the name the compose file or tool expects.
+- Setup without Docker (what session 01HfuAeaZrB754W4xDetdyWx used on 2026-12-08, all
+  green locally): Flutter 3.47.7 stable in `/root/flutter`, .NET SDK 10.0.402 in
+  `/root/.dotnet`, PostgreSQL 16 and Redis 7 from apt. Then:
+  `pg_ctlcluster 16 main start`;
+  `sudo -u postgres psql -c "CREATE ROLE pao LOGIN SUPERUSER PASSWORD 'pao'" -c "CREATE DATABASE pao OWNER pao"`;
+  `cd /tmp && redis-server --daemonize yes` (from /tmp, so its `dump.rdb` never lands in
+  the repo); `cd /tmp && nohup python3 -I <repo>/infra/dev/fake_s3.py >/tmp/fake_s3.log 2>&1 &`
+  (S3 on 127.0.0.1:9000; IPv4 only). Export
+  `PAO_TEST_DATABASE_URL=postgres://pao:pao@localhost:5432/pao?sslmode=disable`,
+  `PAO_TEST_REDIS_URL=redis://localhost:6379/15`, `PAO_TEST_S3_ENDPOINT=http://localhost:9000`,
+  `PAO_TEST_S3_ACCESS_KEY=pao-local`, `PAO_TEST_S3_SECRET_KEY=change-me-local-only`.
+  Backend: `dotnet build PAO.sln -warnaserror`, `cd Backend && dotnet test tests/PAO.UnitTests`,
+  `dotnet test tests/PAO.IntegrationTests --no-build -- --filter-class "*XTests"`. With the
+  stand-in, `AppearanceApiTests` and `MediaApiTests.Each_app_keeps_its_upload_rules` fail
+  locally (they need real S3) and pass on CI.
 - Customer/partner/admin tests: `cd Frontend/apps/<app> && flutter test --coverage`; Dart
   lint for all packages: `./pao lint dart` (it fails on infos, so read
   `dart analyze --fatal-infos .` in `Frontend/` when the log is silent).
