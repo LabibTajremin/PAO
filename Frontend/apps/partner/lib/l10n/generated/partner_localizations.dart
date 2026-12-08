@@ -2863,6 +2863,144 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Open job'**
   String get homeActiveJobOpen;
+
+  /// M09b licence form title
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get licTitle;
+
+  /// M31 licences section
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licSectionTitle;
+
+  /// M09b intro
+  ///
+  /// In en, this message translates to:
+  /// **'Add clear photos of your licence. We read the number and expiry date from the first photo; check them before you send.'**
+  String get licIntro;
+
+  /// M09b camera button
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get licTakePhoto;
+
+  /// M09b gallery button
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get licFromGallery;
+
+  /// M09b remove a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get licRemovePhoto;
+
+  /// M09b photo upload failed
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed. Tap to try again.'**
+  String get licUploadFailed;
+
+  /// M09b number field
+  ///
+  /// In en, this message translates to:
+  /// **'Licence number'**
+  String get licNumber;
+
+  /// M09b expiry field
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get licExpiry;
+
+  /// M09b after OCR (item 31)
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in from the photo. Correct anything that is wrong.'**
+  String get licReadNote;
+
+  /// M09b submit
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get licSend;
+
+  /// M09b when the licence is not found
+  ///
+  /// In en, this message translates to:
+  /// **'This service no longer asks for a licence.'**
+  String get licGone;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get licStatusMissing;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get licStatusPending;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get licStatusApproved;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get licStatusRejected;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get licStatusExpired;
+
+  /// M31 licence row, required
+  ///
+  /// In en, this message translates to:
+  /// **'Required for {service}'**
+  String licRequired(String service);
+
+  /// M31 licence row, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Optional for {service}'**
+  String licOptional(String service);
+
+  /// Expired licence (item 14)
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}. You still get jobs, but customers see a warning.'**
+  String licExpiredOn(String date);
+
+  /// Licence expiring within 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'Expires on {date}. Renew it soon.'**
+  String licExpiresOn(String date);
+
+  /// M15c banner
+  ///
+  /// In en, this message translates to:
+  /// **'Your {licence} has expired. Customers see a warning before booking you. Renew it now.'**
+  String homeLicenceExpired(String licence);
+
+  /// M15 banner
+  ///
+  /// In en, this message translates to:
+  /// **'Your {licence} expires on {date}. Renew it so customers see no warning.'**
+  String homeLicenceExpiring(String licence, String date);
 }
 
 class _PartnerL10nDelegate extends LocalizationsDelegate<PartnerL10n> {

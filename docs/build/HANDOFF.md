@@ -80,7 +80,7 @@ PR #13 into `main` (open, never merge).
 Claim a task here (session id, UTC time) and push the claim before you start it.
 
 Baton: session 01HfuAeaZrB754W4xDetdyWx (taken back 2026-12-08 00:05 UTC: session
-017puikxgNW46HBxi3ir8f73 stopped at 2b117d2 without a hand-back). It fixes CI, then finishes P31.
+017puikxgNW46HBxi3ir8f73 stopped at 2b117d2 without a hand-back). P31 done; it starts P33.
 
 ### Done
 - P29 done.
@@ -114,7 +114,10 @@ Baton: session 01HfuAeaZrB754W4xDetdyWx (taken back 2026-12-08 00:05 UTC: sessio
    from the customer's gender on C16 and on booking-confirmed. Gender is already saved at set-up.
 4. P32 done: Inbox C75 (customer `features/inbox/`), A16 (admin `features/campaigns/`),
    backend `notification.inbox_*`, job `notification.send_campaigns` (ADR-0049).
-5. Now P31 (licences), then P33 and P34 in order.
+5. P31 done: backend, admin and customer by session 017puikxgNW46HBxi3ir8f73; partner (M31 list,
+   M09b form with on-device OCR `MlKitLicenceReader` in pao_core, home banner) by session
+   01HfuAeaZrB754W4xDetdyWx. CI fixed in 790bc02 (quoted description; tests know the licence job).
+6. **Now P33** (Bazar, Catering, menu photos + admin review), then P34.
 
 ### Needs the owner
 - Offer codes in the inbox are copied, but booking does not yet take a code (ADR-0049 point 6,

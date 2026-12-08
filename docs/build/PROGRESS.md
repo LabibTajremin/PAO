@@ -40,9 +40,9 @@ it first and continues from **Current task**. Moving between accounts: `HANDOFF.
 | P28 Design polish & handover | done | — | update round 2026-11 |
 | P29 Brand (redesign) | done | 17993a7 | redesign 2026-12, ADR-0043, ADR-0044 |
 | P30 Sign-in, onboarding, identity | in_progress | — | redesign 2026-12 |
-| P31 Licences | in_progress | — | redesign 2026-12 |
+| P31 Licences | done | — | redesign 2026-12, ADR-0050 |
 | P32 Home, Activities, Inbox | done | — | redesign 2026-12 (owner priority), ADR-0046, 0047, 0049 |
-| P33 Bazar & Catering | todo | — | redesign 2026-12 |
+| P33 Bazar & Catering | in_progress | — | redesign 2026-12 |
 | P34 Calls & heads-up | todo | — | redesign 2026-12 |
 
 Status values: `todo` → `in_progress` → `in_review` (PR open) → `done` (merged).
@@ -72,7 +72,7 @@ P31 progress:
 - [x] 3 Backend: `licenceExpired` on `ProviderCard` (expired, or missing where required)
 - [x] 4 Backend: job `verification.licence_reminders` (30/7/1 days, then weekly) and notifications
 - [x] 5 Admin: licence types page (`/catalog/licence-types`), the rule on the service form, licences on the review page (A13)
-- [ ] 6 Partner: licences on M31, licence form M09b (several photos, number, expiry, OCR), home banner M15/M15c
+- [x] 6 Partner: licences on M31, licence form M09b (several photos, number, expiry, on-device OCR via `MlKitLicenceReader`), home banner M15/M15c
 - [x] 7 Customer: red badge on C10, warning sheet C11b ("Book anyway" / "Choose another partner")
 
 P30 progress:

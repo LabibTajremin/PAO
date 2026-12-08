@@ -2130,5 +2130,130 @@
   "homeActiveJobOpen": "Open job",
   "@homeActiveJobOpen": {
     "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "licTitle": "Licence",
+  "@licTitle": {
+    "description": "M09b licence form title"
+  },
+  "licSectionTitle": "Licences",
+  "@licSectionTitle": {
+    "description": "M31 licences section"
+  },
+  "licIntro": "Add clear photos of your licence. We read the number and expiry date from the first photo; check them before you send.",
+  "@licIntro": {
+    "description": "M09b intro"
+  },
+  "licTakePhoto": "Take photo",
+  "@licTakePhoto": {
+    "description": "M09b camera button"
+  },
+  "licFromGallery": "From gallery",
+  "@licFromGallery": {
+    "description": "M09b gallery button"
+  },
+  "licRemovePhoto": "Remove photo",
+  "@licRemovePhoto": {
+    "description": "M09b remove a photo"
+  },
+  "licUploadFailed": "Upload failed. Tap to try again.",
+  "@licUploadFailed": {
+    "description": "M09b photo upload failed"
+  },
+  "licNumber": "Licence number",
+  "@licNumber": {
+    "description": "M09b number field"
+  },
+  "licExpiry": "Expiry date",
+  "@licExpiry": {
+    "description": "M09b expiry field"
+  },
+  "licReadNote": "Filled in from the photo. Correct anything that is wrong.",
+  "@licReadNote": {
+    "description": "M09b after OCR (item 31)"
+  },
+  "licSend": "Send for review",
+  "@licSend": {
+    "description": "M09b submit"
+  },
+  "licGone": "This service no longer asks for a licence.",
+  "@licGone": {
+    "description": "M09b when the licence is not found"
+  },
+  "licStatusMissing": "Not added",
+  "@licStatusMissing": {
+    "description": "Licence status"
+  },
+  "licStatusPending": "In review",
+  "@licStatusPending": {
+    "description": "Licence status"
+  },
+  "licStatusApproved": "Approved",
+  "@licStatusApproved": {
+    "description": "Licence status"
+  },
+  "licStatusRejected": "Rejected",
+  "@licStatusRejected": {
+    "description": "Licence status"
+  },
+  "licStatusExpired": "Expired",
+  "@licStatusExpired": {
+    "description": "Licence status"
+  },
+  "licRequired": "Required for {service}",
+  "@licRequired": {
+    "description": "M31 licence row, required",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "licOptional": "Optional for {service}",
+  "@licOptional": {
+    "description": "M31 licence row, optional",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "licExpiredOn": "Expired on {date}. You still get jobs, but customers see a warning.",
+  "@licExpiredOn": {
+    "description": "Expired licence (item 14)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licExpiresOn": "Expires on {date}. Renew it soon.",
+  "@licExpiresOn": {
+    "description": "Licence expiring within 30 days",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLicenceExpired": "Your {licence} has expired. Customers see a warning before booking you. Renew it now.",
+  "@homeLicenceExpired": {
+    "description": "M15c banner",
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLicenceExpiring": "Your {licence} expires on {date}. Renew it so customers see no warning.",
+  "@homeLicenceExpiring": {
+    "description": "M15 banner",
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

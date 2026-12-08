@@ -19,9 +19,11 @@ class AppServices {
     required this.launcher,
     required this.photos,
     required this.push,
+    LicenceReader? licenceReader,
     AppLookService? look,
     DateTime Function()? clock,
   }) : now = clock ?? DateTime.now,
+       licenceReader = licenceReader ?? MlKitLicenceReader(),
        look = look ?? AppLookService(api, MemoryLookStore(), app: 'partner'),
        gate = ProviderGate(api, permissions),
        themeMode = ThemeModeController(prefs);
@@ -58,6 +60,9 @@ class AppServices {
 
   /// Push notifications.
   final PushService push;
+
+  /// Reads a licence photo on the device (item 31).
+  final LicenceReader licenceReader;
 
   /// Current time; injectable so countdowns are testable.
   final DateTime Function() now;

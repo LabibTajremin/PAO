@@ -1581,4 +1581,87 @@ class PartnerL10nEn extends PartnerL10n {
 
   @override
   String get homeActiveJobOpen => 'Open job';
+
+  @override
+  String get licTitle => 'Licence';
+
+  @override
+  String get licSectionTitle => 'Licences';
+
+  @override
+  String get licIntro =>
+      'Add clear photos of your licence. We read the number and expiry date from the first photo; check them before you send.';
+
+  @override
+  String get licTakePhoto => 'Take photo';
+
+  @override
+  String get licFromGallery => 'From gallery';
+
+  @override
+  String get licRemovePhoto => 'Remove photo';
+
+  @override
+  String get licUploadFailed => 'Upload failed. Tap to try again.';
+
+  @override
+  String get licNumber => 'Licence number';
+
+  @override
+  String get licExpiry => 'Expiry date';
+
+  @override
+  String get licReadNote =>
+      'Filled in from the photo. Correct anything that is wrong.';
+
+  @override
+  String get licSend => 'Send for review';
+
+  @override
+  String get licGone => 'This service no longer asks for a licence.';
+
+  @override
+  String get licStatusMissing => 'Not added';
+
+  @override
+  String get licStatusPending => 'In review';
+
+  @override
+  String get licStatusApproved => 'Approved';
+
+  @override
+  String get licStatusRejected => 'Rejected';
+
+  @override
+  String get licStatusExpired => 'Expired';
+
+  @override
+  String licRequired(String service) {
+    return 'Required for $service';
+  }
+
+  @override
+  String licOptional(String service) {
+    return 'Optional for $service';
+  }
+
+  @override
+  String licExpiredOn(String date) {
+    return 'Expired on $date. You still get jobs, but customers see a warning.';
+  }
+
+  @override
+  String licExpiresOn(String date) {
+    return 'Expires on $date. Renew it soon.';
+  }
+
+  @override
+  String homeLicenceExpired(String licence) {
+    return 'Your $licence has expired. Customers see a warning before booking you. Renew it now.';
+  }
+
+  @override
+  String homeLicenceExpiring(String licence, String date) {
+    return 'Your $licence expires on $date. Renew it so customers see no warning.';
+  }
 }

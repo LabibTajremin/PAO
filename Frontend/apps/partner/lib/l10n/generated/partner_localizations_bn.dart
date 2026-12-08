@@ -1572,4 +1572,87 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String get homeActiveJobOpen => 'কাজ খুলুন';
+
+  @override
+  String get licTitle => 'লাইসেন্স';
+
+  @override
+  String get licSectionTitle => 'লাইসেন্স';
+
+  @override
+  String get licIntro =>
+      'আপনার লাইসেন্সের পরিষ্কার ছবি দিন। প্রথম ছবি থেকে আমরা নম্বর আর মেয়াদ শেষের তারিখ পড়ে নিই; পাঠানোর আগে মিলিয়ে নিন।';
+
+  @override
+  String get licTakePhoto => 'ছবি তুলুন';
+
+  @override
+  String get licFromGallery => 'গ্যালারি থেকে';
+
+  @override
+  String get licRemovePhoto => 'ছবি মুছুন';
+
+  @override
+  String get licUploadFailed => 'আপলোড হয়নি। আবার চেষ্টা করতে ট্যাপ করুন।';
+
+  @override
+  String get licNumber => 'লাইসেন্স নম্বর';
+
+  @override
+  String get licExpiry => 'মেয়াদ শেষের তারিখ';
+
+  @override
+  String get licReadNote =>
+      'ছবি থেকে পূরণ করা হয়েছে। কিছু ভুল থাকলে ঠিক করে নিন।';
+
+  @override
+  String get licSend => 'যাচাইয়ের জন্য পাঠান';
+
+  @override
+  String get licGone => 'এই সেবার জন্য এখন আর লাইসেন্স লাগে না।';
+
+  @override
+  String get licStatusMissing => 'দেওয়া হয়নি';
+
+  @override
+  String get licStatusPending => 'যাচাই চলছে';
+
+  @override
+  String get licStatusApproved => 'অনুমোদিত';
+
+  @override
+  String get licStatusRejected => 'বাতিল';
+
+  @override
+  String get licStatusExpired => 'মেয়াদ শেষ';
+
+  @override
+  String licRequired(String service) {
+    return '$service-এর জন্য বাধ্যতামূলক';
+  }
+
+  @override
+  String licOptional(String service) {
+    return '$service-এর জন্য ঐচ্ছিক';
+  }
+
+  @override
+  String licExpiredOn(String date) {
+    return '$date তারিখে মেয়াদ শেষ হয়েছে। কাজ পাবেন, তবে গ্রাহকেরা একটি সতর্কবার্তা দেখবেন।';
+  }
+
+  @override
+  String licExpiresOn(String date) {
+    return '$date তারিখে মেয়াদ শেষ হবে। দ্রুত নবায়ন করুন।';
+  }
+
+  @override
+  String homeLicenceExpired(String licence) {
+    return 'আপনার $licence-এর মেয়াদ শেষ। বুক করার আগে গ্রাহকেরা সতর্কবার্তা দেখছেন। এখনই নবায়ন করুন।';
+  }
+
+  @override
+  String homeLicenceExpiring(String licence, String date) {
+    return 'আপনার $licence-এর মেয়াদ $date তারিখে শেষ হবে। নবায়ন করুন, যাতে গ্রাহকেরা কোনো সতর্কবার্তা না দেখেন।';
+  }
 }

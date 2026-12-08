@@ -10,6 +10,8 @@ export 'src/appearance/look_store.dart';
 export 'src/connectivity.dart';
 export 'src/device/device_class.dart';
 export 'src/device/launcher.dart';
+export 'src/device/licence_reader.dart';
+export 'src/device/licence_text.dart';
 export 'src/device/local_notifications.dart';
 export 'src/device/location.dart';
 export 'src/device/nid_reader.dart';

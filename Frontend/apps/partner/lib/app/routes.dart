@@ -68,6 +68,9 @@ abstract final class Routes {
   static String job(String id, [String part = '']) =>
       part.isEmpty ? '/jobs/$id' : '/jobs/$id/$part';
 
+  /// The licence form (M09b) of service [serviceId].
+  static String licence(String serviceId) => '/profile/documents/$serviceId';
+
   /// A profile sub-page such as `documents`.
   static String profilePage(String page) => '/profile/$page';
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -73,6 +74,15 @@ class FakePush implements PushService {
 /// Camera stand-in.
 class FakePicker extends Mock implements ImagePicker;
 
+/// On-device licence reading stand-in; set [details] to what a photo gives.
+class FakeLicenceReader implements LicenceReader {
+  /// What every photo reads as.
+  LicenceDetails details = const LicenceDetails();
+
+  @override
+  Future<LicenceDetails> read(Uint8List photo) async => details;
+}
+
 /// Every partner screen, for an account allowed everywhere.
 final List<String> allScreens = [
   for (var i = 1; i <= 36; i++) 'M${'$i'.padLeft(2, '0')}',
@@ -114,6 +124,9 @@ class Harness {
   /// Push stand-in.
   FakePush get push => services.push as FakePush;
 
+  /// Licence reading stand-in.
+  FakeLicenceReader get reader => services.licenceReader as FakeLicenceReader;
+
   /// Location stand-in.
   FakeLocation get location => services.location as FakeLocation;
 
@@ -152,6 +165,7 @@ class Harness {
       ),
       photos: PhotoSource(picker),
       push: FakePush(),
+      licenceReader: FakeLicenceReader(),
       clock: () => now ?? DateTime.utc(2026, 10, 9, 4),
     );
     return Harness._(services, http, launched, picker, sent);

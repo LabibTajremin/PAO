@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
+import 'package:pao_partner/features/licences/presentation/licence_form_page.dart';
 import 'package:pao_partner/features/profile/presentation/appearance_page.dart';
 import 'package:pao_partner/features/profile/presentation/documents_page.dart';
 import 'package:pao_partner/features/profile/presentation/help_page.dart';
@@ -22,7 +23,21 @@ GoRoute profileRoute(AppServices s, GlobalKey<NavigatorState> root) {
     routes: [
       sub('public', PublicProfilePage(services: s)),
       sub('reviews', ReviewsPage(services: s)),
-      sub('documents', DocumentsPage(services: s)),
+      GoRoute(
+        path: 'documents',
+        parentNavigatorKey: root,
+        builder: (_, _) => DocumentsPage(services: s),
+        routes: [
+          GoRoute(
+            path: ':serviceId',
+            parentNavigatorKey: root,
+            builder: (_, st) => LicenceFormPage(
+              services: s,
+              serviceId: st.pathParameters['serviceId']!,
+            ),
+          ),
+        ],
+      ),
       sub('level', LevelPage(services: s)),
       sub('services', ServicesPage(services: s)),
       sub('language', LanguagePage(services: s)),
