@@ -178,3 +178,15 @@ public sealed class MediaRuleTests
         Assert.Equal($"selfie/{owner}/{id}", MediaRules.ObjectKey("selfie", owner, id));
     }
 }
+
+public sealed class CampaignRuleTests
+{
+    [Fact]
+    public void An_unknown_audience_is_not_valid()
+    {
+        // The API contract already refuses other values; the rule must not rely on it.
+        var input = new CampaignInput { Kind = InboxKind.Message, Title = "Hi", Body = "Hello", Audience = "everyone" };
+        Assert.False(CampaignRules.IsValid(input));
+        Assert.True(CampaignRules.IsValid(input with { Audience = CampaignAudience.All }));
+    }
+}

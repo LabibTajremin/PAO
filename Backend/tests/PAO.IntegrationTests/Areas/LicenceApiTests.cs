@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
+using PAO.BackgroundJobs;
 using PAO.Lib.Areas.Verification;
 using PAO.Lib.Mediator;
 using PAO.TestKit;
@@ -142,5 +143,11 @@ public sealed class LicenceApiTests : IAsyncLifetime
             api.Clock.Advance(TimeSpan.FromDays(advance[i]));
             Assert.True(expected[i] == await Remind(), $"step {i}");
         }
+
+        // The scheduled job sends the same request, so a run on the same day finds nothing new.
+        var job = new LicenceRemindersJob(api.Services.GetRequiredService<IServiceScopeFactory>());
+        Assert.Equal("verification.licence_reminders", job.Name);
+        await job.Run(CancellationToken.None);
+        Assert.Equal(0, await Remind());
     }
 }
