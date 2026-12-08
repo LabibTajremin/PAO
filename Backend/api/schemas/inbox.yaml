@@ -35,7 +35,7 @@ CampaignInput:
     codePrefix: { type: string, pattern: "^[A-Z0-9]{2,8}$", description: "Offers only; PAO when absent.", example: EID }
     offerDays: { type: integer, minimum: 1, maximum: 365, description: "Offers only; 14 when absent." }
     audience: { type: string, enum: [one, segment, all] }
-    customerId: { type: string, format: uuid, description: The customer, for `one`. }
+    customerId: { type: string, format: uuid, description: "The customer, for `one`." }
     serviceId: { type: string, format: uuid, description: "Segment: booked this service." }
     area: { type: string, maxLength: 80, description: "Segment: booked in an area containing this text." }
     idleDays: { type: integer, minimum: 1, maximum: 3650, description: "Segment: last booking at least this many days ago." }

@@ -9085,8 +9085,7 @@ components:
         customerId:
           type: string
           format: uuid
-          description: The customer
-          for `one`.: null
+          description: The customer, for `one`.
         serviceId:
           type: string
           format: uuid

@@ -149,7 +149,7 @@ public sealed class AreaContractTests
         Assert.Equal(["catalog.CatalogChanged", "catalog.PriceChanged", "catalog.IconAdded"], Constants(typeof(CatalogEvents)));
         Assert.All(Constants(typeof(CatalogErrors)).Concat(Constants(typeof(CatalogReasons))), r => Assert.StartsWith("catalog.", r, StringComparison.Ordinal));
         Assert.All(Constants(typeof(MediaErrors)).Concat(Constants(typeof(MediaReasons))), r => Assert.StartsWith("media.", r, StringComparison.Ordinal));
-        Assert.Equal(["avatar", "nid_front", "nid_back", "selfie", "police_clearance", "skill_proof", "address_proof", "complaint_photo", "level2_photo"], Constants(typeof(MediaPurpose)));
+        Assert.Equal(["avatar", "nid_front", "nid_back", "selfie", "police_clearance", "skill_proof", "address_proof", "complaint_photo", "level2_photo", "licence"], Constants(typeof(MediaPurpose)));
         Assert.Equal(["push", "sms", "inbox"], Constants(typeof(Channel)));
         Assert.Equal(["on_demand", "duration_hire", "listing", "partner_referral", "scheduled_delivery"], Constants(typeof(ServiceModel)));
         Assert.Equal(["job", "unit", "hour", "day"], Constants(typeof(PriceUnit)));

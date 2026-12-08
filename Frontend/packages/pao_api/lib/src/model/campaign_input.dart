@@ -81,7 +81,7 @@ class CampaignInput {
   @JsonKey(name: r'audience', required: true, includeIfNull: false)
   final CampaignInputAudienceEnum audience;
 
-  /// The customer
+  /// The customer, for `one`.
   @JsonKey(name: r'customerId', required: false, includeIfNull: false)
   final String? customerId;
 
