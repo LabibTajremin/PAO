@@ -35,6 +35,9 @@ public static class MediaRules
         [MediaPurpose.AddressProof] = new(Documents, 5 * Mb, true),
         [MediaPurpose.Level2Photo] = new(Images, 5 * Mb, true),
         [MediaPurpose.Licence] = new(Images, 5 * Mb, true),
+        [MediaPurpose.BazarList] = new(Images, 5 * Mb, false),
+        [MediaPurpose.Receipt] = new(Images, 5 * Mb, false),
+        [MediaPurpose.MenuPhoto] = new(Images, 5 * Mb, false),
     };
 
     private static readonly Dictionary<Uploader, string[]> Uploads = new()
@@ -42,11 +45,13 @@ public static class MediaRules
         [Uploader.Customer] =
         [
             MediaPurpose.Avatar, MediaPurpose.ComplaintPhoto, MediaPurpose.Selfie, MediaPurpose.NidFront, MediaPurpose.NidBack,
+            MediaPurpose.BazarList,
         ],
         [Uploader.Merchant] =
         [
             MediaPurpose.Avatar, MediaPurpose.ComplaintPhoto, MediaPurpose.NidFront, MediaPurpose.NidBack, MediaPurpose.Selfie,
             MediaPurpose.PoliceClearance, MediaPurpose.SkillProof, MediaPurpose.AddressProof, MediaPurpose.Licence,
+            MediaPurpose.Receipt, MediaPurpose.MenuPhoto,
         ],
         [Uploader.Admin] = [MediaPurpose.Level2Photo],
     };

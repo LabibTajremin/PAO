@@ -16,6 +16,8 @@ public static class ServiceModel
     public const string PartnerReferral = "partner_referral";
     /// <summary>The `"scheduled_delivery"` value: dates on a schedule (ADR-0041).</summary>
     public const string ScheduledDelivery = "scheduled_delivery";
+    /// <summary>The `"shopping_list"` value: a shopper buys the customer's own list (ADR-0051).</summary>
+    public const string ShoppingList = "shopping_list";
 }
 
 /// <summary>What a price is per.</summary>

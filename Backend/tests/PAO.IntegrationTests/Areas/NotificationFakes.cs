@@ -67,6 +67,10 @@ public sealed class FakeMerchants(NotificationWorld world) : IMerchantSharedServ
 
     public Task ForceOffline(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
     public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) => throw new NotSupportedException();
 }
 

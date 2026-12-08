@@ -12,9 +12,10 @@ namespace PAO.Core.Areas.Booking.Features.Requests.Commands;
 /// <summary>
 /// A customer's booking request (C-06) with every snapshot copied in (PRD §5, §9.3 rule 4).
 /// It writes in its own transaction: a repeated idempotency key is read back after the
-/// failed insert rolls back, and returns the stored booking (PRD §9.6).
+/// failed insert rolls back, and returns the stored booking (PRD §9.6). `ShoppingList` is set
+/// only by a Bazar order, which brings the list (ADR-0051).
 /// </summary>
-public sealed record CreateBooking(Guid CustomerId, string IdempotencyKey, BookingCreateInput Input) : IRequest<BookingView>;
+public sealed record CreateBooking(Guid CustomerId, string IdempotencyKey, BookingCreateInput Input, bool ShoppingList = false) : IRequest<BookingView>;
 
 /// <summary>Checks <see cref="CreateBooking"/> with the reasons the error map knows.</summary>
 public sealed class CreateBookingValidator : AbstractValidator<CreateBooking>
@@ -54,7 +55,7 @@ public sealed class CreateBookingHandler(BookingAccess access, BookingPricing pr
     private async Task<StoredBooking> Draft(CreateBooking request, DateTimeOffset now, DateTimeOffset? at, CancellationToken cancellationToken)
     {
         var input = request.Input;
-        var service = await pricing.Service(input.ServiceId, cancellationToken);
+        var service = await pricing.Service(input.ServiceId, request.ShoppingList, cancellationToken);
         var lines = await pricing.Lines(service.Id, input.Items, 0, cancellationToken);
         var (customer, address, provider) = await pricing.Sides(request.CustomerId, input.AddressId, input.ProviderId, service.Id, cancellationToken);
         var rules = await peers.Rules(cancellationToken);

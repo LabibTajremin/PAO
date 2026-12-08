@@ -34,6 +34,26 @@ public sealed class MediaSharedService(MediaFiles files, MediaRepository reposit
     public Task MarkAttached(Guid mediaId, CancellationToken cancellationToken) => repository.MarkAttached(mediaId, cancellationToken);
 
     /// <inheritdoc />
+    public async Task<bool> Attach(Guid ownerId, Guid mediaId, string purpose, CancellationToken cancellationToken)
+    {
+        StoredObject o;
+        try
+        {
+            o = await repository.Get(mediaId, cancellationToken);
+        }
+        catch (DomainException error) when (error.Reason == MediaErrors.NotFound)
+        {
+            return false;
+        }
+        if (o.OwnerId != ownerId || !o.Confirmed || o.Purpose != purpose)
+        {
+            return false;
+        }
+        await repository.MarkAttached(mediaId, cancellationToken);
+        return true;
+    }
+
+    /// <inheritdoc />
     public Task<ViewUrl> GetViewUrl(ViewRequest request, CancellationToken cancellationToken) =>
         files.ViewUrl(request.MediaId, new Viewer(request.ViewerId, request.ViewerRole), cancellationToken);
 

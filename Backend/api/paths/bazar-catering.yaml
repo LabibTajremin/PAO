@@ -301,7 +301,7 @@ caterers:
     tags:
     - Customer
     summary: Caterers that deliver to the customer, nearest first (C72)
-    x-permission: catalog:read
+    x-permission: provider:browse
     parameters:
     - $ref: ../components/parameters.yaml#/ServiceIdQuery
     - name: addressId
@@ -345,7 +345,7 @@ caterer:
     tags:
     - Customer
     summary: A caterer with the minimums and approved menu photos (C73)
-    x-permission: catalog:read
+    x-permission: provider:browse
     parameters:
     - $ref: ../components/parameters.yaml#/ProviderId
     - $ref: ../components/parameters.yaml#/ServiceIdQuery

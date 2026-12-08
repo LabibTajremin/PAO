@@ -71,7 +71,7 @@ hands the baton back, and you continue.
 
 ## 4. Current state (every session rewrites this section)
 
-Updated 2026-12-07 by session 017puikxgNW46HBxi3ir8f73. Branch `claude/redesign-2026-12`,
+Updated 2026-12-08 by session 01HfuAeaZrB754W4xDetdyWx. Branch `claude/redesign-2026-12`,
 PR #13 into `main` (open, never merge).
 
 **Two accounts may push to this branch at the same time.** Before every push:
@@ -117,7 +117,12 @@ Baton: session 01HfuAeaZrB754W4xDetdyWx (taken back 2026-12-08 00:05 UTC: sessio
 5. P31 done: backend, admin and customer by session 017puikxgNW46HBxi3ir8f73; partner (M31 list,
    M09b form with on-device OCR `MlKitLicenceReader` in pao_core, home banner) by session
    01HfuAeaZrB754W4xDetdyWx. CI fixed in 790bc02 (quoted description; tests know the licence job).
-6. **Now P33** (Bazar, Catering, menu photos + admin review), then P34.
+6. **Now P33** (Bazar, Catering, menu photos + admin review; ADR-0051), then P34.
+   Backend done by session 01HfuAeaZrB754W4xDetdyWx: `booking.shopping_lists`,
+   `provider.caterer_profiles`, `provider.menu_photos`, the bazar-orders, shopping-receipt,
+   catering, menu-photos and caterers endpoints (`Backend/api/paths/bazar-catering.yaml`).
+   Its integration tests (`BazarApiTests`, `CateringApiTests`) run only on CI (no local S3).
+   Next: customer C71/C72/C73, partner M38/M39 and the Bazar receipt, admin A14.
 
 ### Needs the owner
 - Offer codes in the inbox are copied, but booking does not yet take a code (ADR-0049 point 6,

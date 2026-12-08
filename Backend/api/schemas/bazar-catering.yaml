@@ -98,7 +98,7 @@ AdminMenuPhotoList:
     items: { type: array, items: { $ref: "#/AdminMenuPhoto" } }
 CatererCard:
   type: object
-  required: [id, name, rating, ratingCount, office, party, days, radiusKm, fromPaisa, distanceM]
+  required: [id, name, rating, ratingCount, office, party, days, radiusKm, distanceM]
   properties:
     id: { type: string, format: uuid }
     name: { type: string }
@@ -108,7 +108,6 @@ CatererCard:
     party: { type: boolean }
     days: { type: array, items: { type: integer, minimum: 0, maximum: 6 } }
     radiusKm: { type: integer }
-    fromPaisa: { $ref: "./common.yaml#/Money" }
     distanceM: { type: integer }
     photoUrl: { type: string, format: uri, description: "The first approved menu photo." }
 CatererList:

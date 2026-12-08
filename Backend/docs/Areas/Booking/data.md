@@ -11,6 +11,7 @@ EF models: `src/PAO.EF/Booking/BookingRecords.cs` and `SubscriptionRecords.cs`.
 | `booking.timeline` | `database/changes/booking/0001_init.sql` |
 | `booking.subscriptions` | `database/changes/booking/0004_subscriptions.sql` |
 | `booking.subscription_dates` | `database/changes/booking/0004_subscriptions.sql` |
+| `booking.shopping_lists` | `database/changes/booking/0005_shopping_lists.sql` |
 | `booking.outbox` | `database/changes/booking/0001_init.sql` |
 | `booking.processed_events` | `database/changes/booking/0001_init.sql` |
 
@@ -20,3 +21,4 @@ EF models: `src/PAO.EF/Booking/BookingRecords.cs` and `SubscriptionRecords.cs`.
 | `SubscriptionRepository` | subscriptions (ADR-0041): create (own transaction, idempotency key), one with its stored dates, lists without dates, a date range across subscriptions with their bookings' statuses in one query, change under `FOR UPDATE` with its events, erasure |
 | `SubscriptionRows` | converts subscription rows to the stored model and back; lines as jsonb |
 | `BookingQueries` | one booking in four queries, party lists, the monitor, due requests, earnings per Dhaka day and jobs, merchant stats |
+| `ShoppingListRepository` | `booking.shopping_lists` (ADR-0051): add (a retried order keeps the first list), one list, the receipt, and the transaction the receipt and the booking total share |

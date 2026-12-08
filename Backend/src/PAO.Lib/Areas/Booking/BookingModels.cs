@@ -40,7 +40,8 @@ public static class BookingReasons
     public const string CutoffPassed = "booking.cutoff_passed";
     /// <summary>The first delivery is sooner than the service's lead time allows.</summary>
     public const string LeadTime = "booking.lead_time";
-
+    /// <summary>A Bazar job cannot be completed before its receipt is recorded (ADR-0051).</summary>
+    public const string ReceiptMissing = "booking.receipt_missing";
 }
 
 /// <summary>Who moves a booking.</summary>

@@ -108,6 +108,8 @@ public sealed record BookingCompleted() : BookingEvent(BookingEvents.BookingComp
 {
     /// <summary>The total paisa.</summary>
     public required long TotalPaisa { get; init; }
+    /// <summary>The Bazar receipt inside the total, which earns no commission (ADR-0051).</summary>
+    public long ReceiptPaisa { get; init; }
     /// <summary>The customer name.</summary>
     public required string CustomerName { get; init; }
     /// <summary>The provider name.</summary>

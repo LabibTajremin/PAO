@@ -7,7 +7,7 @@ namespace PAO.Core.Areas.Catalog.Services;
 public static class CatalogRules
 {
     /// <summary>The service models, in PRD order.</summary>
-    public static readonly IReadOnlyList<string> Models = [ServiceModel.OnDemand, ServiceModel.DurationHire, ServiceModel.Listing, ServiceModel.PartnerReferral, ServiceModel.ScheduledDelivery];
+    public static readonly IReadOnlyList<string> Models = [ServiceModel.OnDemand, ServiceModel.DurationHire, ServiceModel.Listing, ServiceModel.PartnerReferral, ServiceModel.ScheduledDelivery, ServiceModel.ShoppingList];
 
     /// <summary>What one quantity of a sub-service can mean.</summary>
     public static readonly IReadOnlyList<string> Units = [PriceUnit.Job, PriceUnit.Unit, PriceUnit.Hour, PriceUnit.Day];

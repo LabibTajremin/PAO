@@ -26,6 +26,7 @@ public sealed class MerchantErrorMap : IErrorMap
         [MerchantReasons.NotVerified] = new(403, "NOT_VERIFIED", "You can go online after verification."),
         [MerchantReasons.NoServiceArea] = new(409, "SERVICE_AREA_MISSING", "Choose your services and area first."),
         [MerchantReasons.Offline] = new(409, "OFFLINE", "Go online first."),
+        [MerchantReasons.NotPending] = new(409, "ALREADY_DECIDED", "This photo was already reviewed."),
     };
 }
 

@@ -70,6 +70,10 @@ public sealed class VerificationMerchants : IMerchantSharedService
 
     public Task ForceOffline(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
     public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<MerchantRecord>>([.. Profiles.Values
             .Where(p => p.FullName.Contains(query.Text, StringComparison.OrdinalIgnoreCase) || p.Phone.Contains(query.Text, StringComparison.Ordinal))
@@ -105,6 +109,8 @@ public sealed class VerificationMedia : IMediaSharedService
         : Objects.TryGetValue(mediaId, out var o) ? Task.FromResult(o) : throw new DomainException(MediaErrors.NotFound);
 
     public Task MarkAttached(Guid mediaId, CancellationToken cancellationToken) => Task.CompletedTask;
+
+    public Task<bool> Attach(Guid ownerId, Guid mediaId, string purpose, CancellationToken cancellationToken) => Task.FromResult(true);
 
     public Task Delete(Guid mediaId, CancellationToken cancellationToken)
     {

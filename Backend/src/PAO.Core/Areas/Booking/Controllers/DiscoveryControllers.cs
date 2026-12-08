@@ -33,6 +33,7 @@ public sealed class BookingErrorMap : IErrorMap
         [BookingReasons.ProfileRequired] = new(409, "PROFILE_REQUIRED", "Set up your profile first."),
         [BookingReasons.CutoffPassed] = new(409, "DELIVERY_CUTOFF_PASSED", "Changes for this date have closed."),
         [BookingReasons.LeadTime] = new(422, "VALIDATION_FAILED", "Choose a later first date."),
+        [BookingReasons.ReceiptMissing] = new(409, "RECEIPT_REQUIRED", "Add the bazar receipt first."),
         [BillingErrors.DueLimit] = new(409, "MERCHANT_DUE_LIMIT", "Your due to PAO is above the limit. Pay it to accept new jobs."),
     };
 }

@@ -29,7 +29,7 @@ scheduled deliveries with fixed prices; those stay as they are.
    so no Bazar booking exists without a list for long.
 3. **The receipt.** While the job is in progress, the shopper records the receipt amount
    (৳1 up to the budget) and 1–5 receipt photos (purpose `receipt`) with
-   `PUT /v1/provider/jobs/{id}/receipt`. The booking total becomes the fee plus the receipt.
+   `PUT /v1/provider/jobs/{id}/shopping-receipt`. The booking total becomes the fee plus the receipt.
    It can be recorded again until completion. Completion without a receipt is refused with
    `booking.receipt_missing`. `BookingCompleted` carries `receiptPaisa`. Billing takes its
    commission from the total minus the receipt: the platform earns on the fee, not on the
@@ -44,7 +44,8 @@ scheduled deliveries with fixed prices; those stay as they are.
 6. **Catering search.** `GET /v1/customer/caterers` takes a catering service, office or party,
    an optional day and a point or saved address. It lists online, verified partners who offer
    the service, have a matching profile and whose radius reaches the customer, nearest first.
-   Each card has the lowest sub-service price ("from ৳…") and the first approved photo.
+   Each card has the first approved photo; the app shows "from ৳…" from the service's
+   catalog prices, which are the same for every caterer.
    `GET /v1/customer/caterers/{id}` adds the minimums and every approved photo. Ordering uses
    the existing subscription flow of ADR-0041 with that partner.
 

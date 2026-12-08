@@ -6,7 +6,7 @@ namespace PAO.Core.Areas.Merchant.Services.Shared;
 
 /// <summary>The Merchant contract for the other areas.</summary>
 public sealed class MerchantSharedService(
-    MerchantProfiles profiles, MerchantRepository repository, MerchantEnrolment enrolment, MerchantPresence presence, MerchantFinder finder, IMapper mapper) : IMerchantSharedService
+    MerchantProfiles profiles, MerchantRepository repository, MerchantEnrolment enrolment, MerchantPresence presence, MerchantFinder finder, MerchantCatering catering, IMapper mapper) : IMerchantSharedService
 {
     /// <inheritdoc />
     public async Task<MerchantProfile> GetMerchant(Guid merchantId, CancellationToken cancellationToken) =>
@@ -36,6 +36,14 @@ public sealed class MerchantSharedService(
 
     /// <inheritdoc />
     public Task ForceOffline(Guid merchantId, CancellationToken cancellationToken) => presence.GoOffline(merchantId, "forced", cancellationToken);
+
+    /// <inheritdoc />
+    public Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) =>
+        catering.Setups(merchantIds, cancellationToken);
+
+    /// <inheritdoc />
+    public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) =>
+        catering.Approved(merchantIds, cancellationToken);
 
     /// <inheritdoc />
     public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) =>

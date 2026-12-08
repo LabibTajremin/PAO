@@ -308,6 +308,42 @@ Keys: PK `PRIMARY KEY (booking_id)`.
 |---|---|---|---|
 | `cancellations_provider_idx` | `(provider_id, at)` | — | Cancellations after acceptance per merchant over the last 30 days (quality review). |
 
+
+### provider.caterer_profiles
+What, when and how far a caterer delivers (M38, ADR-0051). Created in `provider/0003_catering.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `office` | boolean | no | — |
+| `party` | boolean | no | — |
+| `days` | smallint[] | no | — |
+| `radius_km` | integer | no | — |
+| `min_boxes` | integer | no | — |
+| `min_guests` | integer | no | — |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (provider_id)`; FK `FOREIGN KEY (provider_id) REFERENCES provider.providers(id) ON DELETE CASCADE`. Checks: `radius_km` 1–15, positive minimums, `office OR party`.
+
+### provider.menu_photos
+A caterer's menu photos; customers see a photo once an admin approved it (M39, A14, ADR-0051). Created in `provider/0003_catering.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `provider_id` | uuid | no | — |
+| `media_id` | uuid | no | — |
+| `status` | text | no | `'pending'` |
+| `rejection_reason` | text | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `decided_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (id)`; UNIQUE `menu_photos_media_id_key` `(media_id)`; FK `FOREIGN KEY (provider_id) REFERENCES provider.providers(id) ON DELETE CASCADE`. Checks: `status` is `pending`, `approved` or `rejected`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `menu_photos_provider_idx` | `(provider_id, created_at)` | — | A caterer's photos, oldest first (M39, C73). |
+| `menu_photos_status_idx` | `(status, created_at)` | — | The review queue, oldest first (A14). |
 ### provider.outbox
 Events written in the same transaction as the change; the relay delivers them at least once, in order per aggregate (PRD §9.3 rule 5). Created in `provider/0001_init.sql`.
 
@@ -967,6 +1003,22 @@ Keys: PK `PRIMARY KEY (subscription_id, date)`; FK `FOREIGN KEY (subscription_id
 | `subscription_dates_pkey` | `(subscription_id, date)` | unique | A subscription's dates, in a date range (SubscriptionRepository.Get and WithDates). |
 | `subscription_dates_date_idx` | `(date)` | — | Dates across subscriptions for a day, for the delivery sweep and support. |
 
+
+### booking.shopping_lists
+The list, budget and receipt of a Bazar order; the booking row keeps the total (ADR-0051). Created in `booking/0005_shopping_lists.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `booking_id` | uuid | no | — |
+| `items` | jsonb | no | — |
+| `budget_paisa` | bigint | no | — |
+| `list_media_id` | uuid | yes | — |
+| `receipt_paisa` | bigint | yes | — |
+| `receipt_media_ids` | uuid[] | no | `'{}'::uuid[]` |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (booking_id)`; FK `FOREIGN KEY (booking_id) REFERENCES booking.bookings(id) ON DELETE CASCADE`. Checks: `budget_paisa > 0`, `receipt_paisa > 0`.
 ### booking.subscriptions
 Created in `booking/0004_subscriptions.sql`. A scheduled-delivery order and its snapshots (ADR-0041).
 

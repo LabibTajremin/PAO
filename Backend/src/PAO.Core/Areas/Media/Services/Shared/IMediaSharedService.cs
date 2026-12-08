@@ -20,6 +20,9 @@ public interface IMediaSharedService
     /// <summary>Records that a record references the object, sparing it from the orphan purge.</summary>
     Task MarkAttached(Guid mediaId, CancellationToken cancellationToken);
 
+    /// <summary>Marks the owner's confirmed upload of `purpose` attached; false when the file is not that.</summary>
+    Task<bool> Attach(Guid ownerId, Guid mediaId, string purpose, CancellationToken cancellationToken);
+
     /// <summary>Returns a 5-minute signed GET URL; viewing a verification document writes an audit entry (PRD §6.6).</summary>
     Task<ViewUrl> GetViewUrl(ViewRequest request, CancellationToken cancellationToken);
 

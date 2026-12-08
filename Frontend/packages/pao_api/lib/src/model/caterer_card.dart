@@ -35,8 +35,6 @@ class CatererCard {
 
     required this.radiusKm,
 
-    required this.fromPaisa,
-
     required this.distanceM,
 
     this.photoUrl,
@@ -66,10 +64,6 @@ class CatererCard {
   @JsonKey(name: r'radiusKm', required: true, includeIfNull: false)
   final int radiusKm;
 
-  /// Amount in paisa (1 BDT = 100 paisa). Never a float (04-decisions.md E9).
-  @JsonKey(name: r'fromPaisa', required: true, includeIfNull: false)
-  final int fromPaisa;
-
   @JsonKey(name: r'distanceM', required: true, includeIfNull: false)
   final int distanceM;
 
@@ -91,7 +85,6 @@ class CatererCard {
                 party,
                 days,
                 radiusKm,
-                fromPaisa,
                 distanceM,
                 photoUrl,
               ],
@@ -104,7 +97,6 @@ class CatererCard {
                 other.party,
                 other.days,
                 other.radiusKm,
-                other.fromPaisa,
                 other.distanceM,
                 other.photoUrl,
               ],
@@ -123,7 +115,6 @@ class CatererCard {
         party,
         days,
         radiusKm,
-        fromPaisa,
         distanceM,
         photoUrl,
       ]);

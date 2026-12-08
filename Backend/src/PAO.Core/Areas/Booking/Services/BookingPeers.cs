@@ -72,6 +72,14 @@ public sealed class BookingPeers(IServiceProvider services)
     public Task<IReadOnlyList<NearbyMerchant>> FindNearby(NearbyQuery query, CancellationToken cancellationToken) =>
         Get<IMerchantSharedService>().FindNearby(query, cancellationToken);
 
+    /// <summary>The saved caterer setups of `ids` (ADR-0051).</summary>
+    public Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken) =>
+        Get<IMerchantSharedService>().CatererSetups(ids, cancellationToken);
+
+    /// <summary>The approved menu photos of each caterer in `ids`.</summary>
+    public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> MenuPhotos(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken) =>
+        Get<IMerchantSharedService>().ApprovedMenuPhotos(ids, cancellationToken);
+
     /// <summary>A signed photo URL for the customer, or null when it cannot be signed: the card works without it.</summary>
     public async Task<string?> PhotoUrl(Guid viewerId, Guid mediaId, CancellationToken cancellationToken)
     {
@@ -83,6 +91,15 @@ public sealed class BookingPeers(IServiceProvider services)
         catch (Exception error) when (error is not OperationCanceledException)
         {
             return null;
+        }
+    }
+
+    /// <summary>Attaches the owner's upload of `purpose`; `booking.invalid` when it is not one.</summary>
+    public async Task Attach(Guid ownerId, Guid mediaId, string purpose, CancellationToken cancellationToken)
+    {
+        if (!await Get<IMediaSharedService>().Attach(ownerId, mediaId, purpose, cancellationToken))
+        {
+            throw new DomainException(BookingReasons.Invalid);
         }
     }
 

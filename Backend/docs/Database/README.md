@@ -66,6 +66,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `customer/0005_identity_addresses.sql` | Present and permanent address from profile setup, read off the NID card (item 32). |
 | `provider/0001_init.sql` | Provider: enrolment profile, services offered and read-model copies used for search. |
 | `provider/0002_quality.sql` | Provider cancellations after acceptance, counted over 30 days for the quality review |
+| `provider/0003_catering.sql` | `provider.caterer_profiles` and `provider.menu_photos`: what, when and how far a caterer delivers, and menu photos waiting for review (ADR-0051). |
 | `verification/0001_init.sql` | Verification: items, documents, levels, Level 2 sessions and the NID block list. |
 | `verification/0002_closures.sql` | Accounts closed by their owners: their verification records and documents stay for |
 | `verification/0004_licences.sql` | `verification.licences`: a partner's licence per service with its photos, number, expiry and reminder marks (ADR-0050). |
@@ -76,14 +77,17 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0006_licences.sql` | `catalog.licence_types` and the licence rule of a service (`licence_requirement`, `licence_type_id`, ADR-0050). |
 | `catalog/0005_home_layout.sql` | `catalog.home_tiles`: the admin's order, switches and badges for both apps' home tiles, with the partner tiles of M15 seeded (ADR-0046). |
 | `catalog/0004_service_schedule.sql` | The `scheduled_delivery` service model and `services.schedule`, the ordering rules an admin sets (ADR-0041). |
+| `catalog/0007_shopping_list.sql` | The `shopping_list` service model: a shopper buys the customer's own bazar list (ADR-0051). |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |
 | `booking/0004_subscriptions.sql` | `booking.subscriptions` and `booking.subscription_dates` for scheduled delivery; dates are computed, only exceptions are stored (ADR-0041). |
+| `booking/0005_shopping_lists.sql` | `booking.shopping_lists`: the list, budget and receipt of a Bazar order (ADR-0051). |
 | `rating/0001_init.sql` | Rating: two-way reviews and incrementally updated aggregates (C-11, P-09). |
 | `notification/0001_init.sql` | Notification: in-app inbox and device tokens (C-13, P-12). |
 | `notification/0002_inbox.sql` | Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049). |
 | `media/0002_licence_purpose.sql` | The `licence` upload purpose (ADR-0050). |
+| `media/0003_bazar_and_menu_purposes.sql` | The `bazar_list`, `receipt` and `menu_photo` upload purposes (ADR-0051). |
 | `media/0001_init.sql` | Media: metadata for objects uploaded directly to private storage (PRD §6.6). |
 | `admin/0001_init.sql` | Admin: platform settings, complaints and the dashboard read model. |
 | `admin/0002_billing_settings.sql` | Settings `billing.commission_rate_bp` and `billing.due_block_amount` (ADR-0035). |

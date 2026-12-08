@@ -167,6 +167,16 @@ categories:
           - { key: bazar-medium, name: { en: Medium family pack (4–5 people), bn: মাঝারি পরিবার প্যাক (৪–৫ জন) }, unit: job, price: 9500, max_quantity: 1 }
           - { key: bazar-large, name: { en: Large family pack (6+ people), bn: বড় পরিবার প্যাক (৬+ জন) }, unit: job, price: 14000, max_quantity: 1 }
           - { key: bazar-shopping-service, name: { en: Shopping and delivery service, bn: কেনাকাটা ও ডেলিভারি সেবা }, unit: job, price: 300, max_quantity: 1 }
+      - key: bazar-shopping
+        name: { en: Bazar shopping, bn: বাজার করে দেওয়া }
+        icon: bazar
+        model: shopping_list
+        required_level: 1
+        search_radius_m: 6000
+        level2_checklist:
+          - { en: Honest receipts, bn: সঠিক রসিদ }
+        sub_services:
+          - { key: shopper-fee, name: { en: Shopper fee, bn: বাজারকারীর ফি }, unit: job, price: 150, max_quantity: 1 }
 
 # Demo admin users (dev and staging only). Passwords come from SEED_ADMIN_PASSWORD.
 admins:

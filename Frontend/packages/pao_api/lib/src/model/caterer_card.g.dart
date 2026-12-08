@@ -23,8 +23,6 @@ abstract class _$CatererCardCWProxy {
 
   CatererCard radiusKm(int radiusKm);
 
-  CatererCard fromPaisa(int fromPaisa);
-
   CatererCard distanceM(int distanceM);
 
   CatererCard photoUrl(String? photoUrl);
@@ -46,7 +44,6 @@ abstract class _$CatererCardCWProxy {
     bool party,
     List<int> days,
     int radiusKm,
-    int fromPaisa,
     int distanceM,
     String? photoUrl,
   });
@@ -84,9 +81,6 @@ class _$CatererCardCWProxyImpl implements _$CatererCardCWProxy {
   CatererCard radiusKm(int radiusKm) => call(radiusKm: radiusKm);
 
   @override
-  CatererCard fromPaisa(int fromPaisa) => call(fromPaisa: fromPaisa);
-
-  @override
   CatererCard distanceM(int distanceM) => call(distanceM: distanceM);
 
   @override
@@ -110,7 +104,6 @@ class _$CatererCardCWProxyImpl implements _$CatererCardCWProxy {
     Object? party = const $CopyWithPlaceholder(),
     Object? days = const $CopyWithPlaceholder(),
     Object? radiusKm = const $CopyWithPlaceholder(),
-    Object? fromPaisa = const $CopyWithPlaceholder(),
     Object? distanceM = const $CopyWithPlaceholder(),
     Object? photoUrl = const $CopyWithPlaceholder(),
   }) {
@@ -148,10 +141,6 @@ class _$CatererCardCWProxyImpl implements _$CatererCardCWProxy {
           ? _value.radiusKm
           // ignore: cast_nullable_to_non_nullable
           : radiusKm as int,
-      fromPaisa: fromPaisa == const $CopyWithPlaceholder() || fromPaisa == null
-          ? _value.fromPaisa
-          // ignore: cast_nullable_to_non_nullable
-          : fromPaisa as int,
       distanceM: distanceM == const $CopyWithPlaceholder() || distanceM == null
           ? _value.distanceM
           // ignore: cast_nullable_to_non_nullable
@@ -188,7 +177,6 @@ CatererCard _$CatererCardFromJson(Map<String, dynamic> json) =>
           'party',
           'days',
           'radiusKm',
-          'fromPaisa',
           'distanceM',
         ],
       );
@@ -204,7 +192,6 @@ CatererCard _$CatererCardFromJson(Map<String, dynamic> json) =>
           (v) => (v as List<dynamic>).map((e) => (e as num).toInt()).toList(),
         ),
         radiusKm: $checkedConvert('radiusKm', (v) => (v as num).toInt()),
-        fromPaisa: $checkedConvert('fromPaisa', (v) => (v as num).toInt()),
         distanceM: $checkedConvert('distanceM', (v) => (v as num).toInt()),
         photoUrl: $checkedConvert('photoUrl', (v) => v as String?),
       );
@@ -221,7 +208,6 @@ Map<String, dynamic> _$CatererCardToJson(CatererCard instance) =>
       'party': instance.party,
       'days': instance.days,
       'radiusKm': instance.radiusKm,
-      'fromPaisa': instance.fromPaisa,
       'distanceM': instance.distanceM,
       'photoUrl': ?instance.photoUrl,
     };

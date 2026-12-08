@@ -181,6 +181,12 @@ ON CONFLICT (id) DO UPDATE SET service_id = excluded.service_id, name_en = exclu
 INSERT INTO catalog.sub_services (id, service_id, name_en, name_bn, description, inclusions, exclusions, unit, max_quantity, sort_order, published, created_at, updated_at)
 VALUES ('3973181e-f89d-5be5-8f12-18614beadd61', 'f5206b29-d776-502e-9bb4-34a159b5dc07', 'Shopping and delivery service', 'কেনাকাটা ও ডেলিভারি সেবা', '{"en":"","bn":""}'::jsonb, '[]'::jsonb, '[]'::jsonb, 'job', 1, 3, true, now(), now())
 ON CONFLICT (id) DO UPDATE SET service_id = excluded.service_id, name_en = excluded.name_en, name_bn = excluded.name_bn, description = excluded.description, inclusions = excluded.inclusions, exclusions = excluded.exclusions, unit = excluded.unit, max_quantity = excluded.max_quantity, sort_order = excluded.sort_order, published = excluded.published, updated_at = excluded.updated_at;
+INSERT INTO catalog.services (id, category_id, name_en, name_bn, icon_key, service_model, required_level, search_radius_m, women_providers_only, requires_level_2, level2_checklist, schedule, sort_order, published, created_at, updated_at)
+VALUES ('e44f15a5-a8c3-5135-b9a6-85466fea77e1', '1a66cdaa-19a7-5387-9033-38bf0794189f', 'Bazar shopping', 'বাজার করে দেওয়া', 'bazar', 'shopping_list', 1, 6000, false, false, '[{"en":"Honest receipts","bn":"\u09B8\u09A0\u09BF\u0995 \u09B0\u09B8\u09BF\u09A6"}]'::jsonb, NULL, 1, true, now(), now())
+ON CONFLICT (id) DO UPDATE SET category_id = excluded.category_id, name_en = excluded.name_en, name_bn = excluded.name_bn, icon_key = excluded.icon_key, service_model = excluded.service_model, required_level = excluded.required_level, search_radius_m = excluded.search_radius_m, women_providers_only = excluded.women_providers_only, requires_level_2 = excluded.requires_level_2, level2_checklist = excluded.level2_checklist, schedule = excluded.schedule, sort_order = excluded.sort_order, published = excluded.published, updated_at = excluded.updated_at;
+INSERT INTO catalog.sub_services (id, service_id, name_en, name_bn, description, inclusions, exclusions, unit, max_quantity, sort_order, published, created_at, updated_at)
+VALUES ('06234470-7fdd-5116-95f2-1f95a66d41e2', 'e44f15a5-a8c3-5135-b9a6-85466fea77e1', 'Shopper fee', 'বাজারকারীর ফি', '{"en":"","bn":""}'::jsonb, '[]'::jsonb, '[]'::jsonb, 'job', 1, 0, true, now(), now())
+ON CONFLICT (id) DO UPDATE SET service_id = excluded.service_id, name_en = excluded.name_en, name_bn = excluded.name_bn, description = excluded.description, inclusions = excluded.inclusions, exclusions = excluded.exclusions, unit = excluded.unit, max_quantity = excluded.max_quantity, sort_order = excluded.sort_order, published = excluded.published, updated_at = excluded.updated_at;
 
 -- Prices: a new version only for a sub-service without one or with another amount.
 WITH wanted (sub_service_id, amount_paisa) AS (VALUES
@@ -218,7 +224,8 @@ WITH wanted (sub_service_id, amount_paisa) AS (VALUES
     ('b49e9d1f-e2fc-5bdb-80d8-1eaafd400eab'::uuid, 600000),
     ('93726394-b845-585c-8c9e-9e6451c93f25'::uuid, 950000),
     ('3c2798de-dd95-5f3b-94c3-fb0e9de47d1f'::uuid, 1400000),
-    ('3973181e-f89d-5be5-8f12-18614beadd61'::uuid, 30000)
+    ('3973181e-f89d-5be5-8f12-18614beadd61'::uuid, 30000),
+    ('06234470-7fdd-5116-95f2-1f95a66d41e2'::uuid, 15000)
 ), added AS (
     INSERT INTO catalog.price_versions (id, sub_service_id, amount_paisa, effective_from, created_by)
     SELECT gen_random_uuid(), w.sub_service_id, w.amount_paisa, now(), '00000000-0000-0000-0000-000000000000'

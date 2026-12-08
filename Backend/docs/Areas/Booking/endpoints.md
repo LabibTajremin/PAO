@@ -16,5 +16,10 @@ Errors map through `BookingErrorMap`.
 | `ProviderSubscriptionsController` | `GET /v1/provider/subscriptions`, `GET …/{subscriptionId}`, `POST …/accept`, `…/decline`, `…/deliveries/{date}/decline`, `GET /v1/provider/deliveries` | `[Merchant(Permission = "job:read:own" / "job:respond")]` |
 | `AdminSubscriptionsController` | `GET /v1/admin/subscriptions`, `GET …/{subscriptionId}` | `[Admin(Permission = "booking:read:any")]` |
 | `EarningsController` | `GET /v1/provider/earnings/summary`, `…/jobs` | `[Merchant(Permission = "earnings:read:own")]` |
+| `CustomerShoppingController` | `POST /v1/customer/bazar-orders`, `GET /v1/customer/bookings/{bookingId}/shopping-list` | `[Customer(Permission = "booking:create" / "booking:read:own")]` |
+| `ProviderShoppingController` | `GET /v1/provider/jobs/{bookingId}/shopping-list`, `PUT …/shopping-receipt` | `[Merchant(Permission = "job:read:own" / "job:progress")]` |
+| `CaterersController` | `GET /v1/customer/caterers`, `GET …/{providerId}` | `[Customer(Permission = "provider:browse")]` |
 
 Reviews and reports on bookings belong to Rating and Admin.
+
+Bazar orders and caterer search are in `BazarCateringControllers` (ADR-0051).

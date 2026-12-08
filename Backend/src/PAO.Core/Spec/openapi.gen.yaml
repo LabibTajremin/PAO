@@ -816,7 +816,7 @@ paths:
       tags:
         - Customer
       summary: Caterers that deliver to the customer, nearest first (C72)
-      x-permission: catalog:read
+      x-permission: provider:browse
       parameters:
         - $ref: '#/components/parameters/ServiceIdQuery'
         - name: addressId
@@ -860,7 +860,7 @@ paths:
       tags:
         - Customer
       summary: A caterer with the minimums and approved menu photos (C73)
-      x-permission: catalog:read
+      x-permission: provider:browse
       parameters:
         - $ref: '#/components/parameters/ProviderId'
         - $ref: '#/components/parameters/ServiceIdQuery'
@@ -9019,7 +9019,6 @@ components:
         - party
         - days
         - radiusKm
-        - fromPaisa
         - distanceM
       properties:
         id:
@@ -9044,8 +9043,6 @@ components:
             maximum: 6
         radiusKm:
           type: integer
-        fromPaisa:
-          $ref: '#/components/schemas/Money'
         distanceM:
           type: integer
         photoUrl:
