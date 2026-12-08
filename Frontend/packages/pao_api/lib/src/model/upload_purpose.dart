@@ -25,7 +25,13 @@ enum UploadPurpose {
   @JsonValue(r'level2_photo')
   level2Photo(r'level2_photo'),
   @JsonValue(r'licence')
-  licence(r'licence');
+  licence(r'licence'),
+  @JsonValue(r'bazar_list')
+  bazarList(r'bazar_list'),
+  @JsonValue(r'receipt')
+  receipt(r'receipt'),
+  @JsonValue(r'menu_photo')
+  menuPhoto(r'menu_photo');
 
   const UploadPurpose(this.value);
 

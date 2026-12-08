@@ -74,3 +74,4 @@ PlaceQuery: { name: q, in: query, required: true, description: "Bangla or Englis
 PlaceNearLat: { name: lat, in: query, description: Use with lng to rank nearer places first., schema: { type: number, format: double, minimum: -90, maximum: 90 } }
 PlaceNearLng: { name: lng, in: query, description: Use with lat to rank nearer places first., schema: { type: number, format: double, minimum: -180, maximum: 180 } }
 PlaceLanguage: { name: lang, in: query, description: The language of each title., schema: { type: string, enum: [en, bn], default: en } }
+PhotoId: { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }

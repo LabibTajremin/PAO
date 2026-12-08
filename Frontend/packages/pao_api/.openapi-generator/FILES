@@ -39,6 +39,8 @@ lib/src/model/admin_customer_list.dart
 lib/src/model/admin_customer_summary.dart
 lib/src/model/admin_login_challenge.dart
 lib/src/model/admin_login_request.dart
+lib/src/model/admin_menu_photo.dart
+lib/src/model/admin_menu_photo_list.dart
 lib/src/model/admin_password_change.dart
 lib/src/model/admin_provider_detail.dart
 lib/src/model/admin_provider_list.dart
@@ -63,6 +65,7 @@ lib/src/model/badge.dart
 lib/src/model/banner.dart
 lib/src/model/banner_input.dart
 lib/src/model/banner_list.dart
+lib/src/model/bazar_order_input.dart
 lib/src/model/booking.dart
 lib/src/model/booking_address.dart
 lib/src/model/booking_create.dart
@@ -80,6 +83,12 @@ lib/src/model/catalog_search_results.dart
 lib/src/model/catalog_tree.dart
 lib/src/model/category.dart
 lib/src/model/category_input.dart
+lib/src/model/caterer.dart
+lib/src/model/caterer_card.dart
+lib/src/model/caterer_list.dart
+lib/src/model/caterer_setup.dart
+lib/src/model/caterer_setup_input.dart
+lib/src/model/catering_type.dart
 lib/src/model/code_of_conduct_input.dart
 lib/src/model/complaint.dart
 lib/src/model/complaint_assign_input.dart
@@ -161,6 +170,10 @@ lib/src/model/logout_request.dart
 lib/src/model/map_place.dart
 lib/src/model/map_place_list.dart
 lib/src/model/media_object.dart
+lib/src/model/menu_photo.dart
+lib/src/model/menu_photo_list.dart
+lib/src/model/menu_photo_status.dart
+lib/src/model/menu_photos_input.dart
 lib/src/model/merchant_ledger.dart
 lib/src/model/my_permissions.dart
 lib/src/model/nearby_providers.dart
@@ -221,6 +234,10 @@ lib/src/model/services_input.dart
 lib/src/model/setting.dart
 lib/src/model/setting_list.dart
 lib/src/model/setting_update.dart
+lib/src/model/shopping_item.dart
+lib/src/model/shopping_list.dart
+lib/src/model/shopping_list_input.dart
+lib/src/model/shopping_receipt_input.dart
 lib/src/model/skill_proof_input.dart
 lib/src/model/start_code.dart
 lib/src/model/status_reason.dart

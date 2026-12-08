@@ -1,7 +1,7 @@
 # Catalog: Category → Service → Sub-service with versioned prices (PRD §4).
 ServiceModel:
   type: string
-  enum: [on_demand, duration_hire, listing, partner_referral, scheduled_delivery]
+  enum: [on_demand, duration_hire, listing, partner_referral, scheduled_delivery, shopping_list]
   example: on_demand
 PriceUnit:
   type: string
