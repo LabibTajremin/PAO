@@ -2341,4 +2341,102 @@ class AdminL10nEn extends AdminL10n {
   String menuPhotoUploaded(String date) {
     return 'Uploaded $date';
   }
+
+  @override
+  String get navInsights => 'Insights';
+
+  @override
+  String get insTitle => 'Insights';
+
+  @override
+  String insUpdated(String time) {
+    return 'Today in Dhaka · updated $time · refreshes every minute';
+  }
+
+  @override
+  String get insRequested => 'Services today';
+
+  @override
+  String get insCompleted => 'Completed';
+
+  @override
+  String get insMissed => 'Missed requests';
+
+  @override
+  String get insOnlineNow => 'Partners online now';
+
+  @override
+  String get insAverageOnline => 'Average online time';
+
+  @override
+  String insDuration(String hours, String minutes) {
+    return '$hours h $minutes m';
+  }
+
+  @override
+  String get insBusyHours => 'Busy hours · requests per hour, today';
+
+  @override
+  String insBusiest(String hour) {
+    return 'Busiest hour: $hour';
+  }
+
+  @override
+  String get insNoRequests => 'No requests yet today.';
+
+  @override
+  String insHourTip(String hour, String count) {
+    return '$hour: $count requests';
+  }
+
+  @override
+  String get insByCategory => 'Partners by category';
+
+  @override
+  String get insCategory => 'Category';
+
+  @override
+  String get insPartners => 'Partners';
+
+  @override
+  String get insToday => 'Today';
+
+  @override
+  String get insNoServices => 'No services yet.';
+
+  @override
+  String get insAreas => 'Area supply vs demand';
+
+  @override
+  String get insArea => 'Area';
+
+  @override
+  String get insNearby => 'Partners nearby';
+
+  @override
+  String get insWeekRequests => 'Requests (7 days)';
+
+  @override
+  String get insGap => 'Gap';
+
+  @override
+  String get insShort => 'Short';
+
+  @override
+  String get insNoAreas => 'No requests in the last 7 days.';
+
+  @override
+  String get insOnlineTime => 'Online time today';
+
+  @override
+  String get insPartner => 'Partner';
+
+  @override
+  String get insOnline => 'Online';
+
+  @override
+  String get insJobs => 'Jobs';
+
+  @override
+  String get insNoOnline => 'No partner has been online today.';
 }

@@ -71,7 +71,7 @@ hands the baton back, and you continue.
 
 ## 4. Current state (every session rewrites this section)
 
-Updated 2026-12-08 by session 01HfuAeaZrB754W4xDetdyWx. Branch `claude/redesign-2026-12`,
+Updated 2026-12-09 by session 017puikxgNW46HBxi3ir8f73. Branch `claude/redesign-2026-12`,
 PR #13 into `main` (open, never merge).
 
 **Two accounts may push to this branch at the same time.** Before every push:
@@ -81,8 +81,8 @@ Claim a task here (session id, UTC time) and push the claim before you start it.
 
 Relay paused by the owner (2026-12-08): session 017puikxgNW46HBxi3ir8f73 keeps working alone,
 pauses at its usage limit and resumes after the reset; no baton hand-offs until the owner says so.
-P33 done (A14 menu photo review at `/menu-photos`, opened from the verification queue).
-Now P34 (calls and heads-up notifications).
+P29–P34 done and in review, plus the owner's illustration library (ADR-0052) and admin
+insights A18 (ADR-0054, `/insights`). Nothing is left in the redesign round; PR #13 waits for the owner.
 
 ### Done
 - P29 done.

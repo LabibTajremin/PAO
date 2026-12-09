@@ -147,6 +147,11 @@ lib/src/model/icon_upload.dart
 lib/src/model/inbox_kind.dart
 lib/src/model/inbox_list.dart
 lib/src/model/inbox_message.dart
+lib/src/model/insights.dart
+lib/src/model/insights_areas_inner.dart
+lib/src/model/insights_online_inner.dart
+lib/src/model/insights_services_inner.dart
+lib/src/model/insights_today.dart
 lib/src/model/item_status.dart
 lib/src/model/item_type.dart
 lib/src/model/language.dart

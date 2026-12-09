@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/app/services.dart';
 import 'package:pao_customer/features/location/data/api_places.dart';
@@ -40,6 +41,10 @@ Future<AppServices> stackServices() async {
     photos: StubPhotos(),
     nidReader: const StubNidReader(),
     push: const NoPushService(),
+    callMedia: () => LiveKitCallMedia(
+      lk.Room.new,
+      ({required on}) => lk.AudioManager.instance.setSpeakerOutputPreferred(on),
+    ),
     places: ApiPlacesService(api),
   );
 }

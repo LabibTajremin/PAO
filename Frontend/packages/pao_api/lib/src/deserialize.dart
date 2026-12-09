@@ -99,6 +99,11 @@ import 'package:pao_api/src/model/icon_link.dart';
 import 'package:pao_api/src/model/icon_upload.dart';
 import 'package:pao_api/src/model/inbox_list.dart';
 import 'package:pao_api/src/model/inbox_message.dart';
+import 'package:pao_api/src/model/insights.dart';
+import 'package:pao_api/src/model/insights_areas_inner.dart';
+import 'package:pao_api/src/model/insights_online_inner.dart';
+import 'package:pao_api/src/model/insights_services_inner.dart';
+import 'package:pao_api/src/model/insights_today.dart';
 import 'package:pao_api/src/model/ledger_entry.dart';
 import 'package:pao_api/src/model/ledger_entry_list.dart';
 import 'package:pao_api/src/model/level2_info.dart';
@@ -501,6 +506,20 @@ ReturnType deserialize<ReturnType, BaseType>(
       return InboxList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'InboxMessage':
       return InboxMessage.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'Insights':
+      return Insights.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InsightsAreasInner':
+      return InsightsAreasInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InsightsOnlineInner':
+      return InsightsOnlineInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InsightsServicesInner':
+      return InsightsServicesInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InsightsToday':
+      return InsightsToday.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ItemStatus':
     case 'ItemType':
     case 'Language':

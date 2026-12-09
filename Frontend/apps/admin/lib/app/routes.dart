@@ -15,6 +15,9 @@ abstract final class Routes {
   /// A02.
   static const dashboard = '/dashboard';
 
+  /// A18: demand, supply and online time; it shares the dashboard's screen ID.
+  static const insights = '/insights';
+
   /// A03.
   static const catalog = '/catalog';
 
@@ -91,6 +94,7 @@ abstract final class Routes {
   /// Screen ID per route, checked against the admin's screens.
   static const Map<String, String> screens = {
     dashboard: 'A02',
+    insights: 'A02',
     catalog: 'A03',
     service: 'A04',
     banners: 'A03',

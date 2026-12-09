@@ -2323,4 +2323,102 @@ class AdminL10nBn extends AdminL10n {
   String menuPhotoUploaded(String date) {
     return 'আপলোড $date';
   }
+
+  @override
+  String get navInsights => 'ইনসাইট';
+
+  @override
+  String get insTitle => 'ইনসাইট';
+
+  @override
+  String insUpdated(String time) {
+    return 'আজ ঢাকায় · হালনাগাদ $time · প্রতি মিনিটে রিফ্রেশ হয়';
+  }
+
+  @override
+  String get insRequested => 'আজকের সেবা';
+
+  @override
+  String get insCompleted => 'সম্পন্ন';
+
+  @override
+  String get insMissed => 'মিস হওয়া অনুরোধ';
+
+  @override
+  String get insOnlineNow => 'এখন অনলাইনে পার্টনার';
+
+  @override
+  String get insAverageOnline => 'গড় অনলাইন সময়';
+
+  @override
+  String insDuration(String hours, String minutes) {
+    return '$hours ঘ $minutes মি';
+  }
+
+  @override
+  String get insBusyHours => 'ব্যস্ত সময় · আজ প্রতি ঘণ্টার অনুরোধ';
+
+  @override
+  String insBusiest(String hour) {
+    return 'সবচেয়ে ব্যস্ত সময়: $hour';
+  }
+
+  @override
+  String get insNoRequests => 'আজ এখনো কোনো অনুরোধ নেই।';
+
+  @override
+  String insHourTip(String hour, String count) {
+    return '$hour: $countটি অনুরোধ';
+  }
+
+  @override
+  String get insByCategory => 'ক্যাটাগরি অনুযায়ী পার্টনার';
+
+  @override
+  String get insCategory => 'ক্যাটাগরি';
+
+  @override
+  String get insPartners => 'পার্টনার';
+
+  @override
+  String get insToday => 'আজ';
+
+  @override
+  String get insNoServices => 'এখনো কোনো সেবা নেই।';
+
+  @override
+  String get insAreas => 'এলাকায় চাহিদা বনাম পার্টনার';
+
+  @override
+  String get insArea => 'এলাকা';
+
+  @override
+  String get insNearby => 'কাছের পার্টনার';
+
+  @override
+  String get insWeekRequests => 'অনুরোধ (৭ দিন)';
+
+  @override
+  String get insGap => 'ঘাটতি';
+
+  @override
+  String get insShort => 'কম';
+
+  @override
+  String get insNoAreas => 'গত ৭ দিনে কোনো অনুরোধ নেই।';
+
+  @override
+  String get insOnlineTime => 'আজকের অনলাইন সময়';
+
+  @override
+  String get insPartner => 'পার্টনার';
+
+  @override
+  String get insOnline => 'অনলাইন';
+
+  @override
+  String get insJobs => 'কাজ';
+
+  @override
+  String get insNoOnline => 'আজ কোনো পার্টনার অনলাইনে আসেননি।';
 }

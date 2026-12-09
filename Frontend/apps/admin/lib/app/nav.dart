@@ -40,6 +40,12 @@ final List<NavEntry> navEntries = [
     (t) => t.navDashboard,
   ),
   NavEntry(
+    'A02',
+    Routes.insights,
+    Icons.insights_outlined,
+    (t) => t.navInsights,
+  ),
+  NavEntry(
     'A05',
     Routes.verification,
     Icons.fact_check_outlined,

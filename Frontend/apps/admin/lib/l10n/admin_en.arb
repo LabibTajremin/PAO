@@ -3173,5 +3173,151 @@
         "type": "String"
       }
     }
+  },
+  "navInsights": "Insights",
+  "@navInsights": {
+    "description": "Navigation entry for A18"
+  },
+  "insTitle": "Insights",
+  "@insTitle": {
+    "description": "A18 heading"
+  },
+  "insUpdated": "Today in Dhaka · updated {time} · refreshes every minute",
+  "@insUpdated": {
+    "description": "A18 subtitle",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "insRequested": "Services today",
+  "@insRequested": {
+    "description": "A18 requests created today"
+  },
+  "insCompleted": "Completed",
+  "@insCompleted": {
+    "description": "A18 jobs completed today"
+  },
+  "insMissed": "Missed requests",
+  "@insMissed": {
+    "description": "A18 requests nobody took today; also a column"
+  },
+  "insOnlineNow": "Partners online now",
+  "@insOnlineNow": {
+    "description": "A18 partners online at this moment"
+  },
+  "insAverageOnline": "Average online time",
+  "@insAverageOnline": {
+    "description": "A18 average online time today of partners who came online"
+  },
+  "insDuration": "{hours} h {minutes} m",
+  "@insDuration": {
+    "description": "A18 a duration",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "insBusyHours": "Busy hours · requests per hour, today",
+  "@insBusyHours": {
+    "description": "A18 chart title"
+  },
+  "insBusiest": "Busiest hour: {hour}",
+  "@insBusiest": {
+    "description": "A18 caption under the chart",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "insNoRequests": "No requests yet today.",
+  "@insNoRequests": {
+    "description": "A18 chart with no requests"
+  },
+  "insHourTip": "{hour}: {count} requests",
+  "@insHourTip": {
+    "description": "A18 bar tooltip",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "insByCategory": "Partners by category",
+  "@insByCategory": {
+    "description": "A18 table title"
+  },
+  "insCategory": "Category",
+  "@insCategory": {
+    "description": "A18 column"
+  },
+  "insPartners": "Partners",
+  "@insPartners": {
+    "description": "A18 column"
+  },
+  "insToday": "Today",
+  "@insToday": {
+    "description": "A18 column: requests today"
+  },
+  "insNoServices": "No services yet.",
+  "@insNoServices": {
+    "description": "A18 empty category table"
+  },
+  "insAreas": "Area supply vs demand",
+  "@insAreas": {
+    "description": "A18 table title"
+  },
+  "insArea": "Area",
+  "@insArea": {
+    "description": "A18 column"
+  },
+  "insNearby": "Partners nearby",
+  "@insNearby": {
+    "description": "A18 column"
+  },
+  "insWeekRequests": "Requests (7 days)",
+  "@insWeekRequests": {
+    "description": "A18 column"
+  },
+  "insGap": "Gap",
+  "@insGap": {
+    "description": "A18 column"
+  },
+  "insShort": "Short",
+  "@insShort": {
+    "description": "A18 an area with too few partners for its requests"
+  },
+  "insNoAreas": "No requests in the last 7 days.",
+  "@insNoAreas": {
+    "description": "A18 empty area table"
+  },
+  "insOnlineTime": "Online time today",
+  "@insOnlineTime": {
+    "description": "A18 table title"
+  },
+  "insPartner": "Partner",
+  "@insPartner": {
+    "description": "A18 column"
+  },
+  "insOnline": "Online",
+  "@insOnline": {
+    "description": "A18 column"
+  },
+  "insJobs": "Jobs",
+  "@insJobs": {
+    "description": "A18 column: jobs completed today"
+  },
+  "insNoOnline": "No partner has been online today.",
+  "@insNoOnline": {
+    "description": "A18 empty online table"
   }
 }

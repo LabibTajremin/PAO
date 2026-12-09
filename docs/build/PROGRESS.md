@@ -73,8 +73,9 @@ Owner request 2026-12-08, illustration icons (ADR-0052):
 - [x] 82 service paintings in `pao_ui/assets/services/`, picked first in the admin icon picker
 - [x] Sub-service `iconKey`/`iconUrl` (`catalog/0008`), seeded for all 36; shown on C10 and search
 - [x] Opaque PNG/WebP uploads accepted (shown on a white plate); mock-ups in Figma `dKcZVXiiRfJCtRG7nzdsWY`
-- [ ] Admin insights panel (providers per category, today, missed requests, online hours, busy
-  hours, area supply vs demand): Figma first, then backend and admin
+- [x] Admin insights A18 at `/insights` (ADR-0054): providers per category, today, missed
+  requests, online time (`provider.online_days`), busy hours, area supply vs demand;
+  Figma frame 5:91, `apps/admin/lib/features/insights/`
 
 P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`

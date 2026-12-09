@@ -4398,6 +4398,186 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Uploaded {date}'**
   String menuPhotoUploaded(String date);
+
+  /// Navigation entry for A18
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get navInsights;
+
+  /// A18 heading
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insTitle;
+
+  /// A18 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Today in Dhaka · updated {time} · refreshes every minute'**
+  String insUpdated(String time);
+
+  /// A18 requests created today
+  ///
+  /// In en, this message translates to:
+  /// **'Services today'**
+  String get insRequested;
+
+  /// A18 jobs completed today
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get insCompleted;
+
+  /// A18 requests nobody took today; also a column
+  ///
+  /// In en, this message translates to:
+  /// **'Missed requests'**
+  String get insMissed;
+
+  /// A18 partners online at this moment
+  ///
+  /// In en, this message translates to:
+  /// **'Partners online now'**
+  String get insOnlineNow;
+
+  /// A18 average online time today of partners who came online
+  ///
+  /// In en, this message translates to:
+  /// **'Average online time'**
+  String get insAverageOnline;
+
+  /// A18 a duration
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} m'**
+  String insDuration(String hours, String minutes);
+
+  /// A18 chart title
+  ///
+  /// In en, this message translates to:
+  /// **'Busy hours · requests per hour, today'**
+  String get insBusyHours;
+
+  /// A18 caption under the chart
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest hour: {hour}'**
+  String insBusiest(String hour);
+
+  /// A18 chart with no requests
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet today.'**
+  String get insNoRequests;
+
+  /// A18 bar tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}: {count} requests'**
+  String insHourTip(String hour, String count);
+
+  /// A18 table title
+  ///
+  /// In en, this message translates to:
+  /// **'Partners by category'**
+  String get insByCategory;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get insCategory;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Partners'**
+  String get insPartners;
+
+  /// A18 column: requests today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get insToday;
+
+  /// A18 empty category table
+  ///
+  /// In en, this message translates to:
+  /// **'No services yet.'**
+  String get insNoServices;
+
+  /// A18 table title
+  ///
+  /// In en, this message translates to:
+  /// **'Area supply vs demand'**
+  String get insAreas;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get insArea;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Partners nearby'**
+  String get insNearby;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Requests (7 days)'**
+  String get insWeekRequests;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Gap'**
+  String get insGap;
+
+  /// A18 an area with too few partners for its requests
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get insShort;
+
+  /// A18 empty area table
+  ///
+  /// In en, this message translates to:
+  /// **'No requests in the last 7 days.'**
+  String get insNoAreas;
+
+  /// A18 table title
+  ///
+  /// In en, this message translates to:
+  /// **'Online time today'**
+  String get insOnlineTime;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get insPartner;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get insOnline;
+
+  /// A18 column: jobs completed today
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get insJobs;
+
+  /// A18 empty online table
+  ///
+  /// In en, this message translates to:
+  /// **'No partner has been online today.'**
+  String get insNoOnline;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {
