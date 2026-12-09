@@ -67,6 +67,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `provider/0001_init.sql` | Provider: enrolment profile, services offered and read-model copies used for search. |
 | `provider/0002_quality.sql` | Provider cancellations after acceptance, counted over 30 days for the quality review |
 | `provider/0003_catering.sql` | `provider.caterer_profiles` and `provider.menu_photos`: what, when and how far a caterer delivers, and menu photos waiting for review (ADR-0051). |
+| `provider/0004_online_time.sql` | `provider.online_days`: seconds each partner was online per Dhaka day, for admin insights (ADR-0054). |
 | `verification/0001_init.sql` | Verification: items, documents, levels, Level 2 sessions and the NID block list. |
 | `verification/0002_closures.sql` | Accounts closed by their owners: their verification records and documents stay for |
 | `verification/0004_licences.sql` | `verification.licences`: a partner's licence per service with its photos, number, expiry and reminder marks (ADR-0050). |

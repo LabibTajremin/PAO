@@ -1,4 +1,5 @@
 using PAO.Lib.Areas.Merchant;
+using PAO.Lib.Common;
 
 namespace PAO.Core.Areas.Merchant.Services.Shared;
 
@@ -40,4 +41,10 @@ public interface IMerchantSharedService
 
     /// <summary>Lists merchants for the admin console, newest first (A-05).</summary>
     Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken);
+
+    /// <summary>Returns who offers what, how many are online now and the time online on `day` (ADR-0054).</summary>
+    Task<MerchantInsights> Insights(DateOnly day, CancellationToken cancellationToken);
+
+    /// <summary>Returns how many verified, active merchants' working areas cover `at`.</summary>
+    Task<int> CountCovering(GeoPoint at, CancellationToken cancellationToken);
 }

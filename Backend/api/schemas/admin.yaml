@@ -83,6 +83,55 @@ Dashboard:
     openComplaints: { type: integer }
     pendingVerifications: { type: integer }
     generatedAt: { type: string, format: date-time }
+Insights:
+  type: object
+  description: The admin insights panel (A18, ADR-0054); cached for a minute.
+  required: [today, busyHours, services, areas, online, generatedAt]
+  properties:
+    today:
+      type: object
+      required: [requested, completed, missed, onlineNow, averageOnlineSeconds]
+      properties:
+        requested: { type: integer, description: Requests made today (Dhaka). }
+        completed: { type: integer, description: Jobs completed today. }
+        missed: { type: integer, description: Requests today no partner took (declined or timed out). }
+        onlineNow: { type: integer, description: Verified partners online now. }
+        averageOnlineSeconds: { type: integer, description: Average time online today among partners who went online. }
+    busyHours: { type: array, minItems: 24, maxItems: 24, items: { type: integer }, description: Requests per Dhaka hour 0–23 over the last seven days. }
+    services:
+      type: array
+      items:
+        type: object
+        required: [serviceId, name, providers, today, missed]
+        properties:
+          serviceId: { type: string, format: uuid }
+          name: { $ref: "./common.yaml#/LocalizedText" }
+          providers: { type: integer, description: Verified, active partners offering it. }
+          today: { type: integer }
+          missed: { type: integer }
+    areas:
+      type: array
+      description: The busiest areas this week, most requests first.
+      items:
+        type: object
+        required: [area, providers, requests, short]
+        properties:
+          area: { type: string, example: Mirpur }
+          providers: { type: integer, description: Partners whose working area covers it; 0 when the map does not know the area. }
+          requests: { type: integer, description: Requests over the last seven days. }
+          short: { type: boolean, description: More than three weekly requests per covering partner. }
+    online:
+      type: array
+      description: The partners online longest today.
+      items:
+        type: object
+        required: [providerId, name, seconds, jobs]
+        properties:
+          providerId: { type: string, format: uuid }
+          name: { type: string }
+          seconds: { type: integer }
+          jobs: { type: integer, description: Jobs completed today. }
+    generatedAt: { type: string, format: date-time }
 AdminRole:
   type: string
   enum: [verifier, catalog_manager, support_agent, super_admin]

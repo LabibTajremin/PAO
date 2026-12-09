@@ -138,7 +138,7 @@ public sealed class OpenApiTests
     public void The_bundled_contract_loads_with_every_operation_permissioned()
     {
         var routes = new SpecRoutes(SpecDocument.Load(PaoPaths.Resolve(AppContext.BaseDirectory, null).Spec));
-        Assert.Equal(198, routes.Operations.Count());
+        Assert.Equal(199, routes.Operations.Count());
         Assert.All(routes.Operations, op => Assert.NotNull(op.Permission));
     }
 

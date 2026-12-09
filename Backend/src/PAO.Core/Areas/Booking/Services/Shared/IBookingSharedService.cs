@@ -22,4 +22,7 @@ public interface IBookingSharedService
 
     /// <summary>Returns the customers a segment of bookings selects (A16).</summary>
     Task<IReadOnlyList<BookingCustomer>> FindCustomers(BookingSegment segment, CancellationToken cancellationToken);
+
+    /// <summary>Returns the demand figures for the day [dayStart, dayEnd) and the week from `weekStart` (ADR-0054).</summary>
+    Task<BookingInsights> Insights(DateTimeOffset dayStart, DateTimeOffset dayEnd, DateTimeOffset weekStart, CancellationToken cancellationToken);
 }

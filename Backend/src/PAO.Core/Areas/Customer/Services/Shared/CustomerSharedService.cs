@@ -6,7 +6,7 @@ using PAO.Lib.Mapping;
 namespace PAO.Core.Areas.Customer.Services.Shared;
 
 /// <summary>The Customer contract for the other areas.</summary>
-public sealed class CustomerSharedService(CustomerRepository customers, AddressRepository addresses, CustomerPeers peers, IMapper mapper)
+public sealed class CustomerSharedService(CustomerRepository customers, AddressRepository addresses, PlaceRepository places, CustomerPeers peers, IMapper mapper)
     : ICustomerSharedService
 {
     /// <inheritdoc />
@@ -24,4 +24,8 @@ public sealed class CustomerSharedService(CustomerRepository customers, AddressR
     /// <inheritdoc />
     public Task<IReadOnlyList<CustomerRecord>> SearchCustomers(CustomerQuery query, CancellationToken cancellationToken) =>
         customers.Search(query, cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<GeoPoint?> FindArea(string name, CancellationToken cancellationToken) =>
+        (await places.Area(name, cancellationToken))?.Point;
 }

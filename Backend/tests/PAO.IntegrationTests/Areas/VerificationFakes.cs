@@ -74,6 +74,10 @@ public sealed class VerificationMerchants : IMerchantSharedService
 
     public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<MerchantInsights> Insights(DateOnly day, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<int> CountCovering(GeoPoint at, CancellationToken cancellationToken) => throw new NotSupportedException();
+
     public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<MerchantRecord>>([.. Profiles.Values
             .Where(p => p.FullName.Contains(query.Text, StringComparison.OrdinalIgnoreCase) || p.Phone.Contains(query.Text, StringComparison.Ordinal))

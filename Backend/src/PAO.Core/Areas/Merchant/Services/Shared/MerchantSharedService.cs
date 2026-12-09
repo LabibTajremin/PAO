@@ -1,12 +1,13 @@
 using PAO.Core.Areas.Merchant.Repositories;
 using PAO.Lib.Areas.Merchant;
+using PAO.Lib.Common;
 using PAO.Lib.Mapping;
 
 namespace PAO.Core.Areas.Merchant.Services.Shared;
 
 /// <summary>The Merchant contract for the other areas.</summary>
 public sealed class MerchantSharedService(
-    MerchantProfiles profiles, MerchantRepository repository, MerchantEnrolment enrolment, MerchantPresence presence, MerchantFinder finder, MerchantCatering catering, IMapper mapper) : IMerchantSharedService
+    MerchantProfiles profiles, MerchantRepository repository, MerchantEnrolment enrolment, MerchantPresence presence, MerchantFinder finder, MerchantCatering catering, MerchantActivity activity, IMapper mapper) : IMerchantSharedService
 {
     /// <inheritdoc />
     public async Task<MerchantProfile> GetMerchant(Guid merchantId, CancellationToken cancellationToken) =>
@@ -48,4 +49,15 @@ public sealed class MerchantSharedService(
     /// <inheritdoc />
     public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) =>
         finder.Search(query, cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<MerchantInsights> Insights(DateOnly day, CancellationToken cancellationToken)
+    {
+        var offers = await activity.Offers(cancellationToken);
+        var online = await presence.CountOnline([.. offers.Select(o => o.MerchantId).Distinct()]);
+        return new MerchantInsights { Offers = offers, OnlineNow = online, Online = await activity.Online(day, cancellationToken) };
+    }
+
+    /// <inheritdoc />
+    public Task<int> CountCovering(GeoPoint at, CancellationToken cancellationToken) => activity.Covering(at, cancellationToken);
 }

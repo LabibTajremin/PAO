@@ -101,6 +101,18 @@ public sealed class PlaceRepository(NpgsqlDataSource data)
         return (await Read(cmd, cancellationToken)).FirstOrDefault();
     }
 
+    /// <summary>The area named <paramref name="name"/> in either language, or null.</summary>
+    public async Task<PlaceRow?> Area(string name, CancellationToken cancellationToken)
+    {
+        await using var conn = await data.OpenConnectionAsync(cancellationToken);
+        await using var cmd = new NpgsqlCommand("""
+            SELECT id, kind, name_en, name_bn, area, ST_Y(location::geometry), ST_X(location::geometry) FROM customer.places
+            WHERE kind = 'area' AND (lower(name_en) = lower(@n) OR name_bn = @n) ORDER BY id LIMIT 1
+            """, conn);
+        cmd.Parameters.AddWithValue("n", name);
+        return (await Read(cmd, cancellationToken)).FirstOrDefault();
+    }
+
     private static async Task<IReadOnlyList<PlaceRow>> Read(NpgsqlCommand cmd, CancellationToken cancellationToken)
     {
         var rows = new List<PlaceRow>();

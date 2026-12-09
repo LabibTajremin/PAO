@@ -20,6 +20,7 @@ Code: `src/PAO.Core/Areas/Admin/`; contracts: `src/PAO.Lib/Areas/Admin/`. Back t
 | `AdminPeers` | Merchant, Customer, Verification, Booking, Rating, Identity, Audit, Catalog and Media, resolved on first use; booking parties, complaint photos, who may work complaints |
 | `AdminConsole` | provider and customer rows and detail pages, status changes through Identity |
 | `AdminStatsSubscriptions` | the dashboard read model (see [events](events.md)) |
+| `InsightsBuilder` | turns the Booking and Merchant reads into the insights rows: providers per service, the top ten partners by online time, and areas short of partners (more than three requests a partner) |
 
 ## Shared contract
 

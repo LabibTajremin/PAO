@@ -17,4 +17,5 @@ EF models: `src/PAO.EF/Merchant/MerchantRecords.cs`.
 |---|---|
 | `MerchantRepository` | profile and services (batch-loaded), saves with their event in one transaction, candidates, admin search |
 | `CateringRepository` | `provider.caterer_profiles` upsert and batch reads; `provider.menu_photos` per caterer or review state, add, remove and the pending-only decision (ADR-0051) |
+| `MerchantActivity` | `provider.online_days`: adds the seconds since the last heartbeat (capped at two beats) per Dhaka day; offers per service, online time per day, partners whose working radius covers a point (ADR-0054) |
 | `RedisPresence` | `presence:svc:{serviceId}` GEO sets, `presence:hb:{id}` (90 s), `presence:online`; positions exist only while online (PRD §11); online checks are batched |

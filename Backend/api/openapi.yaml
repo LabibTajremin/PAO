@@ -298,6 +298,8 @@ paths:
     $ref: ./paths/provider-billing.yaml#/payments
   /v1/admin/dashboard:
     $ref: ./paths/admin-ops.yaml#/dashboard
+  /v1/admin/insights:
+    $ref: ./paths/admin-ops.yaml#/insights
   /v1/admin/catalog:
     $ref: ./paths/admin-catalog.yaml#/catalog
   /v1/admin/catalog/licence-types:

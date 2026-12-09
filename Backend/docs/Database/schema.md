@@ -344,6 +344,22 @@ Keys: PK `PRIMARY KEY (id)`; UNIQUE `menu_photos_media_id_key` `(media_id)`; FK 
 |---|---|---|---|
 | `menu_photos_provider_idx` | `(provider_id, created_at)` | — | A caterer's photos, oldest first (M39, C73). |
 | `menu_photos_status_idx` | `(status, created_at)` | — | The review queue, oldest first (A14). |
+
+### provider.online_days
+Seconds each partner was online per Dhaka day, for the admin insights (A18, ADR-0054). Presence lives in Redis and forgets; this keeps the total. Created in `provider/0004_online_time.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `day` | date | no | — |
+| `seconds` | integer | no | `0` |
+| `last_seen` | timestamp with time zone | no | — |
+
+Keys: PK `PRIMARY KEY (provider_id, day)`; FK `FOREIGN KEY (provider_id) REFERENCES provider.providers(id) ON DELETE CASCADE`. Checks: `seconds` is not negative.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `online_days_day_idx` | `(day, seconds DESC)` | — | The day's partners by online time (A18). |
 ### provider.outbox
 Events written in the same transaction as the change; the relay delivers them at least once, in order per aggregate (PRD §9.3 rule 5). Created in `provider/0001_init.sql`.
 

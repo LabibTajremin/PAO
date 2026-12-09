@@ -15,5 +15,6 @@ Errors map through `AdminErrorMap`.
 | `ArtworkController` | `GET /v1/admin/artwork`, `PUT`, `DELETE …/{slotKey}` | `[Admin(Permission = "settings:read" / "settings:manage")]` |
 | `AppConfigController` | `GET /v1/app-config?app=` with ETag and 304 | `[AllowAnonymous]` |
 | `DashboardController` | `GET /v1/admin/dashboard` | `[Admin(Permission = "dashboard:read")]` |
+| `InsightsController` | `GET /v1/admin/insights` | `[Admin(Permission = "dashboard:read")]` |
 | `AdminProvidersController` | `GET /v1/admin/providers`, `GET …/{providerId}`, `POST …/status` | `[Admin(Permission = "provider:read" / "provider:manage")]` |
 | `AdminCustomersController` | `GET /v1/admin/customers`, `GET …/{customerId}`, `POST …/status` | `[Admin(Permission = "customer:read" / "customer:manage")]` |
