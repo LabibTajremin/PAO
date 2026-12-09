@@ -106,7 +106,7 @@ Insights:
         properties:
           serviceId: { type: string, format: uuid }
           name: { $ref: "./common.yaml#/LocalizedText" }
-          providers: { type: integer, description: Verified, active partners offering it. }
+          providers: { type: integer, description: "Verified, active partners offering it." }
           today: { type: integer }
           missed: { type: integer }
     areas:

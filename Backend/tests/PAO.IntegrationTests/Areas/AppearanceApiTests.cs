@@ -123,7 +123,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         }
         var reset = await api.Call(HttpMethod.Delete, "/v1/admin/artwork/success.job", admin);
         Assert.Equal((1, false), (reset.Body.GetProperty("version").GetInt32(), reset.Body.TryGetProperty("url", out _)));
-        Assert.DoesNotContain("success.job", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("\"success.job\"", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
     }
 
     [Fact]

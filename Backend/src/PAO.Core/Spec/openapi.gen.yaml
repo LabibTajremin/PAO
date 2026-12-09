@@ -10026,8 +10026,7 @@ components:
                 $ref: '#/components/schemas/LocalizedText'
               providers:
                 type: integer
-                description: Verified
-                active partners offering it.: null
+                description: Verified, active partners offering it.
               today:
                 type: integer
               missed:

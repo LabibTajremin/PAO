@@ -37,7 +37,7 @@ class InsightsServicesInner {
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final LocalizedText name;
 
-  /// Verified
+  /// Verified, active partners offering it.
   @JsonKey(name: r'providers', required: true, includeIfNull: false)
   final int providers;
 
