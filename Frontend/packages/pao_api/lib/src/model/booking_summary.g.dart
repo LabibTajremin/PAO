@@ -15,6 +15,8 @@ abstract class _$BookingSummaryCWProxy {
 
   BookingSummary serviceName(LocalizedText serviceName);
 
+  BookingSummary serviceId(String serviceId);
+
   BookingSummary counterpartName(String? counterpartName);
 
   BookingSummary timing(Timing? timing);
@@ -38,6 +40,7 @@ abstract class _$BookingSummaryCWProxy {
     String number,
     BookingStatus status,
     LocalizedText serviceName,
+    String serviceId,
     String? counterpartName,
     Timing? timing,
     DateTime? scheduledAt,
@@ -65,6 +68,9 @@ class _$BookingSummaryCWProxyImpl implements _$BookingSummaryCWProxy {
   @override
   BookingSummary serviceName(LocalizedText serviceName) =>
       call(serviceName: serviceName);
+
+  @override
+  BookingSummary serviceId(String serviceId) => call(serviceId: serviceId);
 
   @override
   BookingSummary counterpartName(String? counterpartName) =>
@@ -97,6 +103,7 @@ class _$BookingSummaryCWProxyImpl implements _$BookingSummaryCWProxy {
     Object? number = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? serviceName = const $CopyWithPlaceholder(),
+    Object? serviceId = const $CopyWithPlaceholder(),
     Object? counterpartName = const $CopyWithPlaceholder(),
     Object? timing = const $CopyWithPlaceholder(),
     Object? scheduledAt = const $CopyWithPlaceholder(),
@@ -121,6 +128,10 @@ class _$BookingSummaryCWProxyImpl implements _$BookingSummaryCWProxy {
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as LocalizedText,
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
+          ? _value.serviceId
+          // ignore: cast_nullable_to_non_nullable
+          : serviceId as String,
       counterpartName: counterpartName == const $CopyWithPlaceholder()
           ? _value.counterpartName
           // ignore: cast_nullable_to_non_nullable
@@ -166,6 +177,7 @@ BookingSummary _$BookingSummaryFromJson(
       'number',
       'status',
       'serviceName',
+      'serviceId',
       'total',
       'createdAt',
     ],
@@ -181,6 +193,7 @@ BookingSummary _$BookingSummaryFromJson(
       'serviceName',
       (v) => LocalizedText.fromJson(v as Map<String, dynamic>),
     ),
+    serviceId: $checkedConvert('serviceId', (v) => v as String),
     counterpartName: $checkedConvert('counterpartName', (v) => v as String?),
     timing: $checkedConvert(
       'timing',
@@ -202,6 +215,7 @@ Map<String, dynamic> _$BookingSummaryToJson(BookingSummary instance) =>
       'number': instance.number,
       'status': _$BookingStatusEnumMap[instance.status]!,
       'serviceName': instance.serviceName.toJson(),
+      'serviceId': instance.serviceId,
       'counterpartName': ?instance.counterpartName,
       'timing': ?_$TimingEnumMap[instance.timing],
       'scheduledAt': ?instance.scheduledAt?.toIso8601String(),

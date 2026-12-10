@@ -16,10 +16,10 @@ class CustomerL10nBn extends CustomerL10n {
   String get authPhoneTitle => 'আপনার ফোন নম্বর কত?';
 
   @override
-  String get authPhoneBody => 'সাইন ইনের জন্য আমরা একটি কোড পাঠাব।';
+  String get authPhoneBody => 'বাংলাদেশে আপনার প্রতিদিনের সাহায্যের অ্যাপ';
 
   @override
-  String get authWelcome => 'পাও-তে স্বাগতম';
+  String get authWelcome => 'PAO-তে স্বাগতম';
 
   @override
   String get authSendOtp => 'OTP পাঠান';
@@ -32,13 +32,6 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get authSendCode => 'কোড পাঠান';
-
-  @override
-  String get authTermsNote =>
-      'এগিয়ে গেলে আপনি পাও-এর শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত হচ্ছেন।';
-
-  @override
-  String get authTermsLink => 'শর্তাবলি ও গোপনীয়তা নীতি পড়ুন';
 
   @override
   String get authOtpTitle => '৬ সংখ্যার কোডটি দিন';
@@ -61,16 +54,132 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get authProfileBody =>
-      'সেবাদাতারা আপনাকে কী নামে ডাকবেন তা লিখুন। ছবি দেওয়া ঐচ্ছিক।';
+      'প্রথমে একটি লাইভ সেলফি তুলুন, তারপর আপনার এনআইডির ছবি তুলুন। আমরা সেখান থেকে আপনার তথ্য পড়ে নেব।';
 
   @override
-  String get authProfileName => 'আপনার নাম';
+  String get authProfileName => 'পূর্ণ নাম';
 
   @override
   String get authProfileNameInvalid => '২ থেকে ৮০ অক্ষরের একটি নাম দিন।';
 
   @override
-  String get authProfileAddPhoto => 'ছবি যোগ করুন';
+  String get authVerifyTitle => 'নিশ্চিত করুন এটা আপনিই';
+
+  @override
+  String get authStepSelfie => '১ · লাইভ সেলফি';
+
+  @override
+  String get authStepCard => '২ · জাতীয় পরিচয়পত্র';
+
+  @override
+  String get authStepDetails => '৩ · আপনার তথ্য';
+
+  @override
+  String get authRequired => 'আবশ্যক';
+
+  @override
+  String get authSelfieTake => 'লাইভ সেলফি তুলুন';
+
+  @override
+  String get authSelfieAdded => 'সেলফি যোগ হয়েছে';
+
+  @override
+  String get authSelfieAddedBody => 'এইমাত্র ক্যামেরা দিয়ে তোলা।';
+
+  @override
+  String get authSelfieRetake => 'আবার সেলফি তুলুন';
+
+  @override
+  String get authSelfieCameraOnly =>
+      'শুধু ক্যামেরা — গ্যালারির ছবি নেওয়া হয় না।';
+
+  @override
+  String get authSelfieMissing => 'এগিয়ে যেতে একটি লাইভ সেলফি তুলুন।';
+
+  @override
+  String get authSelfieReviewTitle => 'সেলফিটি দেখে নিন';
+
+  @override
+  String get authSelfieReviewBody =>
+      'আপনার মুখ কি পরিষ্কার ও যথেষ্ট আলোয় আছে?';
+
+  @override
+  String get authRetake => 'আবার তুলুন';
+
+  @override
+  String get authSelfieOk => 'ঠিক আছে';
+
+  @override
+  String get authCardFront => 'সামনের দিক';
+
+  @override
+  String get authCardBack => 'পেছনের দিক';
+
+  @override
+  String get authCardFrontAdded => 'সামনের দিক যোগ হয়েছে';
+
+  @override
+  String get authCardBackAdded => 'পেছনের দিক যোগ হয়েছে';
+
+  @override
+  String get authCardTake => 'ছবি তুলতে চাপ দিন';
+
+  @override
+  String get authCardMissing => 'এনআইডির দুই দিকের ছবি তুলুন।';
+
+  @override
+  String get authCardReading => 'আপনার এনআইডি পড়া হচ্ছে…';
+
+  @override
+  String get authCardScanned =>
+      'স্ক্যান হয়েছে — নিচে আপনার তথ্য বসিয়ে দিয়েছি।';
+
+  @override
+  String get authCardUnread =>
+      'কার্ডটি পড়া যায়নি। অনুগ্রহ করে তথ্য লিখে দিন।';
+
+  @override
+  String get authDetailsBody => 'এনআইডি থেকে পড়া। বদলাতে যেকোনো ঘরে চাপ দিন।';
+
+  @override
+  String get authFromNid => 'এনআইডি থেকে';
+
+  @override
+  String get authBirth => 'জন্ম তারিখ';
+
+  @override
+  String get authBirthMissing => 'আপনার জন্ম তারিখ বেছে নিন।';
+
+  @override
+  String get authNidNumber => 'এনআইডি নম্বর (ঐচ্ছিক)';
+
+  @override
+  String get authNidInvalid => 'এনআইডি নম্বর ১০, ১৩ বা ১৭ অঙ্কের হয়।';
+
+  @override
+  String get authGender => 'লিঙ্গ';
+
+  @override
+  String get authGenderMale => 'পুরুষ';
+
+  @override
+  String get authGenderFemale => 'নারী';
+
+  @override
+  String get authGenderHint =>
+      'শুধু-নারী সেবা ও অ্যাপটি আপনার মতো সাজাতে ব্যবহার হয়।';
+
+  @override
+  String get authGenderMissing => 'আপনার লিঙ্গ বেছে নিন।';
+
+  @override
+  String get authEmail => 'ইমেইল (ঐচ্ছিক)';
+
+  @override
+  String get authEmailInvalid => 'সঠিক ইমেইল ঠিকানা লিখুন।';
+
+  @override
+  String get authEditLater => 'এই তথ্য পরে প্রোফাইল থেকে বদলাতে পারবেন।';
 
   @override
   String get onbTagline => 'ঘরের কাজে বিশ্বস্ত সাহায্য';
@@ -88,28 +197,27 @@ class CustomerL10nBn extends CustomerL10n {
   String get onbStart => 'শুরু করুন';
 
   @override
-  String get onbSlide1Title => 'কাছাকাছি সাহায্য খুঁজুন';
+  String get onbSlide1Title => 'সাহায্য, একদম আপনার দরজায়';
 
   @override
   String get onbSlide1Body =>
-      'ইলেকট্রিশিয়ান, প্লাম্বার, পরিচ্ছন্নতাকর্মী ও আরও অনেকে, আপনার বাসার কাছেই।';
+      'ইলেকট্রিশিয়ান, প্লাম্বার, পরিচ্ছন্নতাকর্মী ও আরও অনেকে, ঢাকায় আপনার কাছেই।';
 
   @override
-  String get onbSlide2Title => 'যাচাইকৃত সেবাদাতা';
+  String get onbSlide2Title => 'প্রত্যেক সেবাদাতা যাচাইকৃত';
 
   @override
   String get onbSlide2Body =>
-      'কাজ শুরুর আগে প্রত্যেক সেবাদাতার এনআইডি, পুলিশ ক্লিয়ারেন্স ও দক্ষতা যাচাই করা হয়।';
+      'কাজ শুরুর আগে প্রত্যেকে জাতীয় পরিচয়পত্র আর, কাজে দরকার হলে, লাইসেন্স দেখান।';
 
   @override
-  String get onbSlide3Title => 'নির্দিষ্ট দাম, নগদে পরিশোধ';
+  String get onbSlide3Title => 'ন্যায্য দাম। নগদে পরিশোধ।';
 
   @override
-  String get onbSlide3Body =>
-      'বুক করার আগেই দাম দেখুন। কাজ শেষে সেবাদাতাকে নগদে টাকা দিন।';
+  String get onbSlide3Body => 'বুক করার আগেই দাম দেখুন, টাকা দিন কাজ শেষ হলে।';
 
   @override
-  String get bookingsTitle => 'আমার বুকিং';
+  String get bookingsTitle => 'অ্যাক্টিভিটি';
 
   @override
   String get bookingsUpcoming => 'আসন্ন';
@@ -118,18 +226,18 @@ class CustomerL10nBn extends CustomerL10n {
   String get bookingsPast => 'আগের';
 
   @override
-  String get bookingsEmptyUpcoming => 'কোনো আসন্ন বুকিং নেই';
+  String get bookingsEmptyUpcoming => 'কোনো আসন্ন অ্যাক্টিভিটি নেই';
 
   @override
   String get bookingsEmptyUpcomingBody =>
-      'যাচাইকৃত একজন সেবাদাতা বুক করুন, বুকিংটি এখানে দেখা যাবে।';
+      'যাচাইকৃত একজন সেবাদাতা বুক করুন, এখানে দেখা যাবে।';
 
   @override
-  String get bookingsEmptyPast => 'এখনো কোনো আগের বুকিং নেই';
+  String get bookingsEmptyPast => 'এখনো কোনো আগের অ্যাক্টিভিটি নেই';
 
   @override
   String get bookingsEmptyPastBody =>
-      'শেষ হওয়া ও বাতিল বুকিং এখানে দেখা যাবে।';
+      'শেষ হওয়া ও বাতিল অ্যাক্টিভিটি এখানে দেখা যাবে।';
 
   @override
   String get bookingsBookService => 'সেবা বুক করুন';
@@ -992,7 +1100,7 @@ class CustomerL10nBn extends CustomerL10n {
       'আপনার মতামত PAO-কে নিরাপদ ও নির্ভরযোগ্য রাখে।';
 
   @override
-  String get ratingMyBookings => 'আমার বুকিং';
+  String get ratingMyBookings => 'আমার অ্যাক্টিভিটি';
 
   @override
   String get connectivityStale =>
@@ -1554,4 +1662,222 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String get deliveryCancelled => 'বাতিল';
+
+  @override
+  String get authPresentAddress => 'বর্তমান ঠিকানা (ঐচ্ছিক)';
+
+  @override
+  String get authPermanentAddress => 'স্থায়ী ঠিকানা (ঐচ্ছিক)';
+
+  @override
+  String get activitiesAll => 'সব';
+
+  @override
+  String get activitiesOther => 'অন্যান্য সেবা';
+
+  @override
+  String get inboxAll => 'সব';
+
+  @override
+  String get inboxOffers => 'অফার';
+
+  @override
+  String get inboxMessages => 'মেসেজ';
+
+  @override
+  String get inboxEmpty => 'এখনো কিছু নেই';
+
+  @override
+  String get inboxEmptyBody => 'PAO-র অফার আর মেসেজ এখানে আসবে।';
+
+  @override
+  String inboxOff(int percent) {
+    return '$percent% ছাড়';
+  }
+
+  @override
+  String inboxUpTo(String amount) {
+    return 'সর্বোচ্চ $amount';
+  }
+
+  @override
+  String inboxValidUntil(String date) {
+    return '$date পর্যন্ত';
+  }
+
+  @override
+  String get inboxExpired => 'মেয়াদ শেষ';
+
+  @override
+  String get inboxUseOffer => 'অফার নিন';
+
+  @override
+  String inboxCodeCopied(String code) {
+    return 'কোড $code কপি হয়েছে। বুকিংয়ের সময় দিন।';
+  }
+
+  @override
+  String get inboxUnread => 'পড়া হয়নি';
+
+  @override
+  String get homeNotifications => 'নোটিফিকেশন';
+
+  @override
+  String get provLicenceExpired => 'লাইসেন্সের মেয়াদ শেষ';
+
+  @override
+  String get provLicenceWarnTitle => 'এই পার্টনারের লাইসেন্সের মেয়াদ শেষ';
+
+  @override
+  String get provLicenceWarnBody =>
+      'এই সেবার জন্য তাঁর লাইসেন্সের মেয়াদ শেষ অথবা লাইসেন্স নেই। আপনি চাইলে তবুও বুক করতে পারেন, অথবা অন্য পার্টনার বেছে নিন।';
+
+  @override
+  String get provLicenceWarnGo => 'তবুও বুক করুন';
+
+  @override
+  String get provLicenceWarnBack => 'অন্য পার্টনার বেছে নিন';
+
+  @override
+  String get bazarListTitle => 'আপনার বাজারের তালিকা';
+
+  @override
+  String get bazarListHint =>
+      'শপার এগুলো কিনে দোকানে টাকা দেবেন। আপনি দেবেন শপার ফি আর রসিদের টাকা, বাজেটের বেশি কখনো নয়।';
+
+  @override
+  String get bazarItemLabel => 'জিনিস';
+
+  @override
+  String get bazarItemHint => 'রুই মাছ';
+
+  @override
+  String get bazarQtyLabel => 'পরিমাণ';
+
+  @override
+  String get bazarQtyHint => '১ কেজি';
+
+  @override
+  String get bazarAdd => 'যোগ করুন';
+
+  @override
+  String bazarRemove(String item) {
+    return '$item বাদ দিন';
+  }
+
+  @override
+  String bazarCount(String count, String max) {
+    return '$maxটির মধ্যে $countটি জিনিস';
+  }
+
+  @override
+  String get bazarEmpty => 'অন্তত একটি জিনিস যোগ করুন।';
+
+  @override
+  String get bazarBudgetLabel => 'বাজেট';
+
+  @override
+  String bazarBudgetHelp(String min, String max) {
+    return '$min থেকে $max। শপার এর বেশি খরচ করবেন না।';
+  }
+
+  @override
+  String bazarBudgetInvalid(String min, String max) {
+    return '$min থেকে $max এর মধ্যে বাজেট দিন।';
+  }
+
+  @override
+  String get bazarPhotoTitle => 'হাতে লেখা তালিকার ছবি (ঐচ্ছিক)';
+
+  @override
+  String get bazarPhotoFailed => 'আপলোড হয়নি। আবার চেষ্টা করতে চাপুন।';
+
+  @override
+  String get bazarPhotoRemove => 'ছবি সরান';
+
+  @override
+  String bazarBillNote(String budget) {
+    return 'সাথে রসিদের টাকা, সর্বোচ্চ $budget। শপার পৌঁছে দিলে নগদে দিন।';
+  }
+
+  @override
+  String get bazarCardTitle => 'বাজারের তালিকা';
+
+  @override
+  String bazarCardBudget(String amount) {
+    return 'বাজেট $amount';
+  }
+
+  @override
+  String bazarCardReceipt(String amount) {
+    return 'রসিদ $amount';
+  }
+
+  @override
+  String get bazarCardNoReceipt => 'কেনার পর শপার রসিদ যোগ করবেন।';
+
+  @override
+  String get bazarCardListPhoto => 'আপনার তালিকার ছবি';
+
+  @override
+  String get bazarCardReceiptPhotos => 'রসিদের ছবি';
+
+  @override
+  String get cateringTitle => 'ক্যাটারার খুঁজুন';
+
+  @override
+  String get cateringOffice => 'অফিস';
+
+  @override
+  String get cateringParty => 'পার্টি';
+
+  @override
+  String get cateringAnyDay => 'যেকোনো দিন';
+
+  @override
+  String get cateringEmptyTitle => 'এখনো কোনো ক্যাটারার আপনার এলাকায় আসেন না';
+
+  @override
+  String get cateringEmptyBody =>
+      'অন্য দিন দেখুন, অথবা অফিস ও পার্টির মধ্যে বদলান।';
+
+  @override
+  String cateringFrom(String price) {
+    return '$price থেকে';
+  }
+
+  @override
+  String cateringDays(String days) {
+    return 'রান্না করেন $days';
+  }
+
+  @override
+  String get cateringEveryDay => 'প্রতিদিন';
+
+  @override
+  String cateringRadius(String km) {
+    return '$km কিমির মধ্যে ডেলিভারি';
+  }
+
+  @override
+  String cateringMinBoxes(String count) {
+    return 'অফিস অর্ডার কমপক্ষে $count বক্স';
+  }
+
+  @override
+  String cateringMinGuests(String count) {
+    return 'পার্টি কমপক্ষে $count জন অতিথি';
+  }
+
+  @override
+  String get cateringMenu => 'মেনুর ছবি';
+
+  @override
+  String get cateringNoPhotos => 'এখনো মেনুর ছবি নেই।';
+
+  @override
+  String get cateringOrder => 'অর্ডার করুন';
+
+  @override
+  String get cateringPrices => 'দাম';
 }

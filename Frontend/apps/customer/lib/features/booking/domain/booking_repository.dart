@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:pao_api/pao_api.dart';
 
 /// Reads one of the customer's bookings; the waiting, live, cancel and rating
@@ -37,4 +39,11 @@ abstract interface class BookingRepository implements BookingReader {
   /// Requests the booking; repeating it with the same [key] returns the first
   /// result instead of a second booking.
   Future<Booking> create(BookingCreate request, {required String key});
+
+  /// Requests a Bazar order: the booking for the shopper fee and the list
+  /// (C71, ADR-0051); the same [key] returns the first order.
+  Future<Booking> createBazar(BazarOrderInput request, {required String key});
+
+  /// Uploads a photo of a handwritten list; returns its media ID.
+  Future<String> uploadListPhoto(Uint8List bytes);
 }

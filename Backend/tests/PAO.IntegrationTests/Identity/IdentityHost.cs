@@ -31,6 +31,8 @@ public sealed class FixedLevels : IVerificationSharedService
     public Task<IReadOnlyList<VerificationItem>> GetItems(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
     public Task<int> CountPendingReviews(CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlySet<Guid>> LapsedLicences(Guid serviceId, string requirement, IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
 }
 
 public sealed record Answer(HttpStatusCode Status, JsonElement Body, HttpResponseMessage Response)

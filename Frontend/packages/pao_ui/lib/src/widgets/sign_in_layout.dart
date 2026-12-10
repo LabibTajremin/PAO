@@ -4,17 +4,18 @@ import 'package:pao_ui/src/tokens/accent.dart';
 import 'package:pao_ui/src/tokens/colors.dart';
 import 'package:pao_ui/src/tokens/metrics.dart';
 import 'package:pao_ui/src/tokens/shape.dart';
-import 'package:pao_ui/src/widgets/logo.dart';
+import 'package:pao_ui/src/widgets/sign_in_parts.dart';
 
-/// The sign-in page of the owner's demo (P24): the hero illustration fills the
-/// top ~55% with the inverse wordmark and [tagline] over it, and a rounded
-/// sheet holding [title], [subtitle] and the form [children] rises over
-/// its lower edge. The page scrolls, so the form stays reachable above the
-/// keyboard.
+/// The sign-in page (C03, M03): the hero illustration fills the top ~55% on
+/// royal blue, with the cream logo, the [brand] line and the [tagline]
+/// centred over it, and a rounded sheet with a handle, the centred [title],
+/// [subtitle] and the form [children] rises over its lower edge. The page
+/// scrolls, so the form stays reachable above the keyboard.
 class PaoSignInLayout extends StatelessWidget {
   /// Creates the layout.
   const PaoSignInLayout({
     required this.hero,
+    required this.brand,
     required this.tagline,
     required this.title,
     required this.subtitle,
@@ -25,10 +26,13 @@ class PaoSignInLayout extends StatelessWidget {
   /// The illustration, usually the app's `*.signin.hero` slot.
   final Widget hero;
 
+  /// The line under the logo: "Daily Helper" or "Partner".
+  final String brand;
+
   /// The admin-set tagline in the current language.
   final String tagline;
 
-  /// The sheet's heading.
+  /// The sheet's heading; a "PAO" in it is drawn as the logo.
   final String title;
 
   /// One line under the heading.
@@ -40,106 +44,73 @@ class PaoSignInLayout extends StatelessWidget {
   /// The hero's share of the screen height.
   static const heroShare = .55;
 
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    // The seed heroes are drawn on this navy, so the band behind them matches
-    // in both themes.
-    final navy = AccentPreset.navy.primary;
-    return Scaffold(
-      backgroundColor: navy,
-      body: LayoutBuilder(
-        builder: (context, box) {
-          final heroHeight = box.maxHeight * heroShare;
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(
-                  height: heroHeight,
-                  width: box.maxWidth,
-                  child: _Hero(
-                    hero: PaoHero(tag: PaoHero.signInArt, child: hero),
-                    tagline: tagline,
-                  ),
-                ),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: box.maxHeight - heroHeight + PaoSpace.xxl,
-                  ),
-                  child: Transform.translate(
-                    offset: const Offset(0, -PaoSpace.xxl),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: context.pao.paper,
-                        borderRadius: PaoShape.sheet,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(PaoSpace.xl),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(title, style: text.headlineSmall),
-                            const SizedBox(height: PaoSpace.xs),
-                            Text(
-                              subtitle,
-                              style: text.bodyMedium!.copyWith(
-                                color: context.pao.inkMuted,
-                              ),
-                            ),
-                            const SizedBox(height: PaoSpace.xl),
-                            ...children,
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _Hero extends StatelessWidget {
-  const _Hero({required this.hero, required this.tagline});
-
-  final Widget hero;
-  final String tagline;
+  /// The blue behind the hero, the splash blue in both themes.
+  static final Color ground = AccentPreset.royal.primary;
 
   @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      FittedBox(
-        fit: BoxFit.cover,
-        alignment: Alignment.bottomCenter,
-        child: SizedBox(width: 1170, child: hero),
-      ),
-      SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.all(PaoSpace.xl),
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: ground,
+    body: LayoutBuilder(
+      builder: (context, box) {
+        final heroHeight = box.maxHeight * heroShare;
+        return SingleChildScrollView(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const PaoLogo(
-                variant: PaoLogoVariant.wordmark,
-                height: 32,
-                inverse: true,
+              SizedBox(
+                height: heroHeight,
+                width: box.maxWidth,
+                child: SignInHero(
+                  hero: PaoHero(tag: PaoHero.signInArt, child: hero),
+                  ground: ground,
+                  brand: brand,
+                  tagline: tagline,
+                ),
               ),
-              const SizedBox(height: PaoSpace.sm),
-              Text(
-                tagline,
-                style: Theme.of(context).textTheme.titleMedium!
-                    .copyWith(color: PaoColors.canvas),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: box.maxHeight - heroHeight + PaoSpace.xxl,
+                ),
+                child: Transform.translate(
+                  offset: const Offset(0, -PaoSpace.xxl),
+                  child: _sheet(context),
+                ),
               ),
             ],
           ),
-        ),
+        );
+      },
+    ),
+  );
+
+  Widget _sheet(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.pao.paper,
+      borderRadius: PaoShape.sheet,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(
+        PaoSpace.xl,
+        PaoSpace.md,
+        PaoSpace.xl,
+        PaoSpace.xl,
       ),
-    ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SheetHandle(),
+          const SizedBox(height: PaoSpace.xl),
+          SignInTitle(title),
+          const SizedBox(height: PaoSpace.sm),
+          Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge!
+                .copyWith(color: context.pao.inkMuted),
+          ),
+          const SizedBox(height: PaoSpace.xl),
+          ...children,
+        ],
+      ),
+    ),
   );
 }

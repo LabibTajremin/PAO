@@ -15,7 +15,9 @@ enum ServiceModel {
   @JsonValue(r'partner_referral')
   partnerReferral(r'partner_referral'),
   @JsonValue(r'scheduled_delivery')
-  scheduledDelivery(r'scheduled_delivery');
+  scheduledDelivery(r'scheduled_delivery'),
+  @JsonValue(r'shopping_list')
+  shoppingList(r'shopping_list');
 
   const ServiceModel(this.value);
 

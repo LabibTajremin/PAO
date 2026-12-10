@@ -22,8 +22,20 @@ const paoArtworkSlots = <String, Size>{
   'offline': Size(720, 540),
   'success.booking': Size(720, 720),
   'success.job': Size(720, 720),
+  'success.booking.female': Size(720, 720),
+  'success.job.female': Size(720, 720),
+  'partner.home.earnings': Size(256, 256),
+  'partner.home.jobs': Size(256, 256),
+  'partner.home.documents': Size(256, 256),
+  'partner.home.schedule': Size(256, 256),
+  'partner.home.ratings': Size(256, 256),
+  'partner.home.training': Size(256, 256),
+  'partner.home.help': Size(256, 256),
   'admin.login.hero': Size(1600, 1200),
 };
+
+/// The one slot whose seed is a drawn SVG rather than a painted WebP.
+const paoArtworkDrawnSlot = 'admin.login.hero';
 
 /// An illustration slot: the seed the app bundles until the server's image is
 /// cached, then that image. The box keeps the slot's ratio, so the swap never
@@ -41,13 +53,19 @@ class PaoArtwork extends StatelessWidget {
   /// Whether [image] is SVG rather than PNG or WebP.
   final bool isSvg;
 
-  /// The bundled seed of [slot].
-  static String assetFor(String slot) => 'assets/artwork/$slot.svg';
+  /// The bundled seed of [slot]: the painted WebP, or the drawn SVG of the
+  /// admin sign-in, which has no painting (ADR-0044).
+  static String assetFor(String slot) => slot == paoArtworkDrawnSlot
+      ? 'assets/artwork/$slot.svg'
+      : 'assets/artwork/$slot.webp';
 
   @override
   Widget build(BuildContext context) {
     final size = paoArtworkSlots[slot]!;
-    final seed = SvgPicture.asset(assetFor(slot), package: 'pao_ui');
+    final path = assetFor(slot);
+    final seed = slot == paoArtworkDrawnSlot
+        ? SvgPicture.asset(path, package: 'pao_ui')
+        : Image.asset(path, package: 'pao_ui');
     final file = image;
     final Widget picture;
     if (file == null) {

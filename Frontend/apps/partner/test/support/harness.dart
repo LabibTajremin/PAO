@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,8 @@ import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
 import 'package:pao_ui/pao_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_calls.dart';
 
 /// A fixed GPS fix in Banani.
 class FakeLocation implements LocationService {
@@ -58,6 +61,9 @@ class FakePush implements PushService {
   Future<bool> allowed() async => on;
 
   @override
+  Future<bool> headsUp() async => on;
+
+  @override
   Future<void> openSettings() async => settingsOpened++;
 
   @override
@@ -72,6 +78,15 @@ class FakePush implements PushService {
 
 /// Camera stand-in.
 class FakePicker extends Mock implements ImagePicker;
+
+/// On-device licence reading stand-in; set [details] to what a photo gives.
+class FakeLicenceReader implements LicenceReader {
+  /// What every photo reads as.
+  LicenceDetails details = const LicenceDetails();
+
+  @override
+  Future<LicenceDetails> read(Uint8List photo) async => details;
+}
 
 /// Every partner screen, for an account allowed everywhere.
 final List<String> allScreens = [
@@ -88,7 +103,14 @@ Map<String, Object?> verification({bool cleared = true, int level = 1}) => {
 
 /// Services over a mocked API, with helpers to sign in.
 class Harness {
-  Harness._(this.services, this.http, this.launched, this.picker, this.sent);
+  Harness._(
+    this.services,
+    this.http,
+    this.launched,
+    this.picker,
+    this.sent,
+    this.media,
+  );
 
   /// App services under test.
   final AppServices services;
@@ -105,6 +127,9 @@ class Harness {
   /// Every request sent, to assert bodies.
   final List<RequestOptions> sent;
 
+  /// Call audio for every call the app opens.
+  final FakeCallMedia media;
+
   /// The JSON body of the last request to [path].
   Object? bodyOf(String path) {
     final data = sent.lastWhere((o) => o.path == path).data;
@@ -113,6 +138,9 @@ class Harness {
 
   /// Push stand-in.
   FakePush get push => services.push as FakePush;
+
+  /// Licence reading stand-in.
+  FakeLicenceReader get reader => services.licenceReader as FakeLicenceReader;
 
   /// Location stand-in.
   FakeLocation get location => services.location as FakeLocation;
@@ -136,6 +164,7 @@ class Harness {
     );
     final launched = <Uri>[];
     final picker = FakePicker();
+    final media = FakeCallMedia();
     final services = AppServices(
       sessions: SessionManager(MemorySessionStore()),
       permissions: PermissionService(dio),
@@ -152,9 +181,11 @@ class Harness {
       ),
       photos: PhotoSource(picker),
       push: FakePush(),
+      licenceReader: FakeLicenceReader(),
+      callMedia: () => media,
       clock: () => now ?? DateTime.utc(2026, 10, 9, 4),
     );
-    return Harness._(services, http, launched, picker, sent);
+    return Harness._(services, http, launched, picker, sent, media);
   }
 
   /// Signs in with [screens], loading permissions and the gate in real async.
@@ -198,6 +229,27 @@ class Harness {
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
     await tester.pumpAndSettle();
+  }
+
+  /// Taps the free call button for [name], checks the call rings, then hangs
+  /// up and waits for the call screen to close (P34).
+  Future<void> callAndHangUp(WidgetTester tester, String name) async {
+    http
+      ..onPost('/v1/provider/jobs/b1/calls', (s) => s.reply(201, sessionJson()))
+      ..onPost(
+        '/v1/provider/calls/c1/end',
+        (s) => s.reply(200, callJson(status: 'missed')),
+      );
+    final button = find.text('Call $name, free');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await settle(tester);
+    expect(find.text('Ringing…'), findsOneWidget);
+    expect(media.calls.last, 'join wss://calls.test tok');
+    await tester.tap(find.bySemanticsLabel('End'));
+    await settle(tester);
+    expect(sent.last.path, '/v1/provider/calls/c1/end');
+    await waitForClose(tester);
   }
 
   /// Navigates the running app.

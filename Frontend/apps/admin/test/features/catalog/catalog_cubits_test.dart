@@ -1,6 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_admin/features/catalog/domain/catalog_repository.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_cubits.dart';
+import 'package:pao_admin/features/catalog/presentation/catalog_labels.dart';
+import 'package:pao_admin/l10n/generated/admin_localizations.dart';
 import 'package:pao_admin/shared/form_checks.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
@@ -25,6 +28,15 @@ class _Catalog implements CatalogRepository {
   @override
   Future<Category> saveCategory(String? id, CategoryInput input) =>
       _maybeFail(() => Category.fromJson(fx.category()));
+
+  @override
+  Future<List<LicenceType>> licenceTypes() async => [];
+
+  @override
+  Future<LicenceType> saveLicenceType(String? id, LicenceTypeInput input) =>
+      _maybeFail(
+        () => LicenceType(id: id ?? 'l1', name: input.name, active: true),
+      );
 
   @override
   Future<Service> saveService(String? id, ServiceInput input) =>
@@ -60,6 +72,14 @@ class _Catalog implements CatalogRepository {
 }
 
 void main() {
+  test('every service model has a label', () {
+    final t = lookupAdminL10n(const Locale('en'));
+    expect(modelLabel(t, ServiceModel.shoppingList), 'Shopping list');
+    for (final m in ServiceModel.values) {
+      expect(modelLabel(t, m), isNotEmpty);
+    }
+  });
+
   test('a refused category save keeps the tree as it was', () async {
     final repo = _Catalog()..fail = const ApiFailure('CONFLICT', status: 409);
     final cubit = CatalogCubit(repo);

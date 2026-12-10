@@ -36,5 +36,7 @@ void main() {
     expect(await photos.capture(selfie: true), stubJpeg);
     expect(await photos.pick(), stubJpeg);
     expect(stubJpeg.take(2), [0xff, 0xd8]);
+    const read = StubNidReader.new;
+    expect((await read().read(stubJpeg, stubJpeg)).name, 'Nusrat Jahan');
   });
 }

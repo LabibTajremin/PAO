@@ -5,7 +5,7 @@ namespace PAO.IntegrationTests.Areas;
 
 public sealed class SeedCommandTests(MigratedDatabase database) : IClassFixture<MigratedDatabase>
 {
-    // Production refuses the console SMS and log push adapters; the FCM file is read only on first push.
+    // Production refuses the console SMS and log push adapters and the dev LiveKit keys; the FCM file is read only on first push.
     private System.Collections.Hashtable Prod()
     {
         var env = Hosts.Environment(database.Url, "prod");
@@ -14,6 +14,9 @@ public sealed class SeedCommandTests(MigratedDatabase database) : IClassFixture<
         env["SSLWIRELESS_SID"] = "sid";
         env["PUSH_ADAPTER"] = "fcm";
         env["FCM_CREDENTIALS_FILE"] = "/nonexistent/fcm.json";
+        env["LIVEKIT_URL"] = "wss://calls.example";
+        env["LIVEKIT_API_KEY"] = "key";
+        env["LIVEKIT_API_SECRET"] = new string('s', 32);
         return env;
     }
 

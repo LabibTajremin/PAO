@@ -19,6 +19,10 @@ public static class VerificationEvents
     public const string Level2SessionScheduled = "verification.Level2SessionScheduled";
     /// <summary>The `"verification.Level2ResultRecorded"` value.</summary>
     public const string Level2ResultRecorded = "verification.Level2ResultRecorded";
+    /// <summary>The `"verification.LicenceExpiring"` value.</summary>
+    public const string LicenceExpiring = "verification.LicenceExpiring";
+    /// <summary>The `"verification.LicenceExpired"` value.</summary>
+    public const string LicenceExpired = "verification.LicenceExpired";
 }
 
 /// <summary>A merchant's verification level changed.</summary>
@@ -116,4 +120,32 @@ public sealed record Level2ResultRecorded : IDomainEvent
     public required string Result { get; init; }
     /// <summary>The actor id.</summary>
     public Guid? ActorId { get; init; }
+}
+
+/// <summary>A licence expires in `DaysLeft` days (30, 7 or 1; ADR-0050).</summary>
+public sealed record LicenceExpiring : IDomainEvent
+{
+    /// <summary>The name.</summary>
+    public string Name { get; } = VerificationEvents.LicenceExpiring;
+    /// <summary>The provider id.</summary>
+    public required Guid ProviderId { get; init; }
+    /// <summary>The service name in English.</summary>
+    public required string ServiceEn { get; init; }
+    /// <summary>The service name in Bangla.</summary>
+    public required string ServiceBn { get; init; }
+    /// <summary>The days left.</summary>
+    public required int DaysLeft { get; init; }
+}
+
+/// <summary>A licence has expired; sent once, then weekly until renewed (ADR-0050).</summary>
+public sealed record LicenceExpired : IDomainEvent
+{
+    /// <summary>The name.</summary>
+    public string Name { get; } = VerificationEvents.LicenceExpired;
+    /// <summary>The provider id.</summary>
+    public required Guid ProviderId { get; init; }
+    /// <summary>The service name in English.</summary>
+    public required string ServiceEn { get; init; }
+    /// <summary>The service name in Bangla.</summary>
+    public required string ServiceBn { get; init; }
 }

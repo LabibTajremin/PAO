@@ -16,22 +16,26 @@ void main() {
     tester,
   ) async {
     final name = TextEditingController();
+    final phone = TextEditingController();
     String? code;
     var tapped = 0;
     await _pump(tester, [
       PaoTextField(label: 'Name', controller: name),
+      PaoPhoneField(label: 'Mobile number', controller: phone),
       PaoOtpInput(onCompleted: (c) => code = c),
       for (var i = 0; i < 40; i++) SizedBox(height: 80, child: Text('row $i')),
       TextButton(onPressed: () => tapped++, child: const Text('Far away')),
     ]);
     await typeInto(tester, 'Name', 'Nusrat');
+    await typePhone(tester, '01711000000');
     await enterCode(tester, '123456');
-    expect([name.text, code], ['Nusrat', '123456']);
+    expect([name.text, phone.text, code], ['Nusrat', '01711000000', '123456']);
     expect(shownTexts(), contains('Name'));
     await tapText(tester, 'Far away');
     expect(tapped, 1);
     await pumpUntil(tester, find.textContaining('row'), atLeast: 2);
     name.dispose();
+    phone.dispose();
   });
 
   testWidgets('says what was on screen when the wait runs out', (tester) async {

@@ -1,0 +1,94 @@
+# Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049).
+customerInbox:
+  get:
+    operationId: listCustomerInbox
+    tags:
+    - Customer
+    summary: Personal offers and messages from the PAO team, newest first
+    x-permission: notification:read:own
+    parameters:
+    - name: kind
+      in: query
+      description: Only offers or only messages; absent lists both.
+      schema: { $ref: ../schemas/inbox.yaml#/InboxKind }
+    - $ref: ../components/parameters.yaml#/Cursor
+    - $ref: ../components/parameters.yaml#/Limit
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/inbox.yaml#/InboxList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+customerInboxRead:
+  post:
+    operationId: markCustomerInboxRead
+    tags:
+    - Customer
+    summary: Mark one inbox entry read
+    x-permission: notification:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/MessageId
+    responses:
+      '204':
+        description: No content
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+adminCampaigns:
+  get:
+    operationId: listCampaigns
+    tags:
+    - Admin campaigns
+    summary: The newest 50 campaigns, scheduled and sent
+    x-permission: campaign:manage
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/inbox.yaml#/CampaignList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+  post:
+    operationId: createCampaign
+    tags:
+    - Admin campaigns
+    summary: Schedule an offer or message to one customer, a segment or everyone
+    description: >-
+      `{first_name}` in the title or body becomes each customer's first name. Each offer
+      gets its own single-use code. The worker sends it within a minute of `sendAt`.
+    x-permission: campaign:manage
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/inbox.yaml#/CampaignInput
+    responses:
+      '201':
+        description: Scheduled
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/inbox.yaml#/Campaign
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed

@@ -21,10 +21,14 @@ class PushChannel {
 
 /// The channels, in the order the phone's settings list them.
 const pushChannels = [
+  PushChannel('pao_calls', 'Calls', 'Free calls about a booking'),
   PushChannel('pao_bookings', 'Bookings', 'New requests and booking updates'),
   PushChannel('pao_account', 'Account', 'Payments, dues and verification'),
   PushChannel('pao_general', 'General', 'News from PAO'),
 ];
+
+/// The channel of a message that names none.
+const defaultPushChannel = 'pao_bookings';
 
 /// Shows notifications from inside the app, which FCM does not do on Android
 /// while the app is in the foreground.
@@ -41,6 +45,10 @@ abstract interface class LocalNotifier {
     String channel,
     Map<String, Object?> data,
   );
+
+  /// Whether calls and bookings pop up as banners: notifications allowed and
+  /// neither channel lowered in the phone's settings (C60b, M37).
+  Future<bool> headsUp();
 }
 
 /// [LocalNotifier] on flutter_local_notifications.
@@ -106,11 +114,32 @@ class PluginLocalNotifier implements LocalNotifier {
         channelName(channel),
         importance: Importance.high,
         priority: Priority.high,
+        // A ringing call should light the screen like a phone call does.
+        fullScreenIntent: channel == _calls,
+        category: channel == _calls ? AndroidNotificationCategory.call : null,
       ),
     ),
     payload: jsonEncode(data),
   );
+
+  @override
+  Future<bool> headsUp() async {
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android == null) return true;
+    if (!(await android.areNotificationsEnabled() ?? true)) return false;
+    final channels = await android.getNotificationChannels() ?? const [];
+    return !channels.any(
+      (c) =>
+          _popUp.contains(c.id) && c.importance.value < Importance.high.value,
+    );
+  }
 }
+
+const _calls = 'pao_calls';
+const Set<String> _popUp = {_calls, 'pao_bookings'};
 
 /// The display name of [id]; unknown ids use the general channel's name.
 String channelName(String id) => pushChannels

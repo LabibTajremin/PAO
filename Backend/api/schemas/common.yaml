@@ -88,6 +88,7 @@ ErrorCode:
     - MERCHANT_DUE_LIMIT
     - DELIVERY_CUTOFF_PASSED
     - PAYMENT_NOT_PENDING
+    - OUT_OF_SECTION
 Money:
   type: integer
   format: int64

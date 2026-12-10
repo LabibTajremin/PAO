@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/app/gate.dart';
+import 'package:pao_customer/features/calls/api_customer_calls.dart';
 import 'package:pao_customer/features/location/domain/places.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 
@@ -20,12 +21,15 @@ class AppServices {
     required this.launcher,
     required this.photos,
     required this.push,
+    required this.nidReader,
+    required this.callMedia,
     this.places = const NoPlacesService(),
     AppLookService? look,
     DateTime Function()? clock,
   }) : now = clock ?? DateTime.now,
        look = look ?? AppLookService(api, MemoryLookStore(), app: 'customer'),
        gate = ProfileGate(api),
+       calls = ApiCustomerCalls(api),
        themeMode = ThemeModeController(prefs);
 
   /// The signed-in session.
@@ -61,6 +65,9 @@ class AppServices {
   /// Push notifications.
   final PushService push;
 
+  /// Reads the NID card on the device during set-up (C05).
+  final NidReader nidReader;
+
   /// Address search on the maps provider (C06).
   final PlacesService places;
 
@@ -69,6 +76,12 @@ class AppServices {
 
   /// Whether the signed-in customer still has to set up a profile.
   final ProfileGate gate;
+
+  /// Free in-app calls with the provider (P34).
+  final CallApi calls;
+
+  /// Audio for one call; a fresh one per call.
+  final CallMedia Function() callMedia;
 
   /// Tagline and illustrations the admin changes without a release (ADR-0040).
   final AppLookService look;

@@ -14,6 +14,7 @@ Each concern has one file in `config/`, bound to a typed options class
 | `jwt.json` | `Jwt` | `KeyId`, `SigningKey`, `PreviousPublicKeys`, `AccessTokenTtlSeconds` |
 | `logging.json` | `Logging` | `Level`, `Directory`, `WriteFiles` |
 | `push.json` | `Push` | `Adapter`, `FcmCredentialsFile`, `FcmCredentialsJson` |
+| `calls.json` | `Calls` | `Url`, `ApiKey`, `ApiSecret`, `TokenMinutes` (ADR-0053; the checked-in values are LiveKit's public `--dev` pair) |
 | `redis.json` | `Redis` | `Url` |
 | `sms.json` | `Sms` | `Adapter`, `SslWirelessEndpoint`, `SslWirelessApiToken`, `SslWirelessSid`, `TimeoutSeconds`, `VerificationEnabled`, `FixedCode` |
 | `smtp.json` | `Smtp` | `Host`, `Port`, `UseTls`, `From`, `Username`, `Password` |

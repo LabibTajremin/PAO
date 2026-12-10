@@ -147,4 +147,10 @@ void main() {
     expect(find.byType(PaoArtwork), findsOneWidget);
     expect(tester.widget<PaoArtwork>(find.byType(PaoArtwork)).image, isNotNull);
   });
+
+  test('a woman sees the female success painting', () {
+    expect(genderedSlot('success.job', 'female'), 'success.job.female');
+    expect(genderedSlot('success.job', 'male'), 'success.job');
+    expect(genderedSlot('success.job', null), 'success.job');
+  });
 }

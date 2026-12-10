@@ -8,21 +8,17 @@
   "@authPhoneTitle": {
     "description": "M03 title."
   },
-  "authPhoneBody": "We will text you a code to sign in.",
+  "authPhoneBody": "Find work near you and get paid for your skills",
   "@authPhoneBody": {
     "description": "M03 body."
   },
-  "authWelcome": "Welcome to PAO Partner",
+  "authWelcome": "Welcome, partner",
   "@authWelcome": {
     "description": "M03 sheet heading"
   },
   "authSendOtp": "Send OTP",
   "@authSendOtp": {
     "description": "M03 button"
-  },
-  "authTermsNote": "By continuing you agree to PAO's partner terms and privacy policy.",
-  "@authTermsNote": {
-    "description": "M03 consent note"
   },
   "authPhoneLabel": "Mobile number",
   "@authPhoneLabel": {
@@ -82,27 +78,27 @@
   "@onbStart": {
     "description": "M02 button on the last slide."
   },
-  "onbSlide1Title": "Get jobs near you",
+  "onbSlide1Title": "Jobs near you",
   "@onbSlide1Title": {
     "description": "M02 slide 1 title."
   },
-  "onbSlide1Body": "Customers nearby book your services. Accept the jobs that suit you.",
+  "onbSlide1Body": "Get requests from customers close by, on your own schedule.",
   "@onbSlide1Body": {
     "description": "M02 slide 1 body."
   },
-  "onbSlide2Title": "Fixed prices, cash in hand",
+  "onbSlide2Title": "Get verified once",
   "@onbSlide2Title": {
     "description": "M02 slide 2 title."
   },
-  "onbSlide2Body": "PAO sets the prices, so there is no haggling. Customers pay you in cash when the job is done.",
+  "onbSlide2Body": "Add your NID, a live selfie and any licence your service needs.",
   "@onbSlide2Body": {
     "description": "M02 slide 2 body."
   },
-  "onbSlide3Title": "Verified and trusted",
+  "onbSlide3Title": "Watch your earnings grow",
   "@onbSlide3Title": {
     "description": "M02 slide 3 title."
   },
-  "onbSlide3Body": "Verify your documents once to earn the Verified badge and start getting requests.",
+  "onbSlide3Body": "Track every job and every taka in one place.",
   "@onbSlide3Body": {
     "description": "M02 slide 3 body."
   },
@@ -225,6 +221,15 @@
   "enrolServicesHint": "Choose up to 5 services you offer.",
   "@enrolServicesHint": {
     "description": "M06 hint."
+  },
+  "enrolServicesContinue": "Continue · {count} selected",
+  "@enrolServicesContinue": {
+    "description": "Main button on the services step once some are picked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "enrolServicesError": "Choose at least one service.",
   "@enrolServicesError": {
@@ -2093,5 +2098,290 @@
   "deliveryCancelled": "Cancelled",
   "@deliveryCancelled": {
     "description": "P25 scheduled delivery"
+  },
+  "homeTileEarnings": "Earnings",
+  "@homeTileEarnings": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileJobs": "Job requests",
+  "@homeTileJobs": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileDocuments": "Licences",
+  "@homeTileDocuments": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileSchedule": "Schedule",
+  "@homeTileSchedule": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileRatings": "Ratings",
+  "@homeTileRatings": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileTraining": "Training",
+  "@homeTileTraining": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeTileHelp": "Help",
+  "@homeTileHelp": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "homeActiveJobOpen": "Open job",
+  "@homeActiveJobOpen": {
+    "description": "M15 home tile or active-job banner (ADR-0046)"
+  },
+  "licTitle": "Licence",
+  "@licTitle": {
+    "description": "M09b licence form title"
+  },
+  "licSectionTitle": "Licences",
+  "@licSectionTitle": {
+    "description": "M31 licences section"
+  },
+  "licIntro": "Add clear photos of your licence. We read the number and expiry date from the first photo; check them before you send.",
+  "@licIntro": {
+    "description": "M09b intro"
+  },
+  "licTakePhoto": "Take photo",
+  "@licTakePhoto": {
+    "description": "M09b camera button"
+  },
+  "licFromGallery": "From gallery",
+  "@licFromGallery": {
+    "description": "M09b gallery button"
+  },
+  "licRemovePhoto": "Remove photo",
+  "@licRemovePhoto": {
+    "description": "M09b remove a photo"
+  },
+  "licUploadFailed": "Upload failed. Tap to try again.",
+  "@licUploadFailed": {
+    "description": "M09b photo upload failed"
+  },
+  "licNumber": "Licence number",
+  "@licNumber": {
+    "description": "M09b number field"
+  },
+  "licExpiry": "Expiry date",
+  "@licExpiry": {
+    "description": "M09b expiry field"
+  },
+  "licReadNote": "Filled in from the photo. Correct anything that is wrong.",
+  "@licReadNote": {
+    "description": "M09b after OCR (item 31)"
+  },
+  "licSend": "Send for review",
+  "@licSend": {
+    "description": "M09b submit"
+  },
+  "licGone": "This service no longer asks for a licence.",
+  "@licGone": {
+    "description": "M09b when the licence is not found"
+  },
+  "licStatusMissing": "Not added",
+  "@licStatusMissing": {
+    "description": "Licence status"
+  },
+  "licStatusPending": "In review",
+  "@licStatusPending": {
+    "description": "Licence status"
+  },
+  "licStatusApproved": "Approved",
+  "@licStatusApproved": {
+    "description": "Licence status"
+  },
+  "licStatusRejected": "Rejected",
+  "@licStatusRejected": {
+    "description": "Licence status"
+  },
+  "licStatusExpired": "Expired",
+  "@licStatusExpired": {
+    "description": "Licence status"
+  },
+  "licRequired": "Required for {service}",
+  "@licRequired": {
+    "description": "M31 licence row, required",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "licOptional": "Optional for {service}",
+  "@licOptional": {
+    "description": "M31 licence row, optional",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "licExpiredOn": "Expired on {date}. You still get jobs, but customers see a warning.",
+  "@licExpiredOn": {
+    "description": "Expired licence (item 14)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licExpiresOn": "Expires on {date}. Renew it soon.",
+  "@licExpiresOn": {
+    "description": "Licence expiring within 30 days",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLicenceExpired": "Your {licence} has expired. Customers see a warning before booking you. Renew it now.",
+  "@homeLicenceExpired": {
+    "description": "M15c banner",
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLicenceExpiring": "Your {licence} expires on {date}. Renew it so customers see no warning.",
+  "@homeLicenceExpiring": {
+    "description": "M15 banner",
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "catSetupTitle": "Catering",
+  "@catSetupTitle": {
+    "description": "M38 title and profile menu entry"
+  },
+  "catSaved": "Catering setup saved.",
+  "@catSaved": {
+    "description": "M38 saved snackbar"
+  },
+  "catNew": "Set up catering so customers can find you for office lunches and parties.",
+  "@catNew": {
+    "description": "M38 banner before the first save"
+  },
+  "catOffice": "Office lunch boxes",
+  "@catOffice": {
+    "description": "M38 office switch"
+  },
+  "catParty": "Parties and events",
+  "@catParty": {
+    "description": "M38 party switch"
+  },
+  "catPickType": "Choose office, party or both.",
+  "@catPickType": {
+    "description": "M38 error when no type is on"
+  },
+  "catDays": "Days you cook",
+  "@catDays": {
+    "description": "M38 days heading"
+  },
+  "catRadius": "Deliver within {km} km",
+  "@catRadius": {
+    "description": "M38 radius label",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "catMinBoxes": "Smallest office order (boxes)",
+  "@catMinBoxes": {
+    "description": "M38 minimum boxes field"
+  },
+  "catBadBoxes": "Enter 1 to 1,000 boxes.",
+  "@catBadBoxes": {
+    "description": "M38 minimum boxes error"
+  },
+  "catMinGuests": "Smallest party (guests)",
+  "@catMinGuests": {
+    "description": "M38 minimum guests field"
+  },
+  "catBadGuests": "Enter 1 to 2,000 guests.",
+  "@catBadGuests": {
+    "description": "M38 minimum guests error"
+  },
+  "catSave": "Save",
+  "@catSave": {
+    "description": "M38 save button"
+  },
+  "catPhotosTitle": "Menu photos",
+  "@catPhotosTitle": {
+    "description": "M39 title and link from M38"
+  },
+  "catPhotosHint": "PAO checks every photo first. Customers see approved photos only.",
+  "@catPhotosHint": {
+    "description": "M39 explanation"
+  },
+  "catApproved": "Approved",
+  "@catApproved": {
+    "description": "M39 photo status"
+  },
+  "catRejected": "Not approved",
+  "@catRejected": {
+    "description": "M39 photo status"
+  },
+  "catPending": "Pending review",
+  "@catPending": {
+    "description": "M39 photo status"
+  },
+  "bazTitle": "Bazar list",
+  "@bazTitle": {
+    "description": "Bazar list card on a job"
+  },
+  "bazBudget": "Budget {amount}",
+  "@bazBudget": {
+    "description": "Customer budget for the list",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazReceiptDone": "Receipt {amount} added",
+  "@bazReceiptDone": {
+    "description": "Receipt already recorded",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazAddReceipt": "Add receipt",
+  "@bazAddReceipt": {
+    "description": "Opens the receipt form"
+  },
+  "bazReceiptTitle": "Bazar receipt",
+  "@bazReceiptTitle": {
+    "description": "Receipt page title"
+  },
+  "bazAmount": "Amount paid",
+  "@bazAmount": {
+    "description": "Receipt amount field"
+  },
+  "bazBadAmount": "Enter ৳1 up to the budget of {amount}.",
+  "@bazBadAmount": {
+    "description": "Receipt amount error",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazPhotos": "Receipt photos (up to 5)",
+  "@bazPhotos": {
+    "description": "Receipt photos heading"
+  },
+  "bazSave": "Save receipt",
+  "@bazSave": {
+    "description": "Receipt save button"
   }
 }

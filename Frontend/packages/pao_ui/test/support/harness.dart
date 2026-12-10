@@ -8,7 +8,7 @@ import 'package:pao_ui/pao_ui.dart';
 Future<void> pumpPao(
   WidgetTester tester,
   Widget child, {
-  AccentPreset accent = AccentPreset.navy,
+  AccentPreset accent = AccentPreset.royal,
   double textScale = 1,
   Locale locale = const Locale('en'),
 }) => tester.pumpWidget(

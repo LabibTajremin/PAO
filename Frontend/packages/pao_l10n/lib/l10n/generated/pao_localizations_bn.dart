@@ -345,4 +345,125 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String get pushOffAction => 'চালু করুন';
+
+  @override
+  String termsAgree(String terms, String privacy) {
+    return 'এগিয়ে গেলে আপনি আমাদের $terms ও $privacy-তে সম্মত হচ্ছেন';
+  }
+
+  @override
+  String get termsLink => 'শর্তাবলি';
+
+  @override
+  String get privacyLink => 'গোপনীয়তা নীতি';
+
+  @override
+  String get homeBadgePromo => 'অফার';
+
+  @override
+  String get homeBadgeMostBooked => 'সবচেয়ে জনপ্রিয়';
+
+  @override
+  String get homeBadgeNew => 'নতুন';
+
+  @override
+  String get homeAll => 'সব';
+
+  @override
+  String get navActivities => 'অ্যাক্টিভিটি';
+
+  @override
+  String get navInbox => 'ইনবক্স';
+
+  @override
+  String get errorReceiptRequired => 'কাজ শেষ করার আগে বাজারের রসিদ যোগ করুন।';
+
+  @override
+  String get errorAlreadyDecided => 'এই ছবিটি আগেই যাচাই করা হয়েছে।';
+
+  @override
+  String callStart(String name) {
+    return '$name-কে ফ্রি কল করুন';
+  }
+
+  @override
+  String get callPrivacy => 'অ্যাপের ভেতরে ফ্রি কল। আপনার নম্বর গোপন থাকে।';
+
+  @override
+  String get callConnecting => 'সংযোগ হচ্ছে…';
+
+  @override
+  String get callRinging => 'রিং হচ্ছে…';
+
+  @override
+  String get callIncoming => 'PAO-তে কল আসছে';
+
+  @override
+  String get callMute => 'মিউট';
+
+  @override
+  String get callSpeaker => 'স্পিকার';
+
+  @override
+  String get callHangUp => 'কাটুন';
+
+  @override
+  String get callAnswer => 'ধরুন';
+
+  @override
+  String get callDecline => 'ফিরিয়ে দিন';
+
+  @override
+  String get callEndedHungUp => 'কল শেষ';
+
+  @override
+  String get callEndedUnanswered => 'কেউ ধরেননি';
+
+  @override
+  String get callEndedDeclined => 'কলটি ধরা হয়নি';
+
+  @override
+  String get callEndedFailed => 'কল সংযোগ করা যায়নি। ইন্টারনেট দেখুন।';
+
+  @override
+  String get callLogTitle => 'কল';
+
+  @override
+  String get callLogMine => 'আপনি কল করেছেন';
+
+  @override
+  String get callLogTheirs => 'ওনারা কল করেছেন';
+
+  @override
+  String get callLogMissed => 'মিসড';
+
+  @override
+  String get callLogDeclined => 'ধরা হয়নি';
+
+  @override
+  String callLogDuration(int minutes, int seconds) {
+    return '$minutes মিনিট $seconds সেকেন্ড';
+  }
+
+  @override
+  String get headsUpTitle => 'পপ-আপ সতর্কতা চালু করুন';
+
+  @override
+  String get headsUpBody =>
+      'কল আর বুকিংয়ের খবর স্ক্রিনের ওপরে ভেসে ওঠা দরকার, যাতে কিছু মিস না হয়। এখন সেগুলো চুপচাপ আসছে।';
+
+  @override
+  String get headsUpStep1 => '১. সেটিংস খুলুন চাপুন';
+
+  @override
+  String get headsUpStep2 => '২. নোটিফিকেশন চালু করুন';
+
+  @override
+  String get headsUpStep3 => '৩. কল আর বুকিং-এ পপ অন স্ক্রিন বেছে নিন';
+
+  @override
+  String get headsUpOpen => 'সেটিংস খুলুন';
+
+  @override
+  String get headsUpLater => 'এখন না';
 }

@@ -174,6 +174,8 @@ public sealed record BookingListItemView
     public required string Status { get; init; }
     /// <summary>The service name.</summary>
     public required Text ServiceName { get; init; }
+    /// <summary>The service, so the app can group activities by its category (C18b).</summary>
+    public required Guid ServiceId { get; init; }
     /// <summary>The other side's name.</summary>
     public required string CounterpartName { get; init; }
     /// <summary>The timing.</summary>

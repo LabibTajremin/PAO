@@ -24,13 +24,20 @@ class CatalogCubit extends LoadCubit<CatalogTree> {
 /// the service itself, null while creating one.
 class ServiceEditorData {
   /// Creates the data.
-  const ServiceEditorData(this.categories, this.service);
+  const ServiceEditorData(
+    this.categories,
+    this.service, [
+    this.licenceTypes = const [],
+  ]);
 
   /// Every category.
   final List<Category> categories;
 
   /// The service being edited.
   final Service? service;
+
+  /// The licence types the service may ask for (ADR-0050).
+  final List<LicenceType> licenceTypes;
 }
 
 /// The service editor (A04): the service, its sub-services and their prices.
@@ -51,13 +58,14 @@ class ServiceEditorCubit extends LoadCubit<ServiceEditorData> {
     String? id,
   ) async {
     final categories = (await repo.tree()).categories;
-    if (id == null) return ServiceEditorData(categories, null);
+    final licences = await repo.licenceTypes();
+    if (id == null) return ServiceEditorData(categories, null, licences);
     final service = categories
         .expand((c) => c.services)
         .where((s) => s.id == id)
         .firstOrNull;
     if (service == null) throw const ApiFailure('NOT_FOUND', status: 404);
-    return ServiceEditorData(categories, service);
+    return ServiceEditorData(categories, service, licences);
   }
 
   /// Creates ([id] null) or updates the service; returns it, or why not.

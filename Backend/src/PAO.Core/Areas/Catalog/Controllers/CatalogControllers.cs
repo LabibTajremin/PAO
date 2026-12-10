@@ -21,7 +21,6 @@ public sealed class CatalogErrorMap : IErrorMap
         [CatalogReasons.IconUnreadable] = ApiErrors.Validation("reason", "icon_unreadable"),
         [CatalogReasons.IconNotSquare] = ApiErrors.Validation("reason", "icon_not_square"),
         [CatalogReasons.IconTooSmall] = ApiErrors.Validation("reason", "icon_too_small"),
-        [CatalogReasons.IconOpaque] = ApiErrors.Validation("reason", "icon_opaque"),
         [CatalogReasons.IconLinkFailed] = ApiErrors.Validation("reason", "icon_link_failed"),
     };
 }

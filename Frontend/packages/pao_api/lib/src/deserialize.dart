@@ -8,6 +8,8 @@ import 'package:pao_api/src/model/admin_customer_list.dart';
 import 'package:pao_api/src/model/admin_customer_summary.dart';
 import 'package:pao_api/src/model/admin_login_challenge.dart';
 import 'package:pao_api/src/model/admin_login_request.dart';
+import 'package:pao_api/src/model/admin_menu_photo.dart';
+import 'package:pao_api/src/model/admin_menu_photo_list.dart';
 import 'package:pao_api/src/model/admin_password_change.dart';
 import 'package:pao_api/src/model/admin_provider_detail.dart';
 import 'package:pao_api/src/model/admin_provider_list.dart';
@@ -28,6 +30,7 @@ import 'package:pao_api/src/model/audit_list.dart';
 import 'package:pao_api/src/model/banner.dart';
 import 'package:pao_api/src/model/banner_input.dart';
 import 'package:pao_api/src/model/banner_list.dart';
+import 'package:pao_api/src/model/bazar_order_input.dart';
 import 'package:pao_api/src/model/booking.dart';
 import 'package:pao_api/src/model/booking_address.dart';
 import 'package:pao_api/src/model/booking_create.dart';
@@ -36,11 +39,22 @@ import 'package:pao_api/src/model/booking_item_input.dart';
 import 'package:pao_api/src/model/booking_list.dart';
 import 'package:pao_api/src/model/booking_party.dart';
 import 'package:pao_api/src/model/booking_summary.dart';
+import 'package:pao_api/src/model/call.dart';
+import 'package:pao_api/src/model/call_list.dart';
+import 'package:pao_api/src/model/call_session.dart';
+import 'package:pao_api/src/model/campaign.dart';
+import 'package:pao_api/src/model/campaign_input.dart';
+import 'package:pao_api/src/model/campaign_list.dart';
 import 'package:pao_api/src/model/catalog_icon.dart';
 import 'package:pao_api/src/model/catalog_search_results.dart';
 import 'package:pao_api/src/model/catalog_tree.dart';
 import 'package:pao_api/src/model/category.dart';
 import 'package:pao_api/src/model/category_input.dart';
+import 'package:pao_api/src/model/caterer.dart';
+import 'package:pao_api/src/model/caterer_card.dart';
+import 'package:pao_api/src/model/caterer_list.dart';
+import 'package:pao_api/src/model/caterer_setup.dart';
+import 'package:pao_api/src/model/caterer_setup_input.dart';
 import 'package:pao_api/src/model/code_of_conduct_input.dart';
 import 'package:pao_api/src/model/complaint.dart';
 import 'package:pao_api/src/model/complaint_assign_input.dart';
@@ -75,9 +89,21 @@ import 'package:pao_api/src/model/extras_decision_input.dart';
 import 'package:pao_api/src/model/extras_input.dart';
 import 'package:pao_api/src/model/extras_proposal.dart';
 import 'package:pao_api/src/model/heartbeat_input.dart';
+import 'package:pao_api/src/model/home_badge.dart';
+import 'package:pao_api/src/model/home_layout.dart';
+import 'package:pao_api/src/model/home_layout_input.dart';
+import 'package:pao_api/src/model/home_layout_item.dart';
+import 'package:pao_api/src/model/home_tile.dart';
 import 'package:pao_api/src/model/icon_library.dart';
 import 'package:pao_api/src/model/icon_link.dart';
 import 'package:pao_api/src/model/icon_upload.dart';
+import 'package:pao_api/src/model/inbox_list.dart';
+import 'package:pao_api/src/model/inbox_message.dart';
+import 'package:pao_api/src/model/insights.dart';
+import 'package:pao_api/src/model/insights_areas_inner.dart';
+import 'package:pao_api/src/model/insights_online_inner.dart';
+import 'package:pao_api/src/model/insights_services_inner.dart';
+import 'package:pao_api/src/model/insights_today.dart';
 import 'package:pao_api/src/model/ledger_entry.dart';
 import 'package:pao_api/src/model/ledger_entry_list.dart';
 import 'package:pao_api/src/model/level2_info.dart';
@@ -87,11 +113,20 @@ import 'package:pao_api/src/model/level2_session.dart';
 import 'package:pao_api/src/model/level2_session_checklist_inner.dart';
 import 'package:pao_api/src/model/level2_session_input.dart';
 import 'package:pao_api/src/model/level2_session_list.dart';
+import 'package:pao_api/src/model/licence.dart';
+import 'package:pao_api/src/model/licence_input.dart';
+import 'package:pao_api/src/model/licence_list.dart';
+import 'package:pao_api/src/model/licence_type.dart';
+import 'package:pao_api/src/model/licence_type_input.dart';
+import 'package:pao_api/src/model/licence_type_list.dart';
 import 'package:pao_api/src/model/localized_text.dart';
 import 'package:pao_api/src/model/logout_request.dart';
 import 'package:pao_api/src/model/map_place.dart';
 import 'package:pao_api/src/model/map_place_list.dart';
 import 'package:pao_api/src/model/media_object.dart';
+import 'package:pao_api/src/model/menu_photo.dart';
+import 'package:pao_api/src/model/menu_photo_list.dart';
+import 'package:pao_api/src/model/menu_photos_input.dart';
 import 'package:pao_api/src/model/merchant_ledger.dart';
 import 'package:pao_api/src/model/my_permissions.dart';
 import 'package:pao_api/src/model/nearby_providers.dart';
@@ -143,6 +178,10 @@ import 'package:pao_api/src/model/services_input.dart';
 import 'package:pao_api/src/model/setting.dart';
 import 'package:pao_api/src/model/setting_list.dart';
 import 'package:pao_api/src/model/setting_update.dart';
+import 'package:pao_api/src/model/shopping_item.dart';
+import 'package:pao_api/src/model/shopping_list.dart';
+import 'package:pao_api/src/model/shopping_list_input.dart';
+import 'package:pao_api/src/model/shopping_receipt_input.dart';
 import 'package:pao_api/src/model/skill_proof_input.dart';
 import 'package:pao_api/src/model/start_code.dart';
 import 'package:pao_api/src/model/status_reason.dart';
@@ -161,6 +200,8 @@ import 'package:pao_api/src/model/verification_queue.dart';
 import 'package:pao_api/src/model/verification_queue_item.dart';
 import 'package:pao_api/src/model/verification_review.dart';
 import 'package:pao_api/src/model/verification_review_profile.dart';
+import 'package:pao_api/src/model/verification_section.dart';
+import 'package:pao_api/src/model/verification_sections.dart';
 import 'package:pao_api/src/model/verification_status.dart';
 import 'package:pao_api/src/model/view_url.dart';
 
@@ -213,6 +254,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminLoginRequest':
       return AdminLoginRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminMenuPhoto':
+      return AdminMenuPhoto.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminMenuPhotoList':
+      return AdminMenuPhotoList.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AdminPasswordChange':
       return AdminPasswordChange.fromJson(value as Map<String, dynamic>)
@@ -269,6 +316,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return BannerInput.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'BannerList':
       return BannerList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'BazarOrderInput':
+      return BazarOrderInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'Booking':
       return Booking.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'BookingAddress':
@@ -290,6 +340,19 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'BookingSummary':
       return BookingSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Call':
+      return Call.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CallList':
+      return CallList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CallSession':
+      return CallSession.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'Campaign':
+      return Campaign.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CampaignInput':
+      return CampaignInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CampaignList':
+      return CampaignList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CatalogIcon':
       return CatalogIcon.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CatalogSearchResults':
@@ -302,6 +365,18 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CategoryInput':
       return CategoryInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Caterer':
+      return Caterer.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CatererCard':
+      return CatererCard.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CatererList':
+      return CatererList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CatererSetup':
+      return CatererSetup.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CatererSetupInput':
+      return CatererSetupInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CateringType':
     case 'CodeOfConductInput':
       return CodeOfConductInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -333,6 +408,7 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CustomerCancelInput':
       return CustomerCancelInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CustomerGender':
     case 'CustomerProfile':
       return CustomerProfile.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -406,12 +482,44 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'HeartbeatInput':
       return HeartbeatInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'HomeApp':
+    case 'HomeBadge':
+      return HomeBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HomeLayout':
+      return HomeLayout.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HomeLayoutInput':
+      return HomeLayoutInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HomeLayoutItem':
+      return HomeLayoutItem.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HomeTile':
+      return HomeTile.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconLibrary':
       return IconLibrary.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconLink':
       return IconLink.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconUpload':
       return IconUpload.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InboxKind':
+    case 'InboxList':
+      return InboxList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InboxMessage':
+      return InboxMessage.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'Insights':
+      return Insights.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InsightsAreasInner':
+      return InsightsAreasInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InsightsOnlineInner':
+      return InsightsOnlineInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InsightsServicesInner':
+      return InsightsServicesInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InsightsToday':
+      return InsightsToday.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ItemStatus':
     case 'ItemType':
     case 'Language':
@@ -442,6 +550,22 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'Level2SessionList':
       return Level2SessionList.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Licence':
+      return Licence.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceInput':
+      return LicenceInput.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceList':
+      return LicenceList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceRequirement':
+    case 'LicenceStatus':
+    case 'LicenceType':
+      return LicenceType.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LicenceTypeInput':
+      return LicenceTypeInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'LicenceTypeList':
+      return LicenceTypeList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'LocalizedText':
       return LocalizedText.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -454,6 +578,15 @@ ReturnType deserialize<ReturnType, BaseType>(
       return MapPlaceList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'MediaObject':
       return MediaObject.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'MenuPhoto':
+      return MenuPhoto.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'MenuPhotoList':
+      return MenuPhotoList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MenuPhotoStatus':
+    case 'MenuPhotosInput':
+      return MenuPhotosInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'MerchantLedger':
       return MerchantLedger.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -593,6 +726,16 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'SettingUpdate':
       return SettingUpdate.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ShoppingItem':
+      return ShoppingItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'ShoppingList':
+      return ShoppingList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'ShoppingListInput':
+      return ShoppingListInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ShoppingReceiptInput':
+      return ShoppingReceiptInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'SkillProofInput':
       return SkillProofInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -643,6 +786,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'VerificationReviewProfile':
       return VerificationReviewProfile.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VerificationSection':
+      return VerificationSection.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VerificationSections':
+      return VerificationSections.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'VerificationStatus':
       return VerificationStatus.fromJson(value as Map<String, dynamic>)

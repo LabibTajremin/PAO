@@ -24,6 +24,8 @@ class ServiceDraft {
         for (final item in service?.level2Checklist ?? const <LocalizedText>[])
           LocalizedInput(item),
       ],
+      licence = service?.licenceRequirement ?? LicenceRequirement.off,
+      licenceTypeId = service?.licenceTypeId,
       published = service?.published ?? false,
       schedule = ScheduleDraft(service?.schedule);
 
@@ -66,6 +68,15 @@ class ServiceDraft {
   /// What the Level 2 check covers.
   final List<LocalizedInput> checklist;
 
+  /// Whether partners show a licence (ADR-0050).
+  LicenceRequirement licence;
+
+  /// The licence asked for unless [licence] is off.
+  String? licenceTypeId;
+
+  /// Set when a licence is asked for but none is chosen.
+  String? licenceError;
+
   /// Customers can see the service.
   bool published;
 
@@ -94,8 +105,14 @@ class ServiceDraft {
       item.check(t, errors);
     }
     categoryError = categoryId == null ? t.formRequired : null;
+    final noLicence =
+        licence != LicenceRequirement.off && licenceTypeId == null;
+    licenceError = noLicence ? t.formRequired : null;
     final scheduleOk = !_scheduled || schedule.check(t, errors);
-    return errors.isEmpty && categoryError == null && scheduleOk;
+    return errors.isEmpty &&
+        categoryError == null &&
+        licenceError == null &&
+        scheduleOk;
   }
 
   /// The draft as the API takes it; call after [check] passed.
@@ -110,6 +127,8 @@ class ServiceDraft {
     womenProvidersOnly: womenOnly,
     requiresLevel2: requiresLevel2,
     level2Checklist: [for (final item in _sentChecklist) item.value],
+    licenceRequirement: licence,
+    licenceTypeId: licenceTypeId,
     published: published,
     schedule: _scheduled ? schedule.toSchedule() : null,
   );

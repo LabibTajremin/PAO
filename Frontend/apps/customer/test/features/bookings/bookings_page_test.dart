@@ -8,6 +8,7 @@ import 'package:pao_customer/features/home/presentation/home_page.dart';
 import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
+import '../service/fixtures.dart' show catalog, salonId;
 import 'fixtures.dart';
 
 const _list = '/v1/customer/bookings';
@@ -41,7 +42,7 @@ void main() {
       }),
     );
     await h.pumpApp(tester, Routes.bookings);
-    expect(find.text('My bookings'), findsOneWidget);
+    expect(find.widgetWithText(PaoAppBar, 'Activities'), findsOneWidget);
     expect(find.text('Rahim Uddin'), findsOneWidget);
     expect(find.text('9 Oct 2026, 10:00 AM'), findsOneWidget);
     expect(find.text('Accepted'), findsOneWidget);
@@ -51,7 +52,7 @@ void main() {
     expect(find.text('Waiting for reply'), findsOneWidget);
     await tester.tap(find.text('Past'));
     await h.settle(tester);
-    expect(find.text('No past bookings yet'), findsOneWidget);
+    expect(find.text('No past activities yet'), findsOneWidget);
     await tester.tap(find.text('Upcoming'));
     await h.settle(tester);
     h.http.onGet('$_list/$bookingId', (s) => s.reply(200, booking()));
@@ -66,7 +67,7 @@ void main() {
     final h = await _start(tester);
     h.http.onGet(_list, (s) => s.reply(200, {'items': <Object?>[]}));
     await h.pumpApp(tester, Routes.bookings);
-    expect(find.text('No upcoming bookings'), findsOneWidget);
+    expect(find.text('No upcoming activities'), findsOneWidget);
     await tester.tap(find.text('Book a service'));
     await h.settle(tester);
     expect(find.byType(HomePage), findsOneWidget);
@@ -101,5 +102,46 @@ void main() {
     await h.settle(tester);
     expect(find.text('Cancelled'), findsOneWidget);
     expect(find.byType(PaoBadge), findsOneWidget);
+  });
+
+  testWidgets('past activities are grouped by category with chips', (
+    tester,
+  ) async {
+    final h = await _start(tester);
+    h.http
+      ..onGet('/v1/customer/catalog', (s) => s.reply(200, catalog()))
+      ..onGet(
+        _list,
+        (s) => s.reply(200, {
+          'items': [
+            summary(status: 'completed'),
+            summary(
+              id: 'b2',
+              status: 'completed',
+              service: 'Haircut',
+              serviceId: salonId,
+            ),
+            summary(
+              id: 'b3',
+              status: 'cancelled',
+              service: 'Old',
+              serviceId: 'gone',
+            ),
+          ],
+        }),
+      );
+    await h.pumpApp(tester, Routes.bookings);
+    await tester.tap(find.text('Past'));
+    await h.settle(tester);
+    expect(find.text('Repairs'), findsNWidgets(2));
+    expect(find.text('Beauty'), findsNWidgets(2));
+    expect(find.text('Other services'), findsOneWidget);
+    await tester.tap(find.text('Beauty').first);
+    await h.settle(tester);
+    expect(find.text('Haircut'), findsOneWidget);
+    expect(find.text('Fan repair'), findsNothing);
+    await tester.tap(find.text('All'));
+    await h.settle(tester);
+    expect(find.text('Fan repair'), findsOneWidget);
   });
 }

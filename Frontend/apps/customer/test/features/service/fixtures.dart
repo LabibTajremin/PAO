@@ -32,6 +32,7 @@ Map<String, Object?> sub(
   int? max,
   bool published = true,
   bool details = false,
+  String? icon,
 }) => {
   'id': id,
   'serviceId': serviceId,
@@ -40,6 +41,7 @@ Map<String, Object?> sub(
   'price': price,
   'priceVersionId': 'p0000000-0000-4000-8000-000000000001',
   'maxQuantity': ?max,
+  'iconKey': ?icon,
   'published': published,
   if (details) ...{
     'description': named('Ceiling or table fan'),
@@ -72,7 +74,13 @@ Map<String, Object?> service({
       subs ??
       [
         sub(fanId, 'Fan repair', max: 3, details: true),
-        sub(switchId, 'Switch repair', unit: 'job', price: 30000),
+        sub(
+          switchId,
+          'Switch repair',
+          unit: 'job',
+          price: 30000,
+          icon: 'light-switch',
+        ),
         sub('e0000000-0000-4000-8000-000000000013', 'Hidden', published: false),
       ],
 };

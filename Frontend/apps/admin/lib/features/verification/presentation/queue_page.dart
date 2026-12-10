@@ -6,6 +6,7 @@ import 'package:pao_admin/features/verification/domain/verification_repository.d
 import 'package:pao_admin/features/verification/presentation/formats.dart';
 import 'package:pao_admin/features/verification/presentation/labels.dart';
 import 'package:pao_admin/features/verification/presentation/page_header.dart';
+import 'package:pao_admin/features/verification/presentation/section_strip.dart';
 import 'package:pao_admin/shared/filter_bar.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_admin/shared/paged_table.dart';
@@ -13,7 +14,8 @@ import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-/// Providers waiting for document review, oldest first (A05).
+/// Providers waiting for document review by section, oldest first, with
+/// search by name or phone (A05, A17).
 class QueuePage extends StatefulWidget {
   /// Creates the page over [repo].
   const QueuePage({required this.repo, super.key});
@@ -27,21 +29,46 @@ class QueuePage extends StatefulWidget {
 
 class _QueuePageState extends State<QueuePage> {
   ItemType? _item;
+  String _text = '';
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      PageHeader(title: context.t.verifyQueueTitle),
+      PageHeader(
+        title: context.t.verifyQueueTitle,
+        actions: [
+          PaoButton(
+            label: context.t.menuPhotosTitle,
+            icon: Icons.restaurant_menu,
+            variant: PaoButtonVariant.outline,
+            expand: false,
+            onPressed: () => context.go(Routes.menuPhotos),
+          ),
+        ],
+      ),
+      SectionStrip(
+        repo: widget.repo,
+        selected: _item,
+        onSelect: (item) => setState(() => _item = item),
+        onClaim: _claim,
+      ),
       Expanded(
         child: BlocProvider(
-          key: ValueKey(_item),
+          key: ValueKey((_item, _text)),
           create: (_) => PagedCubit<VerificationQueueItem>(
-            (cursor) => widget.repo.queue(itemType: _item, cursor: cursor),
+            (cursor) => widget.repo.queue(
+              itemType: _item,
+              text: _text.isEmpty ? null : _text,
+              cursor: cursor,
+            ),
           ).loading(),
           child: PagedTable<VerificationQueueItem>(
             header: [
-              FilterBar(filters: [_itemFilter(context)]),
+              FilterBar(
+                search: (text) => setState(() => _text = text.trim()),
+                searchHint: context.t.verifySearchHint,
+              ),
             ],
             columns: _columns(context),
             empty: PaoEmptyState(
@@ -55,22 +82,23 @@ class _QueuePageState extends State<QueuePage> {
     ],
   );
 
-  Widget _itemFilter(BuildContext context) => DropdownMenu<ItemType?>(
-    width: 240,
-    label: Text(context.t.verifyFilterItem),
-    initialSelection: _item,
-    onSelected: (value) => setState(() => _item = value),
-    dropdownMenuEntries: [
-      DropdownMenuEntry(value: null, label: context.t.verifyFilterAll),
-      for (final type in ItemType.values)
-        DropdownMenuEntry(value: type, label: itemLabel(context.t, type)),
-    ],
-  );
+  // "Claim next" opens the claimed provider; an empty section says so.
+  Future<void> _claim(ItemType type) async {
+    final id = await widget.repo.claim(type);
+    if (!mounted) return;
+    if (id == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.t.verifySectionClear)));
+      return;
+    }
+    context.go(Routes.reviewOf(id));
+  }
 
   List<AdminColumn<VerificationQueueItem>> _columns(BuildContext context) {
     final t = context.t;
     return [
       AdminColumn(t.verifyColProvider, (r) => Text(r.name), flex: 2),
+      AdminColumn(t.verifyColPhone, (r) => Text(r.phone), flex: 2),
       AdminColumn(
         t.verifyColServices,
         (r) => Text(

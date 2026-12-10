@@ -120,6 +120,25 @@ public sealed class ConfigurationTests : IDisposable
     }
 
     [Fact]
+    public void Calls_need_a_livekit_server_and_shared_deployments_their_own_keys()
+    {
+        var s = TestSettings.Create(appEnv: AppEnvironments.Dev);
+        s.Calls.Url = "ws://localhost:7880";
+        s.Calls.ApiSecret = "secret";
+        ConfigValidator.Validate(s);
+        s.Calls.Url = "http://localhost:7880";
+        s.Calls.ApiKey = string.Empty;
+        s.Calls.ApiSecret = string.Empty;
+        Assert.Equal(["LIVEKIT_URL must be a ws:// or wss:// address", "LIVEKIT_API_KEY is required", "LIVEKIT_API_SECRET is required"],
+            Assert.Throws<ConfigException>(() => ConfigValidator.Validate(s)).Problems);
+        var shared = TestSettings.Create(appEnv: AppEnvironments.Staging);
+        shared.Calls.Url = "ws://calls.example";
+        shared.Calls.ApiSecret = "secret";
+        Assert.Equal(["LIVEKIT_URL must be a wss:// address", "LIVEKIT_API_SECRET must be at least 32 characters"],
+            Assert.Throws<ConfigException>(() => ConfigValidator.Validate(shared)).Problems);
+    }
+
+    [Fact]
     public void Production_without_sms_verification_needs_no_sms_provider()
     {
         var s = TestSettings.Create(appEnv: AppEnvironments.Prod);

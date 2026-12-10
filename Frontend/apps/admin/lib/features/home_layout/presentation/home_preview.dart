@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:pao_admin/features/home_layout/presentation/home_layout_cubit.dart';
+import 'package:pao_admin/features/home_layout/presentation/home_tiles.dart';
+import 'package:pao_admin/shared/l10n.dart';
+import 'package:pao_ui/pao_ui.dart';
+
+/// The home grid as the app will draw it, from the unsaved order, so admins
+/// see a change before they save it.
+class HomePreview extends StatelessWidget {
+  /// Creates the preview of [state].
+  const HomePreview({required this.state, super.key});
+
+  /// The layout being edited.
+  final HomeLayoutState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = state.items!.where((i) => i.visible).take(homeTileRoom);
+    final text = Theme.of(context).textTheme;
+    return PaoCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.t.homeLayoutPreview,
+                  style: text.titleMedium,
+                ),
+              ),
+              PaoBadge(label: context.t.homeLayoutLive, tone: PaoTone.success),
+            ],
+          ),
+          Text(
+            context.t.homeLayoutPreviewBody,
+            style: text.bodySmall?.copyWith(color: context.pao.inkMuted),
+          ),
+          const SizedBox(height: PaoSpace.lg),
+          PaoBento(
+            tiles: [
+              for (final (place, item) in shown.indexed)
+                PaoBentoTile(
+                  size: homeTileSize(place)!,
+                  title: state.title(context, item.key),
+                  art: state.art(item.key),
+                  badge: state.badgeText(context, item.badge),
+                ),
+            ],
+            all: PaoBentoTile(
+              size: PaoBentoSize.small,
+              title: context.common.homeAll,
+              art: Icon(Icons.apps_rounded, color: context.pao.action),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

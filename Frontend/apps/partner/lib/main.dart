@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_partner/app/app.dart';
@@ -35,6 +36,10 @@ Future<void> main() async {
     launcher: Launcher(),
     photos: PhotoSource(),
     push: await _push(),
+    callMedia: () => LiveKitCallMedia(
+      lk.Room.new,
+      ({required on}) => lk.AudioManager.instance.setSpeakerOutputPreferred(on),
+    ),
     look: AppLookService(api, await FileLookStore.support(), app: 'partner'),
   );
   // The cached look shows at once; the network check must not delay launch.

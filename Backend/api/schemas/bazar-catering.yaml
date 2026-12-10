@@ -1,0 +1,125 @@
+# Bazar list orders, caterer setup and menu photos (P33, ADR-0051).
+ShoppingItem:
+  type: object
+  required: [name, quantity]
+  properties:
+    name: { type: string, minLength: 1, maxLength: 60, example: Rui fish }
+    quantity: { type: string, minLength: 1, maxLength: 20, example: 1 kg }
+ShoppingListInput:
+  type: object
+  required: [items, budgetPaisa]
+  properties:
+    items: { type: array, minItems: 1, maxItems: 40, items: { $ref: "#/ShoppingItem" } }
+    budgetPaisa: { type: integer, format: int64, minimum: 10000, maximum: 5000000, description: "The most the shopper may spend, in paisa." }
+    listMediaId: { type: string, format: uuid, description: "A photo of a handwritten list (purpose bazar_list)." }
+BazarOrderInput:
+  type: object
+  required: [booking, list]
+  properties:
+    booking: { $ref: "./booking.yaml#/BookingCreate" }
+    list: { $ref: "#/ShoppingListInput" }
+ShoppingList:
+  type: object
+  required: [bookingId, items, budgetPaisa, receiptPhotoUrls]
+  properties:
+    bookingId: { type: string, format: uuid }
+    items: { type: array, items: { $ref: "#/ShoppingItem" } }
+    budgetPaisa: { $ref: "./common.yaml#/Money" }
+    listPhotoUrl: { type: string, format: uri, description: "A 5-minute link to the handwritten list." }
+    receiptPaisa: { $ref: "./common.yaml#/Money" }
+    receiptPhotoUrls: { type: array, items: { type: string, format: uri } }
+ShoppingReceiptInput:
+  type: object
+  required: [amountPaisa, mediaIds]
+  properties:
+    amountPaisa: { type: integer, format: int64, minimum: 100, description: "The receipt total; at most the budget." }
+    mediaIds: { type: array, minItems: 1, maxItems: 5, uniqueItems: true, items: { type: string, format: uuid } }
+CateringType:
+  type: string
+  enum: [office, party]
+CatererSetupInput:
+  type: object
+  required: [office, party, days, radiusKm, minBoxes, minGuests]
+  properties:
+    office: { type: boolean }
+    party: { type: boolean }
+    days: { type: array, minItems: 1, maxItems: 7, uniqueItems: true, items: { type: integer, minimum: 0, maximum: 6 }, description: "0 is Sunday." }
+    radiusKm: { type: integer, minimum: 1, maximum: 15 }
+    minBoxes: { type: integer, minimum: 1, maximum: 1000 }
+    minGuests: { type: integer, minimum: 1, maximum: 2000 }
+CatererSetup:
+  type: object
+  required: [saved, office, party, days, radiusKm, minBoxes, minGuests]
+  properties:
+    saved: { type: boolean, description: "False until the partner saves it; the values are defaults." }
+    office: { type: boolean }
+    party: { type: boolean }
+    days: { type: array, items: { type: integer, minimum: 0, maximum: 6 } }
+    radiusKm: { type: integer }
+    minBoxes: { type: integer }
+    minGuests: { type: integer }
+MenuPhotoStatus:
+  type: string
+  enum: [pending, approved, rejected]
+MenuPhoto:
+  type: object
+  required: [id, status, url, createdAt]
+  properties:
+    id: { type: string, format: uuid }
+    status: { $ref: "#/MenuPhotoStatus" }
+    url: { type: string, format: uri, description: "A 5-minute link." }
+    rejectionReason: { type: string }
+    createdAt: { type: string, format: date-time }
+MenuPhotoList:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/MenuPhoto" } }
+MenuPhotosInput:
+  type: object
+  required: [mediaIds]
+  properties:
+    mediaIds: { type: array, minItems: 1, maxItems: 12, uniqueItems: true, items: { type: string, format: uuid } }
+AdminMenuPhoto:
+  type: object
+  required: [id, providerId, providerName, status, url, createdAt]
+  properties:
+    id: { type: string, format: uuid }
+    providerId: { type: string, format: uuid }
+    providerName: { type: string }
+    status: { $ref: "#/MenuPhotoStatus" }
+    url: { type: string, format: uri }
+    rejectionReason: { type: string }
+    createdAt: { type: string, format: date-time }
+AdminMenuPhotoList:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/AdminMenuPhoto" } }
+CatererCard:
+  type: object
+  required: [id, name, rating, ratingCount, office, party, days, radiusKm, distanceM]
+  properties:
+    id: { type: string, format: uuid }
+    name: { type: string }
+    rating: { type: number, format: double }
+    ratingCount: { type: integer }
+    office: { type: boolean }
+    party: { type: boolean }
+    days: { type: array, items: { type: integer, minimum: 0, maximum: 6 } }
+    radiusKm: { type: integer }
+    distanceM: { type: integer }
+    photoUrl: { type: string, format: uri, description: "The first approved menu photo." }
+CatererList:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/CatererCard" } }
+Caterer:
+  type: object
+  required: [card, minBoxes, minGuests, photoUrls]
+  properties:
+    card: { $ref: "#/CatererCard" }
+    minBoxes: { type: integer }
+    minGuests: { type: integer }
+    photoUrls: { type: array, items: { type: string, format: uri }, description: "Approved menu photos only." }

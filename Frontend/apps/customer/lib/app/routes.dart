@@ -48,8 +48,11 @@ abstract final class Routes {
   /// C18, C18b, C58.
   static const bookings = '/bookings';
 
-  /// C21, C59, C60.
+  /// C21, C59, C60: behind the bell on home.
   static const notifications = '/notifications';
+
+  /// C75: offers and messages, the third tab.
+  static const inbox = '/inbox';
 
   /// C22, C30.
   static const account = '/account';
@@ -66,6 +69,18 @@ abstract final class Routes {
 
   /// A provider's public profile.
   static String providerOf(String id) => '/providers/$id';
+
+  /// C72, caterers for an office lunch or a party.
+  static const caterers = '/services/:id/caterers';
+
+  /// Caterers of the catering service [serviceId].
+  static String caterersOf(String serviceId) => '/services/$serviceId/caterers';
+
+  /// C73, one caterer's profile and menu.
+  static const caterer = '/caterers/:id';
+
+  /// The caterer [id].
+  static String catererOf(String id) => '/caterers/$id';
 
   /// A booking screen; [part] is `waiting`, `confirmed`, `live`, `extras`,
   /// `cancel`, `completed`, `rate`, `receipt` or `report`, or empty for the
@@ -90,6 +105,14 @@ abstract final class Routes {
 
   /// All reviews of the provider [id].
   static String providerReviewsOf(String id) => '/providers/$id/reviews';
+
+  /// A call ringing this phone (M40-style, P34); not a screen of its own in
+  /// the RBAC list because it opens only from the call's notification.
+  static const incomingCall = '/calls/:id';
+
+  /// The incoming call [id] from [caller].
+  static String incomingCallOf(String id, String caller) =>
+      Uri(path: '/calls/$id', queryParameters: {'caller': caller}).toString();
 
   /// Scheduled-delivery orders (P25).
   static const subscriptions = '/subscriptions';
@@ -121,6 +144,7 @@ abstract final class Routes {
     '/bookings/:id/receipt': 'C64',
     '/bookings/:id/report': 'C20',
     notifications: 'C21',
+    inbox: 'C75',
     account: 'C22',
     '/account/profile': 'C23',
     '/account/addresses': 'C24',

@@ -1,7 +1,7 @@
 # Catalog: Category → Service → Sub-service with versioned prices (PRD §4).
 ServiceModel:
   type: string
-  enum: [on_demand, duration_hire, listing, partner_referral, scheduled_delivery]
+  enum: [on_demand, duration_hire, listing, partner_referral, scheduled_delivery, shopping_list]
   example: on_demand
 PriceUnit:
   type: string
@@ -22,6 +22,8 @@ SubService:
     price: { $ref: "./common.yaml#/Money" }
     priceVersionId: { type: string, format: uuid }
     maxQuantity: { type: integer, minimum: 1, example: 10 }
+    iconKey: { type: string, maxLength: 40, pattern: "^[a-z0-9-]+$", example: ceiling-fan, description: "Its own painting from the library (ADR-0052); absent shows the service's." }
+    iconUrl: { type: string, format: uri, maxLength: 500, description: "A painting the admin uploaded (ADR-0039); shown instead of iconKey." }
     published: { type: boolean }
 Service:
   type: object
@@ -37,6 +39,8 @@ Service:
     searchRadiusM: { type: integer, minimum: 500, maximum: 50000, example: 5000 }
     womenProvidersOnly: { type: boolean, example: false }
     requiresLevel2: { type: boolean, example: false }
+    licenceRequirement: { $ref: "./licences.yaml#/LicenceRequirement" }
+    licenceTypeId: { type: string, format: uuid, description: "The licence type asked for; set unless licenceRequirement is off (ADR-0050)." }
     level2Checklist: { type: array, items: { $ref: "./common.yaml#/LocalizedText" } }
     published: { type: boolean }
     schedule: { $ref: "./delivery.yaml#/ServiceSchedule" }
@@ -113,6 +117,8 @@ ServiceInput:
     searchRadiusM: { type: integer, minimum: 500, maximum: 50000, example: 5000 }
     womenProvidersOnly: { type: boolean, example: false }
     requiresLevel2: { type: boolean, example: false }
+    licenceRequirement: { $ref: "./licences.yaml#/LicenceRequirement" }
+    licenceTypeId: { type: string, format: uuid, description: "The licence type asked for; set unless licenceRequirement is off (ADR-0050)." }
     level2Checklist: { type: array, items: { $ref: "./common.yaml#/LocalizedText" } }
     published: { type: boolean, example: true }
     schedule: { $ref: "./delivery.yaml#/ServiceSchedule" }
@@ -127,6 +133,8 @@ SubServiceInput:
     exclusions: { type: array, items: { $ref: "./common.yaml#/LocalizedText" } }
     unit: { $ref: "#/PriceUnit" }
     maxQuantity: { type: integer, minimum: 1, example: 10 }
+    iconKey: { type: string, maxLength: 40, pattern: "^[a-z0-9-]+$", example: ceiling-fan }
+    iconUrl: { type: string, format: uri, maxLength: 500 }
     initialPrice: { $ref: "./common.yaml#/Money" }
     published: { type: boolean, example: true }
 PriceInput:
@@ -173,3 +181,37 @@ CatalogIcon:
   properties:
     iconUrl: { type: string, format: uri, maxLength: 500 }
     contentType: { type: string, enum: [image/svg+xml, image/png, image/webp] }
+HomeApp:
+  type: string
+  enum: [customer, partner]
+HomeBadge:
+  type: object
+  description: A tile badge; `custom` carries the admin's own text, the others are translated by the app.
+  required: [kind]
+  properties:
+    kind: { type: string, enum: [promo, most_booked, new, custom] }
+    text: { $ref: "./common.yaml#/LocalizedText" }
+HomeLayoutItem:
+  type: object
+  required: [key, visible]
+  properties:
+    key: { type: string, minLength: 1, maxLength: 60, description: "A service id (customer) or a partner screen: earnings, jobs, documents, schedule, ratings, training, help." }
+    visible: { type: boolean }
+    badge: { $ref: "#/HomeBadge" }
+HomeLayoutInput:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, maxItems: 200, items: { $ref: "#/HomeLayoutItem" } }
+HomeTile:
+  type: object
+  required: [key, size]
+  properties:
+    key: { type: string }
+    size: { type: string, enum: [large, medium, small], description: "Places 1–2 large, 3–4 medium, 5–7 small." }
+    badge: { $ref: "#/HomeBadge" }
+HomeLayout:
+  type: object
+  required: [tiles]
+  properties:
+    tiles: { type: array, maxItems: 7, items: { $ref: "#/HomeTile" } }

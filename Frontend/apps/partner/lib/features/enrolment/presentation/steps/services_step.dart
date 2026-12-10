@@ -7,6 +7,7 @@ import 'package:pao_partner/features/enrolment/domain/enrolment.dart';
 import 'package:pao_partner/features/enrolment/domain/enrolment_repository.dart';
 import 'package:pao_partner/features/enrolment/domain/step_input.dart';
 import 'package:pao_partner/features/enrolment/presentation/enrolment_cubit.dart';
+import 'package:pao_partner/features/enrolment/presentation/widgets/service_card.dart';
 import 'package:pao_partner/features/enrolment/presentation/widgets/step_body.dart';
 import 'package:pao_partner/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -73,19 +74,25 @@ class _ServicesFormState extends State<_ServicesForm> {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final language = Localizations.localeOf(context).languageCode;
     return StepBody(
       onNext: _save,
+      nextLabel: _chosen.isEmpty
+          ? null
+          : t.enrolServicesContinue(_chosen.length),
       children: [
         Text(t.enrolServicesHint),
         const SizedBox(height: PaoSpace.md),
-        Wrap(
-          spacing: PaoSpace.sm,
-          runSpacing: PaoSpace.sm,
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: PaoSpace.md,
+          crossAxisSpacing: PaoSpace.md,
+          childAspectRatio: 1.45,
           children: [
             for (final o in widget.options)
-              PaoChip(
-                label: o.name(language),
+              ServiceCard(
+                option: o,
                 selected: _chosen.contains(o.id),
                 onTap: () => _toggle(o.id),
               ),

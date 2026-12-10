@@ -16,7 +16,7 @@ class CustomerL10nEn extends CustomerL10n {
   String get authPhoneTitle => 'What is your phone number?';
 
   @override
-  String get authPhoneBody => 'We will text you a code to sign in.';
+  String get authPhoneBody => 'Your everyday helping app in Bangladesh';
 
   @override
   String get authWelcome => 'Welcome to PAO';
@@ -32,13 +32,6 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get authSendCode => 'Send code';
-
-  @override
-  String get authTermsNote =>
-      'By continuing you agree to PAO\'s terms and privacy policy.';
-
-  @override
-  String get authTermsLink => 'Read the terms and privacy policy';
 
   @override
   String get authOtpTitle => 'Enter the 6-digit code';
@@ -61,16 +54,132 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get authProfileBody =>
-      'Tell providers what to call you. A photo is optional.';
+      'Start with a live selfie, then photograph your NID. We’ll read your details from it.';
 
   @override
-  String get authProfileName => 'Your name';
+  String get authProfileName => 'Full name';
 
   @override
   String get authProfileNameInvalid => 'Enter a name of 2 to 80 characters.';
 
   @override
-  String get authProfileAddPhoto => 'Add a photo';
+  String get authVerifyTitle => 'Verify it’s really you';
+
+  @override
+  String get authStepSelfie => '1 · Live selfie';
+
+  @override
+  String get authStepCard => '2 · National ID card';
+
+  @override
+  String get authStepDetails => '3 · Your details';
+
+  @override
+  String get authRequired => 'Required';
+
+  @override
+  String get authSelfieTake => 'Take a live selfie';
+
+  @override
+  String get authSelfieAdded => 'Selfie added';
+
+  @override
+  String get authSelfieAddedBody => 'Taken with the camera just now.';
+
+  @override
+  String get authSelfieRetake => 'Retake selfie';
+
+  @override
+  String get authSelfieCameraOnly =>
+      'Camera only — gallery photos are not accepted.';
+
+  @override
+  String get authSelfieMissing => 'Take a live selfie to continue.';
+
+  @override
+  String get authSelfieReviewTitle => 'Check your selfie';
+
+  @override
+  String get authSelfieReviewBody => 'Is your face clear and well lit?';
+
+  @override
+  String get authRetake => 'Retake';
+
+  @override
+  String get authSelfieOk => 'OK';
+
+  @override
+  String get authCardFront => 'Front side';
+
+  @override
+  String get authCardBack => 'Back side';
+
+  @override
+  String get authCardFrontAdded => 'Front side added';
+
+  @override
+  String get authCardBackAdded => 'Back side added';
+
+  @override
+  String get authCardTake => 'Tap to take a photo';
+
+  @override
+  String get authCardMissing => 'Photograph both sides of your NID.';
+
+  @override
+  String get authCardReading => 'Reading your NID…';
+
+  @override
+  String get authCardScanned => 'Scanned — we filled in your details below.';
+
+  @override
+  String get authCardUnread =>
+      'We couldn’t read the card. Please type your details.';
+
+  @override
+  String get authDetailsBody =>
+      'Read from your NID. Tap any field to change it.';
+
+  @override
+  String get authFromNid => 'From NID';
+
+  @override
+  String get authBirth => 'Date of birth';
+
+  @override
+  String get authBirthMissing => 'Choose your date of birth.';
+
+  @override
+  String get authNidNumber => 'NID number (optional)';
+
+  @override
+  String get authNidInvalid => 'An NID number has 10, 13 or 17 digits.';
+
+  @override
+  String get authGender => 'Gender';
+
+  @override
+  String get authGenderMale => 'Male';
+
+  @override
+  String get authGenderFemale => 'Female';
+
+  @override
+  String get authGenderHint =>
+      'Used for women-only services and to personalise the app.';
+
+  @override
+  String get authGenderMissing => 'Choose your gender.';
+
+  @override
+  String get authEmail => 'Email (optional)';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get authEditLater =>
+      'You can edit these details later in your profile.';
 
   @override
   String get onbTagline => 'Trusted help at home';
@@ -88,28 +197,28 @@ class CustomerL10nEn extends CustomerL10n {
   String get onbStart => 'Get started';
 
   @override
-  String get onbSlide1Title => 'Find help nearby';
+  String get onbSlide1Title => 'Help, right at your door';
 
   @override
   String get onbSlide1Body =>
-      'Electricians, plumbers, cleaners and more, close to your home.';
+      'Electricians, plumbers, cleaners and more, close to you in Dhaka.';
 
   @override
-  String get onbSlide2Title => 'Verified providers';
+  String get onbSlide2Title => 'Every provider is verified';
 
   @override
   String get onbSlide2Body =>
-      'Every provider\'s NID, police clearance and skills are checked before they work.';
+      'Each one shows a national ID and, where the job needs it, a licence before they can work.';
 
   @override
-  String get onbSlide3Title => 'Fixed prices, pay in cash';
+  String get onbSlide3Title => 'Fair price. Pay in cash.';
 
   @override
   String get onbSlide3Body =>
-      'See the price before you book. Pay the provider in cash when the job is done.';
+      'See the price before you book, and pay only after the job is done.';
 
   @override
-  String get bookingsTitle => 'My bookings';
+  String get bookingsTitle => 'Activities';
 
   @override
   String get bookingsUpcoming => 'Upcoming';
@@ -118,18 +227,18 @@ class CustomerL10nEn extends CustomerL10n {
   String get bookingsPast => 'Past';
 
   @override
-  String get bookingsEmptyUpcoming => 'No upcoming bookings';
+  String get bookingsEmptyUpcoming => 'No upcoming activities';
 
   @override
   String get bookingsEmptyUpcomingBody =>
-      'Book a verified provider and the booking will show up here.';
+      'Book a verified provider and it will show up here.';
 
   @override
-  String get bookingsEmptyPast => 'No past bookings yet';
+  String get bookingsEmptyPast => 'No past activities yet';
 
   @override
   String get bookingsEmptyPastBody =>
-      'Finished and cancelled bookings will appear here.';
+      'Finished and cancelled activities will appear here.';
 
   @override
   String get bookingsBookService => 'Book a service';
@@ -994,7 +1103,7 @@ class CustomerL10nEn extends CustomerL10n {
   String get ratingThanksBody => 'Your feedback keeps PAO safe and reliable.';
 
   @override
-  String get ratingMyBookings => 'My bookings';
+  String get ratingMyBookings => 'My activities';
 
   @override
   String get connectivityStale =>
@@ -1563,4 +1672,222 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get deliveryCancelled => 'Cancelled';
+
+  @override
+  String get authPresentAddress => 'Present address (optional)';
+
+  @override
+  String get authPermanentAddress => 'Permanent address (optional)';
+
+  @override
+  String get activitiesAll => 'All';
+
+  @override
+  String get activitiesOther => 'Other services';
+
+  @override
+  String get inboxAll => 'All';
+
+  @override
+  String get inboxOffers => 'Offers';
+
+  @override
+  String get inboxMessages => 'Messages';
+
+  @override
+  String get inboxEmpty => 'Nothing here yet';
+
+  @override
+  String get inboxEmptyBody => 'Offers and messages from PAO will appear here.';
+
+  @override
+  String inboxOff(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String inboxUpTo(String amount) {
+    return 'up to $amount';
+  }
+
+  @override
+  String inboxValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get inboxExpired => 'Expired';
+
+  @override
+  String get inboxUseOffer => 'Use offer';
+
+  @override
+  String inboxCodeCopied(String code) {
+    return 'Code $code copied. Enter it when you book.';
+  }
+
+  @override
+  String get inboxUnread => 'Unread';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get provLicenceExpired => 'Licence expired';
+
+  @override
+  String get provLicenceWarnTitle => 'This partner\'s licence has expired';
+
+  @override
+  String get provLicenceWarnBody =>
+      'Their licence for this service is out of date or missing. You can still book them, or choose another partner.';
+
+  @override
+  String get provLicenceWarnGo => 'Book anyway';
+
+  @override
+  String get provLicenceWarnBack => 'Choose another partner';
+
+  @override
+  String get bazarListTitle => 'Your bazar list';
+
+  @override
+  String get bazarListHint =>
+      'The shopper buys these and pays the shop. You pay the shopper fee plus the receipt, never more than your budget.';
+
+  @override
+  String get bazarItemLabel => 'Item';
+
+  @override
+  String get bazarItemHint => 'Rui fish';
+
+  @override
+  String get bazarQtyLabel => 'Quantity';
+
+  @override
+  String get bazarQtyHint => '1 kg';
+
+  @override
+  String get bazarAdd => 'Add item';
+
+  @override
+  String bazarRemove(String item) {
+    return 'Remove $item';
+  }
+
+  @override
+  String bazarCount(String count, String max) {
+    return '$count of $max items';
+  }
+
+  @override
+  String get bazarEmpty => 'Add at least one item.';
+
+  @override
+  String get bazarBudgetLabel => 'Budget';
+
+  @override
+  String bazarBudgetHelp(String min, String max) {
+    return '$min to $max. The shopper won\'t spend more.';
+  }
+
+  @override
+  String bazarBudgetInvalid(String min, String max) {
+    return 'Enter a budget from $min to $max.';
+  }
+
+  @override
+  String get bazarPhotoTitle => 'Photo of a handwritten list (optional)';
+
+  @override
+  String get bazarPhotoFailed => 'Upload failed. Tap to try again.';
+
+  @override
+  String get bazarPhotoRemove => 'Remove photo';
+
+  @override
+  String bazarBillNote(String budget) {
+    return 'Plus the receipt amount, up to $budget. Pay in cash when the shopper delivers.';
+  }
+
+  @override
+  String get bazarCardTitle => 'Bazar list';
+
+  @override
+  String bazarCardBudget(String amount) {
+    return 'Budget $amount';
+  }
+
+  @override
+  String bazarCardReceipt(String amount) {
+    return 'Receipt $amount';
+  }
+
+  @override
+  String get bazarCardNoReceipt => 'The shopper adds the receipt after buying.';
+
+  @override
+  String get bazarCardListPhoto => 'Your list photo';
+
+  @override
+  String get bazarCardReceiptPhotos => 'Receipt photos';
+
+  @override
+  String get cateringTitle => 'Find a caterer';
+
+  @override
+  String get cateringOffice => 'Office';
+
+  @override
+  String get cateringParty => 'Party';
+
+  @override
+  String get cateringAnyDay => 'Any day';
+
+  @override
+  String get cateringEmptyTitle => 'No caterer reaches you yet';
+
+  @override
+  String get cateringEmptyBody =>
+      'Try another day, or switch between office and party.';
+
+  @override
+  String cateringFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String cateringDays(String days) {
+    return 'Cooks on $days';
+  }
+
+  @override
+  String get cateringEveryDay => 'every day';
+
+  @override
+  String cateringRadius(String km) {
+    return 'Delivers within $km km';
+  }
+
+  @override
+  String cateringMinBoxes(String count) {
+    return 'Office orders from $count boxes';
+  }
+
+  @override
+  String cateringMinGuests(String count) {
+    return 'Parties from $count guests';
+  }
+
+  @override
+  String get cateringMenu => 'Menu photos';
+
+  @override
+  String get cateringNoPhotos => 'No menu photos yet.';
+
+  @override
+  String get cateringOrder => 'Order';
+
+  @override
+  String get cateringPrices => 'Prices';
 }

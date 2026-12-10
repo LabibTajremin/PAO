@@ -38,6 +38,8 @@ public static class VerificationReasons
     public const string SessionClosed = "verification.session_closed";
     /// <summary>Required enrolment steps are still open.</summary>
     public const string EnrolmentPending = "verification.enrolment_pending";
+    /// <summary>The item belongs to a section the reviewer does not hold (ADR-0047).</summary>
+    public const string OutOfSection = "verification.out_of_section";
 }
 
 /// <summary>One requirement's review state.</summary>

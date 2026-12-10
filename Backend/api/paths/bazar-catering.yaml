@@ -1,0 +1,374 @@
+# Bazar list orders, caterer setup, menu photos and their review (P33, ADR-0051).
+bazarOrders:
+  post:
+    operationId: createBazarOrder
+    tags:
+    - Customer bookings
+    summary: Order a shopper for a bazar list (C71, idempotent)
+    x-permission: booking:create
+    parameters:
+    - $ref: ../components/parameters.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/bazar-catering.yaml#/BazarOrderInput
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/booking.yaml#/Booking
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+customerShoppingList:
+  get:
+    operationId: getBookingShoppingList
+    tags:
+    - Customer bookings
+    summary: The list, budget and receipt of a Bazar order
+    x-permission: booking:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/ShoppingList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+providerShoppingList:
+  get:
+    operationId: getJobShoppingList
+    tags:
+    - Provider jobs
+    summary: The list and budget of a Bazar job
+    x-permission: job:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/ShoppingList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+providerShoppingReceipt:
+  put:
+    operationId: saveShoppingReceipt
+    tags:
+    - Provider jobs
+    summary: Record the receipt amount and photos of a Bazar job in progress
+    x-permission: job:progress
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/bazar-catering.yaml#/ShoppingReceiptInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/ShoppingList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+providerCatering:
+  get:
+    operationId: getCatererSetup
+    tags:
+    - Provider
+    summary: The caterer setup (M38)
+    x-permission: provider:manage:own
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/CatererSetup
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+  put:
+    operationId: saveCatererSetup
+    tags:
+    - Provider
+    summary: Save what, when and how far the partner caters (M38)
+    x-permission: provider:manage:own
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/bazar-catering.yaml#/CatererSetupInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/CatererSetup
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+providerMenuPhotos:
+  get:
+    operationId: listMyMenuPhotos
+    tags:
+    - Provider
+    summary: The partner's menu photos with their review state (M39)
+    x-permission: provider:manage:own
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/MenuPhotoList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+  post:
+    operationId: addMenuPhotos
+    tags:
+    - Provider
+    summary: Add menu photos; each waits for review
+    x-permission: provider:manage:own
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/bazar-catering.yaml#/MenuPhotosInput
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/MenuPhotoList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+providerMenuPhoto:
+  delete:
+    operationId: deleteMenuPhoto
+    tags:
+    - Provider
+    summary: Remove a menu photo
+    x-permission: provider:manage:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/PhotoId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/MenuPhotoList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+adminMenuPhotos:
+  get:
+    operationId: listMenuPhotos
+    tags:
+    - Admin verification
+    summary: Menu photos to review, oldest first (A14)
+    x-permission: verification:review
+    parameters:
+    - name: status
+      in: query
+      description: pending when absent.
+      schema:
+        $ref: ../schemas/bazar-catering.yaml#/MenuPhotoStatus
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/AdminMenuPhotoList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+adminMenuPhotoApprove:
+  post:
+    operationId: approveMenuPhoto
+    tags:
+    - Admin verification
+    summary: Approve a pending menu photo
+    x-permission: verification:review
+    parameters:
+    - $ref: ../components/parameters.yaml#/PhotoId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/AdminMenuPhoto
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+adminMenuPhotoReject:
+  post:
+    operationId: rejectMenuPhoto
+    tags:
+    - Admin verification
+    summary: Reject a pending menu photo with a reason the partner sees
+    x-permission: verification:review
+    parameters:
+    - $ref: ../components/parameters.yaml#/PhotoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/common.yaml#/StatusReason
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/AdminMenuPhoto
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+caterers:
+  get:
+    operationId: listCaterers
+    tags:
+    - Customer
+    summary: Caterers that deliver to the customer, nearest first (C72)
+    x-permission: provider:browse
+    parameters:
+    - $ref: ../components/parameters.yaml#/ServiceIdQuery
+    - name: addressId
+      in: query
+      description: A saved address; or lat and lng.
+      schema:
+        type: string
+        format: uuid
+    - $ref: ../components/parameters.yaml#/LatOptional
+    - $ref: ../components/parameters.yaml#/LngOptional
+    - name: type
+      in: query
+      required: true
+      schema:
+        $ref: ../schemas/bazar-catering.yaml#/CateringType
+    - name: day
+      in: query
+      description: 0 is Sunday; any day when absent.
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 6
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/CatererList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+caterer:
+  get:
+    operationId: getCaterer
+    tags:
+    - Customer
+    summary: A caterer with the minimums and approved menu photos (C73)
+    x-permission: provider:browse
+    parameters:
+    - $ref: ../components/parameters.yaml#/ProviderId
+    - $ref: ../components/parameters.yaml#/ServiceIdQuery
+    - name: addressId
+      in: query
+      description: A saved address; or lat and lng.
+      schema:
+        type: string
+        format: uuid
+    - $ref: ../components/parameters.yaml#/LatOptional
+    - $ref: ../components/parameters.yaml#/LngOptional
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/bazar-catering.yaml#/Caterer
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed

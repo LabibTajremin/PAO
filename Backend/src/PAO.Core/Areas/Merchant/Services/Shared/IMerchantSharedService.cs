@@ -1,4 +1,5 @@
 using PAO.Lib.Areas.Merchant;
+using PAO.Lib.Common;
 
 namespace PAO.Core.Areas.Merchant.Services.Shared;
 
@@ -32,6 +33,18 @@ public interface IMerchantSharedService
     /// <summary>Removes the merchant from presence, e.g. after a ban or an expired document.</summary>
     Task ForceOffline(Guid merchantId, CancellationToken cancellationToken);
 
+    /// <summary>The saved caterer setups of `merchantIds` (ADR-0051).</summary>
+    Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken);
+
+    /// <summary>The approved menu photos (media ids) of each caterer in `merchantIds`, oldest first.</summary>
+    Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken);
+
     /// <summary>Lists merchants for the admin console, newest first (A-05).</summary>
     Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken);
+
+    /// <summary>Returns who offers what, how many are online now and the time online on `day` (ADR-0054).</summary>
+    Task<MerchantInsights> Insights(DateOnly day, CancellationToken cancellationToken);
+
+    /// <summary>Returns how many verified, active merchants' working areas cover `at`.</summary>
+    Task<int> CountCovering(GeoPoint at, CancellationToken cancellationToken);
 }

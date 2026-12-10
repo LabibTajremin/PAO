@@ -105,12 +105,13 @@ Booking:
     timeline: { type: array, items: { $ref: "#/TimelineEntry" } }
 BookingSummary:
   type: object
-  required: [id, number, status, serviceName, total, createdAt]
+  required: [id, number, status, serviceName, serviceId, total, createdAt]
   properties:
     id: { type: string, format: uuid }
     number: { type: string, example: PAO-104233 }
     status: { $ref: "#/BookingStatus" }
     serviceName: { $ref: "./common.yaml#/LocalizedText" }
+    serviceId: { type: string, format: uuid, description: "The service, so the app groups activities by its category (C18b)." }
     counterpartName: { type: string, example: Rahim Uddin }
     timing: { $ref: "#/Timing" }
     scheduledAt: { type: string, format: date-time }

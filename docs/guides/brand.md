@@ -40,6 +40,8 @@ replace any slot (Settings › Appearance › Illustrations); the apps fall back
 | `admin.login.hero` | 1600 × 1200 | admin sign-in |
 | `empty.bookings`, `empty.jobs`, `empty.notifications`, `empty.search`, `offline` | 720 × 540 | empty and offline states |
 | `success.booking`, `success.job` | 720 × 720 | success screens, with `PaoSuccessMark` under them |
+| `success.booking.female`, `success.job.female` | 720 × 720 | the same screens for a woman customer or partner (item 11, `genderedSlot`) |
+| `partner.home.earnings`, `.jobs`, `.documents`, `.schedule`, `.ratings`, `.training`, `.help` | 256 × 256 | partner home tiles, on a round plate (ADR-0046) |
 
 Keep the top-left of hero art clear for the wordmark; draw on the navy band so both themes
 match.

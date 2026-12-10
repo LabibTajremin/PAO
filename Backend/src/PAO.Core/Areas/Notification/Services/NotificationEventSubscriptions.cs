@@ -27,6 +27,7 @@ public sealed class NotificationEventSubscriptions(IServiceScopeFactory scopes) 
             var account = Guid.Parse(new EventPayload(envelope).Id("accountId"));
             await using var scope = scopes.CreateAsyncScope();
             await scope.ServiceProvider.GetRequiredService<NotificationRepository>().Forget(account, cancellationToken);
+            await scope.ServiceProvider.GetRequiredService<InboxRepository>().Forget(account, cancellationToken);
         });
     }
 }

@@ -25,6 +25,8 @@ class VerificationQueueItem {
 
     required this.name,
 
+    required this.phone,
+
     this.services,
 
     required this.pendingItems,
@@ -39,6 +41,9 @@ class VerificationQueueItem {
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
+
+  @JsonKey(name: r'phone', required: true, includeIfNull: false)
+  final String phone;
 
   @JsonKey(name: r'services', required: false, includeIfNull: false)
   final List<ServiceRef>? services;
@@ -57,10 +62,19 @@ class VerificationQueueItem {
         other is VerificationQueueItem &&
             runtimeType == other.runtimeType &&
             equals(
-              [providerId, name, services, pendingItems, submittedAt, ageHours],
+              [
+                providerId,
+                name,
+                phone,
+                services,
+                pendingItems,
+                submittedAt,
+                ageHours,
+              ],
               [
                 other.providerId,
                 other.name,
+                other.phone,
                 other.services,
                 other.pendingItems,
                 other.submittedAt,
@@ -75,6 +89,7 @@ class VerificationQueueItem {
       mapPropsToHashCode([
         providerId,
         name,
+        phone,
         services,
         pendingItems,
         submittedAt,

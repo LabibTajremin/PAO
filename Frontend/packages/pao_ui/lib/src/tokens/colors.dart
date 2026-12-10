@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pao_ui/src/tokens/accent.dart';
 
-/// PAO colours, the "Navy trust" palette (ADR-0038, `06-update-2026-11.md`
-/// §2): a warm ground, white cards, ink text and the active accent. Read them
+/// PAO colours: the Figma "Base" collection of the 2026-12 redesign
+/// (ADR-0043) — a warm off-white ground, white cards, ink text and the active
+/// accent. Read them
 /// with `context.pao`.
 ///
 /// The static constants are the light-mode values and stay for app code that
@@ -23,25 +24,25 @@ class PaoColors extends ThemeExtension<PaoColors> {
 
   /// Page background: the owner's Ground lifted a step so large areas stay
   /// bright.
-  static const canvas = Color(0xFFF6F4EC);
+  static const canvas = Color(0xFFFBF9F5);
 
   /// Cards, sheets and bars.
   static const surface = Color(0xFFFFFFFF);
 
   /// The owner's Ground: section bands, wells and input fills.
-  static const field = Color(0xFFF0EEDF);
+  static const field = Color(0xFFF4F1EA);
 
   /// Hairlines and card borders.
-  static const border = Color(0xFFE4E0CF);
+  static const border = Color(0xFFE9E4D8);
 
   /// Headings and body text: the owner's Ink.
-  static const textPrimary = Color(0xFF1C1C1A);
+  static const textPrimary = Color(0xFF15171C);
 
   /// Supporting text.
-  static const textSecondary = Color(0xFF56554F);
+  static const textSecondary = Color(0xFF545964);
 
   /// Hints and inactive icons; still AA so hints stay readable.
-  static const textTertiary = Color(0xFF6B6A62);
+  static const textTertiary = Color(0xFF676C76);
 
   /// The owner's Action orange: badges, live dots and highlights. Never for
   /// text or under white labels, where it fails contrast.
@@ -52,9 +53,9 @@ class PaoColors extends ThemeExtension<PaoColors> {
 
   /// Card shadow: navy-tinted, never grey.
   static const cardShadow = [
-    BoxShadow(color: Color(0x0F16336F), offset: Offset(0, 1), blurRadius: 2),
+    BoxShadow(color: Color(0x0F1E3FAE), offset: Offset(0, 1), blurRadius: 2),
     BoxShadow(
-      color: Color(0x1A16336F),
+      color: Color(0x1A1E3FAE),
       offset: Offset(0, 8),
       blurRadius: 24,
       spreadRadius: -8,
@@ -143,8 +144,8 @@ class PaoColors extends ThemeExtension<PaoColors> {
 
 /// Shortcut to the PAO colours of the current theme.
 extension PaoColorsContext on BuildContext {
-  /// The [PaoColors] of the nearest theme (light Navy when none is set).
+  /// The [PaoColors] of the nearest theme (light Royal when none is set).
   PaoColors get pao =>
       Theme.of(this).extension<PaoColors>() ??
-      const PaoColors(AccentPreset.navy);
+      const PaoColors(AccentPreset.royal);
 }

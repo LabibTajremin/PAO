@@ -9,6 +9,7 @@ import 'package:pao_customer/features/booking/data/api_booking_repository.dart';
 import 'package:pao_customer/features/booking/domain/bill_line.dart';
 import 'package:pao_customer/features/booking/presentation/bill.dart';
 import 'package:pao_customer/features/booking/presentation/provider_card.dart';
+import 'package:pao_customer/features/calls/call_provider.dart';
 import 'package:pao_customer/shared/formats.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -56,7 +57,6 @@ class _Body extends StatelessWidget {
   Widget build(BuildContext context) {
     final b = booking;
     final provider = b.provider;
-    final phone = provider?.phone;
     return ListView(
       padding: const EdgeInsets.all(PaoSpace.lg),
       children: [
@@ -65,7 +65,7 @@ class _Body extends StatelessWidget {
         if (provider != null)
           PartyCard.party(
             provider,
-            onCall: phone == null ? null : () => services.launcher.call(phone),
+            onCall: () => callProvider(context, services, b),
           ),
         const SizedBox(height: PaoSpace.md),
         BillView(
@@ -93,7 +93,13 @@ class _Body extends StatelessWidget {
       Center(
         child: SizedBox(
           width: 200,
-          child: LookArtwork(services.look.look, 'success.booking'),
+          child: LookArtwork(
+            services.look.look,
+            genderedSlot(
+              'success.booking',
+              services.gate.profile?.gender?.value,
+            ),
+          ),
         ),
       ),
       const Center(child: PaoSuccessMark(size: 48)),

@@ -43,6 +43,8 @@ tags:
   description: Dashboard.
 - name: Admin catalog
   description: Catalog and price management.
+- name: Admin campaigns
+  description: Personal offers and messages to customers (A16, ADR-0049).
 - name: Admin verification
   description: Verification queue, document review and Level 2 sessions.
 - name: Admin people
@@ -102,6 +104,8 @@ paths:
     $ref: ./paths/customer-catalog.yaml#/catalog
   /v1/customer/banners:
     $ref: ./paths/customer-catalog.yaml#/banners
+  /v1/customer/home/layout:
+    $ref: ./paths/home-layout.yaml#/customer
   /v1/customer/catalog/search:
     $ref: ./paths/customer-catalog.yaml#/search
   /v1/customer/services/{serviceId}:
@@ -112,8 +116,14 @@ paths:
     $ref: ./paths/customer-catalog.yaml#/provider
   /v1/customer/providers/{providerId}/reviews:
     $ref: ./paths/customer-catalog.yaml#/providerReviews
+  /v1/customer/caterers:
+    $ref: ./paths/bazar-catering.yaml#/caterers
+  /v1/customer/caterers/{providerId}:
+    $ref: ./paths/bazar-catering.yaml#/caterer
   /v1/customer/bookings:
     $ref: ./paths/customer-bookings.yaml#/bookings
+  /v1/customer/bazar-orders:
+    $ref: ./paths/bazar-catering.yaml#/bazarOrders
   /v1/customer/bookings/{bookingId}:
     $ref: ./paths/customer-bookings.yaml#/booking
   /v1/customer/bookings/{bookingId}/start-code:
@@ -128,6 +138,14 @@ paths:
     $ref: ./paths/customer-bookings.yaml#/review
   /v1/customer/bookings/{bookingId}/reports:
     $ref: ./paths/customer-bookings.yaml#/report
+  /v1/customer/bookings/{bookingId}/calls:
+    $ref: ./paths/calls.yaml#/customerCalls
+  /v1/customer/calls/{callId}/answer:
+    $ref: ./paths/calls.yaml#/customerCallAnswer
+  /v1/customer/calls/{callId}/end:
+    $ref: ./paths/calls.yaml#/customerCallEnd
+  /v1/customer/bookings/{bookingId}/shopping-list:
+    $ref: ./paths/bazar-catering.yaml#/customerShoppingList
   /v1/customer/subscriptions:
     $ref: ./paths/customer-subscriptions.yaml#/subscriptions
   /v1/customer/subscriptions/{subscriptionId}:
@@ -146,6 +164,10 @@ paths:
     $ref: ./paths/notifications.yaml#/customerNotificationRead
   /v1/customer/notifications/read-all:
     $ref: ./paths/notifications.yaml#/customerNotificationsReadAll
+  /v1/customer/inbox:
+    $ref: ./paths/inbox.yaml#/customerInbox
+  /v1/customer/inbox/{messageId}/read:
+    $ref: ./paths/inbox.yaml#/customerInboxRead
   /v1/customer/device-token:
     $ref: ./paths/notifications.yaml#/customerDeviceToken
   /v1/customer/uploads:
@@ -168,6 +190,8 @@ paths:
     $ref: ./paths/provider-profile.yaml#/profile
   /v1/provider/catalog:
     $ref: ./paths/provider-profile.yaml#/catalog
+  /v1/provider/home/layout:
+    $ref: ./paths/home-layout.yaml#/provider
   /v1/provider/reviews:
     $ref: ./paths/provider-profile.yaml#/reviews
   /v1/provider/rating:
@@ -196,6 +220,16 @@ paths:
     $ref: ./paths/provider-verification.yaml#/emergencyVerify
   /v1/provider/enrolment/submit:
     $ref: ./paths/provider-verification.yaml#/submit
+  /v1/provider/licences:
+    $ref: ./paths/licences.yaml#/providerLicences
+  /v1/provider/licences/{serviceId}:
+    $ref: ./paths/licences.yaml#/providerLicence
+  /v1/provider/catering:
+    $ref: ./paths/bazar-catering.yaml#/providerCatering
+  /v1/provider/catering/photos:
+    $ref: ./paths/bazar-catering.yaml#/providerMenuPhotos
+  /v1/provider/catering/photos/{photoId}:
+    $ref: ./paths/bazar-catering.yaml#/providerMenuPhoto
   /v1/provider/verification:
     $ref: ./paths/provider-verification.yaml#/verification
   /v1/provider/presence/online:
@@ -242,6 +276,16 @@ paths:
     $ref: ./paths/provider-jobs.yaml#/jobReport
   /v1/provider/jobs/{bookingId}/receipt:
     $ref: ./paths/provider-earnings.yaml#/receipt
+  /v1/provider/jobs/{bookingId}/calls:
+    $ref: ./paths/calls.yaml#/providerCalls
+  /v1/provider/calls/{callId}/answer:
+    $ref: ./paths/calls.yaml#/providerCallAnswer
+  /v1/provider/calls/{callId}/end:
+    $ref: ./paths/calls.yaml#/providerCallEnd
+  /v1/provider/jobs/{bookingId}/shopping-list:
+    $ref: ./paths/bazar-catering.yaml#/providerShoppingList
+  /v1/provider/jobs/{bookingId}/shopping-receipt:
+    $ref: ./paths/bazar-catering.yaml#/providerShoppingReceipt
   /v1/provider/earnings/summary:
     $ref: ./paths/provider-earnings.yaml#/earnings
   /v1/provider/earnings/jobs:
@@ -254,8 +298,30 @@ paths:
     $ref: ./paths/provider-billing.yaml#/payments
   /v1/admin/dashboard:
     $ref: ./paths/admin-ops.yaml#/dashboard
+  /v1/admin/insights:
+    $ref: ./paths/admin-ops.yaml#/insights
   /v1/admin/catalog:
     $ref: ./paths/admin-catalog.yaml#/catalog
+  /v1/admin/catalog/licence-types:
+    $ref: ./paths/licences.yaml#/adminLicenceTypes
+  /v1/admin/catalog/licence-types/{licenceTypeId}:
+    $ref: ./paths/licences.yaml#/adminLicenceType
+  /v1/admin/verifications/{providerId}/licences:
+    $ref: ./paths/licences.yaml#/adminLicences
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/approve:
+    $ref: ./paths/licences.yaml#/adminLicenceApprove
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/reject:
+    $ref: ./paths/licences.yaml#/adminLicenceReject
+  /v1/admin/menu-photos:
+    $ref: ./paths/bazar-catering.yaml#/adminMenuPhotos
+  /v1/admin/menu-photos/{photoId}/approve:
+    $ref: ./paths/bazar-catering.yaml#/adminMenuPhotoApprove
+  /v1/admin/menu-photos/{photoId}/reject:
+    $ref: ./paths/bazar-catering.yaml#/adminMenuPhotoReject
+  /v1/admin/campaigns:
+    $ref: ./paths/inbox.yaml#/adminCampaigns
+  /v1/admin/home/layout/{app}:
+    $ref: ./paths/home-layout.yaml#/admin
   /v1/admin/catalog/categories:
     $ref: ./paths/admin-catalog.yaml#/categoriesCreate
   /v1/admin/catalog/categories/{categoryId}:
@@ -284,6 +350,10 @@ paths:
     $ref: ./paths/appearance.yaml#/artworkSlot
   /v1/admin/verifications:
     $ref: ./paths/admin-verification.yaml#/queue
+  /v1/admin/verifications/sections:
+    $ref: ./paths/admin-verification.yaml#/sections
+  /v1/admin/verifications/sections/{itemType}/claim:
+    $ref: ./paths/admin-verification.yaml#/claim
   /v1/admin/verifications/{providerId}:
     $ref: ./paths/admin-verification.yaml#/review
   /v1/admin/verifications/{providerId}/items/{itemType}/approve:

@@ -20,4 +20,7 @@ public interface ICustomerSharedService
 
     /// <summary>Lists customers with a profile for the admin console, newest first (A-05).</summary>
     Task<IReadOnlyList<CustomerRecord>> SearchCustomers(CustomerQuery query, CancellationToken cancellationToken);
+
+    /// <summary>Returns where the area named `name` (English or Bangla) is, or null when the map does not know it.</summary>
+    Task<GeoPoint?> FindArea(string name, CancellationToken cancellationToken);
 }

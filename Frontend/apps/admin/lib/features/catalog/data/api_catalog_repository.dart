@@ -23,6 +23,24 @@ class ApiCatalogRepository implements CatalogRepository {
   }
 
   @override
+  Future<List<LicenceType>> licenceTypes() async =>
+      (await _api.listLicenceTypes()).data!.items;
+
+  @override
+  Future<LicenceType> saveLicenceType(
+    String? id,
+    LicenceTypeInput input,
+  ) async {
+    final res = id == null
+        ? await _api.createLicenceType(licenceTypeInput: input)
+        : await _api.updateLicenceType(
+            licenceTypeId: id,
+            licenceTypeInput: input,
+          );
+    return res.data!;
+  }
+
+  @override
   Future<Service> saveService(String? id, ServiceInput input) async {
     final res = id == null
         ? await _api.createService(serviceInput: input)

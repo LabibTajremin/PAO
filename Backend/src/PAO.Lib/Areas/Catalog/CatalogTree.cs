@@ -21,6 +21,10 @@ public sealed record SubServiceNode
     public required string Unit { get; init; }
     /// <summary>The maximum quantity per booking.</summary>
     public required int MaxQuantity { get; init; }
+    /// <summary>Its own painting from the library; null shows the service's.</summary>
+    public string? IconKey { get; init; }
+    /// <summary>An uploaded painting, shown instead of the library one.</summary>
+    public string? IconUrl { get; init; }
     /// <summary>The sort order.</summary>
     public required int SortOrder { get; init; }
     /// <summary>Whether published.</summary>
@@ -54,6 +58,10 @@ public sealed record ServiceNode
     public required bool WomenProvidersOnly { get; init; }
     /// <summary>Whether Level 2 is needed before the first booking.</summary>
     public required bool RequiresLevel2 { get; init; }
+    /// <summary>`off`, `optional` or `required` (ADR-0050).</summary>
+    public string LicenceRequirement { get; init; } = LicenceRequirements.Off;
+    /// <summary>The licence type asked for, when the requirement is not `off`.</summary>
+    public Guid? LicenceTypeId { get; init; }
     /// <summary>What the Level 2 session checks.</summary>
     public required IReadOnlyList<Text> Level2Checklist { get; init; }
     /// <summary>The ordering rules of a scheduled-delivery service; null for the other models.</summary>
@@ -128,8 +136,6 @@ public static class CatalogReasons
     public const string IconNotSquare = "catalog.icon_not_square";
     /// <summary>A PNG or WebP icon smaller than 96 x 96.</summary>
     public const string IconTooSmall = "catalog.icon_too_small";
-    /// <summary>A PNG or WebP icon without an alpha channel.</summary>
-    public const string IconOpaque = "catalog.icon_opaque";
     /// <summary>The icon link could not be downloaded, or points at a private address.</summary>
     public const string IconLinkFailed = "catalog.icon_link_failed";
 }

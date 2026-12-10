@@ -16,17 +16,13 @@ class PartnerL10nBn extends PartnerL10n {
   String get authPhoneTitle => 'আপনার ফোন নম্বর কত?';
 
   @override
-  String get authPhoneBody => 'সাইন ইনের জন্য আমরা একটি কোড পাঠাব।';
+  String get authPhoneBody => 'কাছের কাজ খুঁজুন, দক্ষতার দাম পান';
 
   @override
-  String get authWelcome => 'পাও পার্টনারে স্বাগতম';
+  String get authWelcome => 'স্বাগতম, পার্টনার';
 
   @override
   String get authSendOtp => 'OTP পাঠান';
-
-  @override
-  String get authTermsNote =>
-      'এগিয়ে গেলে আপনি পাও-এর পার্টনার শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত হচ্ছেন।';
 
   @override
   String get authPhoneLabel => 'মোবাইল নম্বর';
@@ -69,25 +65,23 @@ class PartnerL10nBn extends PartnerL10n {
   String get onbStart => 'শুরু করুন';
 
   @override
-  String get onbSlide1Title => 'কাছাকাছি কাজ পান';
+  String get onbSlide1Title => 'কাছাকাছি কাজ';
 
   @override
-  String get onbSlide1Body =>
-      'আশেপাশের গ্রাহকেরা আপনার সেবা বুক করেন। আপনার সুবিধামতো কাজ গ্রহণ করুন।';
+  String get onbSlide1Body => 'আশেপাশের গ্রাহকদের অনুরোধ পান, নিজের সময়মতো।';
 
   @override
-  String get onbSlide2Title => 'নির্দিষ্ট দাম, হাতে হাতে নগদ';
+  String get onbSlide2Title => 'একবার যাচাই, ব্যস';
 
   @override
   String get onbSlide2Body =>
-      'দাম ঠিক করে দেয় পাও, তাই দরদাম করতে হয় না। কাজ শেষে গ্রাহক আপনাকে নগদে টাকা দেন।';
+      'আপনার এনআইডি, একটি লাইভ সেলফি আর সেবার জন্য দরকারি লাইসেন্স দিন।';
 
   @override
-  String get onbSlide3Title => 'যাচাইকৃত ও বিশ্বস্ত';
+  String get onbSlide3Title => 'আয় বাড়তে দেখুন';
 
   @override
-  String get onbSlide3Body =>
-      'একবার কাগজপত্র যাচাই করে ভেরিফায়েড ব্যাজ পান এবং কাজের অনুরোধ পেতে শুরু করুন।';
+  String get onbSlide3Body => 'প্রতিটি কাজ আর প্রতিটি টাকার হিসাব এক জায়গায়।';
 
   @override
   String get enrolTitle => 'নিবন্ধন';
@@ -176,6 +170,11 @@ class PartnerL10nBn extends PartnerL10n {
   @override
   String get enrolServicesHint =>
       'আপনি যে সেবা দেন তার মধ্যে সর্বোচ্চ ৫টি বেছে নিন।';
+
+  @override
+  String enrolServicesContinue(int count) {
+    return 'Continue · $count selected';
+  }
 
   @override
   String get enrolServicesError => 'কমপক্ষে একটি সেবা বেছে নিন।';
@@ -1549,4 +1548,202 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String get deliveryCancelled => 'বাতিল';
+
+  @override
+  String get homeTileEarnings => 'আয়';
+
+  @override
+  String get homeTileJobs => 'কাজের অনুরোধ';
+
+  @override
+  String get homeTileDocuments => 'লাইসেন্স';
+
+  @override
+  String get homeTileSchedule => 'সময়সূচি';
+
+  @override
+  String get homeTileRatings => 'রেটিং';
+
+  @override
+  String get homeTileTraining => 'প্রশিক্ষণ';
+
+  @override
+  String get homeTileHelp => 'সাহায্য';
+
+  @override
+  String get homeActiveJobOpen => 'কাজ খুলুন';
+
+  @override
+  String get licTitle => 'লাইসেন্স';
+
+  @override
+  String get licSectionTitle => 'লাইসেন্স';
+
+  @override
+  String get licIntro =>
+      'আপনার লাইসেন্সের পরিষ্কার ছবি দিন। প্রথম ছবি থেকে আমরা নম্বর আর মেয়াদ শেষের তারিখ পড়ে নিই; পাঠানোর আগে মিলিয়ে নিন।';
+
+  @override
+  String get licTakePhoto => 'ছবি তুলুন';
+
+  @override
+  String get licFromGallery => 'গ্যালারি থেকে';
+
+  @override
+  String get licRemovePhoto => 'ছবি মুছুন';
+
+  @override
+  String get licUploadFailed => 'আপলোড হয়নি। আবার চেষ্টা করতে ট্যাপ করুন।';
+
+  @override
+  String get licNumber => 'লাইসেন্স নম্বর';
+
+  @override
+  String get licExpiry => 'মেয়াদ শেষের তারিখ';
+
+  @override
+  String get licReadNote =>
+      'ছবি থেকে পূরণ করা হয়েছে। কিছু ভুল থাকলে ঠিক করে নিন।';
+
+  @override
+  String get licSend => 'যাচাইয়ের জন্য পাঠান';
+
+  @override
+  String get licGone => 'এই সেবার জন্য এখন আর লাইসেন্স লাগে না।';
+
+  @override
+  String get licStatusMissing => 'দেওয়া হয়নি';
+
+  @override
+  String get licStatusPending => 'যাচাই চলছে';
+
+  @override
+  String get licStatusApproved => 'অনুমোদিত';
+
+  @override
+  String get licStatusRejected => 'বাতিল';
+
+  @override
+  String get licStatusExpired => 'মেয়াদ শেষ';
+
+  @override
+  String licRequired(String service) {
+    return '$service-এর জন্য বাধ্যতামূলক';
+  }
+
+  @override
+  String licOptional(String service) {
+    return '$service-এর জন্য ঐচ্ছিক';
+  }
+
+  @override
+  String licExpiredOn(String date) {
+    return '$date তারিখে মেয়াদ শেষ হয়েছে। কাজ পাবেন, তবে গ্রাহকেরা একটি সতর্কবার্তা দেখবেন।';
+  }
+
+  @override
+  String licExpiresOn(String date) {
+    return '$date তারিখে মেয়াদ শেষ হবে। দ্রুত নবায়ন করুন।';
+  }
+
+  @override
+  String homeLicenceExpired(String licence) {
+    return 'আপনার $licence-এর মেয়াদ শেষ। বুক করার আগে গ্রাহকেরা সতর্কবার্তা দেখছেন। এখনই নবায়ন করুন।';
+  }
+
+  @override
+  String homeLicenceExpiring(String licence, String date) {
+    return 'আপনার $licence-এর মেয়াদ $date তারিখে শেষ হবে। নবায়ন করুন, যাতে গ্রাহকেরা কোনো সতর্কবার্তা না দেখেন।';
+  }
+
+  @override
+  String get catSetupTitle => 'ক্যাটারিং';
+
+  @override
+  String get catSaved => 'ক্যাটারিং সেটআপ সেভ হয়েছে।';
+
+  @override
+  String get catNew =>
+      'ক্যাটারিং সেট আপ করুন, যাতে অফিস লাঞ্চ ও পার্টির জন্য গ্রাহকরা আপনাকে খুঁজে পান।';
+
+  @override
+  String get catOffice => 'অফিস লাঞ্চ বক্স';
+
+  @override
+  String get catParty => 'পার্টি ও অনুষ্ঠান';
+
+  @override
+  String get catPickType => 'অফিস, পার্টি বা দুটোই বেছে নিন।';
+
+  @override
+  String get catDays => 'যেসব দিনে রান্না করেন';
+
+  @override
+  String catRadius(String km) {
+    return '$km কিমির মধ্যে ডেলিভারি';
+  }
+
+  @override
+  String get catMinBoxes => 'সবচেয়ে ছোট অফিস অর্ডার (বক্স)';
+
+  @override
+  String get catBadBoxes => '১ থেকে ১,০০০ বক্স লিখুন।';
+
+  @override
+  String get catMinGuests => 'সবচেয়ে ছোট পার্টি (অতিথি)';
+
+  @override
+  String get catBadGuests => '১ থেকে ২,০০০ অতিথি লিখুন।';
+
+  @override
+  String get catSave => 'সেভ করুন';
+
+  @override
+  String get catPhotosTitle => 'মেনুর ছবি';
+
+  @override
+  String get catPhotosHint =>
+      'PAO প্রতিটি ছবি আগে যাচাই করে। গ্রাহকরা শুধু অনুমোদিত ছবি দেখেন।';
+
+  @override
+  String get catApproved => 'অনুমোদিত';
+
+  @override
+  String get catRejected => 'অনুমোদিত নয়';
+
+  @override
+  String get catPending => 'যাচাই চলছে';
+
+  @override
+  String get bazTitle => 'বাজারের তালিকা';
+
+  @override
+  String bazBudget(String amount) {
+    return 'বাজেট $amount';
+  }
+
+  @override
+  String bazReceiptDone(String amount) {
+    return 'রসিদ $amount যোগ হয়েছে';
+  }
+
+  @override
+  String get bazAddReceipt => 'রসিদ যোগ করুন';
+
+  @override
+  String get bazReceiptTitle => 'বাজারের রসিদ';
+
+  @override
+  String get bazAmount => 'পরিশোধিত টাকা';
+
+  @override
+  String bazBadAmount(String amount) {
+    return '৳১ থেকে বাজেট $amount পর্যন্ত লিখুন।';
+  }
+
+  @override
+  String get bazPhotos => 'রসিদের ছবি (সর্বোচ্চ ৫টি)';
+
+  @override
+  String get bazSave => 'রসিদ সেভ করুন';
 }

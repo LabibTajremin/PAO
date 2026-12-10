@@ -11,6 +11,7 @@ String modelLabel(AdminL10n t, ServiceModel model) => switch (model) {
   ServiceModel.listing => t.catalogModelListing,
   ServiceModel.partnerReferral => t.catalogModelPartner,
   ServiceModel.scheduledDelivery => t.catalogModelScheduled,
+  ServiceModel.shoppingList => t.catalogModelShopping,
 };
 
 /// How a scheduled delivery repeats.

@@ -5,6 +5,7 @@ Schema `catalog`, created by the scripts in `database/changes/catalog/` ([databa
 | Table | Created by |
 |---|---|
 | `catalog.banners` | `database/changes/catalog/0002_banners.sql` |
+| `catalog.home_tiles` | `database/changes/catalog/0005_home_layout.sql` |
 | `catalog.categories` | `database/changes/catalog/0001_init.sql` |
 | `catalog.services` | `database/changes/catalog/0001_init.sql` |
 | `catalog.sub_services` | `database/changes/catalog/0001_init.sql` |
@@ -17,11 +18,13 @@ Schema `catalog`, created by the scripts in `database/changes/catalog/` ([databa
 
 | Repository | Role |
 |---|---|
+| `LicenceTypeRepository` | Licence types (`catalog.licence_types`): the list by English name, existence and upsert (ADR-0050). |
 | `BannerRepository` | Home banners: the list in display order (all, or published only), existence, upsert and delete on the command's transaction. |
+| `HomeLayoutRepository` | Home tiles of one app in order; replaces an app's tiles in two statements (delete, then one `unnest` insert) on the command's transaction (ADR-0046). |
 | `CatalogRepository` | Reads: the whole tree in three queries assembled in memory (no N+1), a service with its sub-services, a sub-service with its current price, price history, trigram search, the catalog version. |
 | `CatalogWriteRepository` | Writes on the command's transaction: upserts of categories, services and sub-services (idempotent reseeding), immutable price versions, the version bump and outbox events. |
 
-Db models: `src/PAO.EF/Catalog/` (`CategoryRecord`, `ServiceRecord`, `SubServiceRecord`, `PriceVersionRecord`, `CatalogVersionRecord`, `BannerRecord`).
+Db models: `src/PAO.EF/Catalog/` (`CategoryRecord`, `ServiceRecord`, `SubServiceRecord`, `PriceVersionRecord`, `CatalogVersionRecord`, `BannerRecord`, `HomeTileRecord`, `LicenceTypeRecord`).
 
 ## Cache
 

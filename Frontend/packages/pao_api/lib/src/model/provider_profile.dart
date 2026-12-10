@@ -8,6 +8,7 @@ import 'package:pao_api/src/model/badge.dart';
 import 'package:pao_api/src/model/service_ref.dart';
 import 'package:pao_api/src/model/point.dart';
 import 'package:pao_api/src/model/language.dart';
+import 'package:pao_api/src/model/gender.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
@@ -43,6 +44,8 @@ class ProviderProfile {
     required this.online,
 
     required this.language,
+
+    this.gender,
 
     required this.services,
 
@@ -88,6 +91,10 @@ class ProviderProfile {
   @JsonKey(name: r'language', required: true, includeIfNull: false)
   final Language language;
 
+  /// Absent before the personal step; picks the success illustration.
+  @JsonKey(name: r'gender', required: false, includeIfNull: false)
+  final Gender? gender;
+
   @JsonKey(name: r'services', required: true, includeIfNull: false)
   final List<ServiceRef> services;
 
@@ -119,6 +126,7 @@ class ProviderProfile {
                 badge,
                 online,
                 language,
+                gender,
                 services,
                 experienceYears,
                 homeBase,
@@ -136,6 +144,7 @@ class ProviderProfile {
                 other.badge,
                 other.online,
                 other.language,
+                other.gender,
                 other.services,
                 other.experienceYears,
                 other.homeBase,
@@ -159,6 +168,7 @@ class ProviderProfile {
         badge,
         online,
         language,
+        gender,
         services,
         experienceYears,
         homeBase,

@@ -14,12 +14,16 @@ public sealed class BookingPricing(BookingPeers peers, BookingAccess access)
 {
     private static readonly string[] BookableModels = ["on_demand", "duration_hire"];
 
-    /// <summary>A published, bookable service; listing and referral services are not booked directly.</summary>
-    public Task<CatalogService> Service(Guid id, CancellationToken cancellationToken) => Published(id, BookableModels, cancellationToken);
+    /// <summary>
+    /// A published, bookable service; listing and referral services are not booked directly,
+    /// and a Bazar service only with its list (`shoppingList`, ADR-0051).
+    /// </summary>
+    public Task<CatalogService> Service(Guid id, bool shoppingList, CancellationToken cancellationToken) =>
+        Published(id, shoppingList ? [ServiceModel.ShoppingList] : BookableModels, cancellationToken);
 
     /// <summary>A published service whose merchants the customer can search: bookable or delivered on a schedule.</summary>
     public Task<CatalogService> Findable(Guid id, CancellationToken cancellationToken) =>
-        Published(id, [.. BookableModels, ServiceModel.ScheduledDelivery], cancellationToken);
+        Published(id, [.. BookableModels, ServiceModel.ScheduledDelivery, ServiceModel.ShoppingList], cancellationToken);
 
     /// <summary>A published scheduled-delivery service, ordered only as a subscription (ADR-0041).</summary>
     public Task<CatalogService> Scheduled(Guid id, CancellationToken cancellationToken) =>

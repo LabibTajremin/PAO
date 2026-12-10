@@ -157,4 +157,32 @@ void main() {
     await h.settle(tester);
     expect(find.byType(ServicePage), findsOneWidget);
   });
+
+  testWidgets('a lapsed licence shows a badge and a warning first', (
+    tester,
+  ) async {
+    final h = await _start(tester);
+    h.http.onGet(
+      _nearby,
+      (s) => s.reply(
+        200,
+        nearby([card(rahimId, 'Rahim Uddin', licenceExpired: true)]),
+      ),
+    );
+    await h.pumpApp(tester, _list());
+    expect(find.text('Licence expired'), findsOneWidget);
+    await tester.tap(find.text('Rahim Uddin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose another partner'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProviderProfilePage), findsNothing);
+    await tester.tap(find.text('Rahim Uddin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Book anyway'));
+    await h.settle(tester);
+    final page = tester.widget<ProviderProfilePage>(
+      find.byType(ProviderProfilePage),
+    );
+    expect(page.providerId, rahimId);
+  });
 }

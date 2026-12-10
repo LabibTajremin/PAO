@@ -17,7 +17,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
 
     public async ValueTask InitializeAsync()
     {
-        Assert.Contains("migrate seed: 16 artwork slots", await Seed(), StringComparison.Ordinal);
+        Assert.Contains("migrate seed: 25 artwork slots", await Seed(), StringComparison.Ordinal);
         api = await AreaApi.Start(database.Url);
         admin = api.Token("super_admin");
         viewer = api.Token("catalog_manager");
@@ -61,18 +61,20 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         var customer = await Config("customer");
         Assert.Equal(HttpStatusCode.OK, customer.StatusCode);
         var body = await Json(customer);
-        Assert.Equal("যা চাও, তাই PAO", body.GetProperty("tagline").GetProperty("bn").GetString());
+        Assert.Equal("যাহা চাও, তাহা পাও", body.GetProperty("tagline").GetProperty("bn").GetString());
         Assert.Equal(1, Image(body, Hero).GetProperty("version").GetInt32());
         Assert.DoesNotContain(body.GetProperty("artwork").EnumerateArray(), a => a.GetProperty("key").GetString()!.StartsWith("partner.", StringComparison.Ordinal));
         var etag = customer.Headers.ETag!.ToString();
         Assert.Equal(HttpStatusCode.NotModified, (await Config("customer", etag)).StatusCode);
         using (var anonymous = new HttpClient())
         {
-            Assert.Contains("<svg", await anonymous.GetStringAsync(Image(body, Hero).GetProperty("url").GetString()), StringComparison.Ordinal);
+            // The painted seed is a WebP (ADR-0044): a RIFF file.
+            var hero = await anonymous.GetByteArrayAsync(Image(body, Hero).GetProperty("url").GetString());
+            Assert.Equal("RIFF", Encoding.ASCII.GetString(hero, 0, 4));
         }
         Assert.Contains("offline", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Config("everyone")).StatusCode);
-        Assert.Contains("migrate seed: 16 artwork slots", await Seed(), StringComparison.Ordinal);
+        Assert.Contains("migrate seed: 25 artwork slots", await Seed(), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.NotModified, (await Config("customer", etag)).StatusCode);
     }
 
@@ -80,7 +82,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
     public async Task An_uploaded_image_replaces_the_seed_until_it_is_reset()
     {
         var list = await api.Call(HttpMethod.Get, "/v1/admin/artwork", viewer);
-        Assert.Equal(16, list.Body.GetProperty("slots").GetArrayLength());
+        Assert.Equal(25, list.Body.GetProperty("slots").GetArrayLength());
         var forbidden = await api.Call(HttpMethod.Put, $"/v1/admin/artwork/{Hero}", viewer,
             new { contentType = "image/svg+xml", data = Convert.ToBase64String(Svg(1170, 1200)) });
         Assert.Equal(HttpStatusCode.Forbidden, forbidden.Status);
@@ -121,7 +123,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         }
         var reset = await api.Call(HttpMethod.Delete, "/v1/admin/artwork/success.job", admin);
         Assert.Equal((1, false), (reset.Body.GetProperty("version").GetInt32(), reset.Body.TryGetProperty("url", out _)));
-        Assert.DoesNotContain("success.job", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("\"success.job\"", (await Json(await Config("partner"))).GetProperty("artwork").ToString(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -136,6 +138,6 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         Assert.Equal(HttpStatusCode.UnprocessableEntity, tooLong.Status);
         // The tests of this class share one database; the others read the seed line.
         await api.Call(HttpMethod.Put, "/v1/admin/settings/brand.tagline", admin,
-            new { value = """{"en":"Ask for it. PAO it.","bn":"যা চাও, তাই PAO"}""" });
+            new { value = """{"en":"যাহা চাও, তাহা পাও","bn":"যাহা চাও, তাহা পাও"}""" });
     }
 }

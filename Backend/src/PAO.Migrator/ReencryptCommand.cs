@@ -23,6 +23,7 @@ public static class ReencryptCommand
     [
         new("identity.admin_credentials", "account_id", "totp_secret_enc"),
         new("verification.nid_records", "provider_id", "nid_ciphertext"),
+        new("customer.customers", "id", "nid_ciphertext"),
     ];
 
     /// <summary>Re-encrypts with the configuration of `environment`; returns the exit code.</summary>

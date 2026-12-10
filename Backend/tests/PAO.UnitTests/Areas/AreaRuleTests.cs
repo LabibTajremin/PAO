@@ -49,9 +49,12 @@ public sealed class CatalogRuleTests
         Assert.True(CatalogRules.IsValidSubService(Name, "unit", 1));
         Assert.False(CatalogRules.IsValidSubService(Name, "litre", 1));
         Assert.False(CatalogRules.IsValidSubService(Name, "job", 0));
+        Assert.True(CatalogRules.IsIconKeyOrAbsent(null));
+        Assert.True(CatalogRules.IsIconKeyOrAbsent("ceiling-fan2"));
+        Assert.All(["", "Fan", "fan_install", new string('a', 41)], k => Assert.False(CatalogRules.IsIconKeyOrAbsent(k)));
         Assert.True(CatalogRules.IsValidPrice(0));
         Assert.False(CatalogRules.IsValidPrice(-1));
-        Assert.Equal(["on_demand", "duration_hire", "listing", "partner_referral", "scheduled_delivery"], CatalogRules.Models);
+        Assert.Equal(["on_demand", "duration_hire", "listing", "partner_referral", "scheduled_delivery", "shopping_list"], CatalogRules.Models);
         Assert.Equal(["job", "unit", "hour", "day"], CatalogRules.Units);
     }
 
@@ -149,9 +152,9 @@ public sealed class AreaContractTests
         Assert.Equal(["catalog.CatalogChanged", "catalog.PriceChanged", "catalog.IconAdded"], Constants(typeof(CatalogEvents)));
         Assert.All(Constants(typeof(CatalogErrors)).Concat(Constants(typeof(CatalogReasons))), r => Assert.StartsWith("catalog.", r, StringComparison.Ordinal));
         Assert.All(Constants(typeof(MediaErrors)).Concat(Constants(typeof(MediaReasons))), r => Assert.StartsWith("media.", r, StringComparison.Ordinal));
-        Assert.Equal(["avatar", "nid_front", "nid_back", "selfie", "police_clearance", "skill_proof", "address_proof", "complaint_photo", "level2_photo"], Constants(typeof(MediaPurpose)));
+        Assert.Equal(["avatar", "nid_front", "nid_back", "selfie", "police_clearance", "skill_proof", "address_proof", "complaint_photo", "level2_photo", "licence", "bazar_list", "receipt", "menu_photo"], Constants(typeof(MediaPurpose)));
         Assert.Equal(["push", "sms", "inbox"], Constants(typeof(Channel)));
-        Assert.Equal(["on_demand", "duration_hire", "listing", "partner_referral", "scheduled_delivery"], Constants(typeof(ServiceModel)));
+        Assert.Equal(["on_demand", "duration_hire", "listing", "partner_referral", "scheduled_delivery", "shopping_list"], Constants(typeof(ServiceModel)));
         Assert.Equal(["job", "unit", "hour", "day"], Constants(typeof(PriceUnit)));
     }
 }
@@ -165,7 +168,8 @@ public sealed class MediaRuleTests
         Assert.Equal(MediaReasons.Invalid, MediaRules.Refusal(Uploader.Customer, MediaPurpose.Avatar, "image/png", (2 << 20) + 1));
         Assert.Equal(MediaReasons.Invalid, MediaRules.Refusal(Uploader.Customer, MediaPurpose.Avatar, "image/png", 0));
         Assert.Equal(MediaReasons.Invalid, MediaRules.Refusal(Uploader.Customer, MediaPurpose.Avatar, "application/pdf", 10));
-        Assert.Equal(MediaReasons.Forbidden, MediaRules.Refusal(Uploader.Customer, MediaPurpose.NidFront, "image/png", 10));
+        Assert.Equal(MediaReasons.Forbidden, MediaRules.Refusal(Uploader.Customer, MediaPurpose.PoliceClearance, "image/png", 10));
+        Assert.Null(MediaRules.Refusal(Uploader.Customer, MediaPurpose.NidFront, "image/png", 10));
         Assert.Equal(MediaReasons.Forbidden, MediaRules.Refusal(Uploader.Merchant, "unknown", "image/png", 10));
         Assert.Null(MediaRules.Refusal(Uploader.Merchant, MediaPurpose.PoliceClearance, "application/pdf", 5 << 20));
         Assert.Null(MediaRules.Refusal(Uploader.Admin, MediaPurpose.Level2Photo, "image/jpeg", 10));
@@ -175,5 +179,17 @@ public sealed class MediaRuleTests
         var owner = Guid.NewGuid();
         var id = Guid.NewGuid();
         Assert.Equal($"selfie/{owner}/{id}", MediaRules.ObjectKey("selfie", owner, id));
+    }
+}
+
+public sealed class CampaignRuleTests
+{
+    [Fact]
+    public void An_unknown_audience_is_not_valid()
+    {
+        // The API contract already refuses other values; the rule must not rely on it.
+        var input = new CampaignInput { Kind = InboxKind.Message, Title = "Hi", Body = "Hello", Audience = "everyone" };
+        Assert.False(CampaignRules.IsValid(input));
+        Assert.True(CampaignRules.IsValid(input with { Audience = CampaignAudience.All }));
     }
 }

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:pao_core/src/device/heads_up_page.dart';
 import 'package:pao_core/src/device/push.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-/// A strip saying notifications are blocked, with a shortcut to the phone's
-/// settings. It checks again whenever the app returns to the foreground,
-/// which is how the user comes back from those settings.
+/// A strip saying notifications are blocked or arrive silently, with a way
+/// to the screen that explains how to make them pop up (C60b, M37). It
+/// checks again whenever the app returns to the foreground, which is how the
+/// user comes back from those settings.
 class PushOffNotice extends StatefulWidget {
   /// Creates the notice for [push].
   const PushOffNotice({required this.push, super.key});
@@ -40,7 +42,7 @@ class _PushOffNoticeState extends State<PushOffNotice>
   }
 
   Future<void> _check() async {
-    final off = !await widget.push.allowed();
+    final off = !await widget.push.headsUp();
     if (mounted && off != _off) setState(() => _off = off);
   }
 
@@ -63,7 +65,8 @@ class _PushOffNoticeState extends State<PushOffNotice>
             const SizedBox(width: PaoSpace.sm),
             Expanded(child: Text(t.pushOffBody)),
             TextButton(
-              onPressed: widget.push.openSettings,
+              onPressed: () =>
+                  Navigator.of(context).push(HeadsUpPage.route(widget.push)),
               child: Text(t.pushOffAction),
             ),
           ],

@@ -15,6 +15,7 @@ Code: `src/PAO.Core/Areas/Merchant/`; contracts: `src/PAO.Lib/Areas/Merchant/`. 
 | `EnrolmentRules` | step order and progress, the 18th birthday in Dhaka, services, area and contact rules |
 | `MerchantRules` | who may go online, badges, ranking and the women-only and working-radius filters |
 | `MerchantPresence` | online, heartbeat, offline |
+| `MerchantCatering` | caterer setups with their defaults, menu photos and their review, and the approved photos customers see (ADR-0051) |
 | `MerchantFinder` | nearby search (Redis GEO + one candidate query) and the admin list with live online flags |
 | `MerchantViewsBuilder` | own profile (M28) and public profile (C11) |
 | `MerchantReadModel` | level, status, rating, job and cancellation copies; quality flags (D13) |
@@ -37,5 +38,7 @@ Verification's level reaches Merchant only through `verification.ProviderLevelCh
 | `MarkSubmitted` | Records that the merchant sent the enrolment for review. |
 | `ForceOffline` | Removes the merchant from presence, e.g. after a ban or an expired document. |
 | `SearchMerchants` | Lists merchants for the admin console, newest first (A-05). |
+| `CatererSetups` | The saved caterer setups of some merchants (ADR-0051). |
+| `ApprovedMenuPhotos` | The approved menu photos of some caterers, oldest first. |
 
 Mapping: `MerchantMappingProfile`. Job: `MerchantPresenceReapJob` ([jobs](../../Operations/jobs.md)).

@@ -1,16 +1,22 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:pao_api/pao_api.dart';
+import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/features/booking/domain/booking_repository.dart';
+import 'package:pao_customer/shared/uploads.dart';
 
 /// [BookingRepository] on the PAO API.
 class ApiBookingRepository implements BookingRepository {
-  /// Creates the repository.
-  ApiBookingRepository(Dio api)
+  /// Creates the repository; [uploader] defaults to the customer uploads.
+  ApiBookingRepository(Dio api, {MediaUploader? uploader})
     : _customer = CustomerApi(api),
-      _bookings = CustomerBookingsApi(api);
+      _bookings = CustomerBookingsApi(api),
+      _uploader = uploader ?? customerUploader(api);
 
   final CustomerApi _customer;
   final CustomerBookingsApi _bookings;
+  final MediaUploader _uploader;
 
   @override
   Future<BookingOptions> options(String serviceId, String providerId) async {
@@ -41,6 +47,20 @@ class ApiBookingRepository implements BookingRepository {
         idempotencyKey: key,
         bookingCreate: request,
       )).data!;
+
+  @override
+  Future<Booking> createBazar(
+    BazarOrderInput request, {
+    required String key,
+  }) async => (await _bookings.createBazarOrder(
+    idempotencyKey: key,
+    bazarOrderInput: request,
+  )).data!;
+
+  @override
+  Future<String> uploadListPhoto(Uint8List bytes) => _uploader.upload(
+    UploadFile(bytes: bytes, purpose: UploadPurpose.bazarList.value),
+  );
 
   @override
   Future<Booking> booking(String id) async =>

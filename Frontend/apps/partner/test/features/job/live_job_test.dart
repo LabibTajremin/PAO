@@ -9,6 +9,7 @@ import 'package:pao_partner/features/job/presentation/live_job_page.dart';
 import 'package:pao_partner/features/job/presentation/rate_customer_page.dart';
 import 'package:pao_partner/features/job/presentation/start_code_page.dart';
 import 'package:pao_partner/features/requests/presentation/request_page.dart';
+import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
 import 'job_fixtures.dart';
@@ -16,16 +17,15 @@ import 'job_fixtures.dart';
 const _job = '/v1/provider/jobs/b1';
 
 void main() {
-  testWidgets('an accepted job hands off to maps and the dialler, then moves '
-      'on the way', (tester) async {
+  testWidgets('an accepted job hands off to maps, calls the customer free, '
+      'then moves on the way', (tester) async {
     final h = await openJob(tester, booking());
     expect(find.text('Nusrat Jahan'), findsOneWidget);
     expect(find.text('House 12, Road 5, Banani'), findsOneWidget);
     await tester.tap(find.text('Directions'));
-    await tester.tap(find.text('Call'));
     await h.settle(tester);
-    expect(h.launched.first.queryParameters['destination'], '23.79,90.4');
-    expect(h.launched.last.toString(), 'tel:01711111111');
+    expect(h.launched.single.queryParameters['destination'], '23.79,90.4');
+    await h.callAndHangUp(tester, 'Nusrat Jahan');
     h.http.onPost(
       '$_job/on-the-way',
       (s) => s.reply(200, booking(status: 'on_the_way')),
@@ -47,7 +47,7 @@ void main() {
   testWidgets('arrived opens the start code; a right code returns to the '
       'started job', (tester) async {
     final h = await openJob(tester, booking(status: 'arrived', party: null));
-    expect(find.text('Call'), findsNothing);
+    expect(find.text('Call Customer, free'), findsOneWidget);
     await tester.tap(find.text('Enter start code'));
     await h.settle(tester);
     expect(find.byType(StartCodePage), findsOneWidget);
@@ -185,9 +185,29 @@ void main() {
 
   testWidgets('a completed job leads to rating once', (tester) async {
     final h = await openJob(tester, booking(status: 'completed'));
+    h.http.onGet(
+      '/v1/provider/profile',
+      (s) => s.reply(200, {
+        'id': 'p1',
+        'name': 'Rina',
+        'phone': '+8801712345678',
+        'status': 'active',
+        'level': 1,
+        'badge': 'verified',
+        'online': false,
+        'language': 'en',
+        'gender': 'female',
+        'services': <Object>[],
+        'experienceYears': 2,
+      }),
+    );
     await tester.tap(find.text('Rate customer'));
     await h.settle(tester);
     expect(find.byType(RateCustomerPage), findsOneWidget);
+    expect(
+      tester.widget<PaoArtwork>(find.byType(PaoArtwork)).slot,
+      'success.job.female',
+    );
     h.http.onGet(
       _job,
       (s) => s.reply(200, booking(status: 'completed', reviewedByMe: true)),

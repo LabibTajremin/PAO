@@ -100,6 +100,25 @@ public abstract class VerificationHarness(MigratedDatabase database) : IAsyncLif
         return (id, token);
     }
 
+    /// <summary>A role holding only `sections`, as a super admin builds one in the role editor.</summary>
+    protected async Task<string> SectionRole(string name, params string[] sections)
+    {
+        await Sql(db => db.Database.ExecuteSqlAsync($"INSERT INTO identity.roles (name, description, is_admin) VALUES ({name}, {name}, true)"));
+        foreach (var permission in sections.Select(s => $"verification:review:{s}").Append("verification:review"))
+        {
+            await Sql(db => db.Database.ExecuteSqlAsync($"INSERT INTO identity.role_permissions (role, permission) VALUES ({name}, {permission})"));
+        }
+        return name;
+    }
+
+    /// <summary>An enrolled merchant with a searchable name and phone.</summary>
+    protected async Task<Guid> Named(string name, string phone)
+    {
+        var p = await Enrolled();
+        Merchants.Profiles[p.Id] = Merchants.Profiles[p.Id] with { FullName = name, Phone = phone };
+        return p.Id;
+    }
+
     /// <summary>An enrolled merchant with every item approved: Level 1.</summary>
     protected async Task<(Guid Id, string Token)> Verified()
     {

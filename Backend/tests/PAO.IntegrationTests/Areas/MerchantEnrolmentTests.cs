@@ -125,6 +125,7 @@ public sealed class MerchantEnrolmentTests(MigratedDatabase database) : IClassFi
         Assert.Equal(("en", "none", 23.7937, 1), (r.Body.GetProperty("language").GetString(), r.Body.GetProperty("badge").GetString(),
             r.Body.GetProperty("homeBase").GetProperty("lat").GetDouble(), r.Body.GetProperty("services").GetArrayLength()));
         Assert.True(r.Body.TryGetProperty("photoUrl", out _));
+        Assert.Equal("male", r.Body.GetProperty("gender").GetString());
         var unknown = await api.Call(HttpMethod.Put, "/v1/provider/profile", token, new { language = "bn", photoMediaId = Guid.NewGuid() });
         Assert.Equal("UPLOAD_INVALID", PeopleApi.Code(unknown.Body));
         Assert.Equal("VALIDATION_FAILED", PeopleApi.Code((await api.Call(HttpMethod.Put, "/v1/provider/profile", token, new { language = "bn", bio = new string('b', 600) })).Body));
@@ -132,6 +133,7 @@ public sealed class MerchantEnrolmentTests(MigratedDatabase database) : IClassFi
         var fresh = await api.Call(HttpMethod.Get, "/v1/provider/profile", other);
         Assert.Equal((HttpStatusCode.OK, ""), (fresh.Status, fresh.Body.GetProperty("name").GetString()));
         Assert.False(fresh.Body.TryGetProperty("homeBase", out _));
+        Assert.False(fresh.Body.TryGetProperty("gender", out _));
         Assert.Equal(HttpStatusCode.OK, (await api.Call(HttpMethod.Put, "/v1/provider/profile", other, new { language = "en" })).Status);
     }
 }

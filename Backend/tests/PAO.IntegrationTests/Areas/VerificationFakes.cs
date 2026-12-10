@@ -70,7 +70,24 @@ public sealed class VerificationMerchants : IMerchantSharedService
 
     public Task ForceOffline(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
-    public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) => throw new NotSupportedException();
+    public Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<MerchantInsights> Insights(DateOnly day, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<int> CountCovering(GeoPoint at, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<MerchantRecord>>([.. Profiles.Values
+            .Where(p => p.FullName.Contains(query.Text, StringComparison.OrdinalIgnoreCase) || p.Phone.Contains(query.Text, StringComparison.Ordinal))
+            .Take(query.Limit)
+            .Select(p => new MerchantRecord
+            {
+                Id = p.Id, Name = p.FullName, Phone = p.Phone, Status = "pending", Level = 0, ServiceIds = p.ServiceIds,
+                Rating = 0, RatingCount = 0, CompletedJobs = 0, Flagged = false, FlagReason = string.Empty, Online = false,
+                CreatedAt = DateTimeOffset.UnixEpoch,
+            })]);
 }
 
 /// <summary>Uploads held in memory; one id fails as a storage outage would.</summary>
@@ -96,6 +113,8 @@ public sealed class VerificationMedia : IMediaSharedService
         : Objects.TryGetValue(mediaId, out var o) ? Task.FromResult(o) : throw new DomainException(MediaErrors.NotFound);
 
     public Task MarkAttached(Guid mediaId, CancellationToken cancellationToken) => Task.CompletedTask;
+
+    public Task<bool> Attach(Guid ownerId, Guid mediaId, string purpose, CancellationToken cancellationToken) => Task.FromResult(true);
 
     public Task Delete(Guid mediaId, CancellationToken cancellationToken)
     {
@@ -148,6 +167,8 @@ public sealed class VerificationCatalog : ICatalogSharedService
         Task.FromResult<IReadOnlyList<CatalogService>>([Service(Electrician, false)]);
 
     public Task<PriceSnapshot> GetPriceSnapshot(Guid subServiceId, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyList<LicenceTypeView>> ListLicenceTypes(CancellationToken cancellationToken) => throw new NotSupportedException();
 
     public Task<IReadOnlyList<PriceSnapshot>> GetPriceSnapshots(IReadOnlyCollection<Guid> subServiceIds, CancellationToken cancellationToken) => throw new NotSupportedException();
 }

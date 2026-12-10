@@ -40,7 +40,7 @@ GoRouter customerRouter(AppServices s, {String initial = Routes.splash}) {
     routes: [
       ...entryRoutes(s),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => CustomerShell(shell: shell),
+        builder: (_, _, shell) => CustomerShell(shell: shell, services: s),
         branches: shellBranches(s, root),
       ),
       ...bookingRoutes(s),

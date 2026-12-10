@@ -14,6 +14,9 @@ public sealed record RemindExpiringDocuments : ICommand<int>;
 /// <summary>Purges the records and files of accounts closed longer than the retention period (ADR-0023). Returns how many.</summary>
 public sealed record PurgeClosedAccounts : ICommand<int>;
 
+/// <summary>Sends the licence reminders that are due (ADR-0050). Returns how many were sent.</summary>
+public sealed record RemindLicences : ICommand<int>;
+
 /// <summary>
 /// The calendar rules that use the Dhaka date (04-decisions E8): Asia/Dhaka is UTC+6 with no
 /// daylight saving, and dates people type ("YYYY-MM-DD") are Dhaka dates.

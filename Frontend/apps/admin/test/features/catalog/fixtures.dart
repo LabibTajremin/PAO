@@ -54,9 +54,11 @@ Map<String, Object?> subService({
   String name = 'Ceiling fan installation',
   bool published = true,
   int? maxQuantity = 4,
+  String? icon,
 }) => {
   'id': id,
   'serviceId': serviceId,
+  'iconKey': ?icon,
   'name': named(name),
   'description': named('Mount and wire one fan'),
   'inclusions': [named('Wiring check')],
@@ -88,7 +90,7 @@ Map<String, Object?> service({
   'subServices':
       subs ??
       [
-        subService(),
+        subService(icon: 'ceiling-fan'),
         subService(
           id: 'a0000000-0000-4000-8000-000000000002',
           name: 'Socket repair',
@@ -138,4 +140,26 @@ Map<String, Object?> priceVersion(int amount, String from) => {
   'amount': amount,
   'effectiveFrom': from,
   'createdBy': adminId,
+};
+
+/// The licence types endpoint (ADR-0050).
+const licenceTypesPath = '/v1/admin/catalog/licence-types';
+
+/// A licence type the services can ask for.
+const licenceTypeId = '1c000000-0000-4000-8000-000000000001';
+
+/// One licence type as the API sends it.
+Map<String, Object?> licenceType({
+  String id = licenceTypeId,
+  String en = 'Electrical licence',
+  bool active = true,
+}) => {
+  'id': id,
+  'name': {'en': en, 'bn': 'বৈদ্যুতিক লাইসেন্স'},
+  'active': active,
+};
+
+/// `GET /v1/admin/catalog/licence-types`.
+Map<String, Object?> licenceTypeList([List<Map<String, Object?>>? items]) => {
+  'items': items ?? [licenceType()],
 };

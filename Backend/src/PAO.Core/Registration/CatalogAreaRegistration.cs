@@ -15,6 +15,7 @@ public static class CatalogAreaRegistration
     {
         services
             .AddScoped<CatalogTreeService>()
+            .AddScoped<HomeLayoutService>()
             .AddSingleton<IconAddress>()
             .AddSingleton<PublicAddresses>()
             .AddScoped<IconFiles>()

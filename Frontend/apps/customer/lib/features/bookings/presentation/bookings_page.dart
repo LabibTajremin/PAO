@@ -8,10 +8,12 @@ import 'package:pao_customer/app/services.dart';
 import 'package:pao_customer/features/bookings/data/api_bookings_repository.dart';
 import 'package:pao_customer/features/bookings/domain/bookings_repository.dart';
 import 'package:pao_customer/features/bookings/presentation/booking_card.dart';
+import 'package:pao_customer/features/bookings/presentation/past_activities.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-/// Upcoming and past bookings (C18, C18b) with their empty states (C58).
+/// Activities: upcoming and past bookings (C18, C18b) with their empty
+/// states (C58).
 class BookingsPage extends StatefulWidget {
   /// Creates the page.
   const BookingsPage({required this.services, super.key});
@@ -37,10 +39,15 @@ class _BookingsPageState extends State<BookingsPage> {
     child: Builder(
       builder: (context) => RefreshIndicator(
         onRefresh: context.read<PagedCubit<BookingSummary>>().load,
-        child: PagedView<BookingSummary>(
-          itemBuilder: (_, booking) => BookingCard(booking: booking),
-          empty: _Empty(tab: tab),
-        ),
+        child: tab == BookingsTab.past
+            ? PastActivities(
+                repo: _repo,
+                empty: _Empty(tab: tab),
+              )
+            : PagedView<BookingSummary>(
+                itemBuilder: (_, booking) => BookingCard(booking: booking),
+                empty: _Empty(tab: tab),
+              ),
       ),
     ),
   );

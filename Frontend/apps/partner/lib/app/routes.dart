@@ -51,6 +51,14 @@ abstract final class Routes {
   /// One enrolment step.
   static String enrolStep(String step) => '/enrol/$step';
 
+  /// A call ringing this phone (M40, P34); not in the RBAC screen list
+  /// because it opens only from the call's notification.
+  static const incomingCall = '/calls/:id';
+
+  /// The incoming call [id] from [caller].
+  static String incomingCallOf(String id, String caller) =>
+      Uri(path: '/calls/$id', queryParameters: {'caller': caller}).toString();
+
   /// Scheduled-delivery orders (P25).
   static const orders = '/orders';
 
@@ -67,6 +75,9 @@ abstract final class Routes {
   /// `report`, or empty for the detail.
   static String job(String id, [String part = '']) =>
       part.isEmpty ? '/jobs/$id' : '/jobs/$id/$part';
+
+  /// The licence form (M09b) of service [serviceId].
+  static String licence(String serviceId) => '/profile/documents/$serviceId';
 
   /// A profile sub-page such as `documents`.
   static String profilePage(String page) => '/profile/$page';

@@ -60,8 +60,12 @@ class ServicePage extends StatelessWidget {
     for (final s in subs) {
       if (s.id == preselect) return {s.id: 1};
     }
-    final hire = service.serviceModel == ServiceModel.durationHire;
-    return hire && subs.isNotEmpty ? {subs.first.id: 1} : const {};
+    // A hire needs one duty and a Bazar order its one shopper fee (ADR-0051).
+    final single = switch (service.serviceModel) {
+      ServiceModel.durationHire || ServiceModel.shoppingList => true,
+      _ => false,
+    };
+    return single && subs.isNotEmpty ? {subs.first.id: 1} : const {};
   }
 }
 
@@ -136,6 +140,7 @@ class _Loaded extends StatelessWidget {
           for (final s in subs)
             SubServiceTile(
               sub: s,
+              serviceIconKey: service.iconKey,
               quantity: selection.items[s.id] ?? 0,
               onChanged: (q) => cubit.quantity(s.id, q),
             ),

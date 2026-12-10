@@ -5,6 +5,7 @@ import 'package:pao_customer/features/bookings/domain/bookings_repository.dart';
 import 'package:pao_customer/features/bookings/presentation/bill_rows.dart';
 import 'package:pao_customer/features/bookings/presentation/booking_actions.dart';
 import 'package:pao_customer/features/bookings/presentation/booking_sections.dart';
+import 'package:pao_customer/features/bookings/presentation/shopping_list_card.dart';
 import 'package:pao_customer/features/bookings/presentation/status_labels.dart';
 import 'package:pao_customer/shared/formats.dart';
 import 'package:pao_customer/shared/l10n.dart';
@@ -12,18 +13,26 @@ import 'package:pao_ui/pao_ui.dart';
 
 /// The loaded content of C19 and C57.
 class BookingDetailView extends StatelessWidget {
-  /// Creates the view of [booking]; [launcher] calls the provider.
+  /// Creates the view of [booking]; [onCall] calls the provider.
   const BookingDetailView({
     required this.booking,
-    required this.launcher,
+    required this.onCall,
+    this.calls,
+    this.shoppingList,
     super.key,
   });
 
   /// The booking.
   final Booking booking;
 
-  /// The dialler.
-  final Launcher launcher;
+  /// Opens the call screen for the booking.
+  final void Function(Booking booking) onCall;
+
+  /// Reads the booking's calls (P34).
+  final Future<List<CallEntry>> Function()? calls;
+
+  /// Reads a Bazar order's list (C71).
+  final Future<ShoppingList> Function()? shoppingList;
 
   @override
   Widget build(BuildContext context) {
@@ -42,15 +51,23 @@ class BookingDetailView extends StatelessWidget {
           _Heading(context.t.bookingsProvider),
           BookingProviderCard(
             provider: provider,
-            launcher: launcher,
-            live: liveStatuses.contains(b.status),
+            onCall: liveStatuses.contains(b.status) ? () => onCall(b) : null,
           ),
+        ],
+        if (calls case final load?) ...[
+          const SizedBox(height: PaoSpace.lg),
+          CallLogLoader(load: load),
         ],
         _Heading(context.t.bookingsAddress),
         Text([?b.address.line1, ?b.address.line2, b.address.area].join(', ')),
         if (b.note case final String note when note.isNotEmpty) ...[
           _Heading(context.t.bookingsNote),
           Text(note),
+        ],
+        if (shoppingList case final load?
+            when b.serviceModel == ServiceModel.shoppingList) ...[
+          const SizedBox(height: PaoSpace.xl),
+          ShoppingListCard(load: load),
         ],
         ..._timelineAndBill(context, b),
         const SizedBox(height: PaoSpace.xl),

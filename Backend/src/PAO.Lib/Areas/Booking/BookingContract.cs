@@ -88,3 +88,17 @@ public static class BookingErrors
     /// <summary>The `"booking.not_found"` value.</summary>
     public const string NotFound = "booking.not_found";
 }
+
+/// <summary>Which customers an admin offer goes to (A16); every rule given must hold.</summary>
+public sealed record BookingSegment
+{
+    /// <summary>Booked this service.</summary>
+    public Guid? ServiceId { get; init; }
+    /// <summary>Booked at an address whose area contains this text.</summary>
+    public string? Area { get; init; }
+    /// <summary>Their latest such booking is at least this many days old.</summary>
+    public int? IdleDays { get; init; }
+}
+
+/// <summary>A customer as their latest booking names them.</summary>
+public sealed record BookingCustomer(Guid Id, string Name);

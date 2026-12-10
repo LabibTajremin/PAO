@@ -43,6 +43,8 @@ tags:
     description: Dashboard.
   - name: Admin catalog
     description: Catalog and price management.
+  - name: Admin campaigns
+    description: Personal offers and messages to customers (A16, ADR-0049).
   - name: Admin verification
     description: Verification queue, document review and Level 2 sessions.
   - name: Admin people
@@ -643,6 +645,24 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/customer/home/layout:
+    get:
+      operationId: getCustomerHomeLayout
+      tags:
+        - Customer
+      summary: The customer home tiles (C07), sized by place; the app adds "All" last
+      x-permission: catalog:read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayout'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
   /v1/customer/catalog/search:
     get:
       operationId: searchCatalog
@@ -790,6 +810,83 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+  /v1/customer/caterers:
+    get:
+      operationId: listCaterers
+      tags:
+        - Customer
+      summary: Caterers that deliver to the customer, nearest first (C72)
+      x-permission: provider:browse
+      parameters:
+        - $ref: '#/components/parameters/ServiceIdQuery'
+        - name: addressId
+          in: query
+          description: A saved address; or lat and lng.
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/LatOptional'
+        - $ref: '#/components/parameters/LngOptional'
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/CateringType'
+        - name: day
+          in: query
+          description: 0 is Sunday; any day when absent.
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 6
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatererList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/customer/caterers/{providerId}:
+    get:
+      operationId: getCaterer
+      tags:
+        - Customer
+      summary: A caterer with the minimums and approved menu photos (C73)
+      x-permission: provider:browse
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+        - $ref: '#/components/parameters/ServiceIdQuery'
+        - name: addressId
+          in: query
+          description: A saved address; or lat and lng.
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/LatOptional'
+        - $ref: '#/components/parameters/LngOptional'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Caterer'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/bookings:
     post:
       operationId: createBooking
@@ -843,6 +940,38 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/customer/bazar-orders:
+    post:
+      operationId: createBazarOrder
+      tags:
+        - Customer bookings
+      summary: Order a shopper for a bazar list (C71, idempotent)
+      x-permission: booking:create
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BazarOrderInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
   /v1/customer/bookings/{bookingId}:
@@ -1047,6 +1176,119 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+  /v1/customer/bookings/{bookingId}/calls:
+    post:
+      operationId: startBookingCall
+      tags:
+        - Customer bookings
+      summary: Ring the other side of an active booking (C74, M40)
+      x-permission: booking:read:own
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSession'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: listBookingCalls
+      tags:
+        - Customer bookings
+      summary: The booking's call log, newest first
+      x-permission: booking:read:own
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/customer/calls/{callId}/answer:
+    post:
+      operationId: answerCustomerCall
+      tags:
+        - Customer bookings
+      summary: Answer a ringing call; returns a token for its room
+      x-permission: booking:read:own
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSession'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/customer/calls/{callId}/end:
+    post:
+      operationId: endCustomerCall
+      tags:
+        - Customer bookings
+      summary: Hang up, refuse or give up on a call
+      x-permission: booking:read:own
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Call'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/customer/bookings/{bookingId}/shopping-list:
+    get:
+      operationId: getBookingShoppingList
+      tags:
+        - Customer bookings
+      summary: The list, budget and receipt of a Bazar order
+      x-permission: booking:read:own
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /v1/customer/subscriptions:
     post:
       operationId: createSubscription
@@ -1288,6 +1530,54 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/customer/inbox:
+    get:
+      operationId: listCustomerInbox
+      tags:
+        - Customer
+      summary: Personal offers and messages from the PAO team, newest first
+      x-permission: notification:read:own
+      parameters:
+        - name: kind
+          in: query
+          description: Only offers or only messages; absent lists both.
+          schema:
+            $ref: '#/components/schemas/InboxKind'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InboxList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/customer/inbox/{messageId}/read:
+    post:
+      operationId: markCustomerInboxRead
+      tags:
+        - Customer
+      summary: Mark one inbox entry read
+      x-permission: notification:read:own
+      parameters:
+        - $ref: '#/components/parameters/MessageId'
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/device-token:
     put:
       operationId: registerCustomerDeviceToken
@@ -1554,6 +1844,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CatalogTree'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/provider/home/layout:
+    get:
+      operationId: getProviderHomeLayout
+      tags:
+        - Provider
+      summary: The partner home tiles (M15), sized by place; the app adds "All" last
+      x-permission: catalog:read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayout'
         '401':
           $ref: '#/components/responses/Unauthenticated'
         '403':
@@ -1919,6 +2227,160 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+  /v1/provider/licences:
+    get:
+      operationId: listMyLicences
+      tags:
+        - Provider
+      summary: The partner's licences, one per service that asks for one (M31)
+      x-permission: provider:manage:own
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/provider/licences/{serviceId}:
+    put:
+      operationId: saveLicence
+      tags:
+        - Provider
+      summary: Add or renew the licence for one service (M09b); it waits for review
+      x-permission: provider:manage:own
+      parameters:
+        - $ref: '#/components/parameters/ServiceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenceInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/provider/catering:
+    get:
+      operationId: getCatererSetup
+      tags:
+        - Provider
+      summary: The caterer setup (M38)
+      x-permission: provider:manage:own
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatererSetup'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      operationId: saveCatererSetup
+      tags:
+        - Provider
+      summary: Save what, when and how far the partner caters (M38)
+      x-permission: provider:manage:own
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CatererSetupInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatererSetup'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/provider/catering/photos:
+    get:
+      operationId: listMyMenuPhotos
+      tags:
+        - Provider
+      summary: The partner's menu photos with their review state (M39)
+      x-permission: provider:manage:own
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuPhotoList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      operationId: addMenuPhotos
+      tags:
+        - Provider
+      summary: Add menu photos; each waits for review
+      x-permission: provider:manage:own
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuPhotosInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuPhotoList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/provider/catering/photos/{photoId}:
+    delete:
+      operationId: deleteMenuPhoto
+      tags:
+        - Provider
+      summary: Remove a menu photo
+      x-permission: provider:manage:own
+      parameters:
+        - $ref: '#/components/parameters/PhotoId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuPhotoList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /v1/provider/verification:
     get:
       operationId: getVerificationStatus
@@ -2542,6 +3004,151 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+  /v1/provider/jobs/{bookingId}/calls:
+    post:
+      operationId: startJobCall
+      tags:
+        - Provider jobs
+      summary: Ring the other side of an active booking (C74, M40)
+      x-permission: job:read:own
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSession'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: listJobCalls
+      tags:
+        - Provider jobs
+      summary: The booking's call log, newest first
+      x-permission: job:read:own
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/provider/calls/{callId}/answer:
+    post:
+      operationId: answerProviderCall
+      tags:
+        - Provider jobs
+      summary: Answer a ringing call; returns a token for its room
+      x-permission: job:read:own
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSession'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/provider/calls/{callId}/end:
+    post:
+      operationId: endProviderCall
+      tags:
+        - Provider jobs
+      summary: Hang up, refuse or give up on a call
+      x-permission: job:read:own
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Call'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/provider/jobs/{bookingId}/shopping-list:
+    get:
+      operationId: getJobShoppingList
+      tags:
+        - Provider jobs
+      summary: The list and budget of a Bazar job
+      x-permission: job:read:own
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/provider/jobs/{bookingId}/shopping-receipt:
+    put:
+      operationId: saveShoppingReceipt
+      tags:
+        - Provider jobs
+      summary: Record the receipt amount and photos of a Bazar job in progress
+      x-permission: job:progress
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShoppingReceiptInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/earnings/summary:
     get:
       operationId: getEarningsSummary
@@ -2715,6 +3322,24 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/admin/insights:
+    get:
+      operationId: getInsights
+      tags:
+        - Admin
+      summary: Supply, demand, busy hours and online time (A18, ADR-0054)
+      x-permission: dashboard:read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Insights'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
   /v1/admin/catalog:
     get:
       operationId: getAdminCatalog
@@ -2733,6 +3358,334 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /v1/admin/catalog/licence-types:
+    get:
+      operationId: listLicenceTypes
+      tags:
+        - Admin catalog
+      summary: Every licence type, by English name
+      x-permission: catalog:manage
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceTypeList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      operationId: createLicenceType
+      tags:
+        - Admin catalog
+      summary: Add a licence type services can ask for
+      x-permission: catalog:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenceTypeInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceType'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/catalog/licence-types/{licenceTypeId}:
+    put:
+      operationId: updateLicenceType
+      tags:
+        - Admin catalog
+      summary: Rename a licence type or stop offering it
+      x-permission: catalog:manage
+      parameters:
+        - $ref: '#/components/parameters/LicenceTypeId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenceTypeInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceType'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/verifications/{providerId}/licences:
+    get:
+      operationId: listProviderLicences
+      tags:
+        - Admin verification
+      summary: A partner's licences with the typed number and date, to match with the photos (A13)
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/approve:
+    post:
+      operationId: approveLicence
+      tags:
+        - Admin verification
+      summary: Approve a pending licence
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+        - $ref: '#/components/parameters/ServiceId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/admin/verifications/{providerId}/licences/{serviceId}/reject:
+    post:
+      operationId: rejectLicence
+      tags:
+        - Admin verification
+      summary: Reject a pending licence with a reason the partner sees
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ProviderId'
+        - $ref: '#/components/parameters/ServiceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusReason'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenceList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/menu-photos:
+    get:
+      operationId: listMenuPhotos
+      tags:
+        - Admin verification
+      summary: Menu photos to review, oldest first (A14)
+      x-permission: verification:review
+      parameters:
+        - name: status
+          in: query
+          description: pending when absent.
+          schema:
+            $ref: '#/components/schemas/MenuPhotoStatus'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminMenuPhotoList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/admin/menu-photos/{photoId}/approve:
+    post:
+      operationId: approveMenuPhoto
+      tags:
+        - Admin verification
+      summary: Approve a pending menu photo
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/PhotoId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminMenuPhoto'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/admin/menu-photos/{photoId}/reject:
+    post:
+      operationId: rejectMenuPhoto
+      tags:
+        - Admin verification
+      summary: Reject a pending menu photo with a reason the partner sees
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/PhotoId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusReason'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminMenuPhoto'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/campaigns:
+    get:
+      operationId: listCampaigns
+      tags:
+        - Admin campaigns
+      summary: The newest 50 campaigns, scheduled and sent
+      x-permission: campaign:manage
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      operationId: createCampaign
+      tags:
+        - Admin campaigns
+      summary: Schedule an offer or message to one customer, a segment or everyone
+      description: '`{first_name}` in the title or body becomes each customer''s first name. Each offer gets its own single-use code. The worker sends it within a minute of `sendAt`.'
+      x-permission: campaign:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+      responses:
+        '201':
+          description: Scheduled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/home/layout/{app}:
+    parameters:
+      - name: app
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/HomeApp'
+    get:
+      operationId: getAdminHomeLayout
+      tags:
+        - Admin catalog
+      summary: Every home tile of an app in order, hidden ones too (A15, A15b)
+      x-permission: catalog:manage
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayoutInput'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+    put:
+      operationId: saveHomeLayout
+      tags:
+        - Admin catalog
+      summary: Replace an app's home order, switches and badges; the list order is the tile order
+      x-permission: catalog:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HomeLayoutInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeLayoutInput'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/catalog/categories:
     post:
       operationId: createCategory
@@ -3195,7 +4148,7 @@ paths:
       operationId: listVerificationQueue
       tags:
         - Admin verification
-      summary: Providers waiting for review, oldest first (A05)
+      summary: Providers waiting in the reviewer's sections, oldest first (A05, A17)
       x-permission: verification:review
       parameters:
         - name: serviceId
@@ -3220,8 +4173,56 @@ paths:
               - skill_proof
               - service_area
               - code_of_conduct
+        - name: q
+          in: query
+          description: A partner's name or phone number; searches every section the reviewer holds.
+          required: false
+          schema:
+            type: string
+            maxLength: 100
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationQueue'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/verifications/sections:
+    get:
+      operationId: listVerificationSections
+      tags:
+        - Admin verification
+      summary: Waiting work of each verification section the reviewer holds (A17, ADR-0047)
+      x-permission: verification:review
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationSections'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/admin/verifications/sections/{itemType}/claim:
+    post:
+      operationId: claimNextVerification
+      tags:
+        - Admin verification
+      summary: Claim the oldest partner in a section that no other reviewer holds, for 30 minutes (A17)
+      description: Answers an empty list when nothing in the section is free.
+      x-permission: verification:review
+      parameters:
+        - $ref: '#/components/parameters/ItemTypePath'
       responses:
         '200':
           description: OK
@@ -4596,6 +5597,13 @@ components:
           - en
           - bn
         default: en
+    CallId:
+      name: callId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     SubscriptionId:
       name: subscriptionId
       in: path
@@ -4611,6 +5619,20 @@ components:
       schema:
         type: string
         format: date
+    MessageId:
+      name: messageId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    PhotoId:
+      name: photoId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     SubscriptionStatusQuery:
       name: status
       in: query
@@ -4631,6 +5653,13 @@ components:
       schema:
         type: string
         format: date
+    LicenceTypeId:
+      name: licenceTypeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     BannerId:
       name: bannerId
       in: path
@@ -4808,6 +5837,7 @@ components:
         - MERCHANT_DUE_LIMIT
         - DELIVERY_CUTOFF_PASSED
         - PAYMENT_NOT_PENDING
+        - OUT_OF_SECTION
     Money:
       type: integer
       format: int64
@@ -5180,6 +6210,21 @@ components:
           description: Short-lived signed URL of the profile photo.
         language:
           $ref: '#/components/schemas/Language'
+        gender:
+          $ref: '#/components/schemas/customer_Gender'
+        dateOfBirth:
+          type: string
+          format: date
+          example: '1994-03-12'
+        email:
+          type: string
+          example: nusrat@example.com
+        presentAddress:
+          type: string
+          example: House 12, Road 5, Banani, Dhaka
+        permanentAddress:
+          type: string
+          example: Village Sherpur, Upazila Sherpur, Bogura
     CustomerProfileUpdate:
       type: object
       required:
@@ -5197,6 +6242,40 @@ components:
           description: A confirmed upload with purpose `avatar`.
         language:
           $ref: '#/components/schemas/Language'
+        gender:
+          $ref: '#/components/schemas/customer_Gender'
+        dateOfBirth:
+          type: string
+          format: date
+          description: Absent keeps the stored date.
+        email:
+          type: string
+          maxLength: 254
+          description: Absent keeps the stored email; empty clears it.
+        presentAddress:
+          type: string
+          maxLength: 300
+          description: Where the customer lives now (item 32). Absent keeps it; empty clears it.
+        permanentAddress:
+          type: string
+          maxLength: 300
+          description: The address on the NID card, read from its back. Absent keeps it; empty clears it.
+        nidNumber:
+          type: string
+          pattern: ^([0-9]{10}|[0-9]{13}|[0-9]{17})?$
+          description: Stored encrypted and never returned (ADR-0045). Absent keeps the stored number; empty clears it.
+        selfieMediaId:
+          type: string
+          format: uuid
+          description: A confirmed upload with purpose `selfie`, taken with the camera (C05b).
+        nidFrontMediaId:
+          type: string
+          format: uuid
+          description: A confirmed upload with purpose `nid_front`.
+        nidBackMediaId:
+          type: string
+          format: uuid
+          description: A confirmed upload with purpose `nid_back`.
     AddressLabel:
       type: string
       enum:
@@ -5271,6 +6350,7 @@ components:
         - listing
         - partner_referral
         - scheduled_delivery
+        - shopping_list
       example: on_demand
     PriceUnit:
       type: string
@@ -5321,6 +6401,17 @@ components:
           type: integer
           minimum: 1
           example: 10
+        iconKey:
+          type: string
+          maxLength: 40
+          pattern: ^[a-z0-9-]+$
+          example: ceiling-fan
+          description: Its own painting from the library (ADR-0052); absent shows the service's.
+        iconUrl:
+          type: string
+          format: uri
+          maxLength: 500
+          description: A painting the admin uploaded (ADR-0039); shown instead of iconKey.
         published:
           type: boolean
     Service:
@@ -5368,6 +6459,12 @@ components:
         requiresLevel2:
           type: boolean
           example: false
+        licenceRequirement:
+          $ref: '#/components/schemas/LicenceRequirement'
+        licenceTypeId:
+          type: string
+          format: uuid
+          description: The licence type asked for; set unless licenceRequirement is off (ADR-0050).
         level2Checklist:
           type: array
           items:
@@ -5507,6 +6604,12 @@ components:
         requiresLevel2:
           type: boolean
           example: false
+        licenceRequirement:
+          $ref: '#/components/schemas/LicenceRequirement'
+        licenceTypeId:
+          type: string
+          format: uuid
+          description: The licence type asked for; set unless licenceRequirement is off (ADR-0050).
         level2Checklist:
           type: array
           items:
@@ -5544,6 +6647,15 @@ components:
           type: integer
           minimum: 1
           example: 10
+        iconKey:
+          type: string
+          maxLength: 40
+          pattern: ^[a-z0-9-]+$
+          example: ceiling-fan
+        iconUrl:
+          type: string
+          format: uri
+          maxLength: 500
         initialPrice:
           $ref: '#/components/schemas/Money'
         published:
@@ -5637,6 +6749,9 @@ components:
         distanceM:
           type: integer
           example: 1200
+        licenceExpired:
+          type: boolean
+          description: 'No valid licence for this service: expired, or missing where required (ADR-0050). The partner can still be booked after a warning (C11b).'
     NearbyProviders:
       type: object
       required:
@@ -5789,6 +6904,9 @@ components:
           type: boolean
         language:
           $ref: '#/components/schemas/Language'
+        gender:
+          $ref: '#/components/schemas/Gender'
+          description: Absent before the personal step; picks the success illustration.
         services:
           type: array
           items:
@@ -6105,6 +7223,7 @@ components:
       required:
         - providerId
         - name
+        - phone
         - pendingItems
         - submittedAt
         - ageHours
@@ -6115,6 +7234,9 @@ components:
         name:
           type: string
           example: Rahim Uddin
+        phone:
+          type: string
+          example: '+8801711000000'
         services:
           type: array
           items:
@@ -6614,6 +7736,7 @@ components:
         - number
         - status
         - serviceName
+        - serviceId
         - total
         - createdAt
       properties:
@@ -6627,6 +7750,10 @@ components:
           $ref: '#/components/schemas/BookingStatus'
         serviceName:
           $ref: '#/components/schemas/LocalizedText'
+        serviceId:
+          type: string
+          format: uuid
+          description: The service, so the app groups activities by its category (C18b).
         counterpartName:
           type: string
           example: Rahim Uddin
@@ -7000,6 +8127,10 @@ components:
         - address_proof
         - complaint_photo
         - level2_photo
+        - licence
+        - bazar_list
+        - receipt
+        - menu_photo
       example: nid_front
     UploadRequest:
       type: object
@@ -7853,6 +8984,12 @@ components:
           $ref: '#/components/schemas/DueSummary'
         entries:
           $ref: '#/components/schemas/LedgerEntryList'
+    customer_Gender:
+      type: string
+      enum:
+        - male
+        - female
+      description: Used for women-only services and to choose illustrations (C05).
     MapPlace:
       type: object
       description: A Dhaka place from OpenStreetMap (ADR-0042).
@@ -7931,6 +9068,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ArtworkImage'
+    LicenceRequirement:
+      type: string
+      enum:
+        - 'off'
+        - optional
+        - required
+      description: Whether partners of a service show a licence; off is the default.
     DeliveryPattern:
       type: string
       description: How the dates repeat; `weekdays` and `weekly` use `weekdays`, `monthly` uses `dayOfMonth`.
@@ -8047,6 +9191,260 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Banner'
+    HomeBadge:
+      type: object
+      description: A tile badge; `custom` carries the admin's own text, the others are translated by the app.
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          enum:
+            - promo
+            - most_booked
+            - new
+            - custom
+        text:
+          $ref: '#/components/schemas/LocalizedText'
+    HomeTile:
+      type: object
+      required:
+        - key
+        - size
+      properties:
+        key:
+          type: string
+        size:
+          type: string
+          enum:
+            - large
+            - medium
+            - small
+          description: Places 1–2 large, 3–4 medium, 5–7 small.
+        badge:
+          $ref: '#/components/schemas/HomeBadge'
+    HomeLayout:
+      type: object
+      required:
+        - tiles
+      properties:
+        tiles:
+          type: array
+          maxItems: 7
+          items:
+            $ref: '#/components/schemas/HomeTile'
+    CateringType:
+      type: string
+      enum:
+        - office
+        - party
+    CatererCard:
+      type: object
+      required:
+        - id
+        - name
+        - rating
+        - ratingCount
+        - office
+        - party
+        - days
+        - radiusKm
+        - distanceM
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        rating:
+          type: number
+          format: double
+        ratingCount:
+          type: integer
+        office:
+          type: boolean
+        party:
+          type: boolean
+        days:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 6
+        radiusKm:
+          type: integer
+        distanceM:
+          type: integer
+        photoUrl:
+          type: string
+          format: uri
+          description: The first approved menu photo.
+    CatererList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatererCard'
+    Caterer:
+      type: object
+      required:
+        - card
+        - minBoxes
+        - minGuests
+        - photoUrls
+      properties:
+        card:
+          $ref: '#/components/schemas/CatererCard'
+        minBoxes:
+          type: integer
+        minGuests:
+          type: integer
+        photoUrls:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: Approved menu photos only.
+    ShoppingItem:
+      type: object
+      required:
+        - name
+        - quantity
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+          example: Rui fish
+        quantity:
+          type: string
+          minLength: 1
+          maxLength: 20
+          example: 1 kg
+    ShoppingListInput:
+      type: object
+      required:
+        - items
+        - budgetPaisa
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 40
+          items:
+            $ref: '#/components/schemas/ShoppingItem'
+        budgetPaisa:
+          type: integer
+          format: int64
+          minimum: 10000
+          maximum: 5000000
+          description: The most the shopper may spend, in paisa.
+        listMediaId:
+          type: string
+          format: uuid
+          description: A photo of a handwritten list (purpose bazar_list).
+    BazarOrderInput:
+      type: object
+      required:
+        - booking
+        - list
+      properties:
+        booking:
+          $ref: '#/components/schemas/BookingCreate'
+        list:
+          $ref: '#/components/schemas/ShoppingListInput'
+    Call:
+      type: object
+      required:
+        - id
+        - bookingId
+        - callerSide
+        - status
+        - startedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        bookingId:
+          type: string
+          format: uuid
+        callerSide:
+          type: string
+          enum:
+            - customer
+            - provider
+        status:
+          type: string
+          enum:
+            - ringing
+            - answered
+            - ended
+            - missed
+            - declined
+        startedAt:
+          type: string
+          format: date-time
+        answeredAt:
+          type: string
+          format: date-time
+        endedAt:
+          type: string
+          format: date-time
+    CallList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Call'
+    CallSession:
+      type: object
+      required:
+        - details
+        - url
+        - token
+      properties:
+        details:
+          $ref: '#/components/schemas/Call'
+        url:
+          type: string
+          description: The LiveKit server address (wss://).
+        token:
+          type: string
+          description: A LiveKit access token for this call's room only.
+    ShoppingList:
+      type: object
+      required:
+        - bookingId
+        - items
+        - budgetPaisa
+        - receiptPhotoUrls
+      properties:
+        bookingId:
+          type: string
+          format: uuid
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShoppingItem'
+        budgetPaisa:
+          $ref: '#/components/schemas/Money'
+        listPhotoUrl:
+          type: string
+          format: uri
+          description: A 5-minute link to the handwritten list.
+        receiptPaisa:
+          $ref: '#/components/schemas/Money'
+        receiptPhotoUrls:
+          type: array
+          items:
+            type: string
+            format: uri
     SubscriptionStatus:
       type: string
       enum:
@@ -8243,6 +9641,263 @@ components:
           maxItems: 10
           items:
             $ref: '#/components/schemas/BookingItemInput'
+    InboxKind:
+      type: string
+      enum:
+        - offer
+        - message
+    InboxMessage:
+      type: object
+      required:
+        - id
+        - kind
+        - title
+        - body
+        - read
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/InboxKind'
+        title:
+          type: string
+          example: Rahim, 20% off your next clean
+        body:
+          type: string
+          example: Book any cleaning service this week.
+        code:
+          type: string
+          description: The customer's own single-use code; offers only.
+          example: EID-7KQ2M9XA
+        discountPercent:
+          type: integer
+          minimum: 1
+          maximum: 90
+          example: 20
+        discountCapPaisa:
+          type: integer
+          format: int64
+          description: The most the offer takes off.
+        expiresAt:
+          type: string
+          format: date-time
+        read:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    InboxList:
+      type: object
+      required:
+        - items
+        - unreadCount
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InboxMessage'
+        unreadCount:
+          type: integer
+          example: 2
+        nextCursor:
+          $ref: '#/components/schemas/PageCursor'
+    LicenceStatus:
+      type: string
+      enum:
+        - missing
+        - pending
+        - approved
+        - rejected
+    Licence:
+      type: object
+      description: One service of the partner that asks for a licence, and the licence if any.
+      required:
+        - serviceId
+        - serviceName
+        - requirement
+        - licenceName
+        - status
+        - expired
+        - mediaIds
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        serviceName:
+          $ref: '#/components/schemas/LocalizedText'
+        requirement:
+          $ref: '#/components/schemas/LicenceRequirement'
+        licenceName:
+          $ref: '#/components/schemas/LocalizedText'
+        status:
+          $ref: '#/components/schemas/LicenceStatus'
+        expired:
+          type: boolean
+          description: The date passed, or a required licence is missing.
+        number:
+          type: string
+        expiresOn:
+          type: string
+          format: date
+        mediaIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Admins open them with getDocumentViewUrl.
+        rejectionReason:
+          type: string
+    LicenceList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Licence'
+    LicenceInput:
+      type: object
+      required:
+        - number
+        - expiresOn
+        - mediaIds
+      properties:
+        number:
+          type: string
+          minLength: 1
+          maxLength: 40
+          example: DK0123456L00001
+        expiresOn:
+          type: string
+          format: date
+          description: The last day the licence is valid.
+        mediaIds:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+            format: uuid
+          description: Uploaded `licence` photos.
+    CatererSetup:
+      type: object
+      required:
+        - saved
+        - office
+        - party
+        - days
+        - radiusKm
+        - minBoxes
+        - minGuests
+      properties:
+        saved:
+          type: boolean
+          description: False until the partner saves it; the values are defaults.
+        office:
+          type: boolean
+        party:
+          type: boolean
+        days:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 6
+        radiusKm:
+          type: integer
+        minBoxes:
+          type: integer
+        minGuests:
+          type: integer
+    CatererSetupInput:
+      type: object
+      required:
+        - office
+        - party
+        - days
+        - radiusKm
+        - minBoxes
+        - minGuests
+      properties:
+        office:
+          type: boolean
+        party:
+          type: boolean
+        days:
+          type: array
+          minItems: 1
+          maxItems: 7
+          uniqueItems: true
+          items:
+            type: integer
+            minimum: 0
+            maximum: 6
+          description: 0 is Sunday.
+        radiusKm:
+          type: integer
+          minimum: 1
+          maximum: 15
+        minBoxes:
+          type: integer
+          minimum: 1
+          maximum: 1000
+        minGuests:
+          type: integer
+          minimum: 1
+          maximum: 2000
+    MenuPhotoStatus:
+      type: string
+      enum:
+        - pending
+        - approved
+        - rejected
+    MenuPhoto:
+      type: object
+      required:
+        - id
+        - status
+        - url
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/MenuPhotoStatus'
+        url:
+          type: string
+          format: uri
+          description: A 5-minute link.
+        rejectionReason:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    MenuPhotoList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MenuPhoto'
+    MenuPhotosInput:
+      type: object
+      required:
+        - mediaIds
+      properties:
+        mediaIds:
+          type: array
+          minItems: 1
+          maxItems: 12
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
     ProviderDelivery:
       type: object
       required:
@@ -8292,6 +9947,341 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProviderDelivery'
+    ShoppingReceiptInput:
+      type: object
+      required:
+        - amountPaisa
+        - mediaIds
+      properties:
+        amountPaisa:
+          type: integer
+          format: int64
+          minimum: 100
+          description: The receipt total; at most the budget.
+        mediaIds:
+          type: array
+          minItems: 1
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+    Insights:
+      type: object
+      description: The admin insights panel (A18, ADR-0054); cached for a minute.
+      required:
+        - today
+        - busyHours
+        - services
+        - areas
+        - online
+        - generatedAt
+      properties:
+        today:
+          type: object
+          required:
+            - requested
+            - completed
+            - missed
+            - onlineNow
+            - averageOnlineSeconds
+          properties:
+            requested:
+              type: integer
+              description: Requests made today (Dhaka).
+            completed:
+              type: integer
+              description: Jobs completed today.
+            missed:
+              type: integer
+              description: Requests today no partner took (declined or timed out).
+            onlineNow:
+              type: integer
+              description: Verified partners online now.
+            averageOnlineSeconds:
+              type: integer
+              description: Average time online today among partners who went online.
+        busyHours:
+          type: array
+          minItems: 24
+          maxItems: 24
+          items:
+            type: integer
+          description: Requests per Dhaka hour 0–23 over the last seven days.
+        services:
+          type: array
+          items:
+            type: object
+            required:
+              - serviceId
+              - name
+              - providers
+              - today
+              - missed
+            properties:
+              serviceId:
+                type: string
+                format: uuid
+              name:
+                $ref: '#/components/schemas/LocalizedText'
+              providers:
+                type: integer
+                description: Verified, active partners offering it.
+              today:
+                type: integer
+              missed:
+                type: integer
+        areas:
+          type: array
+          description: The busiest areas this week, most requests first.
+          items:
+            type: object
+            required:
+              - area
+              - providers
+              - requests
+              - short
+            properties:
+              area:
+                type: string
+                example: Mirpur
+              providers:
+                type: integer
+                description: Partners whose working area covers it; 0 when the map does not know the area.
+              requests:
+                type: integer
+                description: Requests over the last seven days.
+              short:
+                type: boolean
+                description: More than three weekly requests per covering partner.
+        online:
+          type: array
+          description: The partners online longest today.
+          items:
+            type: object
+            required:
+              - providerId
+              - name
+              - seconds
+              - jobs
+            properties:
+              providerId:
+                type: string
+                format: uuid
+              name:
+                type: string
+              seconds:
+                type: integer
+              jobs:
+                type: integer
+                description: Jobs completed today.
+        generatedAt:
+          type: string
+          format: date-time
+    LicenceType:
+      type: object
+      required:
+        - id
+        - name
+        - active
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        active:
+          type: boolean
+    LicenceTypeList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LicenceType'
+    LicenceTypeInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        active:
+          type: boolean
+          description: Whether services may ask for it; true when absent.
+    AdminMenuPhoto:
+      type: object
+      required:
+        - id
+        - providerId
+        - providerName
+        - status
+        - url
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        providerId:
+          type: string
+          format: uuid
+        providerName:
+          type: string
+        status:
+          $ref: '#/components/schemas/MenuPhotoStatus'
+        url:
+          type: string
+          format: uri
+        rejectionReason:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    AdminMenuPhotoList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminMenuPhoto'
+    CampaignInput:
+      type: object
+      required:
+        - kind
+        - title
+        - body
+        - audience
+      properties:
+        kind:
+          $ref: '#/components/schemas/InboxKind'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: '{first_name}, 20% off your next clean'
+        body:
+          type: string
+          minLength: 1
+          maxLength: 500
+        discountPercent:
+          type: integer
+          minimum: 1
+          maximum: 90
+          description: Offers only; required for them.
+        discountCapPaisa:
+          type: integer
+          format: int64
+          minimum: 1
+        codePrefix:
+          type: string
+          pattern: ^[A-Z0-9]{2,8}$
+          description: Offers only; PAO when absent.
+          example: EID
+        offerDays:
+          type: integer
+          minimum: 1
+          maximum: 365
+          description: Offers only; 14 when absent.
+        audience:
+          type: string
+          enum:
+            - one
+            - segment
+            - all
+        customerId:
+          type: string
+          format: uuid
+          description: The customer, for `one`.
+        serviceId:
+          type: string
+          format: uuid
+          description: 'Segment: booked this service.'
+        area:
+          type: string
+          maxLength: 80
+          description: 'Segment: booked in an area containing this text.'
+        idleDays:
+          type: integer
+          minimum: 1
+          maximum: 3650
+          description: 'Segment: last booking at least this many days ago.'
+        push:
+          type: boolean
+          default: false
+        sendAt:
+          type: string
+          format: date-time
+          description: Absent sends at once.
+    Campaign:
+      type: object
+      required:
+        - id
+        - input
+        - status
+        - recipients
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        input:
+          $ref: '#/components/schemas/CampaignInput'
+        status:
+          type: string
+          enum:
+            - scheduled
+            - sent
+        recipients:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        sentAt:
+          type: string
+          format: date-time
+    CampaignList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Campaign'
+    HomeApp:
+      type: string
+      enum:
+        - customer
+        - partner
+    HomeLayoutItem:
+      type: object
+      required:
+        - key
+        - visible
+      properties:
+        key:
+          type: string
+          minLength: 1
+          maxLength: 60
+          description: 'A service id (customer) or a partner screen: earnings, jobs, documents, schedule, ratings, training, help.'
+        visible:
+          type: boolean
+        badge:
+          $ref: '#/components/schemas/HomeBadge'
+    HomeLayoutInput:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/HomeLayoutItem'
     BannerInput:
       type: object
       required:
@@ -8443,3 +10433,30 @@ components:
           minLength: 4
           maxLength: 1092268
           description: The file, base64.
+    VerificationSection:
+      type: object
+      required:
+        - itemType
+        - pending
+        - unclaimed
+      properties:
+        itemType:
+          $ref: '#/components/schemas/ItemType'
+        pending:
+          type: integer
+          description: Partners waiting for this section.
+        unclaimed:
+          type: integer
+          description: Of those, the ones no other reviewer holds.
+        oldestSubmittedAt:
+          type: string
+          format: date-time
+    VerificationSections:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/VerificationSection'

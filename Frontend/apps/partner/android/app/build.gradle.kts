@@ -81,6 +81,7 @@ android {
             // Without an upload key, release builds are debug-signed so they can be
             // smoke-tested locally; Google Play rejects those, so none can ship.
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }

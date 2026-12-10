@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pao_api/pao_api.dart' show DueSummary;
+import 'package:pao_api/pao_api.dart' show DueSummary, Licence;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_partner/app/routes.dart';
@@ -17,6 +17,8 @@ import 'package:pao_partner/features/home/domain/home_repository.dart';
 import 'package:pao_partner/features/home/presentation/home_feed.dart';
 import 'package:pao_partner/features/home/presentation/presence_card.dart';
 import 'package:pao_partner/features/home/presentation/presence_cubit.dart';
+import 'package:pao_partner/features/licences/data/api_licence_repository.dart';
+import 'package:pao_partner/features/licences/presentation/licence_banner.dart';
 import 'package:pao_partner/shared/job_text.dart';
 import 'package:pao_partner/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -45,6 +47,11 @@ class HomePage extends StatelessWidget {
         BlocProvider(
           create: (_) =>
               LoadCubit<DueSummary>(ApiBillingRepository(services.api).due)
+                ..load().ignore(),
+        ),
+        BlocProvider(
+          create: (_) =>
+              LoadCubit<List<Licence>>(ApiLicenceRepository(services.api).list)
                 ..load().ignore(),
         ),
         BlocProvider(
@@ -81,10 +88,15 @@ class HomePage extends StatelessWidget {
   Widget _body(BuildContext context, DocumentNotice notice) {
     final summary = context.read<LoadCubit<HomeSummary>>();
     final due = context.read<LoadCubit<DueSummary>>();
+    final licences = context.read<LoadCubit<List<Licence>>>();
     final expires = notice.expiresAt;
     return RefreshIndicator(
-      onRefresh: () =>
-          Future.wait([summary.refresh(), due.refresh(), services.gate.load()]),
+      onRefresh: () => Future.wait([
+        summary.refresh(),
+        due.refresh(),
+        licences.refresh(),
+        services.gate.load(),
+      ]),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(PaoSpace.lg),
@@ -105,6 +117,7 @@ class HomePage extends StatelessWidget {
             ),
           const SizedBox(height: PaoSpace.md),
           const DueBanner(),
+          LicenceBanner(now: services.now()),
           BlocBuilder<PresenceCubit, OnlineState>(
             builder: (_, s) => PresenceCard(state: s, paused: notice.paused),
           ),

@@ -29,9 +29,21 @@ public static class BookingNotes
                 Customer(p, "delivery_tomorrow") with { Extra = When(p) },
                 Provider(p, "deliveries_tomorrow") with { Extra = When(p) },
             ],
+            [BookingEvents.CallStarted] = p => [Call(p, "call_from")],
+            [BookingEvents.CallMissed] = p => [Call(p, "missed_call_from")],
             [BookingEvents.BookingCancelled] = p =>
                 p.Text("by") == "customer" ? [Provider(p, "booking_cancelled")] : [Customer(p, "booking_cancelled")],
         };
+
+    // The side that rings hears about the other one, and the push carries the call id so the
+    // app can answer it straight from the notification.
+    private static Note Call(EventPayload p, string template)
+    {
+        var extra = new Dictionary<string, string> { ["callId"] = p.Id("callId") };
+        return p.Text("to") == "customer"
+            ? Customer(p, $"{template}_provider") with { Extra = extra }
+            : Provider(p, $"{template}_customer") with { Extra = extra };
+    }
 
     private static Note Customer(EventPayload p, string template) => new(p.Id("customerId"), NotificationApp.Customer, template);
 

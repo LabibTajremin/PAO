@@ -12,6 +12,24 @@ public sealed record CustomerProfileInput
     public string Language { get; init; } = string.Empty;
     /// <summary>A confirmed avatar upload of the customer.</summary>
     public Guid? PhotoMediaId { get; init; }
+    /// <summary>`male` or `female`; null keeps the stored value (ADR-0045).</summary>
+    public string? Gender { get; init; }
+    /// <summary>The date of birth; null keeps the stored value.</summary>
+    public DateOnly? DateOfBirth { get; init; }
+    /// <summary>The email; null keeps it, empty clears it.</summary>
+    public string? Email { get; init; }
+    /// <summary>Where the customer lives now; null keeps it, empty clears it (item 32).</summary>
+    public string? PresentAddress { get; init; }
+    /// <summary>The address on the NID card; null keeps it, empty clears it.</summary>
+    public string? PermanentAddress { get; init; }
+    /// <summary>The NID number; null keeps it, empty clears it.</summary>
+    public string? NidNumber { get; init; }
+    /// <summary>A confirmed `selfie` upload; null keeps the stored one.</summary>
+    public Guid? SelfieMediaId { get; init; }
+    /// <summary>A confirmed `nid_front` upload; null keeps the stored one.</summary>
+    public Guid? NidFrontMediaId { get; init; }
+    /// <summary>A confirmed `nid_back` upload; null keeps the stored one.</summary>
+    public Guid? NidBackMediaId { get; init; }
 }
 
 /// <summary>The `CustomerProfile` the app shows.</summary>
@@ -28,6 +46,21 @@ public sealed record CustomerProfileView
     public string? PhotoUrl { get; init; }
     /// <summary>The language.</summary>
     public required string Language { get; init; }
+    /// <summary>`male` or `female`; absent until chosen.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Gender { get; init; }
+    /// <summary>The date of birth; absent until given.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateOnly? DateOfBirth { get; init; }
+    /// <summary>The email; absent until given.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Email { get; init; }
+    /// <summary>Where the customer lives now; absent until given.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PresentAddress { get; init; }
+    /// <summary>The address on the NID card; absent until given.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PermanentAddress { get; init; }
 }
 
 /// <summary>A profile with what only identity and media know: the phone and the photo URL.</summary>
@@ -111,7 +144,7 @@ public static class CustomerReasons
 {
     /// <summary>Name, language or address fields break the rules.</summary>
     public const string Invalid = "customer.invalid";
-    /// <summary>The photo is not a confirmed avatar upload of this customer.</summary>
+    /// <summary>A photo is not a confirmed upload of this customer with the right purpose.</summary>
     public const string InvalidPhoto = "customer.invalid_photo";
     /// <summary>The pin lies outside Bangladesh.</summary>
     public const string OutsideCountry = "customer.outside_country";

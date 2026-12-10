@@ -54,7 +54,7 @@ void main() {
       );
     });
 
-    test('creates the three high-importance channels and reports taps, '
+    test('creates the four high-importance channels and reports taps, '
         'including the launch tap', () async {
       final taps = <Map<String, Object?>>[];
       await PluginLocalNotifier(plugin).start(taps.add);
@@ -62,6 +62,7 @@ void main() {
         () => android.createNotificationChannel(captureAny()),
       ).captured.cast<AndroidNotificationChannel>();
       expect(channels.map((c) => c.id), [
+        'pao_calls',
         'pao_bookings',
         'pao_account',
         'pao_general',
@@ -129,6 +130,51 @@ void main() {
       expect(details.android!.channelName, 'Account');
       expect(details.android!.importance, Importance.high);
       expect(details.android!.priority, Priority.high);
+      expect(details.android!.fullScreenIntent, isFalse);
+      await PluginLocalNotifier(plugin).show(8, 'C', 'B', 'pao_calls', {});
+      final call =
+          verify(
+                () => plugin.show(
+                  id: 8,
+                  title: 'C',
+                  body: 'B',
+                  notificationDetails: captureAny(named: 'notificationDetails'),
+                  payload: '{}',
+                ),
+              ).captured.single
+              as NotificationDetails;
+      expect(call.android!.fullScreenIntent, isTrue);
+      expect(call.android!.category, AndroidNotificationCategory.call);
+    });
+
+    test('heads-up needs notifications on and neither the calls nor the '
+        'bookings channel lowered', () async {
+      AndroidNotificationChannel channel(String id, Importance i) =>
+          AndroidNotificationChannel(id, id, importance: i);
+      final notifier = PluginLocalNotifier(plugin);
+      when(android.areNotificationsEnabled).thenAnswer((_) async => false);
+      expect(await notifier.headsUp(), isFalse);
+      when(android.areNotificationsEnabled).thenAnswer((_) async => null);
+      when(android.getNotificationChannels).thenAnswer(
+        (_) async => [
+          channel('pao_general', Importance.low),
+          channel('pao_calls', Importance.max),
+        ],
+      );
+      expect(await notifier.headsUp(), isTrue);
+      when(android.getNotificationChannels).thenAnswer(
+        (_) async => [channel('pao_bookings', Importance.defaultImportance)],
+      );
+      expect(await notifier.headsUp(), isFalse);
+      when(android.getNotificationChannels).thenAnswer((_) async => null);
+      expect(await notifier.headsUp(), isTrue);
+      when(
+        () => plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >(),
+      ).thenReturn(null);
+      expect(await notifier.headsUp(), isTrue);
     });
   });
 

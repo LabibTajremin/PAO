@@ -25,6 +25,24 @@ public sealed class CustomerProfileRecord
     public required string AccountStatus { get; set; }
     /// <summary>How many bookings the customer requested.</summary>
     public int Bookings { get; set; }
+    /// <summary>`male` or `female` (ADR-0045).</summary>
+    public string? Gender { get; set; }
+    /// <summary>The date of birth.</summary>
+    public DateOnly? DateOfBirth { get; set; }
+    /// <summary>The email address.</summary>
+    public string? Email { get; set; }
+    /// <summary>Where the customer lives now (item 32).</summary>
+    public string? PresentAddress { get; set; }
+    /// <summary>The address printed on the NID card.</summary>
+    public string? PermanentAddress { get; set; }
+    /// <summary>The NID number, encrypted with the data key.</summary>
+    public byte[]? NidCiphertext { get; set; }
+    /// <summary>The live selfie upload.</summary>
+    public Guid? SelfieMediaId { get; set; }
+    /// <summary>The NID front upload.</summary>
+    public Guid? NidFrontMediaId { get; set; }
+    /// <summary>The NID back upload.</summary>
+    public Guid? NidBackMediaId { get; set; }
 }
 
 /// <summary>A row of `customer.addresses`: a saved place with its map pin.</summary>

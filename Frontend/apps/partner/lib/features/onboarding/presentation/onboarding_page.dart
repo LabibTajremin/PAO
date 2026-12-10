@@ -52,7 +52,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _TopBar(services: widget.services, onSkip: _finish),
+            _TopBar(services: widget.services, onSkip: last ? null : _finish),
             Expanded(
               child: PageView(
                 controller: _pages,
@@ -75,6 +75,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.all(PaoSpace.xl),
               child: PaoButton(
                 label: last ? t.onbStart : t.onbNext,
+                trailingIcon: Icons.arrow_forward,
                 onPressed: () => _next(slides.length),
               ),
             ),
@@ -89,7 +90,8 @@ class _TopBar extends StatelessWidget {
   const _TopBar({required this.services, required this.onSkip});
 
   final AppServices services;
-  final VoidCallback onSkip;
+  // Null on the last slide, which has only Get started.
+  final VoidCallback? onSkip;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -107,7 +109,10 @@ class _TopBar extends StatelessWidget {
             child: PaoLanguageSwitch(controller: services.locale),
           ),
         ),
-        TextButton(onPressed: onSkip, child: Text(context.t.onbSkip)),
+        if (onSkip case final skip?)
+          TextButton(onPressed: skip, child: Text(context.t.onbSkip))
+        else
+          const SizedBox(height: minTapTarget),
       ],
     ),
   );

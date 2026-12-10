@@ -16,17 +16,13 @@ class PartnerL10nEn extends PartnerL10n {
   String get authPhoneTitle => 'What is your phone number?';
 
   @override
-  String get authPhoneBody => 'We will text you a code to sign in.';
+  String get authPhoneBody => 'Find work near you and get paid for your skills';
 
   @override
-  String get authWelcome => 'Welcome to PAO Partner';
+  String get authWelcome => 'Welcome, partner';
 
   @override
   String get authSendOtp => 'Send OTP';
-
-  @override
-  String get authTermsNote =>
-      'By continuing you agree to PAO\'s partner terms and privacy policy.';
 
   @override
   String get authPhoneLabel => 'Mobile number';
@@ -69,25 +65,24 @@ class PartnerL10nEn extends PartnerL10n {
   String get onbStart => 'Get started';
 
   @override
-  String get onbSlide1Title => 'Get jobs near you';
+  String get onbSlide1Title => 'Jobs near you';
 
   @override
   String get onbSlide1Body =>
-      'Customers nearby book your services. Accept the jobs that suit you.';
+      'Get requests from customers close by, on your own schedule.';
 
   @override
-  String get onbSlide2Title => 'Fixed prices, cash in hand';
+  String get onbSlide2Title => 'Get verified once';
 
   @override
   String get onbSlide2Body =>
-      'PAO sets the prices, so there is no haggling. Customers pay you in cash when the job is done.';
+      'Add your NID, a live selfie and any licence your service needs.';
 
   @override
-  String get onbSlide3Title => 'Verified and trusted';
+  String get onbSlide3Title => 'Watch your earnings grow';
 
   @override
-  String get onbSlide3Body =>
-      'Verify your documents once to earn the Verified badge and start getting requests.';
+  String get onbSlide3Body => 'Track every job and every taka in one place.';
 
   @override
   String get enrolTitle => 'Enrolment';
@@ -174,6 +169,11 @@ class PartnerL10nEn extends PartnerL10n {
 
   @override
   String get enrolServicesHint => 'Choose up to 5 services you offer.';
+
+  @override
+  String enrolServicesContinue(int count) {
+    return 'Continue · $count selected';
+  }
 
   @override
   String get enrolServicesError => 'Choose at least one service.';
@@ -1557,4 +1557,202 @@ class PartnerL10nEn extends PartnerL10n {
 
   @override
   String get deliveryCancelled => 'Cancelled';
+
+  @override
+  String get homeTileEarnings => 'Earnings';
+
+  @override
+  String get homeTileJobs => 'Job requests';
+
+  @override
+  String get homeTileDocuments => 'Licences';
+
+  @override
+  String get homeTileSchedule => 'Schedule';
+
+  @override
+  String get homeTileRatings => 'Ratings';
+
+  @override
+  String get homeTileTraining => 'Training';
+
+  @override
+  String get homeTileHelp => 'Help';
+
+  @override
+  String get homeActiveJobOpen => 'Open job';
+
+  @override
+  String get licTitle => 'Licence';
+
+  @override
+  String get licSectionTitle => 'Licences';
+
+  @override
+  String get licIntro =>
+      'Add clear photos of your licence. We read the number and expiry date from the first photo; check them before you send.';
+
+  @override
+  String get licTakePhoto => 'Take photo';
+
+  @override
+  String get licFromGallery => 'From gallery';
+
+  @override
+  String get licRemovePhoto => 'Remove photo';
+
+  @override
+  String get licUploadFailed => 'Upload failed. Tap to try again.';
+
+  @override
+  String get licNumber => 'Licence number';
+
+  @override
+  String get licExpiry => 'Expiry date';
+
+  @override
+  String get licReadNote =>
+      'Filled in from the photo. Correct anything that is wrong.';
+
+  @override
+  String get licSend => 'Send for review';
+
+  @override
+  String get licGone => 'This service no longer asks for a licence.';
+
+  @override
+  String get licStatusMissing => 'Not added';
+
+  @override
+  String get licStatusPending => 'In review';
+
+  @override
+  String get licStatusApproved => 'Approved';
+
+  @override
+  String get licStatusRejected => 'Rejected';
+
+  @override
+  String get licStatusExpired => 'Expired';
+
+  @override
+  String licRequired(String service) {
+    return 'Required for $service';
+  }
+
+  @override
+  String licOptional(String service) {
+    return 'Optional for $service';
+  }
+
+  @override
+  String licExpiredOn(String date) {
+    return 'Expired on $date. You still get jobs, but customers see a warning.';
+  }
+
+  @override
+  String licExpiresOn(String date) {
+    return 'Expires on $date. Renew it soon.';
+  }
+
+  @override
+  String homeLicenceExpired(String licence) {
+    return 'Your $licence has expired. Customers see a warning before booking you. Renew it now.';
+  }
+
+  @override
+  String homeLicenceExpiring(String licence, String date) {
+    return 'Your $licence expires on $date. Renew it so customers see no warning.';
+  }
+
+  @override
+  String get catSetupTitle => 'Catering';
+
+  @override
+  String get catSaved => 'Catering setup saved.';
+
+  @override
+  String get catNew =>
+      'Set up catering so customers can find you for office lunches and parties.';
+
+  @override
+  String get catOffice => 'Office lunch boxes';
+
+  @override
+  String get catParty => 'Parties and events';
+
+  @override
+  String get catPickType => 'Choose office, party or both.';
+
+  @override
+  String get catDays => 'Days you cook';
+
+  @override
+  String catRadius(String km) {
+    return 'Deliver within $km km';
+  }
+
+  @override
+  String get catMinBoxes => 'Smallest office order (boxes)';
+
+  @override
+  String get catBadBoxes => 'Enter 1 to 1,000 boxes.';
+
+  @override
+  String get catMinGuests => 'Smallest party (guests)';
+
+  @override
+  String get catBadGuests => 'Enter 1 to 2,000 guests.';
+
+  @override
+  String get catSave => 'Save';
+
+  @override
+  String get catPhotosTitle => 'Menu photos';
+
+  @override
+  String get catPhotosHint =>
+      'PAO checks every photo first. Customers see approved photos only.';
+
+  @override
+  String get catApproved => 'Approved';
+
+  @override
+  String get catRejected => 'Not approved';
+
+  @override
+  String get catPending => 'Pending review';
+
+  @override
+  String get bazTitle => 'Bazar list';
+
+  @override
+  String bazBudget(String amount) {
+    return 'Budget $amount';
+  }
+
+  @override
+  String bazReceiptDone(String amount) {
+    return 'Receipt $amount added';
+  }
+
+  @override
+  String get bazAddReceipt => 'Add receipt';
+
+  @override
+  String get bazReceiptTitle => 'Bazar receipt';
+
+  @override
+  String get bazAmount => 'Amount paid';
+
+  @override
+  String bazBadAmount(String amount) {
+    return 'Enter ৳1 up to the budget of $amount.';
+  }
+
+  @override
+  String get bazPhotos => 'Receipt photos (up to 5)';
+
+  @override
+  String get bazSave => 'Save receipt';
 }

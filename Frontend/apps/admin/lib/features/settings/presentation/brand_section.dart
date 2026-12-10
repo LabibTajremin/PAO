@@ -16,8 +16,8 @@ const maxTaglineLength = 40;
 
 /// Lines shown to the owner as suggestions, by language.
 const taglineSuggestions = {
-  'bn': ['যা চাও, তাই PAO', 'চাও it, PAO it', 'চাইলেই PAO'],
-  'en': ['Ask for it. PAO it.', 'Need it? PAO it.'],
+  'bn': ['যাহা চাও, তাহা পাও', 'যা চাও, তাই PAO', 'চাইলেই PAO'],
+  'en': ['যাহা চাও, তাহা পাও', 'Ask for it. PAO it.', 'Need it? PAO it.'],
 };
 
 /// The tagline as stored: `{"en": …, "bn": …}`; empty strings when unreadable.

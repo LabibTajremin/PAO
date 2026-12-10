@@ -16,6 +16,8 @@ public static class ServiceModel
     public const string PartnerReferral = "partner_referral";
     /// <summary>The `"scheduled_delivery"` value: dates on a schedule (ADR-0041).</summary>
     public const string ScheduledDelivery = "scheduled_delivery";
+    /// <summary>The `"shopping_list"` value: a shopper buys the customer's own list (ADR-0051).</summary>
+    public const string ShoppingList = "shopping_list";
 }
 
 /// <summary>What a price is per.</summary>
@@ -50,6 +52,10 @@ public sealed record CatalogService
     public required bool WomenProvidersOnly { get; init; }
     /// <summary>Whether requires level 2.</summary>
     public required bool RequiresLevel2 { get; init; }
+    /// <summary>`off`, `optional` or `required` (ADR-0050).</summary>
+    public string LicenceRequirement { get; init; } = LicenceRequirements.Off;
+    /// <summary>The licence type asked for, when the requirement is not `off`.</summary>
+    public Guid? LicenceTypeId { get; init; }
     /// <summary>The level 2 checklist.</summary>
     public required IReadOnlyList<Text> Level2Checklist { get; init; }
     /// <summary>The ordering rules of a scheduled-delivery service; null for the other models.</summary>

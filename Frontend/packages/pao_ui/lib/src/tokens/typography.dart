@@ -86,7 +86,7 @@ TextTheme paoTextTheme({
   bool bangla = false,
   TargetPlatform? platform,
 }) {
-  final c = PaoColors(AccentPreset.navy, dark: dark);
+  final c = PaoColors(AccentPreset.royal, dark: dark);
   TextStyle style(double size, FontWeight weight, [double height = 1.4]) =>
       paoBodyStyle(
         size,

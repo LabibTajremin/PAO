@@ -32,6 +32,8 @@ public sealed class FakeCustomers(NotificationWorld world) : ICustomerSharedServ
     public Task<bool> IsInServiceArea(GeoPoint point, CancellationToken cancellationToken) => throw new NotSupportedException();
 
     public Task<IReadOnlyList<CustomerRecord>> SearchCustomers(CustomerQuery query, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<GeoPoint?> FindArea(string name, CancellationToken cancellationToken) => throw new NotSupportedException();
 }
 
 /// <summary>The provider reads English.</summary>
@@ -67,7 +69,15 @@ public sealed class FakeMerchants(NotificationWorld world) : IMerchantSharedServ
 
     public Task ForceOffline(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<IReadOnlyDictionary<Guid, CatererSetupView>> CatererSetups(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyDictionary<Guid, IReadOnlyList<Guid>>> ApprovedMenuPhotos(IReadOnlyCollection<Guid> merchantIds, CancellationToken cancellationToken) => throw new NotSupportedException();
+
     public Task<IReadOnlyList<MerchantRecord>> SearchMerchants(MerchantQuery query, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<MerchantInsights> Insights(DateOnly day, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<int> CountCovering(GeoPoint at, CancellationToken cancellationToken) => throw new NotSupportedException();
 }
 
 /// <summary>One booking; another fails as a database outage would; any other is unknown.</summary>
@@ -103,4 +113,8 @@ public sealed class FakeBookings(NotificationWorld world) : IBookingSharedServic
     public Task<MerchantStats> GetMerchantStats(Guid merchantId, CancellationToken cancellationToken) => throw new NotSupportedException();
 
     public Task<IReadOnlyList<BookingSummary>> ListRecentBookings(Guid partyId, int limit, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<IReadOnlyList<BookingCustomer>> FindCustomers(BookingSegment segment, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+    public Task<BookingInsights> Insights(DateTimeOffset dayStart, DateTimeOffset dayEnd, DateTimeOffset weekStart, CancellationToken cancellationToken) => throw new NotSupportedException();
 }

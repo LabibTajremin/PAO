@@ -38,6 +38,10 @@ public sealed record ServiceInput
     public bool? WomenProvidersOnly { get; init; }
     /// <summary>Whether Level 2 is needed first.</summary>
     public bool? RequiresLevel2 { get; init; }
+    /// <summary>`off` (the default), `optional` or `required` (ADR-0050).</summary>
+    public string? LicenceRequirement { get; init; }
+    /// <summary>The licence type asked for; needed unless the requirement is `off`.</summary>
+    public Guid? LicenceTypeId { get; init; }
     /// <summary>The Level 2 checklist.</summary>
     public IReadOnlyList<Text>? Level2Checklist { get; init; }
     /// <summary>The ordering rules of a scheduled-delivery service; null for the other models.</summary>
@@ -63,6 +67,10 @@ public sealed record SubServiceInput
     public required string Unit { get; init; }
     /// <summary>The maximum quantity; 1 when absent.</summary>
     public int? MaxQuantity { get; init; }
+    /// <summary>The library painting; null uses the service's.</summary>
+    public string? IconKey { get; init; }
+    /// <summary>An uploaded painting (ADR-0039).</summary>
+    public string? IconUrl { get; init; }
     /// <summary>The first price in paisa; required on create, ignored on update.</summary>
     public long? InitialPrice { get; init; }
     /// <summary>Whether published.</summary>

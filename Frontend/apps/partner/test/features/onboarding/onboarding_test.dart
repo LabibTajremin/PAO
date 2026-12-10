@@ -29,16 +29,17 @@ void main() {
   testWidgets('slides, a language choice, then sign-in', (tester) async {
     final h = await Harness.create();
     await h.pumpApp(tester, Routes.onboarding);
-    expect(find.text('Get jobs near you'), findsOne);
+    expect(find.text('Jobs near you'), findsOne);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Fixed prices, cash in hand'), findsOne);
+    expect(find.text('Get verified once'), findsOne);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Verified and trusted'), findsOne);
+    expect(find.text('Watch your earnings grow'), findsOne);
+    expect(find.text('Skip'), findsNothing);
     await tester.tap(find.text('বাংলা'));
     await tester.pumpAndSettle();
-    expect(find.text('যাচাইকৃত ও বিশ্বস্ত'), findsOne);
+    expect(find.text('আয় বাড়তে দেখুন'), findsOne);
     await tester.tap(find.text('শুরু করুন'));
     await h.settle(tester);
     expect(find.byType(PhonePage), findsOne);

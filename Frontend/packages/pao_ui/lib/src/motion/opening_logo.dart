@@ -2,17 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pao_ui/src/tokens/motion.dart';
 
-/// The native splash colours (`tools/brand/splash.sh`), so the hand-over to
-/// Flutter shows no flash.
+/// The native splash (`tools/brand/splash.sh`): solid royal blue with the
+/// cream wordmark in light and dark mode alike, so the hand-over to Flutter
+/// shows no flash.
 abstract final class PaoSplash {
-  /// Light mode background.
-  static const light = Color(0xFFF6F4EC);
+  /// The background, the same in both modes.
+  static const background = Color(0xFF1E3FAE);
 
-  /// Dark mode background.
-  static const dark = Color(0xFF0E1322);
+  /// The wordmark's cream, also used for the slow-load progress line.
+  static const ink = Color(0xFFFBF9F5);
 
-  /// The tile's size on iOS and Android 12+, in logical pixels.
-  static const tile = 120.0;
+  /// The tile's size on every platform, in logical pixels; the blue tile
+  /// vanishes into [background] and leaves the wordmark.
+  static const tile = 240.0;
 }
 
 /// The splash tile drawn as four layers, so each letter of PAO can settle on
@@ -21,13 +23,10 @@ abstract final class PaoSplash {
 /// first frame is the native splash exactly and nothing jumps at the hand-over.
 class OpeningLogo extends StatelessWidget {
   /// Draws the logo with its letters at [progress] of their settle.
-  const OpeningLogo({required this.progress, required this.dark, super.key});
+  const OpeningLogo({required this.progress, super.key});
 
   /// The settle, 0 to 1.
   final Animation<double> progress;
-
-  /// Whether to draw the inverse (dark mode) tile.
-  final bool dark;
 
   static const _letters = ['P', 'A', 'O'];
 
@@ -48,8 +47,7 @@ class OpeningLogo extends StatelessWidget {
     ),
   ]);
 
-  String _asset(String layer) =>
-      'assets/brand/opening/$layer-${dark ? 'dark' : 'light'}.svg';
+  static String _asset(String layer) => 'assets/brand/opening/$layer.svg';
 
   Widget _layer(String layer) => SvgPicture.asset(
     _asset(layer),
@@ -93,9 +91,8 @@ Duration get openingSettle => PaoMotion.letterStagger * 2 + PaoMotion.base;
 /// Loads the opening layers into the SVG cache, so the first Flutter frame
 /// can draw the splash logo; `main` awaits it before `runApp`.
 Future<void> precacheOpening() => Future.wait([
-  for (final mode in ['light', 'dark'])
-    for (final layer in ['tile', 'P', 'A', 'O'])
-      _cache('assets/brand/opening/$layer-$mode.svg'),
+  for (final layer in ['tile', 'P', 'A', 'O'])
+    _cache(OpeningLogo._asset(layer)),
 ]);
 
 Future<void> _cache(String asset) {

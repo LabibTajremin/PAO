@@ -17,6 +17,7 @@ IdempotencyKey:
   schema: { type: string, minLength: 8, maxLength: 100, example: 6f1c2a9e-booking-1 }
 AddressId: { name: addressId, in: path, required: true, schema: { type: string, format: uuid } }
 ServiceId: { name: serviceId, in: path, required: true, schema: { type: string, format: uuid } }
+LicenceTypeId: { name: licenceTypeId, in: path, required: true, schema: { type: string, format: uuid } }
 CategoryId: { name: categoryId, in: path, required: true, schema: { type: string, format: uuid } }
 SlotKey: { name: slotKey, in: path, required: true, schema: { type: string, pattern: "^[a-z0-9]+(\\.[a-z0-9]+)*$", maxLength: 60, example: customer.signin.hero } }
 BannerId: { name: bannerId, in: path, required: true, schema: { type: string, format: uuid } }
@@ -24,7 +25,9 @@ SubServiceId: { name: subServiceId, in: path, required: true, schema: { type: st
 ProviderId: { name: providerId, in: path, required: true, schema: { type: string, format: uuid } }
 CustomerId: { name: customerId, in: path, required: true, schema: { type: string, format: uuid } }
 BookingId: { name: bookingId, in: path, required: true, schema: { type: string, format: uuid } }
+CallId: { name: callId, in: path, required: true, schema: { type: string, format: uuid } }
 NotificationId: { name: notificationId, in: path, required: true, schema: { type: string, format: uuid } }
+MessageId: { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
 MediaId: { name: mediaId, in: path, required: true, schema: { type: string, format: uuid } }
 SessionId: { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
 ComplaintId: { name: complaintId, in: path, required: true, schema: { type: string, format: uuid } }
@@ -72,3 +75,4 @@ PlaceQuery: { name: q, in: query, required: true, description: "Bangla or Englis
 PlaceNearLat: { name: lat, in: query, description: Use with lng to rank nearer places first., schema: { type: number, format: double, minimum: -90, maximum: 90 } }
 PlaceNearLng: { name: lng, in: query, description: Use with lat to rank nearer places first., schema: { type: number, format: double, minimum: -180, maximum: 180 } }
 PlaceLanguage: { name: lang, in: query, description: The language of each title., schema: { type: string, enum: [en, bn], default: en } }
+PhotoId: { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }

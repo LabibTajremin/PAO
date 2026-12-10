@@ -44,6 +44,10 @@ public sealed class ServiceRecord
     public bool WomenProvidersOnly { get; set; }
     /// <summary>Whether Level 2 is needed before the first booking.</summary>
     public bool RequiresLevel2 { get; set; }
+    /// <summary>`off`, `optional` or `required` (ADR-0050).</summary>
+    public string LicenceRequirement { get; set; } = "off";
+    /// <summary>The licence type asked for, when the requirement is not `off`.</summary>
+    public Guid? LicenceTypeId { get; set; }
     /// <summary>The Level 2 checklist as stored JSON (`[{"en","bn"}]`).</summary>
     public required string Level2Checklist { get; set; }
     /// <summary>The scheduled-delivery rules as JSON, or null.</summary>
@@ -75,6 +79,10 @@ public sealed class SubServiceRecord
     public required string Unit { get; set; }
     /// <summary>The maximum quantity.</summary>
     public int MaxQuantity { get; set; }
+    /// <summary>Its own painting from the library; null shows the service's.</summary>
+    public string? IconKey { get; set; }
+    /// <summary>An uploaded painting, shown instead of the library one.</summary>
+    public string? IconUrl { get; set; }
     /// <summary>The sort order.</summary>
     public int SortOrder { get; set; }
     /// <summary>Whether published.</summary>

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pao_core/pao_core.dart';
+import 'package:pao_core/pao_core.dart' hide NidDetails;
 import 'package:pao_partner/features/enrolment/domain/enrolment.dart';
 import 'package:pao_partner/features/enrolment/domain/step_input.dart';
 import 'package:pao_partner/features/enrolment/presentation/steps/nid_step.dart';

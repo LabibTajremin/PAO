@@ -21,3 +21,17 @@ class StubPhotos extends PhotoSource {
   @override
   Future<Uint8List?> pick() async => stubJpeg;
 }
+
+/// Reads every card as the same customer: ML Kit cannot read [stubJpeg], and
+/// the journey checks that read details reach the form.
+class StubNidReader implements NidReader {
+  /// Creates the reader.
+  const StubNidReader();
+
+  @override
+  Future<NidDetails> read(Uint8List front, Uint8List back) async => NidDetails(
+    name: 'Nusrat Jahan',
+    dateOfBirth: DateTime(1995, 3, 4),
+    number: '1234567890',
+  );
+}

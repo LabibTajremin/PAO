@@ -12,6 +12,7 @@ import 'package:pao_admin/features/billing/presentation/ledger_page.dart';
 import 'package:pao_admin/features/billing/presentation/payments_page.dart';
 import 'package:pao_admin/features/bookings/presentation/booking_detail_page.dart';
 import 'package:pao_admin/features/bookings/presentation/bookings_page.dart';
+import 'package:pao_admin/features/campaigns/presentation/campaigns_page.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_page.dart';
 import 'package:pao_admin/features/catalog/presentation/service_editor_page.dart';
 import 'package:pao_admin/features/complaints/presentation/complaint_detail_page.dart';
@@ -19,8 +20,14 @@ import 'package:pao_admin/features/complaints/presentation/complaints_page.dart'
 import 'package:pao_admin/features/customers/presentation/customer_detail_page.dart';
 import 'package:pao_admin/features/customers/presentation/customers_page.dart';
 import 'package:pao_admin/features/dashboard/presentation/dashboard_page.dart';
+import 'package:pao_admin/features/home_layout/presentation/home_layout_page.dart';
+import 'package:pao_admin/features/insights/presentation/insights_page.dart';
 import 'package:pao_admin/features/level2/data/api_level2_repository.dart';
 import 'package:pao_admin/features/level2/presentation/level2_page.dart';
+import 'package:pao_admin/features/licences/licence_review_repository.dart';
+import 'package:pao_admin/features/licences/licence_types_page.dart';
+import 'package:pao_admin/features/menu_photos/menu_photo_repository.dart';
+import 'package:pao_admin/features/menu_photos/menu_photos_page.dart';
 import 'package:pao_admin/features/orders/order_detail_page.dart';
 import 'package:pao_admin/features/orders/orders_page.dart';
 import 'package:pao_admin/features/providers/presentation/provider_detail_page.dart';
@@ -52,8 +59,12 @@ List<RouteBase> entryRoutes(AppServices s) => [
 /// Screens shown inside the console shell.
 List<RouteBase> consoleRoutes(AppServices s) => [
   _page(Routes.dashboard, (_) => DashboardPage(services: s)),
+  _page(Routes.insights, (_) => InsightsPage(services: s)),
   _page(Routes.catalog, (_) => CatalogPage(services: s)),
   _page(Routes.banners, (_) => BannersPage(services: s)),
+  _page(Routes.homeLayout, (_) => HomeLayoutPage(services: s)),
+  _page(Routes.licenceTypes, (_) => LicenceTypesPage(services: s)),
+  _page(Routes.campaigns, (_) => CampaignsPage(services: s)),
   _page(Routes.appearance, (_) => ArtworkPage(services: s)),
   _page(
     Routes.service,
@@ -67,11 +78,19 @@ List<RouteBase> consoleRoutes(AppServices s) => [
     Routes.verification,
     (_) => QueuePage(repo: ApiVerificationRepository(s.api)),
   ),
+  _page(
+    Routes.menuPhotos,
+    (_) => MenuPhotosPage(
+      repo: ApiMenuPhotoRepository(s.api),
+      permissions: s.permissions,
+    ),
+  ),
   _page(Routes.review, (state) {
     final id = state.pathParameters['providerId']!;
     return ReviewPage(
       key: ValueKey(id),
       repo: ApiVerificationRepository(s.api),
+      licences: ApiLicenceReviewRepository(s.api),
       providerId: id,
       permissions: s.permissions,
     );

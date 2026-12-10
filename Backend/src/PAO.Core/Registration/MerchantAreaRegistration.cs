@@ -21,6 +21,7 @@ public static class MerchantAreaRegistration
         .AddScoped<MerchantEnrolment>()
         .AddScoped<MerchantPresence>()
         .AddScoped<MerchantFinder>()
+        .AddScoped<MerchantCatering>()
         .AddScoped<MerchantViewsBuilder>()
         .AddScoped<IMerchantSharedService, MerchantSharedService>();
 }

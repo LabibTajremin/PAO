@@ -225,6 +225,11 @@ Created in `customer/0001_init.sql`.
 | `phone` | text | no | `''::text` |
 | `account_status` | text | no | `'active'::text` |
 | `bookings` | integer | no | `0` |
+| `present_address` | text | yes | — |
+| `permanent_address` | text | yes | — |
+
+The identity columns of profile setup come from `customer/0004_identity.sql` (ADR-0045);
+`present_address` and `permanent_address` from `customer/0005_identity_addresses.sql` (item 32).
 
 Keys: PK `PRIMARY KEY (id)`.
 
@@ -303,6 +308,58 @@ Keys: PK `PRIMARY KEY (booking_id)`.
 |---|---|---|---|
 | `cancellations_provider_idx` | `(provider_id, at)` | — | Cancellations after acceptance per merchant over the last 30 days (quality review). |
 
+
+### provider.caterer_profiles
+What, when and how far a caterer delivers (M38, ADR-0051). Created in `provider/0003_catering.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `office` | boolean | no | — |
+| `party` | boolean | no | — |
+| `days` | smallint[] | no | — |
+| `radius_km` | integer | no | — |
+| `min_boxes` | integer | no | — |
+| `min_guests` | integer | no | — |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (provider_id)`; FK `FOREIGN KEY (provider_id) REFERENCES provider.providers(id) ON DELETE CASCADE`. Checks: `radius_km` 1–15, positive minimums, `office OR party`.
+
+### provider.menu_photos
+A caterer's menu photos; customers see a photo once an admin approved it (M39, A14, ADR-0051). Created in `provider/0003_catering.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `provider_id` | uuid | no | — |
+| `media_id` | uuid | no | — |
+| `status` | text | no | `'pending'` |
+| `rejection_reason` | text | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `decided_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (id)`; UNIQUE `menu_photos_media_id_key` `(media_id)`; FK `FOREIGN KEY (provider_id) REFERENCES provider.providers(id) ON DELETE CASCADE`. Checks: `status` is `pending`, `approved` or `rejected`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `menu_photos_provider_idx` | `(provider_id, created_at)` | — | A caterer's photos, oldest first (M39, C73). |
+| `menu_photos_status_idx` | `(status, created_at)` | — | The review queue, oldest first (A14). |
+
+### provider.online_days
+Seconds each partner was online per Dhaka day, for the admin insights (A18, ADR-0054). Presence lives in Redis and forgets; this keeps the total. Created in `provider/0004_online_time.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `day` | date | no | — |
+| `seconds` | integer | no | `0` |
+| `last_seen` | timestamp with time zone | no | — |
+
+Keys: PK `PRIMARY KEY (provider_id, day)`; FK `FOREIGN KEY (provider_id) REFERENCES provider.providers(id) ON DELETE CASCADE`. Checks: `seconds` is not negative.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `online_days_day_idx` | `(day, seconds DESC)` | — | The day's partners by online time (A18). |
 ### provider.outbox
 Events written in the same transaction as the change; the relay delivers them at least once, in order per aggregate (PRD §9.3 rule 5). Created in `provider/0001_init.sql`.
 
@@ -407,6 +464,47 @@ Created in `verification/0001_init.sql`.
 | `blocked_at` | timestamp with time zone | no | `now()` |
 
 Keys: PK `PRIMARY KEY (nid_hash)`.
+
+### verification.claims
+Who holds a partner's item in a section after "Claim next", until when (ADR-0047). Created in `verification/0003_claims.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `item_type` | text | no | — |
+| `admin_id` | uuid | no | — |
+| `expires_at` | timestamp with time zone | no | — |
+
+Keys: PK `PRIMARY KEY (provider_id, item_type)`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `claims_admin_idx` | `(admin_id)` | — | A reviewer's own claims (ReviewQueueRepository). |
+
+### verification.licences
+A partner's licence for one service: photos, typed number and last valid day, review status and the last reminder (ADR-0050). Created in `verification/0004_licences.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `provider_id` | uuid | no | — |
+| `service_id` | uuid | no | — |
+| `licence_type_id` | uuid | no | — |
+| `number` | text | no | — |
+| `expires_on` | date | no | — |
+| `media_ids` | uuid[] | no | — |
+| `status` | text | no | `'pending'` |
+| `rejection_reason` | text | yes | — |
+| `reminded_days` | integer | yes | — |
+| `reminded_on` | date | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (provider_id, service_id)`. Checks: `status` is `pending`, `approved` or `rejected`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `licences_expiry_idx` | `(expires_on)` | — | The reminder job's licences ending within 30 days (LicenceRepository.EndingBy). |
+| `licences_service_idx` | `(service_id)` | — | The C10 flag: expiry dates of the listed partners for one service. |
 
 ### verification.closed_accounts
 Accounts closed by their owners: their verification records and documents stay for the retention period (ADR-0023, setting documents.retention_days), then are purged. Created in `verification/0002_closures.sql`.
@@ -570,6 +668,20 @@ Keys: PK `PRIMARY KEY (provider_id, item_type, expires_at, days_before)`.
 ## `catalog`
 Tables: [`banners`](#catalogbanners), [`catalog_version`](#catalogcatalog_version), [`categories`](#catalogcategories), [`outbox`](#catalogoutbox), [`price_versions`](#catalogprice_versions), [`processed_events`](#catalogprocessed_events), [`services`](#catalogservices), [`sub_services`](#catalogsub_services).
 
+### catalog.licence_types
+Licence types services can ask for (ADR-0050). Created in `catalog/0006_licences.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `name_en` | text | no | — |
+| `name_bn` | text | no | — |
+| `active` | boolean | no | `true` |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (id)`.
+
 ### catalog.banners
 Created in `catalog/0002_banners.sql`, which also seeds one published demo banner.
 
@@ -592,6 +704,26 @@ Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (service_id) REFERENCES catalog.ser
 | Index | Columns | Kind | Serves |
 |---|---|---|---|
 | `banners_published_idx` | `(sort_order) WHERE published` | partial | The customer home's published banners in display order (BannerRepository.List). |
+
+### catalog.home_tiles
+Created in `catalog/0005_home_layout.sql`, which also seeds the seven partner tiles of M15 (ADR-0046).
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `app` | text | no | — |
+| `tile_key` | text | no | — |
+| `ordinal` | integer | no | — |
+| `visible` | boolean | no | `true` |
+| `badge_kind` | text | yes | — |
+| `badge_text_en` | text | yes | — |
+| `badge_text_bn` | text | yes | — |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (app, tile_key)`. Checks: `app` is `customer` or `partner`; `tile_key` 1–60 characters; `ordinal` from 1; `badge_kind` one of `promo`, `most_booked`, `new`, `custom`; both badge texts or neither, and only for `custom`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `home_tiles_pkey` | `(app, tile_key)` | unique | One app's tiles (HomeLayoutRepository.List) and the replace on save. |
 
 ### catalog.catalog_version
 Created in `catalog/0001_init.sql`.
@@ -686,13 +818,15 @@ Created in `catalog/0001_init.sql`.
 | `search_radius_m` | integer | no | `5000` |
 | `women_providers_only` | boolean | no | `false` |
 | `requires_level_2` | boolean | no | `false` |
+| `licence_requirement` | text | no | `'off'` |
+| `licence_type_id` | uuid | yes | — |
 | `level2_checklist` | jsonb | no | `'[]'::jsonb` |
 | `sort_order` | integer | no | `0` |
 | `published` | boolean | no | `false` |
 | `created_at` | timestamp with time zone | no | `now()` |
 | `updated_at` | timestamp with time zone | no | `now()` |
 
-Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (category_id) REFERENCES catalog.categories(id)`.
+Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (category_id) REFERENCES catalog.categories(id)`; FK `licence_type_id` → `catalog.licence_types (id)` (`catalog/0006_licences.sql`). Checks: `licence_requirement` is `off`, `optional` or `required`.
 
 | Index | Columns | Kind | Serves |
 |---|---|---|---|
@@ -719,6 +853,8 @@ Created in `catalog/0001_init.sql`.
 | `created_at` | timestamp with time zone | no | `now()` |
 | `updated_at` | timestamp with time zone | no | `now()` |
 | `search_text` | text | yes | `generated` |
+| `icon_key` | text | yes | — |
+| `icon_url` | text | yes | — |
 
 Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (current_price_version_id) REFERENCES catalog.price_versions(id)`; FK `FOREIGN KEY (service_id) REFERENCES catalog.services(id)`.
 
@@ -885,6 +1021,38 @@ Keys: PK `PRIMARY KEY (subscription_id, date)`; FK `FOREIGN KEY (subscription_id
 | `subscription_dates_pkey` | `(subscription_id, date)` | unique | A subscription's dates, in a date range (SubscriptionRepository.Get and WithDates). |
 | `subscription_dates_date_idx` | `(date)` | — | Dates across subscriptions for a day, for the delivery sweep and support. |
 
+
+### booking.calls
+Free in-app calls between the two sides of an active booking; the room is `call-<id>` (ADR-0053). Created in `booking/0006_calls.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `booking_id` | uuid | no | — |
+| `caller_id` | uuid | no | — |
+| `callee_id` | uuid | no | — |
+| `caller_side` | text | no | — |
+| `status` | text | no | — |
+| `started_at` | timestamp with time zone | no | — |
+| `answered_at` | timestamp with time zone | yes | — |
+| `ended_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (id)`; FK `FOREIGN KEY (booking_id) REFERENCES booking.bookings(id) ON DELETE CASCADE`. Checks: `caller_side IN ('customer', 'provider')`, `status IN ('ringing', 'answered', 'ended', 'missed', 'declined')`. Index `calls_booking_started_idx (booking_id, started_at DESC)`.
+### booking.shopping_lists
+The list, budget and receipt of a Bazar order; the booking row keeps the total (ADR-0051). Created in `booking/0005_shopping_lists.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `booking_id` | uuid | no | — |
+| `items` | jsonb | no | — |
+| `budget_paisa` | bigint | no | — |
+| `list_media_id` | uuid | yes | — |
+| `receipt_paisa` | bigint | yes | — |
+| `receipt_media_ids` | uuid[] | no | `'{}'::uuid[]` |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (booking_id)`; FK `FOREIGN KEY (booking_id) REFERENCES booking.bookings(id) ON DELETE CASCADE`. Checks: `budget_paisa > 0`, `receipt_paisa > 0`.
 ### booking.subscriptions
 Created in `booking/0004_subscriptions.sql`. A scheduled-delivery order and its snapshots (ADR-0041).
 
@@ -1069,6 +1237,67 @@ Keys: PK `PRIMARY KEY (token)`.
 | Index | Columns | Kind | Serves |
 |---|---|---|---|
 | `device_tokens_account_idx` | `(account_id, app)` | — | Push tokens of an account for one app. |
+
+### notification.inbox_campaigns
+Offers and messages admins send (A16, ADR-0049). Created in `notification/0002_inbox.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `kind` | text | no | — |
+| `title` | text | no | — |
+| `body` | text | no | — |
+| `discount_percent` | integer | yes | — |
+| `discount_cap_paisa` | bigint | yes | — |
+| `code_prefix` | text | yes | — |
+| `offer_days` | integer | yes | — |
+| `audience` | text | no | — |
+| `customer_id` | uuid | yes | — |
+| `service_id` | uuid | yes | — |
+| `area` | text | yes | — |
+| `idle_days` | integer | yes | — |
+| `push` | boolean | no | `false` |
+| `send_at` | timestamp with time zone | no | — |
+| `status` | text | no | `'scheduled'` |
+| `recipients` | integer | no | `0` |
+| `created_by` | uuid | no | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `sent_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (id)`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `inbox_campaigns_due_idx` | `(send_at) WHERE (status = 'scheduled')` | partial | Partial: the send job's due campaigns. |
+| `inbox_campaigns_list_idx` | `(created_at DESC, id DESC)` | — | The admin list, newest first. |
+
+### notification.inbox_messages
+One customer's copy of a campaign, placeholders filled, with their own code. Created in `notification/0002_inbox.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `recipient_id` | uuid | no | — |
+| `campaign_id` | uuid | no | — |
+| `kind` | text | no | — |
+| `title` | text | no | — |
+| `body` | text | no | — |
+| `code` | text | yes | — |
+| `discount_percent` | integer | yes | — |
+| `discount_cap_paisa` | bigint | yes | — |
+| `expires_at` | timestamp with time zone | yes | — |
+| `used_at` | timestamp with time zone | yes | — |
+| `read_at` | timestamp with time zone | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+
+Keys: PK `PRIMARY KEY (id)`; FK `campaign_id` → `notification.inbox_campaigns (id)` on delete cascade.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `inbox_messages_list_idx` | `(recipient_id, created_at DESC, id DESC)` | — | The customer's inbox newest first, keyset (InboxRepository). |
+| `inbox_messages_unread_idx` | `(recipient_id) WHERE (read_at IS NULL)` | partial | Partial: the unread count. |
+| `inbox_messages_code_key` | `(code)` | unique | Unique: every code is one customer's. |
+| `inbox_messages_campaign_id_recipient_id_key` | `(campaign_id, recipient_id)` | unique | Unique: a retried send skips customers who have their copy. |
 
 ### notification.notifications
 Created in `notification/0001_init.sql`.

@@ -1,0 +1,183 @@
+# Free in-app calls between the two sides of an active booking (P34, ADR-0053).
+customerCalls:
+  post:
+    operationId: startBookingCall
+    tags:
+    - Customer bookings
+    summary: Ring the other side of an active booking (C74, M40)
+    x-permission: booking:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/CallSession
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+  get:
+    operationId: listBookingCalls
+    tags:
+    - Customer bookings
+    summary: The booking's call log, newest first
+    x-permission: booking:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/CallList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+customerCallAnswer:
+  post:
+    operationId: answerCustomerCall
+    tags:
+    - Customer bookings
+    summary: Answer a ringing call; returns a token for its room
+    x-permission: booking:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/CallId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/CallSession
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+customerCallEnd:
+  post:
+    operationId: endCustomerCall
+    tags:
+    - Customer bookings
+    summary: Hang up, refuse or give up on a call
+    x-permission: booking:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/CallId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/Call
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+providerCalls:
+  post:
+    operationId: startJobCall
+    tags:
+    - Provider jobs
+    summary: Ring the other side of an active booking (C74, M40)
+    x-permission: job:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/CallSession
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+  get:
+    operationId: listJobCalls
+    tags:
+    - Provider jobs
+    summary: The booking's call log, newest first
+    x-permission: job:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/BookingId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/CallList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+providerCallAnswer:
+  post:
+    operationId: answerProviderCall
+    tags:
+    - Provider jobs
+    summary: Answer a ringing call; returns a token for its room
+    x-permission: job:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/CallId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/CallSession
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+providerCallEnd:
+  post:
+    operationId: endProviderCall
+    tags:
+    - Provider jobs
+    summary: Hang up, refuse or give up on a call
+    x-permission: job:read:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/CallId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/calls.yaml#/Call
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pao_customer/app/services.dart';
+import 'package:pao_customer/features/account/presentation/edit_profile_cubit.dart';
 import 'package:pao_customer/features/auth/data/api_profile_setup_repository.dart';
-import 'package:pao_customer/features/auth/presentation/profile_setup_cubit.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_customer/shared/photos.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -41,20 +41,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => ProfileSetupCubit(
+    create: (_) => EditProfileCubit(
       ApiProfileSetupRepository(
         widget.services.api,
         onSaved: widget.services.gate.saved,
       ),
     ),
-    child: BlocConsumer<ProfileSetupCubit, ProfileSetupState>(
+    child: BlocConsumer<EditProfileCubit, EditProfileState>(
       listenWhen: (_, s) => s.done,
       listener: (context, _) => _saved(context),
       builder: _form,
     ),
   );
 
-  void _save(ProfileSetupCubit cubit) {
+  void _save(EditProfileCubit cubit) {
     final services = widget.services;
     cubit
         .save(
@@ -65,8 +65,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
         .ignore();
   }
 
-  Widget _form(BuildContext context, ProfileSetupState s) {
-    final cubit = context.read<ProfileSetupCubit>();
+  Widget _form(BuildContext context, EditProfileState s) {
+    final cubit = context.read<EditProfileCubit>();
     return Scaffold(
       appBar: PaoAppBar(title: context.t.accountEditProfile),
       body: ListView(

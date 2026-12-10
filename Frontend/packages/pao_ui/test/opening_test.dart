@@ -22,15 +22,13 @@ Future<void> _run(WidgetTester tester, Duration time) async {
 }
 
 Finder get _splash => find.byWidgetPredicate(
-  (w) =>
-      w is ColoredBox &&
-      (w.color == PaoSplash.light || w.color == PaoSplash.dark),
+  (w) => w is ColoredBox && w.color == PaoSplash.background,
 );
 
 void main() {
   testWidgets('the opening layers load before the first frame', (tester) async {
     await tester.runAsync(precacheOpening);
-    expect(svg.cache.count, greaterThanOrEqualTo(8));
+    expect(svg.cache.count, greaterThanOrEqualTo(4));
   });
 
   testWidgets('without a load the app shows at once', (tester) async {
@@ -72,20 +70,21 @@ void main() {
     expect(find.text('home'), findsOneWidget);
   });
 
-  testWidgets('reduced motion skips the settle; dark mode uses the dark tile', (
-    tester,
-  ) async {
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    final load = Completer<void>();
-    await tester.pumpWidget(_app(load.future, reduced: true));
-    await tester.pump();
-    expect(tester.widget<ColoredBox>(_splash).color, PaoSplash.dark);
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
-    load.complete();
-    await tester.pumpAndSettle();
-    expect(find.text('home'), findsOneWidget);
-  });
+  testWidgets(
+    'reduced motion skips the settle; dark mode keeps the blue splash',
+    (tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      final load = Completer<void>();
+      await tester.pumpWidget(_app(load.future, reduced: true));
+      await tester.pump();
+      expect(tester.widget<ColoredBox>(_splash).color, PaoSplash.background);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      load.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('home'), findsOneWidget);
+    },
+  );
 
   testWidgets('leaving before the load finishes is harmless', (tester) async {
     final load = Completer<void>();

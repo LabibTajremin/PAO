@@ -18,6 +18,10 @@ import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_calls.dart';
+
+export 'fake_calls.dart';
+
 /// A fixed GPS fix in Banani.
 class FakeLocation implements LocationService {
   /// What [current] returns; null means location is off.
@@ -25,6 +29,15 @@ class FakeLocation implements LocationService {
 
   @override
   Future<GeoPoint?> current() async => point;
+}
+
+/// Reads the NID as the test says, without ML Kit.
+class FakeNidReader implements NidReader {
+  /// What [read] returns.
+  NidDetails details = const NidDetails();
+
+  @override
+  Future<NidDetails> read(Uint8List front, Uint8List back) async => details;
 }
 
 /// Push service the test drives.
@@ -60,6 +73,9 @@ class FakePush implements PushService {
   Future<bool> allowed() async => on;
 
   @override
+  Future<bool> headsUp() async => on;
+
+  @override
   Future<void> openSettings() async => settingsOpened++;
 
   @override
@@ -80,6 +96,7 @@ final List<String> allScreens = [
   for (var i = 1; i <= 64; i++) 'C${'$i'.padLeft(2, '0')}',
   'C13b',
   'C18b',
+  'C75',
 ];
 
 /// The smallest valid PNG, for photo pickers.
@@ -107,11 +124,19 @@ Map<String, Object?> profile({String name = 'Nusrat Jahan'}) => {
   'name': name,
   'phone': '+8801712345678',
   'language': 'en',
+  'gender': 'female',
 };
 
 /// Services over a mocked API, with helpers to sign in.
 class Harness {
-  Harness._(this.services, this.http, this.launched, this.picker, this.sent);
+  Harness._(
+    this.services,
+    this.http,
+    this.launched,
+    this.picker,
+    this.sent,
+    this.media,
+  );
 
   /// App services under test.
   final AppServices services;
@@ -128,6 +153,9 @@ class Harness {
   /// Every request sent, to assert bodies.
   final List<RequestOptions> sent;
 
+  /// The audio of every call placed or answered.
+  final FakeCallMedia media;
+
   /// The JSON body of the last request to [path].
   Object? bodyOf(String path) {
     final data = sent.lastWhere((o) => o.path == path).data;
@@ -136,6 +164,9 @@ class Harness {
 
   /// Push stand-in.
   FakePush get push => services.push as FakePush;
+
+  /// NID reader stand-in.
+  FakeNidReader get nid => services.nidReader as FakeNidReader;
 
   /// Location stand-in.
   FakeLocation get location => services.location as FakeLocation;
@@ -163,6 +194,7 @@ class Harness {
     );
     final launched = <Uri>[];
     final picker = FakePicker();
+    final media = FakeCallMedia();
     final services = AppServices(
       sessions: SessionManager(MemorySessionStore()),
       permissions: PermissionService(dio),
@@ -179,10 +211,12 @@ class Harness {
       ),
       photos: PhotoSource(picker),
       push: FakePush(),
+      nidReader: FakeNidReader(),
+      callMedia: () => media,
       places: places,
       clock: () => now ?? DateTime.utc(2026, 10, 9, 4),
     );
-    return Harness._(services, http, launched, picker, sent);
+    return Harness._(services, http, launched, picker, sent, media);
   }
 
   /// Signs in with [screens], loading permissions and the gate in real async;

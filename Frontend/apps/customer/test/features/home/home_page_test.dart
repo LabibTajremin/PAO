@@ -5,6 +5,7 @@ import 'package:pao_customer/features/home/presentation/home_parts.dart';
 import 'package:pao_customer/features/home/presentation/services_page.dart';
 import 'package:pao_customer/features/live/presentation/live_page.dart';
 import 'package:pao_customer/features/location/presentation/address_page.dart';
+import 'package:pao_customer/features/notifications/presentation/notifications_page.dart';
 import 'package:pao_customer/features/search/presentation/search_page.dart';
 import 'package:pao_customer/features/service/presentation/service_page.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -20,6 +21,7 @@ Map<String, Object?> _booking(String status) => {
   'number': 'PAO-104233',
   'status': status,
   'serviceName': named('Electrician'),
+  'serviceId': 'e0000000-0000-4000-8000-000000000001',
   'total': 113000,
   'createdAt': '2026-10-09T04:00:00Z',
 };
@@ -86,6 +88,14 @@ void main() {
       await h.settle(tester);
       expect(find.byType(type), findsOneWidget, reason: label);
     }
+    h.http.onGet(
+      '/v1/customer/notifications',
+      (s) => s.reply(200, {'items': <Object>[], 'unreadCount': 0}),
+    );
+    await h.go(tester, Routes.home);
+    await tester.tap(find.byTooltip('Notifications'));
+    await h.settle(tester);
+    expect(find.byType(NotificationsPage), findsOneWidget);
   });
 
   testWidgets('the customer switches or adds an address', (tester) async {

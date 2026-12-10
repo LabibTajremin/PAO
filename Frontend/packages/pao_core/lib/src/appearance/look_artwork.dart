@@ -24,3 +24,8 @@ class LookArtwork extends StatelessWidget {
     },
   );
 }
+
+/// The success slot drawn for someone of [gender] (item 11): a woman sees
+/// the `.female` painting; anyone else, or an unknown gender, the default.
+String genderedSlot(String slot, String? gender) =>
+    gender == 'female' ? '$slot.female' : slot;

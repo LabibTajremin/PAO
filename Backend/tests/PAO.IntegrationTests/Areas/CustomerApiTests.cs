@@ -1,8 +1,11 @@
 using System.Net;
+using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PAO.Core.Areas.Customer.Services.Shared;
 using PAO.EF;
+using PAO.EF.Customer;
+using PAO.Infrastructure.Crypto;
 using PAO.Lib.Areas.Customer;
 using PAO.Lib.Common;
 using PAO.Lib.Errors;
@@ -89,6 +92,70 @@ public sealed class CustomerApiTests(MigratedDatabase database) : IClassFixture<
         Assert.Equal("UPLOAD_INVALID", PeopleApi.Code(refused.Body));
         var ghost = api.Api.Token("customer");
         Assert.Equal(HttpStatusCode.InternalServerError, (await api.Call(HttpMethod.Put, "/v1/customer/profile", ghost, Profile)).Status);
+    }
+
+    private (string? Nid, Guid? Selfie) Stored(Guid id)
+    {
+        using var scope = api.Services.CreateScope();
+        var row = scope.ServiceProvider.GetRequiredService<PaoDbContext>().Set<CustomerProfileRecord>().AsNoTracking().Single(c => c.Id == id);
+        var cipher = scope.ServiceProvider.GetRequiredService<DataCipher>();
+        return (row.NidCiphertext is { } sealedNid ? Encoding.UTF8.GetString(cipher.Decrypt(sealedNid)) : null, row.SelfieMediaId);
+    }
+
+    [Fact]
+    public async Task Stores_the_selfie_nid_and_details_keeps_them_on_a_name_edit_and_clears_on_empty()
+    {
+        var (id, token) = await api.SignIn("01712345675", "customer");
+        var selfie = await api.Avatar(token, "customer", "selfie");
+        var front = await api.Avatar(token, "customer", "nid_front");
+        var back = await api.Avatar(token, "customer", "nid_back");
+        var swapped = await api.Call(HttpMethod.Put, "/v1/customer/profile", token, new { name = "Nusrat", language = "bn", selfieMediaId = front });
+        Assert.Equal("UPLOAD_INVALID", PeopleApi.Code(swapped.Body));
+        var tooYoung = new { name = "Nusrat", language = "bn", dateOfBirth = "2999-01-01" };
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, "/v1/customer/profile", token, tooYoung)).Status);
+        var full = new
+        {
+            name = "Nusrat Jahan",
+            language = "bn",
+            gender = "female",
+            dateOfBirth = "1994-03-12",
+            email = " nusrat@example.com ",
+            nidNumber = "1994269123454321",
+            selfieMediaId = selfie,
+            nidFrontMediaId = front,
+            nidBackMediaId = back,
+        };
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, "/v1/customer/profile", token, full)).Status);
+        var saved = await api.Call(HttpMethod.Put, "/v1/customer/profile", token, full with { nidNumber = "19942691234504321" });
+        Assert.Equal(HttpStatusCode.OK, saved.Status);
+        Assert.Equal("female", saved.Body.GetProperty("gender").GetString());
+        Assert.Equal("1994-03-12", saved.Body.GetProperty("dateOfBirth").GetString());
+        Assert.Equal("nusrat@example.com", saved.Body.GetProperty("email").GetString());
+        Assert.Equal("19942691234504321", Stored(id).Nid);
+        Assert.Equal(selfie, Stored(id).Selfie);
+        var renamed = await api.Call(HttpMethod.Put, "/v1/customer/profile", token, new { name = "Nusrat J", language = "en" });
+        Assert.Equal("female", renamed.Body.GetProperty("gender").GetString());
+        Assert.NotNull(Stored(id).Nid);
+        var cleared = await api.Call(HttpMethod.Put, "/v1/customer/profile", token, new { name = "Nusrat J", language = "en", email = "", nidNumber = "" });
+        Assert.False(cleared.Body.TryGetProperty("email", out _));
+        Assert.Null(Stored(id).Nid);
+        Assert.Equal(selfie, Stored(id).Selfie);
+        Assert.Equal("1994-03-12", cleared.Body.GetProperty("dateOfBirth").GetString());
+    }
+
+    [Fact]
+    public async Task Keeps_trims_and_clears_the_addresses_read_from_the_card()
+    {
+        var (_, token) = await api.SignIn("01712345697", "customer");
+        var path = "/v1/customer/profile";
+        var tooLong = new { name = "Nusrat", language = "bn", presentAddress = new string('a', 301) };
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, path, token, tooLong)).Status);
+        var saved = await api.Call(HttpMethod.Put, path, token,
+            new { name = "Nusrat", language = "bn", presentAddress = " House 12, Road 5, Banani ", permanentAddress = "Sherpur, Bogura" });
+        Assert.Equal("House 12, Road 5, Banani", saved.Body.GetProperty("presentAddress").GetString());
+        var kept = await api.Call(HttpMethod.Put, path, token, new { name = "Nusrat", language = "bn", presentAddress = "" });
+        Assert.False(kept.Body.TryGetProperty("presentAddress", out _));
+        Assert.Equal("Sherpur, Bogura", kept.Body.GetProperty("permanentAddress").GetString());
     }
 
     [Fact]

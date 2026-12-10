@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_e2e/pao_e2e.dart';
 import 'package:pao_l10n/pao_l10n.dart';
@@ -37,5 +38,9 @@ Future<AppServices> stackServices() async {
     launcher: Launcher(open: (_) async => true),
     photos: StubPhotos(),
     push: const NoPushService(),
+    callMedia: () => LiveKitCallMedia(
+      lk.Room.new,
+      ({required on}) => lk.AudioManager.instance.setSpeakerOutputPreferred(on),
+    ),
   );
 }

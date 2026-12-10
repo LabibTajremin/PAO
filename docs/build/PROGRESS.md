@@ -1,9 +1,9 @@
-ALL_PHASES_DONE da6a486
+RUNNING
 
 # Build progress
 
 The agent updates this file in the same commit as each finished task. A new session reads
-it first and continues from **Current task**.
+it first and continues from **Current task**. Moving between accounts: `HANDOFF.md`.
 
 ## Status
 
@@ -38,21 +38,82 @@ it first and continues from **Current task**.
 | P26 Free Dhaka map | done | — | update round 2026-11 |
 | P27 Motion | done | — | update round 2026-11 |
 | P28 Design polish & handover | done | — | update round 2026-11 |
+| P29 Brand (redesign) | done | 17993a7 | redesign 2026-12, ADR-0043, ADR-0044 |
+| P30 Sign-in, onboarding, identity | in_review | — | redesign 2026-12 |
+| P31 Licences | done | — | redesign 2026-12, ADR-0050 |
+| P32 Home, Activities, Inbox | done | — | redesign 2026-12 (owner priority), ADR-0046, 0047, 0049 |
+| P33 Bazar & Catering | done | — | redesign 2026-12 |
+| P34 Calls & heads-up | in_review | — | redesign 2026-12 |
 
 Status values: `todo` → `in_progress` → `in_review` (PR open) → `done` (merged).
 
 ## Current task
 
-Update round 2026-11 — every phase P18–P28 is done in PR #12, waiting for the owner to merge.
-Deployment is the owner's step (owner asked to keep it).
+Redesign round 2026-12 (P29–P34): make the apps match the owner's Figma redesign.
+Requirements and decisions: `docs/build/07-redesign-2026-12.md`; owner-facing list:
+`docs/build/redesign-2026-12-features.md`.
 
-Requirements and decisions: `docs/build/06-update-2026-11.md`. Run with the
-`automatic-agentic-run` skill (`.claude/skills/automatic-agentic-run/SKILL.md`).
+Branch `claude/redesign-2026-12` (from `claude/update-2026-11`, whose PR #12 is still open);
+one PR into `main`. The agent never merges.
 
-Branch and PR (owner's rule for this round): every phase P18–P28 is built on the one branch
-`claude/update-2026-11` and goes into `main` through one pull request, which the owner merges
-once all phases are done. Every push keeps all PR checks green, and the branch is kept merged
-with `main` so `main` stays green after the merge. Preflight is not done yet.
+P34 progress (ADR-0053):
+- [x] 1 Backend: `booking.calls`, LiveKit token per active booking, call log, `call_from_*` push on `pao_calls`
+- [x] 2 Apps: call button (no numbers), C74 call screen, M40 incoming call, call log on the booking/job
+  (`pao_core/lib/src/calls/`); mic and full-screen-intent permissions
+- [x] 3 Heads-up: `PushService.headsUp()`, C60b/M37 guide (`HeadsUpPage`) from the inbox strip
+
+P33 progress (ADR-0051):
+- [x] 1 Backend: shopping lists + receipt, caterer profiles, menu photos + review, caterer search
+- [x] 2 Customer C71 Bazar list (items, budget, list photo; list and receipt on the booking)
+- [x] 3 Customer C72 caterer search (office/party, day) and C73 caterer profile with Order
+- [x] 4 Partner M38 caterer setup, M39 menu photos, Bazar list and receipt on the job
+- [x] 5 Admin A14 menu photo review (`apps/admin/lib/features/menu_photos/`, `/menu-photos` from the queue); docs
+
+Owner request 2026-12-08, illustration icons (ADR-0052):
+- [x] 82 service paintings in `pao_ui/assets/services/`, picked first in the admin icon picker
+- [x] Sub-service `iconKey`/`iconUrl` (`catalog/0008`), seeded for all 36; shown on C10 and search
+- [x] Opaque PNG/WebP uploads accepted (shown on a white plate); mock-ups in Figma `dKcZVXiiRfJCtRG7nzdsWY`
+- [x] Admin insights A18 at `/insights` (ADR-0054): providers per category, today, missed
+  requests, online time (`provider.online_days`), busy hours, area supply vs demand;
+  Figma frame 5:91, `apps/admin/lib/features/insights/`
+
+P32 progress (started ahead of order at the owner's request, 2026-12-07):
+- [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
+- [x] 2 Admin A15 at `/catalog/home-layout`: drag order, show-on-home switch, badges, live preview
+- [x] 3 Activities: tab and title renamed; past grouped by category with chips (`serviceId` on `BookingSummary`)
+- [x] 4 Inbox tab (C75: all/offers/messages, unread badge, Use offer copies the code); bell opens C21
+- [x] 5 Admin A16 offers and messages: one / segment / all, now or scheduled, push (ADR-0049)
+- [x] 6 Partner home bento (M15/M15b), active-job banner, 7 `partner.home.*` art slots
+- [x] 7 A15/A15b app switch (Customer app / Partner app); preview draws `PaoBento` from the unsaved order
+- [x] 8 A17 verification by section (ADR-0047; section cards, claim next, name/phone search)
+
+P31 progress:
+- [x] 1 Backend: `catalog.licence_types`, service `licence_requirement` + `licence_type_id`, admin licence types API (ADR-0050)
+- [x] 2 Backend: `verification.licences`, partner `GET/PUT /v1/provider/licences`, review (A13) approve/reject
+- [x] 3 Backend: `licenceExpired` on `ProviderCard` (expired, or missing where required)
+- [x] 4 Backend: job `verification.licence_reminders` (30/7/1 days, then weekly) and notifications
+- [x] 5 Admin: licence types page (`/catalog/licence-types`), the rule on the service form, licences on the review page (A13)
+- [x] 6 Partner: licences on M31, licence form M09b (several photos, number, expiry, on-device OCR via `MlKitLicenceReader`), home banner M15/M15c
+- [x] 7 Customer: red badge on C10, warning sheet C11b ("Book anyway" / "Choose another partner")
+
+P30 progress:
+- [x] 1 Sign-in: blue hero, logo, brand line, tagline, pill phone field, Send OTP, terms links
+- [x] 2 Onboarding slides (C02, C31, C32, M02–M02c)
+- [x] 3 Live selfie (camera only) with Retake / OK, then NID front and back
+- [x] 4 On-device OCR fills name, date of birth, NID number, present and permanent address (item 32); all editable; NID optional (Bangla address via Tesseract, ADR-0048; CI e2e green on a94f607)
+- [x] 5 Gender on the customer profile; success illustration follows it (`success.booking.female`,
+  `success.job.female` painted in Figma `dKcZVXiiRfJCtRG7nzdsWY`; `ProviderProfile.gender`)
+- [x] 6 Item 30: service paintings everywhere (`PaoServiceArt` via `PaoIconTile.service`, Figma `ServiceArt`); M08 illustrated cards
+
+P29 progress (done, CI green on 17993a7):
+- [x] 1 Royal accent and base colours, goldens
+- [x] 2 Logo, app icons, native splash (solid blue, Option A)
+- [x] 3 Flutter opening on the splash blue
+- [x] 4 Seed tagline "যাহা চাও, তাহা পাও"
+- [x] 5 Figma illustrations into the artwork slots (WebP seeds, ADR-0044)
+- [x] 6 Logo instead of the written "PAO" (Welcome back shows the logo; receipts already did)
+
+Previous round: P18–P28 all done in PR #12, waiting for the owner to merge.
 
 ## Environment notes
 

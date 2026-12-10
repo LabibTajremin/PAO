@@ -1339,18 +1339,6 @@ abstract class AdminL10n {
   /// **'No providers are waiting for review.'**
   String get verifyQueueEmpty;
 
-  /// A05 filter label
-  ///
-  /// In en, this message translates to:
-  /// **'Pending item'**
-  String get verifyFilterItem;
-
-  /// A05 filter: no item filter
-  ///
-  /// In en, this message translates to:
-  /// **'All items'**
-  String get verifyFilterAll;
-
   /// A05 column
   ///
   /// In en, this message translates to:
@@ -3430,7 +3418,7 @@ abstract class AdminL10n {
   /// Rules under the icon field
   ///
   /// In en, this message translates to:
-  /// **'A library icon, or your own: SVG up to 100 KB, or a square PNG or WebP with a transparent background, at least 96 × 96 and up to 200 KB. Apps draw it in the accent colour.'**
+  /// **'A library icon, or your own: a square PNG or WebP painting, at least 96 × 96 and up to 200 KB, shown on a white circle; or an SVG up to 100 KB, drawn in the accent colour.'**
   String get iconRules;
 
   /// Icon picker tab
@@ -3822,6 +3810,774 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Smallest order'**
   String get catalogScheduleMin;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Home layout'**
+  String get homeLayoutOpen;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Home layout'**
+  String get homeLayoutTitle;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Tile order, badges and what each app shows on home'**
+  String get homeLayoutSubtitle;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Customer app'**
+  String get homeLayoutCustomer;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Partner app'**
+  String get homeLayoutPartner;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get homeLayoutPreview;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get homeLayoutLive;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes show here first'**
+  String get homeLayoutPreviewBody;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Show on home'**
+  String get homeLayoutShown;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Place {place}'**
+  String homeLayoutPlace(String place);
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first 7 fit'**
+  String get homeLayoutOverflow;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get homeLayoutHidden;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'No badge'**
+  String get homeLayoutBadgeNone;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Own text'**
+  String get homeLayoutBadgeCustom;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Badge text'**
+  String get homeLayoutCustomTitle;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Home layout saved'**
+  String get homeLayoutSaved;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get homeLayoutTileEarnings;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Job requests'**
+  String get homeLayoutTileJobs;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get homeLayoutTileDocuments;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get homeLayoutTileSchedule;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get homeLayoutTileRatings;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get homeLayoutTileTraining;
+
+  /// A15/A15b home layout (P32)
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get homeLayoutTileHelp;
+
+  /// A17 search box
+  ///
+  /// In en, this message translates to:
+  /// **'Search partner by name or phone'**
+  String get verifySearchHint;
+
+  /// A05 column
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get verifyColPhone;
+
+  /// A17 section card: partners waiting
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 waiting} other{{count} waiting}}'**
+  String verifySectionWaiting(int count);
+
+  /// A17 section card: partners nobody holds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 not claimed} other{{count} not claimed}}'**
+  String verifySectionFree(int count);
+
+  /// A17 section card: oldest submission
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest: {when}'**
+  String verifySectionOldest(String when);
+
+  /// A17 section card action
+  ///
+  /// In en, this message translates to:
+  /// **'Claim next'**
+  String get verifyClaimNext;
+
+  /// A17 snack bar when Claim next finds nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this section is free right now.'**
+  String get verifySectionClear;
+
+  /// A17 when the reviewer holds no section
+  ///
+  /// In en, this message translates to:
+  /// **'You have no verification sections yet. Ask a super admin to give your role one.'**
+  String get verifySectionsNone;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get navCampaigns;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and messages'**
+  String get campaignsTitle;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send a personal offer or a message to customers\' Inbox'**
+  String get campaignsSubtitle;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get campaignOffer;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get campaignMessage;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get campaignTitleField;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get campaignBodyField;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'{token} becomes each customer\'s first name'**
+  String campaignNameHint(String token);
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Discount %'**
+  String get campaignPercent;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Up to ৳ (optional)'**
+  String get campaignCap;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Code starts with (optional)'**
+  String get campaignPrefix;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Days it lasts (14 if empty)'**
+  String get campaignDays;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get campaignAudience;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'One customer'**
+  String get campaignOne;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'A segment'**
+  String get campaignSegment;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get campaignAll;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Customer phone or name'**
+  String get campaignCustomer;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Booked this service'**
+  String get campaignService;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Any service'**
+  String get campaignAnyService;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Area contains'**
+  String get campaignArea;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Last booking at least this many days ago'**
+  String get campaignIdle;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Also send a push notification'**
+  String get campaignPush;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get campaignNow;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get campaignLater;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get campaignPickTime;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get campaignSend;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled. It goes out within a minute of its time.'**
+  String get campaignScheduled;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'No customer matches that phone or name.'**
+  String get campaignNoCustomer;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send. Check the fields and try again.'**
+  String get campaignFailed;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sent yet'**
+  String get campaignListEmpty;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'{count} customers'**
+  String campaignRecipients(int count);
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get campaignStatusScheduled;
+
+  /// Offers and messages (A16, item 19)
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get campaignStatusSent;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get catalogLicence;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get catalogLicenceOff;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get catalogLicenceOptional;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get catalogLicenceRequired;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence type'**
+  String get catalogLicenceType;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence types'**
+  String get licenceTypesOpen;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence types'**
+  String get licenceTypesTitle;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences a service can ask its partners for.'**
+  String get licenceTypesSubtitle;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'No licence types yet'**
+  String get licenceTypesEmpty;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'New licence type'**
+  String get licenceTypeNew;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit licence type'**
+  String get licenceTypeEdit;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Services can ask for it'**
+  String get licenceTypeActive;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to stop new services using it; partners keep their licences.'**
+  String get licenceTypeActiveHint;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get licenceTypeOn;
+
+  /// Licences per service (P31, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get licenceTypeOff;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licenceReviewTitle;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this licence'**
+  String get licenceRejectTitle;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n}'**
+  String licencePhoto(int n);
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String licencePhotos(int count);
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Number {number} · valid until {date}'**
+  String licenceTyped(String number, String date);
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get licenceExpired;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get licenceStatusMissing;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get licenceStatusPending;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get licenceStatusApproved;
+
+  /// Licence review (A13, ADR-0050)
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get licenceStatusRejected;
+
+  /// Service model shopping_list (Bazar, ADR-0051)
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get catalogModelShopping;
+
+  /// Button and title of A14, the menu photo review.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu photos'**
+  String get menuPhotosTitle;
+
+  /// A14 subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see a caterer\'s photo only after it is approved'**
+  String get menuPhotosSubtitle;
+
+  /// A14 empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu photos here'**
+  String get menuPhotosEmpty;
+
+  /// Menu photo status.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get menuPhotoPending;
+
+  /// Menu photo status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get menuPhotoApproved;
+
+  /// Menu photo status; the partner sees the same words.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get menuPhotoRejected;
+
+  /// Reason dialog title on A14.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this menu photo'**
+  String get menuPhotoRejectTitle;
+
+  /// Upload day of a menu photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded {date}'**
+  String menuPhotoUploaded(String date);
+
+  /// Navigation entry for A18
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get navInsights;
+
+  /// A18 heading
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insTitle;
+
+  /// A18 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Today in Dhaka · updated {time} · refreshes every minute'**
+  String insUpdated(String time);
+
+  /// A18 requests created today
+  ///
+  /// In en, this message translates to:
+  /// **'Services today'**
+  String get insRequested;
+
+  /// A18 jobs completed today
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get insCompleted;
+
+  /// A18 requests nobody took today; also a column
+  ///
+  /// In en, this message translates to:
+  /// **'Missed requests'**
+  String get insMissed;
+
+  /// A18 partners online at this moment
+  ///
+  /// In en, this message translates to:
+  /// **'Partners online now'**
+  String get insOnlineNow;
+
+  /// A18 average online time today of partners who came online
+  ///
+  /// In en, this message translates to:
+  /// **'Average online time'**
+  String get insAverageOnline;
+
+  /// A18 a duration
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} m'**
+  String insDuration(String hours, String minutes);
+
+  /// A18 chart title
+  ///
+  /// In en, this message translates to:
+  /// **'Busy hours · requests per hour, today'**
+  String get insBusyHours;
+
+  /// A18 caption under the chart
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest hour: {hour}'**
+  String insBusiest(String hour);
+
+  /// A18 chart with no requests
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet today.'**
+  String get insNoRequests;
+
+  /// A18 bar tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}: {count} requests'**
+  String insHourTip(String hour, String count);
+
+  /// A18 table title
+  ///
+  /// In en, this message translates to:
+  /// **'Partners by category'**
+  String get insByCategory;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get insCategory;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Partners'**
+  String get insPartners;
+
+  /// A18 column: requests today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get insToday;
+
+  /// A18 empty category table
+  ///
+  /// In en, this message translates to:
+  /// **'No services yet.'**
+  String get insNoServices;
+
+  /// A18 table title
+  ///
+  /// In en, this message translates to:
+  /// **'Area supply vs demand'**
+  String get insAreas;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get insArea;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Partners nearby'**
+  String get insNearby;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Requests (7 days)'**
+  String get insWeekRequests;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Gap'**
+  String get insGap;
+
+  /// A18 an area with too few partners for its requests
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get insShort;
+
+  /// A18 empty area table
+  ///
+  /// In en, this message translates to:
+  /// **'No requests in the last 7 days.'**
+  String get insNoAreas;
+
+  /// A18 table title
+  ///
+  /// In en, this message translates to:
+  /// **'Online time today'**
+  String get insOnlineTime;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get insPartner;
+
+  /// A18 column
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get insOnline;
+
+  /// A18 column: jobs completed today
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get insJobs;
+
+  /// A18 empty online table
+  ///
+  /// In en, this message translates to:
+  /// **'No partner has been online today.'**
+  String get insNoOnline;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

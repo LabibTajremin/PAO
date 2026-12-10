@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_admin/app/routes.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_page.dart';
+import 'package:pao_admin/features/catalog/presentation/licence_rule_field.dart';
 import 'package:pao_api/pao_api.dart';
 
 import '../../support/harness.dart';
@@ -14,6 +15,7 @@ Future<Harness> _open(WidgetTester tester, String location) async {
   desktop(tester);
   final h = Harness.create();
   await h.signIn(tester);
+  h.http.onGet(licenceTypesPath, (s) => s.reply(200, licenceTypeList()));
   h.http.onGet(catalogPath, (s) => s.reply(200, tree()));
   await h.pumpApp(tester, location);
   return h;
@@ -26,7 +28,7 @@ Future<void> _tap(WidgetTester tester, Finder target) async {
 }
 
 Future<void> _pick<T>(WidgetTester tester, String option) async {
-  await _tap(tester, find.byType(DropdownButtonFormField<T>));
+  await _tap(tester, find.byType(DropdownButtonFormField<T>).first);
   await tester.pumpAndSettle();
   await tester.tap(find.text(option).last);
   await tester.pumpAndSettle();
@@ -37,6 +39,11 @@ Future<void> _save(WidgetTester tester, Harness h) async {
   await h.settle(tester);
 }
 
+Finder _inLicence(String text) => find.descendant(
+  of: find.byType(LicenceRuleField),
+  matching: find.text(text),
+);
+
 void main() {
   testWidgets('a service is checked, refused, then saved', (tester) async {
     final h = await _open(tester, Routes.serviceOf(serviceId));
@@ -45,9 +52,14 @@ void main() {
     await tester.enterText(field('Name (English)'), '');
     await tester.tap(find.text('Add'));
     await tester.pump();
+    await _tap(tester, _inLicence('Required'));
     await _save(tester, h);
     expect(find.text('Enter a number from 500 to 50000.'), findsOneWidget);
-    expect(find.text('Fill this in.'), findsNWidgets(3));
+    expect(find.text('Fill this in.'), findsNWidgets(4));
+    await _tap(tester, _inLicence('Licence type'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Electrical licence').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Remove').last);
     await tester.pump();
     await tester.enterText(field('Name (English)'), 'Electrician pro');
@@ -73,6 +85,8 @@ void main() {
       'womenProvidersOnly': true,
       'requiresLevel2': true,
       'level2Checklist': [named('Safe isolation')],
+      'licenceRequirement': 'required',
+      'licenceTypeId': licenceTypeId,
       'published': true,
     });
   });
@@ -119,6 +133,7 @@ void main() {
       'womenProvidersOnly': false,
       'requiresLevel2': false,
       'level2Checklist': <Object>[],
+      'licenceRequirement': 'off',
       'published': true,
     });
     await h.settle(tester);

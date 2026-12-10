@@ -5,6 +5,7 @@ import 'package:pao_admin/features/auth/presentation/login_page.dart';
 import 'package:pao_admin/features/catalog/presentation/catalog_page.dart';
 import 'package:pao_admin/features/catalog/presentation/service_editor_page.dart';
 import 'package:pao_admin/features/dashboard/presentation/dashboard_page.dart';
+import 'package:pao_admin/features/insights/presentation/insights_page.dart';
 import 'package:pao_admin/features/settings/presentation/settings_page.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -16,6 +17,7 @@ Finder _screen(String id) => switch (id) {
   'A03' => find.byType(CatalogPage),
   'A04' => find.byType(ServiceEditorPage),
   'A12' => find.byType(SettingsPage),
+  'A18' => find.byType(InsightsPage),
   _ => find.text(id),
 };
 
@@ -44,7 +46,11 @@ void main() {
       ('Bookings', 'Refreshes every 30 seconds'),
       ('Complaints', 'Assigned to me'),
       ('Settings', 'A12'),
+      ('Offers', 'Offers and messages'),
+      ('Insights', 'A18'),
     ]) {
+      // The menu scrolls; with CI's fonts the last entries sit below the fold.
+      await tester.ensureVisible(find.text(menu));
       await tester.tap(find.text(menu));
       await h.settle(tester);
       expect(_screen(screen), findsOneWidget, reason: menu);

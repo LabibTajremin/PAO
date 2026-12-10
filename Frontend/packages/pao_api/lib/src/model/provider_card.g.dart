@@ -25,6 +25,8 @@ abstract class _$ProviderCardCWProxy {
 
   ProviderCard distanceM(int distanceM);
 
+  ProviderCard licenceExpired(bool? licenceExpired);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ProviderCard(...).copyWith.fieldName(value)`.
@@ -43,6 +45,7 @@ abstract class _$ProviderCardCWProxy {
     int ratingCount,
     int completedJobs,
     int distanceM,
+    bool? licenceExpired,
   });
 }
 
@@ -81,6 +84,10 @@ class _$ProviderCardCWProxyImpl implements _$ProviderCardCWProxy {
   @override
   ProviderCard distanceM(int distanceM) => call(distanceM: distanceM);
 
+  @override
+  ProviderCard licenceExpired(bool? licenceExpired) =>
+      call(licenceExpired: licenceExpired);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ProviderCard(...).copyWith.fieldName(value)`.
@@ -100,6 +107,7 @@ class _$ProviderCardCWProxyImpl implements _$ProviderCardCWProxy {
     Object? ratingCount = const $CopyWithPlaceholder(),
     Object? completedJobs = const $CopyWithPlaceholder(),
     Object? distanceM = const $CopyWithPlaceholder(),
+    Object? licenceExpired = const $CopyWithPlaceholder(),
   }) {
     return ProviderCard(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -140,6 +148,10 @@ class _$ProviderCardCWProxyImpl implements _$ProviderCardCWProxy {
           ? _value.distanceM
           // ignore: cast_nullable_to_non_nullable
           : distanceM as int,
+      licenceExpired: licenceExpired == const $CopyWithPlaceholder()
+          ? _value.licenceExpired
+          // ignore: cast_nullable_to_non_nullable
+          : licenceExpired as bool?,
     );
   }
 }
@@ -183,6 +195,7 @@ ProviderCard _$ProviderCardFromJson(Map<String, dynamic> json) =>
           (v) => (v as num).toInt(),
         ),
         distanceM: $checkedConvert('distanceM', (v) => (v as num).toInt()),
+        licenceExpired: $checkedConvert('licenceExpired', (v) => v as bool?),
       );
       return val;
     });
@@ -198,6 +211,7 @@ Map<String, dynamic> _$ProviderCardToJson(ProviderCard instance) =>
       'ratingCount': instance.ratingCount,
       'completedJobs': instance.completedJobs,
       'distanceM': instance.distanceM,
+      'licenceExpired': ?instance.licenceExpired,
     };
 
 const _$BadgeEnumMap = {

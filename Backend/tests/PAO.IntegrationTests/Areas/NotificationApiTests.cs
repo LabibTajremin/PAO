@@ -142,6 +142,8 @@ public sealed class NotificationApiTests(MigratedDatabase database) : IClassFixt
             ("verification.DocumentRejected", new { providerId = world.Provider, item = "selfie", reason = "Blurred", actorId = (Guid?)null }),
             ("verification.DocumentExpired", new { providerId = world.Provider, item = "police_clearance" }),
             ("verification.DocumentExpiring", new { providerId = world.Provider, item = "unknown_item", daysLeft = 7 }),
+            ("verification.LicenceExpiring", new { providerId = world.Provider, serviceEn = "Driver", serviceBn = "ড্রাইভার", daysLeft = 7 }),
+            ("verification.LicenceExpired", new { providerId = world.Provider, serviceEn = "Driver", serviceBn = "ড্রাইভার" }),
             ("verification.Level2SessionScheduled", new { providerId = world.Provider, sessionId = Guid.NewGuid(), scheduledAt = "2026-10-12T10:00:00Z", location = "Gulshan" }),
             ("verification.DocumentRejected", new { providerId = world.BanglaProvider, item = "selfie", reason = "x", actorId = (Guid?)null }),
             ("admin.ComplaintResolved", Complaint(world.Customer, "customer", "T-1")),
@@ -154,7 +156,8 @@ public sealed class NotificationApiTests(MigratedDatabase database) : IClassFixt
         var bodies = (await Inbox("provider", provider)).GetProperty("items").EnumerateArray().Select(i => i.GetProperty("body").GetString()).Reverse().ToList();
         Assert.Equal(
             ["Your verification level is now 1.", "Your selfie was not approved: Blurred", "Your police clearance has expired. Renew it to receive bookings again.",
-             "Your  expires in 7 days.", "Your Level 2 session is at Gulshan on 2026-10-12T10:00:00Z.", "Your report T-2 has been resolved."],
+             "Your  expires in 7 days.", "Your licence for Driver expires in 7 days. Renew it so customers keep trusting you.",
+             "Your licence for Driver has expired. Customers now see a warning; renew it and add the new one.", "Your Level 2 session is at Gulshan on 2026-10-12T10:00:00Z.", "Your report T-2 has been resolved."],
             bodies);
         var bangla = await Inbox("provider", api.Token(world.BanglaProvider, "provider"));
         Assert.Equal("আপনার সেলফি অনুমোদিত হয়নি: x", bangla.GetProperty("items")[0].GetProperty("body").GetString());

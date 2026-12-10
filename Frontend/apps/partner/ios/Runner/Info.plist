@@ -8,6 +8,8 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>PAO Partner shares your location only while you are online, so customers nearby can send you requests.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PAO uses the microphone only during a call you start or answer about a booking.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>PAO uses the camera to take the photos you choose to upload.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

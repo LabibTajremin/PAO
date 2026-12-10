@@ -19,4 +19,7 @@ public interface ICatalogSharedService
 
     /// <summary>Returns every published service, for enrolment and admin filters.</summary>
     Task<IReadOnlyList<CatalogService>> ListServices(CancellationToken cancellationToken);
+
+    /// <summary>Returns every licence type, active or not, so old licences keep their names (ADR-0050).</summary>
+    Task<IReadOnlyList<LicenceTypeView>> ListLicenceTypes(CancellationToken cancellationToken);
 }

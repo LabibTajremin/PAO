@@ -133,10 +133,13 @@ void main() {
     await _tap(h, tester, 'Electrician s1');
     await _tap(h, tester, 'Electrician s1');
     await _tap(h, tester, 'Electrician s1');
+    expect(find.byIcon(Icons.check_circle_rounded), findsOne);
+    final card = tester.widget<PaoIconTile>(find.byType(PaoIconTile));
+    expect(card.iconKey, 'electrician');
     await tester.tap(find.byIcon(Icons.add).last);
     await tester.pumpAndSettle();
     _onPut(h, 'services', {EnrolStep.services});
-    await _tap(h, tester, 'Save and continue');
+    await _tap(h, tester, 'Continue · 1 selected');
     expect(h.bodyOf('$_base/services'), {
       'serviceIds': ['s1'],
       'experienceYears': 2,

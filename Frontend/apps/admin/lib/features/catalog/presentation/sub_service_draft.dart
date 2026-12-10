@@ -21,6 +21,8 @@ class SubServiceDraft {
       maxQuantity = TextEditingController(
         text: sub?.maxQuantity == null ? '' : '${sub!.maxQuantity}',
       ),
+      icon = TextEditingController(text: sub?.iconKey),
+      iconUrl = ValueNotifier(sub?.iconUrl),
       published = sub?.published ?? false;
 
   static const _none = <LocalizedText>[];
@@ -48,6 +50,12 @@ class SubServiceDraft {
 
   /// Most a customer may book at once; empty for no limit.
   final TextEditingController maxQuantity;
+
+  /// Its own painting's key; empty shows the service's (ADR-0052).
+  final TextEditingController icon;
+
+  /// An uploaded painting, null for the library one.
+  final ValueNotifier<String?> iconUrl;
 
   /// First price in taka, for a new sub-service.
   final price = TextEditingController();
@@ -86,6 +94,8 @@ class SubServiceDraft {
     exclusions: [for (final e in exclusions) e.value],
     unit: unit,
     maxQuantity: int.tryParse(maxQuantity.text.trim()),
+    iconKey: icon.text.trim().isEmpty ? null : icon.text.trim(),
+    iconUrl: iconUrl.value,
     initialPrice: isNew ? parsePaisa(price.text) : null,
     published: published,
   );
@@ -96,6 +106,8 @@ class SubServiceDraft {
       input.dispose();
     }
     maxQuantity.dispose();
+    icon.dispose();
+    iconUrl.dispose();
     price.dispose();
   }
 }

@@ -52,6 +52,7 @@ class ProfileMenu extends StatelessWidget {
       'documents': (Icons.description_outlined, t.profDocumentsTitle),
       'level': (Icons.verified_outlined, t.profLevelTitle),
       'services': (Icons.home_repair_service_outlined, t.profServicesTitle),
+      'catering': (Icons.restaurant_menu_outlined, t.catSetupTitle),
       'language': (Icons.translate, t.profLanguageTitle),
       'appearance': (Icons.contrast, t.profAppearance),
       'help': (Icons.help_outline, t.profHelpTitle),

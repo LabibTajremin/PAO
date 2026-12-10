@@ -9,13 +9,13 @@ import 'golden_test.dart' show loadFonts;
 const _copy = {
   'en': (
     'Welcome to PAO',
-    'We will text you a code to sign in.',
-    'Ask for it. PAO it.',
+    'Your everyday helping app in Bangladesh',
+    'যাহা চাও, তাহা পাও',
   ),
   'bn': (
-    'পাও-তে স্বাগতম',
-    'সাইন ইনের জন্য আমরা একটি কোড পাঠাব।',
-    'যা চাও, তাই PAO',
+    'PAO-তে স্বাগতম',
+    'বাংলাদেশে আপনার প্রতিদিনের সাহায্যের অ্যাপ',
+    'যাহা চাও, তাহা পাও',
   ),
 };
 
@@ -63,24 +63,29 @@ void main() {
           tester,
           PaoSignInLayout(
             hero: const PaoArtwork('customer.signin.hero'),
+            brand: 'Daily Helper',
             tagline: tagline,
             title: title,
             subtitle: subtitle,
             children: [
-              PaoTextField(
+              PaoPhoneField(
                 label: 'Mobile number',
-                prefix: '+880',
-                hint: '1XXXXXXXXX',
                 controller: TextEditingController(),
               ),
+              const SizedBox(height: PaoSpace.lg),
+              PaoButton(
+                label: 'Send OTP',
+                trailingIcon: Icons.send_outlined,
+                onPressed: () {},
+              ),
               const SizedBox(height: PaoSpace.xl),
-              PaoButton(label: 'Send OTP', onPressed: () {}),
+              PaoTermsNote(onTerms: () {}, onPrivacy: () {}),
             ],
           ),
           dark: dark,
           lang: lang,
         );
-        expect(find.text(title), findsOne);
+        expect(find.bySemanticsLabel(title), findsOne);
         await expectLater(
           find.byType(PaoSignInLayout),
           matchesGoldenFile('goldens/signin_$name.png'),

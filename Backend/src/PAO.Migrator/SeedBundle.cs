@@ -53,9 +53,9 @@ public static class SeedBundle
             var subId = SeedIds.For("sub-service", sub.Key);
             sql.Append(Upsert(
                 "catalog.sub_services",
-                ["id", "service_id", "name_en", "name_bn", "description", "inclusions", "exclusions", "unit", "max_quantity", "sort_order", "published"],
+                ["id", "service_id", "name_en", "name_bn", "description", "inclusions", "exclusions", "unit", "max_quantity", "icon_key", "sort_order", "published"],
                 [Uuid(subId), Uuid(id), Str(sub.Name.En), Str(sub.Name.Bn), Json(new Text { En = string.Empty, Bn = string.Empty }),
-                    Json(Array.Empty<Text>()), Json(Array.Empty<Text>()), Str(sub.Unit), Int(sub.MaxQuantity), Int(order), "true"]));
+                    Json(Array.Empty<Text>()), Json(Array.Empty<Text>()), Str(sub.Unit), Int(sub.MaxQuantity), sub.Icon is null ? "NULL" : Str(sub.Icon), Int(order), "true"]));
             prices.Add($"    ({Uuid(subId)}::uuid, {sub.PricePaisa.ToString(CultureInfo.InvariantCulture)})");
         }
     }

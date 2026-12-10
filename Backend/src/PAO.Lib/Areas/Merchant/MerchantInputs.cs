@@ -106,6 +106,8 @@ public static class MerchantReasons
     public const string CodeRateLimited = "provider.code_rate_limited";
     /// <summary>The photo is not a confirmed avatar upload of this merchant.</summary>
     public const string InvalidPhoto = "provider.invalid_photo";
+    /// <summary>The menu photo was already approved or rejected (ADR-0051).</summary>
+    public const string NotPending = "provider.not_pending";
 }
 
 /// <summary>

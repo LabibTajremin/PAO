@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:pao_api/src/model/licence_requirement.dart';
 import 'package:pao_api/src/model/service_schedule.dart';
 import 'package:pao_api/src/model/localized_text.dart';
 import 'package:pao_api/src/model/service_model.dart';
@@ -39,6 +40,10 @@ class ServiceInput {
     this.womenProvidersOnly,
 
     this.requiresLevel2,
+
+    this.licenceRequirement,
+
+    this.licenceTypeId,
 
     this.level2Checklist,
 
@@ -80,6 +85,13 @@ class ServiceInput {
   @JsonKey(name: r'requiresLevel2', required: false, includeIfNull: false)
   final bool? requiresLevel2;
 
+  @JsonKey(name: r'licenceRequirement', required: false, includeIfNull: false)
+  final LicenceRequirement? licenceRequirement;
+
+  /// The licence type asked for; set unless licenceRequirement is off (ADR-0050).
+  @JsonKey(name: r'licenceTypeId', required: false, includeIfNull: false)
+  final String? licenceTypeId;
+
   @JsonKey(name: r'level2Checklist', required: false, includeIfNull: false)
   final List<LocalizedText>? level2Checklist;
 
@@ -104,6 +116,8 @@ class ServiceInput {
                 searchRadiusM,
                 womenProvidersOnly,
                 requiresLevel2,
+                licenceRequirement,
+                licenceTypeId,
                 level2Checklist,
                 published,
                 schedule,
@@ -118,6 +132,8 @@ class ServiceInput {
                 other.searchRadiusM,
                 other.womenProvidersOnly,
                 other.requiresLevel2,
+                other.licenceRequirement,
+                other.licenceTypeId,
                 other.level2Checklist,
                 other.published,
                 other.schedule,
@@ -138,6 +154,8 @@ class ServiceInput {
         searchRadiusM,
         womenProvidersOnly,
         requiresLevel2,
+        licenceRequirement,
+        licenceTypeId,
         level2Checklist,
         published,
         schedule,

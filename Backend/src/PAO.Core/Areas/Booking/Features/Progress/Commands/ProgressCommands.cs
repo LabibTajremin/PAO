@@ -136,10 +136,12 @@ public sealed class CompleteJobHandler(BookingAccess access, IMapper mapper) : I
     {
         var b = await access.AsProvider(request.BookingId, request.ProviderId, b =>
         {
+            var receipt = ShoppingLists.ReceiptOf(b);
             BookingAccess.Refuse(BookingTransitions.Complete(b, request.CashReceived, access.Stamp()));
             return access.Event(new BookingCompleted
             {
                 TotalPaisa = b.TotalPaisa,
+                ReceiptPaisa = receipt,
                 CustomerName = b.Customer.Name,
                 ProviderName = b.Provider.Name,
                 ServiceName = b.ServiceName,

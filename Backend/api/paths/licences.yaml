@@ -1,0 +1,200 @@
+# Licences per service (P31, ADR-0050): types (admin), the partner's licences, review (A13).
+adminLicenceTypes:
+  get:
+    operationId: listLicenceTypes
+    tags:
+    - Admin catalog
+    summary: Every licence type, by English name
+    x-permission: catalog:manage
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceTypeList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+  post:
+    operationId: createLicenceType
+    tags:
+    - Admin catalog
+    summary: Add a licence type services can ask for
+    x-permission: catalog:manage
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/licences.yaml#/LicenceTypeInput
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceType
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+adminLicenceType:
+  put:
+    operationId: updateLicenceType
+    tags:
+    - Admin catalog
+    summary: Rename a licence type or stop offering it
+    x-permission: catalog:manage
+    parameters:
+    - $ref: ../components/parameters.yaml#/LicenceTypeId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/licences.yaml#/LicenceTypeInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceType
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+providerLicences:
+  get:
+    operationId: listMyLicences
+    tags:
+    - Provider
+    summary: The partner's licences, one per service that asks for one (M31)
+    x-permission: provider:manage:own
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+providerLicence:
+  put:
+    operationId: saveLicence
+    tags:
+    - Provider
+    summary: Add or renew the licence for one service (M09b); it waits for review
+    x-permission: provider:manage:own
+    parameters:
+    - $ref: ../components/parameters.yaml#/ServiceId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/licences.yaml#/LicenceInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+adminLicences:
+  get:
+    operationId: listProviderLicences
+    tags:
+    - Admin verification
+    summary: A partner's licences with the typed number and date, to match with the photos (A13)
+    x-permission: verification:review
+    parameters:
+    - $ref: ../components/parameters.yaml#/ProviderId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+adminLicenceApprove:
+  post:
+    operationId: approveLicence
+    tags:
+    - Admin verification
+    summary: Approve a pending licence
+    x-permission: verification:review
+    parameters:
+    - $ref: ../components/parameters.yaml#/ProviderId
+    - $ref: ../components/parameters.yaml#/ServiceId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+adminLicenceReject:
+  post:
+    operationId: rejectLicence
+    tags:
+    - Admin verification
+    summary: Reject a pending licence with a reason the partner sees
+    x-permission: verification:review
+    parameters:
+    - $ref: ../components/parameters.yaml#/ProviderId
+    - $ref: ../components/parameters.yaml#/ServiceId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/common.yaml#/StatusReason
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/licences.yaml#/LicenceList
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed

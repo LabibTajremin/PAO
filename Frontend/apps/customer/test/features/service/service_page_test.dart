@@ -39,6 +39,13 @@ void main() {
     expect(find.text('Spare parts'), findsOneWidget);
     expect(find.text('Ceiling or table fan'), findsOneWidget);
     expect(find.text('Choose at least one item to continue.'), findsOneWidget);
+    // Fan repair has no painting of its own, so it shows the service's icon.
+    final art = tester.widgetList<PaoServiceArt>(find.byType(PaoServiceArt));
+    expect(art.map((a) => a.iconKey), ['light-switch']);
+    final icons = tester.widgetList<PaoServiceIcon>(
+      find.byType(PaoServiceIcon),
+    );
+    expect(icons.map((i) => i.iconKey), contains('bolt'));
     for (var i = 0; i < 4; i++) {
       await _tapMore(tester, h);
     }

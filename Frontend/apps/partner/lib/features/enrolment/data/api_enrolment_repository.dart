@@ -35,6 +35,8 @@ class ApiEnrolmentRepository implements EnrolmentRepository {
               id: service.id,
               en: service.name.en,
               bn: service.name.bn,
+              iconKey: service.iconKey,
+              iconUrl: service.iconUrl,
             ),
     ];
   }

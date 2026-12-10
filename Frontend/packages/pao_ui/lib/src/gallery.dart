@@ -36,7 +36,7 @@ class PaoGalleryPage extends StatefulWidget {
 }
 
 class _PaoGalleryPageState extends State<PaoGalleryPage> {
-  AccentPreset _accent = AccentPreset.navy;
+  AccentPreset _accent = AccentPreset.royal;
   late bool _dark = widget.dark;
   int _qty = 1;
 

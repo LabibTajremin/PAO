@@ -87,6 +87,19 @@ public sealed class MerchantPeers(IServiceProvider services)
         await media.MarkAttached(mediaId, cancellationToken);
     }
 
+    /// <summary>Attaches the owner's menu photo upload; `provider.invalid_photo` when it is not one.</summary>
+    public async Task AttachMenuPhoto(Guid ownerId, Guid mediaId, CancellationToken cancellationToken)
+    {
+        if (!await services.GetRequiredService<IMediaSharedService>().Attach(ownerId, mediaId, MediaPurpose.MenuPhoto, cancellationToken))
+        {
+            throw new DomainException(MerchantReasons.InvalidPhoto);
+        }
+    }
+
+    /// <summary>Removes a file from storage.</summary>
+    public Task DeleteMedia(Guid mediaId, CancellationToken cancellationToken) =>
+        services.GetRequiredService<IMediaSharedService>().Delete(mediaId, cancellationToken);
+
     /// <summary>A short-lived URL for showing the photo.</summary>
     public async Task<string> PhotoUrl(Guid viewerId, Guid mediaId, CancellationToken cancellationToken) =>
         (await services.GetRequiredService<IMediaSharedService>()

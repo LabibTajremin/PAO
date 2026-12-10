@@ -909,14 +909,6 @@
   "@verifyQueueEmpty": {
     "description": "A05 empty state"
   },
-  "verifyFilterItem": "Pending item",
-  "@verifyFilterItem": {
-    "description": "A05 filter label"
-  },
-  "verifyFilterAll": "All items",
-  "@verifyFilterAll": {
-    "description": "A05 filter: no item filter"
-  },
   "verifyColProvider": "Provider",
   "@verifyColProvider": {
     "description": "A05 column"
@@ -2467,7 +2459,7 @@
   "@iconUseLibrary": {
     "description": "Button that drops an uploaded icon"
   },
-  "iconRules": "A library icon, or your own: SVG up to 100 KB, or a square PNG or WebP with a transparent background, at least 96 × 96 and up to 200 KB. Apps draw it in the accent colour.",
+  "iconRules": "A library icon, or your own: a square PNG or WebP painting, at least 96 × 96 and up to 200 KB, shown on a white circle; or an SVG up to 100 KB, drawn in the accent colour.",
   "@iconRules": {
     "description": "Rules under the icon field"
   },
@@ -2736,5 +2728,596 @@
   "catalogScheduleMin": "Smallest order",
   "@catalogScheduleMin": {
     "description": "P25 scheduled delivery"
+  },
+  "homeLayoutOpen": "Home layout",
+  "@homeLayoutOpen": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTitle": "Home layout",
+  "@homeLayoutTitle": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutSubtitle": "Tile order, badges and what each app shows on home",
+  "@homeLayoutSubtitle": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutCustomer": "Customer app",
+  "@homeLayoutCustomer": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPartner": "Partner app",
+  "@homeLayoutPartner": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPreview": "Preview",
+  "@homeLayoutPreview": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutLive": "Live",
+  "@homeLayoutLive": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPreviewBody": "Unsaved changes show here first",
+  "@homeLayoutPreviewBody": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutShown": "Show on home",
+  "@homeLayoutShown": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutPlace": "Place {place}",
+  "@homeLayoutPlace": {
+    "description": "A15/A15b home layout (P32)",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLayoutOverflow": "Only the first 7 fit",
+  "@homeLayoutOverflow": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutHidden": "Hidden",
+  "@homeLayoutHidden": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutBadgeNone": "No badge",
+  "@homeLayoutBadgeNone": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutBadgeCustom": "Own text",
+  "@homeLayoutBadgeCustom": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutCustomTitle": "Badge text",
+  "@homeLayoutCustomTitle": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutSaved": "Home layout saved",
+  "@homeLayoutSaved": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileEarnings": "Earnings",
+  "@homeLayoutTileEarnings": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileJobs": "Job requests",
+  "@homeLayoutTileJobs": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileDocuments": "Licences",
+  "@homeLayoutTileDocuments": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileSchedule": "Schedule",
+  "@homeLayoutTileSchedule": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileRatings": "Ratings",
+  "@homeLayoutTileRatings": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileTraining": "Training",
+  "@homeLayoutTileTraining": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "homeLayoutTileHelp": "Help",
+  "@homeLayoutTileHelp": {
+    "description": "A15/A15b home layout (P32)"
+  },
+  "verifySearchHint": "Search partner by name or phone",
+  "@verifySearchHint": {
+    "description": "A17 search box"
+  },
+  "verifyColPhone": "Phone",
+  "@verifyColPhone": {
+    "description": "A05 column"
+  },
+  "verifySectionWaiting": "{count, plural, =1{1 waiting} other{{count} waiting}}",
+  "@verifySectionWaiting": {
+    "description": "A17 section card: partners waiting",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verifySectionFree": "{count, plural, =1{1 not claimed} other{{count} not claimed}}",
+  "@verifySectionFree": {
+    "description": "A17 section card: partners nobody holds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verifySectionOldest": "Oldest: {when}",
+  "@verifySectionOldest": {
+    "description": "A17 section card: oldest submission",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyClaimNext": "Claim next",
+  "@verifyClaimNext": {
+    "description": "A17 section card action"
+  },
+  "verifySectionClear": "Nothing in this section is free right now.",
+  "@verifySectionClear": {
+    "description": "A17 snack bar when Claim next finds nothing"
+  },
+  "verifySectionsNone": "You have no verification sections yet. Ask a super admin to give your role one.",
+  "@verifySectionsNone": {
+    "description": "A17 when the reviewer holds no section"
+  },
+  "navCampaigns": "Offers",
+  "@navCampaigns": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignsTitle": "Offers and messages",
+  "@campaignsTitle": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignsSubtitle": "Send a personal offer or a message to customers' Inbox",
+  "@campaignsSubtitle": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignOffer": "Offer",
+  "@campaignOffer": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignMessage": "Message",
+  "@campaignMessage": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignTitleField": "Title",
+  "@campaignTitleField": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignBodyField": "Text",
+  "@campaignBodyField": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignNameHint": "{token} becomes each customer's first name",
+  "@campaignNameHint": {
+    "description": "Offers and messages (A16, item 19)",
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignPercent": "Discount %",
+  "@campaignPercent": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignCap": "Up to ৳ (optional)",
+  "@campaignCap": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignPrefix": "Code starts with (optional)",
+  "@campaignPrefix": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignDays": "Days it lasts (14 if empty)",
+  "@campaignDays": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignAudience": "Send to",
+  "@campaignAudience": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignOne": "One customer",
+  "@campaignOne": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignSegment": "A segment",
+  "@campaignSegment": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignAll": "Everyone",
+  "@campaignAll": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignCustomer": "Customer phone or name",
+  "@campaignCustomer": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignService": "Booked this service",
+  "@campaignService": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignAnyService": "Any service",
+  "@campaignAnyService": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignArea": "Area contains",
+  "@campaignArea": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignIdle": "Last booking at least this many days ago",
+  "@campaignIdle": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignPush": "Also send a push notification",
+  "@campaignPush": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignNow": "Send now",
+  "@campaignNow": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignLater": "Schedule",
+  "@campaignLater": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignPickTime": "Pick a time",
+  "@campaignPickTime": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignSend": "Send",
+  "@campaignSend": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignScheduled": "Scheduled. It goes out within a minute of its time.",
+  "@campaignScheduled": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignNoCustomer": "No customer matches that phone or name.",
+  "@campaignNoCustomer": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignFailed": "Could not send. Check the fields and try again.",
+  "@campaignFailed": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignListEmpty": "Nothing sent yet",
+  "@campaignListEmpty": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignRecipients": "{count} customers",
+  "@campaignRecipients": {
+    "description": "Offers and messages (A16, item 19)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignStatusScheduled": "Scheduled",
+  "@campaignStatusScheduled": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignStatusSent": "Sent",
+  "@campaignStatusSent": {
+    "description": "Offers and messages (A16, item 19)"
+  },
+  "catalogLicence": "Licence",
+  "@catalogLicence": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceOff": "Off",
+  "@catalogLicenceOff": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceOptional": "Optional",
+  "@catalogLicenceOptional": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceRequired": "Required",
+  "@catalogLicenceRequired": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "catalogLicenceType": "Licence type",
+  "@catalogLicenceType": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesOpen": "Licence types",
+  "@licenceTypesOpen": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesTitle": "Licence types",
+  "@licenceTypesTitle": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesSubtitle": "Licences a service can ask its partners for.",
+  "@licenceTypesSubtitle": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypesEmpty": "No licence types yet",
+  "@licenceTypesEmpty": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeNew": "New licence type",
+  "@licenceTypeNew": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeEdit": "Edit licence type",
+  "@licenceTypeEdit": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeActive": "Services can ask for it",
+  "@licenceTypeActive": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeActiveHint": "Turn off to stop new services using it; partners keep their licences.",
+  "@licenceTypeActiveHint": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeOn": "In use",
+  "@licenceTypeOn": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceTypeOff": "Off",
+  "@licenceTypeOff": {
+    "description": "Licences per service (P31, ADR-0050)"
+  },
+  "licenceReviewTitle": "Licences",
+  "@licenceReviewTitle": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceRejectTitle": "Reject this licence",
+  "@licenceRejectTitle": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licencePhoto": "Photo {n}",
+  "@licencePhoto": {
+    "description": "Licence review (A13, ADR-0050)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "licencePhotos": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@licencePhotos": {
+    "description": "Licence review (A13, ADR-0050)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "licenceTyped": "Number {number} · valid until {date}",
+  "@licenceTyped": {
+    "description": "Licence review (A13, ADR-0050)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licenceExpired": "Expired",
+  "@licenceExpired": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusMissing": "Not added",
+  "@licenceStatusMissing": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusPending": "Waiting",
+  "@licenceStatusPending": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusApproved": "Approved",
+  "@licenceStatusApproved": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "licenceStatusRejected": "Rejected",
+  "@licenceStatusRejected": {
+    "description": "Licence review (A13, ADR-0050)"
+  },
+  "catalogModelShopping": "Shopping list",
+  "@catalogModelShopping": {
+    "description": "Service model shopping_list (Bazar, ADR-0051)"
+  },
+  "menuPhotosTitle": "Menu photos",
+  "@menuPhotosTitle": {
+    "description": "Button and title of A14, the menu photo review."
+  },
+  "menuPhotosSubtitle": "Customers see a caterer's photo only after it is approved",
+  "@menuPhotosSubtitle": {
+    "description": "A14 subtitle."
+  },
+  "menuPhotosEmpty": "No menu photos here",
+  "@menuPhotosEmpty": {
+    "description": "A14 empty state."
+  },
+  "menuPhotoPending": "Pending",
+  "@menuPhotoPending": {
+    "description": "Menu photo status."
+  },
+  "menuPhotoApproved": "Approved",
+  "@menuPhotoApproved": {
+    "description": "Menu photo status."
+  },
+  "menuPhotoRejected": "Not approved",
+  "@menuPhotoRejected": {
+    "description": "Menu photo status; the partner sees the same words."
+  },
+  "menuPhotoRejectTitle": "Reject this menu photo",
+  "@menuPhotoRejectTitle": {
+    "description": "Reason dialog title on A14."
+  },
+  "menuPhotoUploaded": "Uploaded {date}",
+  "@menuPhotoUploaded": {
+    "description": "Upload day of a menu photo.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "navInsights": "Insights",
+  "@navInsights": {
+    "description": "Navigation entry for A18"
+  },
+  "insTitle": "Insights",
+  "@insTitle": {
+    "description": "A18 heading"
+  },
+  "insUpdated": "Today in Dhaka · updated {time} · refreshes every minute",
+  "@insUpdated": {
+    "description": "A18 subtitle",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "insRequested": "Services today",
+  "@insRequested": {
+    "description": "A18 requests created today"
+  },
+  "insCompleted": "Completed",
+  "@insCompleted": {
+    "description": "A18 jobs completed today"
+  },
+  "insMissed": "Missed requests",
+  "@insMissed": {
+    "description": "A18 requests nobody took today; also a column"
+  },
+  "insOnlineNow": "Partners online now",
+  "@insOnlineNow": {
+    "description": "A18 partners online at this moment"
+  },
+  "insAverageOnline": "Average online time",
+  "@insAverageOnline": {
+    "description": "A18 average online time today of partners who came online"
+  },
+  "insDuration": "{hours} h {minutes} m",
+  "@insDuration": {
+    "description": "A18 a duration",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "insBusyHours": "Busy hours · requests per hour, today",
+  "@insBusyHours": {
+    "description": "A18 chart title"
+  },
+  "insBusiest": "Busiest hour: {hour}",
+  "@insBusiest": {
+    "description": "A18 caption under the chart",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "insNoRequests": "No requests yet today.",
+  "@insNoRequests": {
+    "description": "A18 chart with no requests"
+  },
+  "insHourTip": "{hour}: {count} requests",
+  "@insHourTip": {
+    "description": "A18 bar tooltip",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "insByCategory": "Partners by category",
+  "@insByCategory": {
+    "description": "A18 table title"
+  },
+  "insCategory": "Category",
+  "@insCategory": {
+    "description": "A18 column"
+  },
+  "insPartners": "Partners",
+  "@insPartners": {
+    "description": "A18 column"
+  },
+  "insToday": "Today",
+  "@insToday": {
+    "description": "A18 column: requests today"
+  },
+  "insNoServices": "No services yet.",
+  "@insNoServices": {
+    "description": "A18 empty category table"
+  },
+  "insAreas": "Area supply vs demand",
+  "@insAreas": {
+    "description": "A18 table title"
+  },
+  "insArea": "Area",
+  "@insArea": {
+    "description": "A18 column"
+  },
+  "insNearby": "Partners nearby",
+  "@insNearby": {
+    "description": "A18 column"
+  },
+  "insWeekRequests": "Requests (7 days)",
+  "@insWeekRequests": {
+    "description": "A18 column"
+  },
+  "insGap": "Gap",
+  "@insGap": {
+    "description": "A18 column"
+  },
+  "insShort": "Short",
+  "@insShort": {
+    "description": "A18 an area with too few partners for its requests"
+  },
+  "insNoAreas": "No requests in the last 7 days.",
+  "@insNoAreas": {
+    "description": "A18 empty area table"
+  },
+  "insOnlineTime": "Online time today",
+  "@insOnlineTime": {
+    "description": "A18 table title"
+  },
+  "insPartner": "Partner",
+  "@insPartner": {
+    "description": "A18 column"
+  },
+  "insOnline": "Online",
+  "@insOnline": {
+    "description": "A18 column"
+  },
+  "insJobs": "Jobs",
+  "@insJobs": {
+    "description": "A18 column: jobs completed today"
+  },
+  "insNoOnline": "No partner has been online today.",
+  "@insNoOnline": {
+    "description": "A18 empty online table"
   }
 }

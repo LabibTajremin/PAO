@@ -42,7 +42,7 @@ public static class SeedFile
                 Schedule = s.Schedule?.ToSchedule(),
                 SubServices = [.. s.SubServices.Select(ss => new SeedSubService
                 {
-                    Key = ss.Key, Name = ss.Name.ToText(), Unit = ss.Unit, PricePaisa = ss.Price * 100, MaxQuantity = ss.MaxQuantity,
+                    Key = ss.Key, Name = ss.Name.ToText(), Unit = ss.Unit, PricePaisa = ss.Price * 100, MaxQuantity = ss.MaxQuantity, Icon = ss.Icon,
                 })],
             })],
         });
@@ -119,6 +119,7 @@ public static class SeedFile
         public string Unit { get; set; } = string.Empty;
         public long Price { get; set; }
         public int MaxQuantity { get; set; }
+        public string? Icon { get; set; }
     }
 
     private sealed class AdminRow

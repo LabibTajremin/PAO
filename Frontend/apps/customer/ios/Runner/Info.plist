@@ -6,6 +6,8 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PAO uses the microphone only during a call you start or answer about a booking.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>PAO uses the camera to take the photos you choose to upload.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

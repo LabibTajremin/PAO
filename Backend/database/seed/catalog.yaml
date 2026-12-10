@@ -18,11 +18,11 @@ categories:
           - { en: Correct tool use, bn: সঠিক যন্ত্রপাতির ব্যবহার }
           - { en: Earthing awareness, bn: আর্থিং সম্পর্কে জ্ঞান }
         sub_services:
-          - { key: fan-install, name: { en: Ceiling fan installation, bn: সিলিং ফ্যান স্থাপন }, unit: unit, price: 500, max_quantity: 10 }
-          - { key: light-switch-repair, name: { en: Light or switch repair, bn: লাইট বা সুইচ মেরামত }, unit: unit, price: 300, max_quantity: 20 }
-          - { key: socket-install, name: { en: Socket installation, bn: সকেট স্থাপন }, unit: unit, price: 350, max_quantity: 20 }
-          - { key: breaker-replace, name: { en: Circuit breaker replacement, bn: সার্কিট ব্রেকার পরিবর্তন }, unit: unit, price: 900, max_quantity: 5 }
-          - { key: wiring-inspection, name: { en: Wiring inspection, bn: ওয়্যারিং পরিদর্শন }, unit: job, price: 800, max_quantity: 1 }
+          - { key: fan-install, name: { en: Ceiling fan installation, bn: সিলিং ফ্যান স্থাপন }, unit: unit, price: 500, max_quantity: 10, icon: ceiling-fan }
+          - { key: light-switch-repair, name: { en: Light or switch repair, bn: লাইট বা সুইচ মেরামত }, unit: unit, price: 300, max_quantity: 20, icon: light-switch }
+          - { key: socket-install, name: { en: Socket installation, bn: সকেট স্থাপন }, unit: unit, price: 350, max_quantity: 20, icon: socket }
+          - { key: breaker-replace, name: { en: Circuit breaker replacement, bn: সার্কিট ব্রেকার পরিবর্তন }, unit: unit, price: 900, max_quantity: 5, icon: circuit-breaker }
+          - { key: wiring-inspection, name: { en: Wiring inspection, bn: ওয়্যারিং পরিদর্শন }, unit: job, price: 800, max_quantity: 1, icon: wiring }
   - key: plumbing
     name: { en: Plumbing, bn: প্লাম্বিং }
     icon: plumbing
@@ -37,12 +37,12 @@ categories:
           - { en: Leak diagnosis, bn: লিক শনাক্তকরণ }
           - { en: Pipe fitting, bn: পাইপ ফিটিং }
         sub_services:
-          - { key: tap-repair, name: { en: Tap repair, bn: কল মেরামত }, unit: unit, price: 400, max_quantity: 10 }
-          - { key: leak-repair, name: { en: Pipe leak repair, bn: পাইপ লিক মেরামত }, unit: job, price: 700, max_quantity: 1 }
-          - { key: basin-install, name: { en: Basin installation, bn: বেসিন স্থাপন }, unit: unit, price: 1200, max_quantity: 5 }
-          - { key: commode-install, name: { en: Commode installation, bn: কমোড স্থাপন }, unit: unit, price: 2500, max_quantity: 3 }
-          - { key: drain-unclog, name: { en: Drain unclogging, bn: ড্রেন পরিষ্কার }, unit: job, price: 800, max_quantity: 1 }
-          - { key: tank-cleaning, name: { en: Water tank cleaning, bn: পানির ট্যাংক পরিষ্কার }, unit: job, price: 2000, max_quantity: 1 }
+          - { key: tap-repair, name: { en: Tap repair, bn: কল মেরামত }, unit: unit, price: 400, max_quantity: 10, icon: tap }
+          - { key: leak-repair, name: { en: Pipe leak repair, bn: পাইপ লিক মেরামত }, unit: job, price: 700, max_quantity: 1, icon: pipe-leak }
+          - { key: basin-install, name: { en: Basin installation, bn: বেসিন স্থাপন }, unit: unit, price: 1200, max_quantity: 5, icon: basin }
+          - { key: commode-install, name: { en: Commode installation, bn: কমোড স্থাপন }, unit: unit, price: 2500, max_quantity: 3, icon: commode }
+          - { key: drain-unclog, name: { en: Drain unclogging, bn: ড্রেন পরিষ্কার }, unit: job, price: 800, max_quantity: 1, icon: drain }
+          - { key: tank-cleaning, name: { en: Water tank cleaning, bn: পানির ট্যাংক পরিষ্কার }, unit: job, price: 2000, max_quantity: 1, icon: water-tank }
   - key: appliances
     name: { en: Appliances, bn: যন্ত্রপাতি }
     icon: appliance
@@ -57,11 +57,11 @@ categories:
           - { en: Gas handling safety, bn: গ্যাস ব্যবহারে নিরাপত্তা }
           - { en: Electrical isolation, bn: বৈদ্যুতিক বিচ্ছিন্নকরণ }
         sub_services:
-          - { key: ac-cleaning, name: { en: AC general service, bn: এসি সাধারণ সার্ভিস }, unit: unit, price: 1200, max_quantity: 6 }
-          - { key: ac-gas-refill, name: { en: AC gas refill, bn: এসি গ্যাস রিফিল }, unit: unit, price: 3500, max_quantity: 6 }
-          - { key: ac-repair-check, name: { en: AC repair check-up, bn: এসি মেরামত পরীক্ষা }, unit: unit, price: 800, max_quantity: 6 }
-          - { key: ac-install, name: { en: AC installation, bn: এসি স্থাপন }, unit: unit, price: 3000, max_quantity: 6 }
-          - { key: ac-uninstall, name: { en: AC uninstallation, bn: এসি খোলা }, unit: unit, price: 1500, max_quantity: 6 }
+          - { key: ac-cleaning, name: { en: AC general service, bn: এসি সাধারণ সার্ভিস }, unit: unit, price: 1200, max_quantity: 6, icon: ac-cleaning }
+          - { key: ac-gas-refill, name: { en: AC gas refill, bn: এসি গ্যাস রিফিল }, unit: unit, price: 3500, max_quantity: 6, icon: ac-gas }
+          - { key: ac-repair-check, name: { en: AC repair check-up, bn: এসি মেরামত পরীক্ষা }, unit: unit, price: 800, max_quantity: 6, icon: ac-repair }
+          - { key: ac-install, name: { en: AC installation, bn: এসি স্থাপন }, unit: unit, price: 3000, max_quantity: 6, icon: ac-install }
+          - { key: ac-uninstall, name: { en: AC uninstallation, bn: এসি খোলা }, unit: unit, price: 1500, max_quantity: 6, icon: ac-uninstall }
   - key: beauty
     name: { en: Beauty, bn: বিউটি }
     icon: beauty
@@ -77,12 +77,12 @@ categories:
           - { en: Hygiene, bn: পরিচ্ছন্নতা }
           - { en: Product knowledge, bn: পণ্য সম্পর্কে জ্ঞান }
         sub_services:
-          - { key: haircut, name: { en: Haircut, bn: চুল কাটা }, unit: job, price: 600, max_quantity: 1 }
-          - { key: facial, name: { en: Facial, bn: ফেসিয়াল }, unit: job, price: 1500, max_quantity: 1 }
-          - { key: manicure, name: { en: Manicure, bn: ম্যানিকিউর }, unit: job, price: 700, max_quantity: 1 }
-          - { key: pedicure, name: { en: Pedicure, bn: পেডিকিউর }, unit: job, price: 800, max_quantity: 1 }
-          - { key: mehedi, name: { en: Mehedi (henna), bn: মেহেদি }, unit: job, price: 1000, max_quantity: 1 }
-          - { key: threading, name: { en: Eyebrow threading, bn: ভ্রু থ্রেডিং }, unit: unit, price: 200, max_quantity: 3 }
+          - { key: haircut, name: { en: Haircut, bn: চুল কাটা }, unit: job, price: 600, max_quantity: 1, icon: haircut }
+          - { key: facial, name: { en: Facial, bn: ফেসিয়াল }, unit: job, price: 1500, max_quantity: 1, icon: facial }
+          - { key: manicure, name: { en: Manicure, bn: ম্যানিকিউর }, unit: job, price: 700, max_quantity: 1, icon: manicure }
+          - { key: pedicure, name: { en: Pedicure, bn: পেডিকিউর }, unit: job, price: 800, max_quantity: 1, icon: pedicure }
+          - { key: mehedi, name: { en: Mehedi (henna), bn: মেহেদি }, unit: job, price: 1000, max_quantity: 1, icon: mehedi }
+          - { key: threading, name: { en: Eyebrow threading, bn: ভ্রু থ্রেডিং }, unit: unit, price: 200, max_quantity: 3, icon: threading }
   - key: transport
     name: { en: Transport, bn: পরিবহন }
     icon: driver
@@ -97,7 +97,7 @@ categories:
           - { en: Valid driving licence, bn: বৈধ ড্রাইভিং লাইসেন্স }
           - { en: Road test, bn: রোড টেস্ট }
         sub_services:
-          - { key: driver-day, name: { en: Driver for 1 day (8 hours), bn: ১ দিনের জন্য ড্রাইভার (৮ ঘণ্টা) }, unit: day, price: 1500, max_quantity: 1 }
+          - { key: driver-day, name: { en: Driver for 1 day (8 hours), bn: ১ দিনের জন্য ড্রাইভার (৮ ঘণ্টা) }, unit: day, price: 1500, max_quantity: 1, icon: car-key }
   # ADR-0035 §5: two categories added on the owner's request; prices are fixed per unit.
   - key: catering
     name: { en: Catering, bn: ক্যাটারিং }
@@ -114,10 +114,10 @@ categories:
           - { en: Food hygiene, bn: খাদ্য পরিচ্ছন্নতা }
           - { en: Safe food handling, bn: নিরাপদ খাবার ব্যবস্থাপনা }
         sub_services:
-          - { key: catering-plain-meal, name: { en: Plain meal (per person), bn: সাধারণ খাবার (জনপ্রতি) }, unit: unit, price: 250, max_quantity: 200 }
-          - { key: catering-biryani, name: { en: Kacchi biryani (per person), bn: কাচ্চি বিরিয়ানি (জনপ্রতি) }, unit: unit, price: 450, max_quantity: 200 }
-          - { key: catering-snacks, name: { en: Snacks box (per person), bn: নাস্তার বক্স (জনপ্রতি) }, unit: unit, price: 150, max_quantity: 200 }
-          - { key: catering-cook-day, name: { en: Cook for a day, bn: এক দিনের জন্য রাঁধুনি }, unit: day, price: 2000, max_quantity: 3 }
+          - { key: catering-plain-meal, name: { en: Plain meal (per person), bn: সাধারণ খাবার (জনপ্রতি) }, unit: unit, price: 250, max_quantity: 200, icon: meal }
+          - { key: catering-biryani, name: { en: Kacchi biryani (per person), bn: কাচ্চি বিরিয়ানি (জনপ্রতি) }, unit: unit, price: 450, max_quantity: 200, icon: biryani }
+          - { key: catering-snacks, name: { en: Snacks box (per person), bn: নাস্তার বক্স (জনপ্রতি) }, unit: unit, price: 150, max_quantity: 200, icon: snacks }
+          - { key: catering-cook-day, name: { en: Cook for a day, bn: এক দিনের জন্য রাঁধুনি }, unit: day, price: 2000, max_quantity: 3, icon: cook }
   # ADR-0041: homemade food for offices and parties, delivered on a schedule.
   - key: homemade-food
     name: { en: Homemade food, bn: ঘরের রান্না }
@@ -134,8 +134,8 @@ categories:
           - { en: Safe food handling, bn: নিরাপদ খাবার ব্যবস্থাপনা }
         schedule: { patterns: [once, daily, weekdays], windows: ["12:00-13:00", "13:00-14:00"], lead_hours: 12, cutoff: "20:00", unit: meals, min_quantity: 1, max_quantity: 50 }
         sub_services:
-          - { key: lunch-box, name: { en: "Lunch box (rice, curry, dal)", bn: "লাঞ্চ বক্স (ভাত, তরকারি, ডাল)" }, unit: unit, price: 180, max_quantity: 50 }
-          - { key: lunch-box-veg, name: { en: Vegetable lunch box, bn: সবজি লাঞ্চ বক্স }, unit: unit, price: 150, max_quantity: 50 }
+          - { key: lunch-box, name: { en: "Lunch box (rice, curry, dal)", bn: "লাঞ্চ বক্স (ভাত, তরকারি, ডাল)" }, unit: unit, price: 180, max_quantity: 50, icon: lunch-box }
+          - { key: lunch-box-veg, name: { en: Vegetable lunch box, bn: সবজি লাঞ্চ বক্স }, unit: unit, price: 150, max_quantity: 50, icon: veg-lunch }
       - key: party-food
         name: { en: Party food, bn: পার্টির খাবার }
         icon: food
@@ -146,8 +146,8 @@ categories:
           - { en: Food hygiene, bn: খাদ্য পরিচ্ছন্নতা }
         schedule: { patterns: [once], windows: ["12:00-14:00", "19:00-21:00"], lead_hours: 24, cutoff: "18:00", unit: guests, min_quantity: 5, max_quantity: 300 }
         sub_services:
-          - { key: party-plate, name: { en: Party plate (per guest), bn: পার্টি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 350, max_quantity: 300 }
-          - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300 }
+          - { key: party-plate, name: { en: Party plate (per guest), bn: পার্টি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 350, max_quantity: 300, icon: party-platter }
+          - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300, icon: biryani }
   - key: monthly-bazar
     name: { en: Monthly Bazar, bn: মাসিক বাজার }
     icon: bazar
@@ -163,10 +163,20 @@ categories:
           - { en: Fair pricing, bn: ন্যায্য মূল্য }
           - { en: Fresh goods, bn: তাজা পণ্য }
         sub_services:
-          - { key: bazar-small, name: { en: Small family pack (2–3 people), bn: ছোট পরিবার প্যাক (২–৩ জন) }, unit: job, price: 6000, max_quantity: 1 }
-          - { key: bazar-medium, name: { en: Medium family pack (4–5 people), bn: মাঝারি পরিবার প্যাক (৪–৫ জন) }, unit: job, price: 9500, max_quantity: 1 }
-          - { key: bazar-large, name: { en: Large family pack (6+ people), bn: বড় পরিবার প্যাক (৬+ জন) }, unit: job, price: 14000, max_quantity: 1 }
-          - { key: bazar-shopping-service, name: { en: Shopping and delivery service, bn: কেনাকাটা ও ডেলিভারি সেবা }, unit: job, price: 300, max_quantity: 1 }
+          - { key: bazar-small, name: { en: Small family pack (2–3 people), bn: ছোট পরিবার প্যাক (২–৩ জন) }, unit: job, price: 6000, max_quantity: 1, icon: bazar-small }
+          - { key: bazar-medium, name: { en: Medium family pack (4–5 people), bn: মাঝারি পরিবার প্যাক (৪–৫ জন) }, unit: job, price: 9500, max_quantity: 1, icon: bazar-medium }
+          - { key: bazar-large, name: { en: Large family pack (6+ people), bn: বড় পরিবার প্যাক (৬+ জন) }, unit: job, price: 14000, max_quantity: 1, icon: bazar-large }
+          - { key: bazar-shopping-service, name: { en: Shopping and delivery service, bn: কেনাকাটা ও ডেলিভারি সেবা }, unit: job, price: 300, max_quantity: 1, icon: grocery-delivery }
+      - key: bazar-shopping
+        name: { en: Bazar shopping, bn: বাজার করে দেওয়া }
+        icon: bazar
+        model: shopping_list
+        required_level: 1
+        search_radius_m: 6000
+        level2_checklist:
+          - { en: Honest receipts, bn: সঠিক রসিদ }
+        sub_services:
+          - { key: shopper-fee, name: { en: Shopper fee, bn: বাজারকারীর ফি }, unit: job, price: 150, max_quantity: 1, icon: shopping-list }
 
 # Demo admin users (dev and staging only). Passwords come from SEED_ADMIN_PASSWORD.
 admins:

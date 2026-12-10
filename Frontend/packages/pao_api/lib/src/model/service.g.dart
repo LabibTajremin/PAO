@@ -27,6 +27,10 @@ abstract class _$ServiceCWProxy {
 
   Service requiresLevel2(bool requiresLevel2);
 
+  Service licenceRequirement(LicenceRequirement? licenceRequirement);
+
+  Service licenceTypeId(String? licenceTypeId);
+
   Service level2Checklist(List<LocalizedText>? level2Checklist);
 
   Service published(bool published);
@@ -54,6 +58,8 @@ abstract class _$ServiceCWProxy {
     int searchRadiusM,
     bool womenProvidersOnly,
     bool requiresLevel2,
+    LicenceRequirement? licenceRequirement,
+    String? licenceTypeId,
     List<LocalizedText>? level2Checklist,
     bool published,
     ServiceSchedule? schedule,
@@ -104,6 +110,14 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
       call(requiresLevel2: requiresLevel2);
 
   @override
+  Service licenceRequirement(LicenceRequirement? licenceRequirement) =>
+      call(licenceRequirement: licenceRequirement);
+
+  @override
+  Service licenceTypeId(String? licenceTypeId) =>
+      call(licenceTypeId: licenceTypeId);
+
+  @override
   Service level2Checklist(List<LocalizedText>? level2Checklist) =>
       call(level2Checklist: level2Checklist);
 
@@ -137,6 +151,8 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
     Object? searchRadiusM = const $CopyWithPlaceholder(),
     Object? womenProvidersOnly = const $CopyWithPlaceholder(),
     Object? requiresLevel2 = const $CopyWithPlaceholder(),
+    Object? licenceRequirement = const $CopyWithPlaceholder(),
+    Object? licenceTypeId = const $CopyWithPlaceholder(),
     Object? level2Checklist = const $CopyWithPlaceholder(),
     Object? published = const $CopyWithPlaceholder(),
     Object? schedule = const $CopyWithPlaceholder(),
@@ -191,6 +207,14 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
           ? _value.requiresLevel2
           // ignore: cast_nullable_to_non_nullable
           : requiresLevel2 as bool,
+      licenceRequirement: licenceRequirement == const $CopyWithPlaceholder()
+          ? _value.licenceRequirement
+          // ignore: cast_nullable_to_non_nullable
+          : licenceRequirement as LicenceRequirement?,
+      licenceTypeId: licenceTypeId == const $CopyWithPlaceholder()
+          ? _value.licenceTypeId
+          // ignore: cast_nullable_to_non_nullable
+          : licenceTypeId as String?,
       level2Checklist: level2Checklist == const $CopyWithPlaceholder()
           ? _value.level2Checklist
           // ignore: cast_nullable_to_non_nullable
@@ -257,6 +281,11 @@ Service _$ServiceFromJson(
     searchRadiusM: $checkedConvert('searchRadiusM', (v) => (v as num).toInt()),
     womenProvidersOnly: $checkedConvert('womenProvidersOnly', (v) => v as bool),
     requiresLevel2: $checkedConvert('requiresLevel2', (v) => v as bool),
+    licenceRequirement: $checkedConvert(
+      'licenceRequirement',
+      (v) => $enumDecodeNullable(_$LicenceRequirementEnumMap, v),
+    ),
+    licenceTypeId: $checkedConvert('licenceTypeId', (v) => v as String?),
     level2Checklist: $checkedConvert(
       'level2Checklist',
       (v) => (v as List<dynamic>?)
@@ -291,6 +320,9 @@ Map<String, dynamic> _$ServiceToJson(Service instance) => <String, dynamic>{
   'searchRadiusM': instance.searchRadiusM,
   'womenProvidersOnly': instance.womenProvidersOnly,
   'requiresLevel2': instance.requiresLevel2,
+  'licenceRequirement':
+      ?_$LicenceRequirementEnumMap[instance.licenceRequirement],
+  'licenceTypeId': ?instance.licenceTypeId,
   'level2Checklist': ?instance.level2Checklist?.map((e) => e.toJson()).toList(),
   'published': instance.published,
   'schedule': ?instance.schedule?.toJson(),
@@ -303,4 +335,11 @@ const _$ServiceModelEnumMap = {
   ServiceModel.listing: 'listing',
   ServiceModel.partnerReferral: 'partner_referral',
   ServiceModel.scheduledDelivery: 'scheduled_delivery',
+  ServiceModel.shoppingList: 'shopping_list',
+};
+
+const _$LicenceRequirementEnumMap = {
+  LicenceRequirement.off: 'off',
+  LicenceRequirement.optional: 'optional',
+  LicenceRequirement.required_: 'required',
 };

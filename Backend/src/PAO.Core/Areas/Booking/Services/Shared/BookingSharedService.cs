@@ -6,7 +6,7 @@ using PAO.Lib.Mapping;
 namespace PAO.Core.Areas.Booking.Services.Shared;
 
 /// <summary>The Booking contract for the other areas.</summary>
-public sealed class BookingSharedService(BookingQueries queries, IClock clock, IMapper mapper) : IBookingSharedService
+public sealed class BookingSharedService(BookingQueries queries, BookingInsightQueries insights, IClock clock, IMapper mapper) : IBookingSharedService
 {
     /// <inheritdoc />
     public async Task<BookingDetails> GetBooking(Guid bookingId, CancellationToken cancellationToken) =>
@@ -31,4 +31,12 @@ public sealed class BookingSharedService(BookingQueries queries, IClock clock, I
         var asMerchant = await queries.List(partyId, true, BookingStates.All, page, cancellationToken);
         return mapper.MapAll<BookingRow, BookingSummary>([.. asCustomer, .. asMerchant]);
     }
+
+    /// <inheritdoc />
+    public Task<IReadOnlyList<BookingCustomer>> FindCustomers(BookingSegment segment, CancellationToken cancellationToken) =>
+        queries.Customers(segment, segment.IdleDays is { } days ? clock.Now - TimeSpan.FromDays(days) : null, cancellationToken);
+
+    /// <inheritdoc />
+    public Task<BookingInsights> Insights(DateTimeOffset dayStart, DateTimeOffset dayEnd, DateTimeOffset weekStart, CancellationToken cancellationToken) =>
+        insights.Read(dayStart, dayEnd, weekStart, cancellationToken);
 }

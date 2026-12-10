@@ -298,6 +298,9 @@ line (`invalid configuration: …`). Give API, worker and migrate the same envir
 | `PUSH_ADAPTER` | no (default `log`); prod needs `fcm` | `fcm` | — |
 | `FCM_CREDENTIALS_FILE` | this or `FCM_CREDENTIALS_JSON` when `PUSH_ADAPTER=fcm` | `/etc/secrets/fcm.json` | path to the Firebase service-account JSON, mounted as a secret file (Render "Secret Files"); wins when both are set |
 | `FCM_CREDENTIALS_JSON` | this or `FCM_CREDENTIALS_FILE` when `PUSH_ADAPTER=fcm` | output of `base64 -w0 fcm.json` | the same JSON as a plain secret, raw or base64, for hosts without secret files (Fly, Railway) |
+| `LIVEKIT_URL` | staging and prod | `wss://calls.pao.com.bd` | the LiveKit server the apps join for free in-app calls (ADR-0053); `ws://localhost:7880` in development |
+| `LIVEKIT_API_KEY` | staging and prod | `APIxxxxxxxx` | from `livekit-server generate-keys` or LiveKit Cloud; issuer of call tokens |
+| `LIVEKIT_API_SECRET` | staging and prod | 32+ characters | signs call tokens; the same pair goes into the LiveKit server's `keys:` config |
 | `SEED_ADMIN_PASSWORD` | no | empty in prod | dev/staging only: password for the demo admins `seed` creates; ignored when `APP_ENV=prod` |
 | `ADMIN_PASSWORD` | only for `migrate create-admin` | — | the first super admin's password (§3.5); set it for that one run, never on the API or worker |
 | `JOBS_IN_API` | no (default `false`) | `true` on Render free, `false` with a worker | `true` makes the API also run the outbox relay and the scheduled jobs, for a deployment with no worker service (§3.4.1) |

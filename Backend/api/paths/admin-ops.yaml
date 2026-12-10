@@ -17,6 +17,24 @@ dashboard:
         $ref: ../components/responses.yaml#/Unauthenticated
       '403':
         $ref: ../components/responses.yaml#/Forbidden
+insights:
+  get:
+    operationId: getInsights
+    tags:
+    - Admin
+    summary: Supply, demand, busy hours and online time (A18, ADR-0054)
+    x-permission: dashboard:read
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/admin.yaml#/Insights
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
 bookings:
   get:
     operationId: listAdminBookings

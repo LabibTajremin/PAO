@@ -18,5 +18,7 @@ earlier releases wrote them; Notification, Audit, Merchant, Customer, Rating and
 | `booking.ExtraItemsDecided` | `proposalId`, `approved` |
 | `booking.BookingCompleted` | `totalPaisa`, `customerName`, `providerName`, `serviceName` — Billing's commission source |
 | `booking.BookingCancelled` | `by`, `reason`, `afterAcceptance` |
+| `booking.CallStarted` | `callId`, `to` (the side that rings) — Notification pushes `call_from_*` on `pao_calls` (ADR-0053) |
+| `booking.CallMissed` | `callId`, `to` (the side that missed it) — Notification sends `missed_call_from_*` |
 
 Consumed by `BookingSubscriptions` (handler `booking`): `identity.AccountDeleted`.

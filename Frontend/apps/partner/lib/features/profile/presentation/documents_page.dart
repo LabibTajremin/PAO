@@ -5,6 +5,8 @@ import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
+import 'package:pao_partner/features/licences/data/api_licence_repository.dart';
+import 'package:pao_partner/features/licences/presentation/licences_section.dart';
 import 'package:pao_partner/features/profile/data/api_profile_repository.dart';
 import 'package:pao_partner/features/profile/presentation/profile_labels.dart';
 import 'package:pao_partner/shared/formats.dart';
@@ -14,7 +16,8 @@ import 'package:pao_ui/pao_ui.dart';
 /// How long before expiry a document is flagged for renewal (P-11).
 const renewalWarning = Duration(days: 30);
 
-/// Documents, their review status and expiry (M31).
+/// Documents, their review status and expiry, then the licences the
+/// partner's services ask for (M31).
 class DocumentsPage extends StatelessWidget {
   /// Creates the page.
   const DocumentsPage({required this.services, super.key});
@@ -23,10 +26,19 @@ class DocumentsPage extends StatelessWidget {
   final AppServices services;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => LoadCubit<VerificationStatus>(
-      ApiProfileRepository(services.api).verification,
-    ).loading(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) => LoadCubit<VerificationStatus>(
+          ApiProfileRepository(services.api).verification,
+        ).loading(),
+      ),
+      BlocProvider(
+        create: (_) =>
+            LoadCubit<List<Licence>>(ApiLicenceRepository(services.api).list)
+                .loading(),
+      ),
+    ],
     child: Scaffold(
       appBar: PaoAppBar(title: context.t.profDocumentsTitle),
       body:
@@ -44,6 +56,7 @@ class DocumentsPage extends StatelessWidget {
                 children: [
                   for (final item in status.items)
                     _Document(item: item, now: services.now()),
+                  LicencesSection(now: services.now()),
                   const SizedBox(height: PaoSpace.xl),
                   PaoButton(
                     label: context.t.profDocumentsUpdate,

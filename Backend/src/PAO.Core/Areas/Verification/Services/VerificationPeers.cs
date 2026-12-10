@@ -37,6 +37,10 @@ public sealed class VerificationPeers(IServiceProvider services)
     public Task<IReadOnlyDictionary<Guid, MerchantProfile>> MerchantsById(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken) =>
         Merchants.GetMerchants(ids, cancellationToken);
 
+    /// <summary>Merchants whose name or phone matches `text`, at most `limit` (A17 search).</summary>
+    public async Task<IReadOnlyList<Guid>> Search(string text, int limit, CancellationToken cancellationToken) =>
+        [.. (await Merchants.SearchMerchants(new MerchantQuery { Text = text, Status = string.Empty, Limit = limit }, cancellationToken)).Select(m => m.Id)];
+
     /// <summary>Marks a document step done in the wizard.</summary>
     public Task<EnrolmentStatus> MarkStepDone(Guid id, string step, CancellationToken cancellationToken) =>
         Merchants.MarkStepDone(id, step, cancellationToken);
@@ -96,6 +100,10 @@ public sealed class VerificationPeers(IServiceProvider services)
     /// <summary>Every published service, so a page of the queue resolves its services with one call.</summary>
     public Task<IReadOnlyList<CatalogService>> Services(CancellationToken cancellationToken) =>
         services.GetRequiredService<ICatalogSharedService>().ListServices(cancellationToken);
+
+    /// <summary>Every licence type by id (ADR-0050).</summary>
+    public async Task<Dictionary<Guid, LicenceTypeView>> LicenceTypes(CancellationToken cancellationToken) =>
+        (await services.GetRequiredService<ICatalogSharedService>().ListLicenceTypes(cancellationToken)).ToDictionary(t => t.Id);
 
     /// <summary>The verification rules from the platform settings (A-10).</summary>
     public async Task<VerificationSettings> Settings(CancellationToken cancellationToken)

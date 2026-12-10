@@ -19,6 +19,7 @@ final Map<String, String> _screens = {
   'bookings': Routes.bookings,
   'booking': Routes.booking(bookings.bookingId),
   'notifications': Routes.notifications,
+  'inbox': Routes.inbox,
   'account': Routes.account,
   'addresses': Routes.accountPage('addresses'),
   'language': Routes.accountPage('language'),
@@ -70,6 +71,31 @@ Future<Harness> _signedIn(WidgetTester tester) async {
     'unreadCount': 1,
   });
   _reply(h, '/v1/customer/subscriptions', {'items': <Object>[]});
+  _reply(h, '/v1/customer/inbox', {
+    'items': [
+      {
+        'id': 'o1',
+        'kind': 'offer',
+        'title': 'Nadia, 20% off your next clean',
+        'body': 'Book any cleaning service this week.',
+        'code': 'EID-7KQ2M9XA',
+        'discountPercent': 20,
+        'discountCapPaisa': 20000,
+        'expiresAt': '2026-10-20T00:00:00Z',
+        'read': false,
+        'createdAt': '2026-10-09T03:00:00Z',
+      },
+      {
+        'id': 'm1',
+        'kind': 'message',
+        'title': 'Eid Mubarak',
+        'body': 'From all of us at PAO.',
+        'read': true,
+        'createdAt': '2026-10-08T03:00:00Z',
+      },
+    ],
+    'unreadCount': 1,
+  });
   return h;
 }
 

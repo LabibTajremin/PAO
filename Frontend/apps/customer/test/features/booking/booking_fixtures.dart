@@ -95,10 +95,11 @@ Map<String, Object?> line({
 };
 
 /// The provider on a booking; the phone only after acceptance.
-Map<String, Object?> party({String? phone = '01711111111'}) => {
+Map<String, Object?> party({String? phone = '01711111111', String? photo}) => {
   'id': 'p1',
   'name': 'Rahim Uddin',
   'phone': ?phone,
+  'photoUrl': ?photo,
   'badge': 'verified',
   'rating': 4.8,
   'ratingCount': 132,

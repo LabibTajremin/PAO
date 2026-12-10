@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using PAO.Core.Areas.Admin.Features.Dashboard.Queries;
+using PAO.Core.Areas.Admin.Features.Insights.Queries;
 using PAO.Core.Areas.Admin.Features.People.Commands;
 using PAO.Core.Areas.Admin.Features.People.Queries;
 using PAO.Core.Areas.Admin.Features.Settings.Commands;
@@ -41,6 +42,19 @@ public sealed class DashboardController(IMediator mediator) : ControllerBase
     [HttpGet]
     [Admin(Permission = "dashboard:read")]
     public Task<DashboardView> Get() => mediator.Send(new GetDashboard(), HttpContext.RequestAborted);
+}
+
+/// <summary>The insights panel (A18).</summary>
+[ApiController]
+[Area("Admin")]
+[Route("v1/admin/insights")]
+[ErrorMap(typeof(AdminErrorMap))]
+public sealed class InsightsController(IMediator mediator) : ControllerBase
+{
+    /// <summary>getInsights.</summary>
+    [HttpGet]
+    [Admin(Permission = "dashboard:read")]
+    public Task<InsightsView> Get() => mediator.Send(new GetInsights(), HttpContext.RequestAborted);
 }
 
 /// <summary>Provider search, detail and status (A-05).</summary>

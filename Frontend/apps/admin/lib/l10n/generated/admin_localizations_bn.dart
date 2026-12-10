@@ -665,12 +665,6 @@ class AdminL10nBn extends AdminL10n {
   String get verifyQueueEmpty => 'পর্যালোচনার অপেক্ষায় কোনো প্রোভাইডার নেই।';
 
   @override
-  String get verifyFilterItem => 'অপেক্ষমাণ আইটেম';
-
-  @override
-  String get verifyFilterAll => 'সব আইটেম';
-
-  @override
   String get verifyColProvider => 'প্রোভাইডার';
 
   @override
@@ -1792,7 +1786,7 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get iconRules =>
-      'লাইব্রেরির আইকন, অথবা আপনার নিজের: ১০০ KB পর্যন্ত SVG, অথবা স্বচ্ছ পটভূমির বর্গাকার PNG বা WebP, কমপক্ষে ৯৬ × ৯৬ এবং ২০০ KB পর্যন্ত। অ্যাপ এটি অ্যাকসেন্ট রঙে দেখায়।';
+      'লাইব্রেরির আইকন, অথবা আপনার নিজের: বর্গাকার PNG বা WebP ছবি, কমপক্ষে ৯৬ × ৯৬ এবং ২০০ KB পর্যন্ত, সাদা বৃত্তের উপর দেখানো হয়; অথবা ১০০ KB পর্যন্ত SVG, অ্যাকসেন্ট রঙে আঁকা হয়।';
 
   @override
   String get iconTabLibrary => 'লাইব্রেরি';
@@ -1993,4 +1987,438 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get catalogScheduleMin => 'সর্বনিম্ন পরিমাণ';
+
+  @override
+  String get homeLayoutOpen => 'হোম লেআউট';
+
+  @override
+  String get homeLayoutTitle => 'হোম লেআউট';
+
+  @override
+  String get homeLayoutSubtitle =>
+      'টাইলের ক্রম, ব্যাজ এবং প্রতিটি অ্যাপের হোমে কী দেখাবে';
+
+  @override
+  String get homeLayoutCustomer => 'কাস্টমার অ্যাপ';
+
+  @override
+  String get homeLayoutPartner => 'পার্টনার অ্যাপ';
+
+  @override
+  String get homeLayoutPreview => 'প্রিভিউ';
+
+  @override
+  String get homeLayoutLive => 'লাইভ';
+
+  @override
+  String get homeLayoutPreviewBody => 'সেভ না করা পরিবর্তন আগে এখানে দেখা যায়';
+
+  @override
+  String get homeLayoutShown => 'হোমে দেখান';
+
+  @override
+  String homeLayoutPlace(String place) {
+    return 'অবস্থান $place';
+  }
+
+  @override
+  String get homeLayoutOverflow => 'শুধু প্রথম ৭টি জায়গা পায়';
+
+  @override
+  String get homeLayoutHidden => 'লুকানো';
+
+  @override
+  String get homeLayoutBadgeNone => 'ব্যাজ নেই';
+
+  @override
+  String get homeLayoutBadgeCustom => 'নিজের লেখা';
+
+  @override
+  String get homeLayoutCustomTitle => 'ব্যাজের লেখা';
+
+  @override
+  String get homeLayoutSaved => 'হোম লেআউট সেভ হয়েছে';
+
+  @override
+  String get homeLayoutTileEarnings => 'আয়';
+
+  @override
+  String get homeLayoutTileJobs => 'কাজের অনুরোধ';
+
+  @override
+  String get homeLayoutTileDocuments => 'লাইসেন্স';
+
+  @override
+  String get homeLayoutTileSchedule => 'সময়সূচি';
+
+  @override
+  String get homeLayoutTileRatings => 'রেটিং';
+
+  @override
+  String get homeLayoutTileTraining => 'প্রশিক্ষণ';
+
+  @override
+  String get homeLayoutTileHelp => 'সাহায্য';
+
+  @override
+  String get verifySearchHint => 'নাম বা ফোন নম্বর দিয়ে পার্টনার খুঁজুন';
+
+  @override
+  String get verifyColPhone => 'ফোন';
+
+  @override
+  String verifySectionWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন অপেক্ষায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন কেউ নেয়নি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionOldest(String when) {
+    return 'সবচেয়ে পুরোনো: $when';
+  }
+
+  @override
+  String get verifyClaimNext => 'পরেরটি নিন';
+
+  @override
+  String get verifySectionClear => 'এই সেকশনে এখন নেওয়ার মতো কিছু নেই।';
+
+  @override
+  String get verifySectionsNone =>
+      'আপনার এখনো কোনো যাচাই সেকশন নেই। আপনার রোলে সেকশন দিতে সুপার অ্যাডমিনকে বলুন।';
+
+  @override
+  String get navCampaigns => 'অফার';
+
+  @override
+  String get campaignsTitle => 'অফার ও মেসেজ';
+
+  @override
+  String get campaignsSubtitle =>
+      'কাস্টমারদের ইনবক্সে পার্সোনাল অফার বা মেসেজ পাঠান';
+
+  @override
+  String get campaignOffer => 'অফার';
+
+  @override
+  String get campaignMessage => 'মেসেজ';
+
+  @override
+  String get campaignTitleField => 'শিরোনাম';
+
+  @override
+  String get campaignBodyField => 'লেখা';
+
+  @override
+  String campaignNameHint(String token) {
+    return '$token এর জায়গায় প্রত্যেক কাস্টমারের নাম বসবে';
+  }
+
+  @override
+  String get campaignPercent => 'ছাড় %';
+
+  @override
+  String get campaignCap => 'সর্বোচ্চ ৳ (ঐচ্ছিক)';
+
+  @override
+  String get campaignPrefix => 'কোডের শুরু (ঐচ্ছিক)';
+
+  @override
+  String get campaignDays => 'কত দিন চলবে (খালি থাকলে ১৪)';
+
+  @override
+  String get campaignAudience => 'কাকে পাঠাবেন';
+
+  @override
+  String get campaignOne => 'একজন কাস্টমার';
+
+  @override
+  String get campaignSegment => 'একটা সেগমেন্ট';
+
+  @override
+  String get campaignAll => 'সবাই';
+
+  @override
+  String get campaignCustomer => 'কাস্টমারের ফোন বা নাম';
+
+  @override
+  String get campaignService => 'এই সার্ভিস নিয়েছেন';
+
+  @override
+  String get campaignAnyService => 'যেকোনো সার্ভিস';
+
+  @override
+  String get campaignArea => 'এলাকা';
+
+  @override
+  String get campaignIdle => 'শেষ বুকিং অন্তত এত দিন আগে';
+
+  @override
+  String get campaignPush => 'পুশ নোটিফিকেশনও পাঠান';
+
+  @override
+  String get campaignNow => 'এখনই পাঠান';
+
+  @override
+  String get campaignLater => 'পরে পাঠান';
+
+  @override
+  String get campaignPickTime => 'সময় বাছুন';
+
+  @override
+  String get campaignSend => 'পাঠান';
+
+  @override
+  String get campaignScheduled =>
+      'শিডিউল হয়েছে। সময় হলে এক মিনিটের মধ্যে যাবে।';
+
+  @override
+  String get campaignNoCustomer => 'এই ফোন বা নামে কোনো কাস্টমার নেই।';
+
+  @override
+  String get campaignFailed => 'পাঠানো যায়নি। ঘরগুলো দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get campaignListEmpty => 'এখনো কিছু পাঠানো হয়নি';
+
+  @override
+  String campaignRecipients(int count) {
+    return '$count জন কাস্টমার';
+  }
+
+  @override
+  String get campaignStatusScheduled => 'শিডিউল করা';
+
+  @override
+  String get campaignStatusSent => 'পাঠানো হয়েছে';
+
+  @override
+  String get catalogLicence => 'লাইসেন্স';
+
+  @override
+  String get catalogLicenceOff => 'বন্ধ';
+
+  @override
+  String get catalogLicenceOptional => 'ঐচ্ছিক';
+
+  @override
+  String get catalogLicenceRequired => 'আবশ্যক';
+
+  @override
+  String get catalogLicenceType => 'লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypesOpen => 'লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypesTitle => 'লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypesSubtitle =>
+      'কোনো সেবা পার্টনারদের কাছে যে লাইসেন্স চাইতে পারে।';
+
+  @override
+  String get licenceTypesEmpty => 'এখনো কোনো লাইসেন্সের ধরন নেই';
+
+  @override
+  String get licenceTypeNew => 'নতুন লাইসেন্সের ধরন';
+
+  @override
+  String get licenceTypeEdit => 'লাইসেন্সের ধরন সম্পাদনা';
+
+  @override
+  String get licenceTypeActive => 'সেবাগুলো এটি চাইতে পারে';
+
+  @override
+  String get licenceTypeActiveHint =>
+      'বন্ধ করলে নতুন সেবা এটি ব্যবহার করবে না; পার্টনারদের লাইসেন্স থেকে যাবে।';
+
+  @override
+  String get licenceTypeOn => 'চালু';
+
+  @override
+  String get licenceTypeOff => 'বন্ধ';
+
+  @override
+  String get licenceReviewTitle => 'লাইসেন্স';
+
+  @override
+  String get licenceRejectTitle => 'এই লাইসেন্স বাতিল করুন';
+
+  @override
+  String licencePhoto(int n) {
+    return 'ছবি $n';
+  }
+
+  @override
+  String licencePhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি ছবি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String licenceTyped(String number, String date) {
+    return 'নম্বর $number · মেয়াদ $date পর্যন্ত';
+  }
+
+  @override
+  String get licenceExpired => 'মেয়াদ শেষ';
+
+  @override
+  String get licenceStatusMissing => 'যোগ করা হয়নি';
+
+  @override
+  String get licenceStatusPending => 'অপেক্ষায়';
+
+  @override
+  String get licenceStatusApproved => 'অনুমোদিত';
+
+  @override
+  String get licenceStatusRejected => 'বাতিল';
+
+  @override
+  String get catalogModelShopping => 'বাজারের তালিকা';
+
+  @override
+  String get menuPhotosTitle => 'মেনুর ছবি';
+
+  @override
+  String get menuPhotosSubtitle =>
+      'অনুমোদনের পরেই কাস্টমাররা ক্যাটারারের ছবি দেখেন';
+
+  @override
+  String get menuPhotosEmpty => 'এখানে কোনো মেনুর ছবি নেই';
+
+  @override
+  String get menuPhotoPending => 'অপেক্ষমাণ';
+
+  @override
+  String get menuPhotoApproved => 'অনুমোদিত';
+
+  @override
+  String get menuPhotoRejected => 'অনুমোদিত হয়নি';
+
+  @override
+  String get menuPhotoRejectTitle => 'এই মেনুর ছবি বাতিল করুন';
+
+  @override
+  String menuPhotoUploaded(String date) {
+    return 'আপলোড $date';
+  }
+
+  @override
+  String get navInsights => 'ইনসাইট';
+
+  @override
+  String get insTitle => 'ইনসাইট';
+
+  @override
+  String insUpdated(String time) {
+    return 'আজ ঢাকায় · হালনাগাদ $time · প্রতি মিনিটে রিফ্রেশ হয়';
+  }
+
+  @override
+  String get insRequested => 'আজকের সেবা';
+
+  @override
+  String get insCompleted => 'সম্পন্ন';
+
+  @override
+  String get insMissed => 'মিস হওয়া অনুরোধ';
+
+  @override
+  String get insOnlineNow => 'এখন অনলাইনে পার্টনার';
+
+  @override
+  String get insAverageOnline => 'গড় অনলাইন সময়';
+
+  @override
+  String insDuration(String hours, String minutes) {
+    return '$hours ঘ $minutes মি';
+  }
+
+  @override
+  String get insBusyHours => 'ব্যস্ত সময় · আজ প্রতি ঘণ্টার অনুরোধ';
+
+  @override
+  String insBusiest(String hour) {
+    return 'সবচেয়ে ব্যস্ত সময়: $hour';
+  }
+
+  @override
+  String get insNoRequests => 'আজ এখনো কোনো অনুরোধ নেই।';
+
+  @override
+  String insHourTip(String hour, String count) {
+    return '$hour: $countটি অনুরোধ';
+  }
+
+  @override
+  String get insByCategory => 'ক্যাটাগরি অনুযায়ী পার্টনার';
+
+  @override
+  String get insCategory => 'ক্যাটাগরি';
+
+  @override
+  String get insPartners => 'পার্টনার';
+
+  @override
+  String get insToday => 'আজ';
+
+  @override
+  String get insNoServices => 'এখনো কোনো সেবা নেই।';
+
+  @override
+  String get insAreas => 'এলাকায় চাহিদা বনাম পার্টনার';
+
+  @override
+  String get insArea => 'এলাকা';
+
+  @override
+  String get insNearby => 'কাছের পার্টনার';
+
+  @override
+  String get insWeekRequests => 'অনুরোধ (৭ দিন)';
+
+  @override
+  String get insGap => 'ঘাটতি';
+
+  @override
+  String get insShort => 'কম';
+
+  @override
+  String get insNoAreas => 'গত ৭ দিনে কোনো অনুরোধ নেই।';
+
+  @override
+  String get insOnlineTime => 'আজকের অনলাইন সময়';
+
+  @override
+  String get insPartner => 'পার্টনার';
+
+  @override
+  String get insOnline => 'অনলাইন';
+
+  @override
+  String get insJobs => 'কাজ';
+
+  @override
+  String get insNoOnline => 'আজ কোনো পার্টনার অনলাইনে আসেননি।';
 }

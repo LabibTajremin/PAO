@@ -68,6 +68,7 @@ public sealed class BookingMappingProfile : IMappingProfile
             Number = BookingNumbers.Format(r.Row.Number),
             Status = r.Row.Status,
             ServiceName = r.Row.ServiceName,
+            ServiceId = r.Row.ServiceId,
             CounterpartName = r.Counterpart,
             Timing = r.Row.Scheduled ? "scheduled" : "asap",
             ScheduledAt = Iso(r.Row.ScheduledAt),

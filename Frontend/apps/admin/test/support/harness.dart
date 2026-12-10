@@ -15,6 +15,7 @@ import 'package:pao_ui/pao_ui.dart';
 /// Every admin screen, for a super admin.
 final List<String> allScreens = [
   for (var i = 1; i <= 12; i++) 'A${'$i'.padLeft(2, '0')}',
+  'A16',
 ];
 
 /// Every admin permission (docs/build/02-architecture.md §6).

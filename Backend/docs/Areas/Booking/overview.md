@@ -16,6 +16,8 @@ Code: `src/PAO.Core/Areas/Booking/`; contracts: `src/PAO.Lib/Areas/Booking/`. Ba
 | `BookingTransitions` | the moves (accept, reject, time out, cancel, advance, start, propose, decide, complete) with `Stamp` and `CodeLimits` |
 | `BookingAccess` | loads and changes bookings for one party (others' bookings are not found) and fills the fields every event carries; `Side` |
 | `BookingPricing` | bookable services, prices from one catalog read, the launch area, both sides' eligibility |
+| `ShoppingLists` | Bazar lists (ADR-0051): checks and stores the list, shows it with signed photo links, records the receipt with the new total in one transaction, and refuses completing a Bazar job without one (`booking.receipt_missing`) |
+| `Calls` | In-app calls (ADR-0053): rings the other side of an active booking with `CallStarted`, answers, hangs up (`CallMissed` when the caller gives up), lists the call log, and signs LiveKit tokens per call room through `LiveKitTokens` |
 | `BookingPeers` | Catalog, Customer, Identity, Merchant, Verification, Media, Admin, Rating and Billing, resolved on first use; `EnsureCanAccept` is the one place Billing's due limit is checked before an accept (ADR-0035 §3) |
 | `BookingSides` | what each side sees: the provider gets the exact address and either side the other's phone only after acceptance; support sees all |
 | `BookingPaging` | keyset pages over (time, id) with one look-ahead row |
@@ -43,3 +45,5 @@ Mapping: `BookingMappingProfile`, `BookingRecordProfile`. Jobs: `BookingExpiryJo
   while no `IBillingSharedService` is registered there is nothing to check.
 - Completion: `booking.BookingCompleted` carries the merchant (`providerId`) and the final
   `totalPaisa`, which is what Billing debits its commission from (ADR-0035 §2).
+- Bazar: `BookingCompleted` also carries `receiptPaisa`; Billing takes its commission from
+  the total minus the receipt, so the groceries earn no commission (ADR-0051).

@@ -13,12 +13,11 @@ Future<void> signUp(
   String phone,
 ) async {
   await tapText(tester, 'Skip');
-  await typeInto(tester, 'Mobile number', phone);
+  await typePhone(tester, phone);
   await tapText(tester, 'Send OTP');
   await pumpUntil(tester, find.text('Enter the 6-digit code'));
   await enterCode(tester, await stack.lastCode(phone));
-  await typeInto(tester, 'Your name', 'Nusrat Jahan');
-  await tapText(tester, 'Continue');
+  await verifyIdentity(tester);
   await tapText(tester, 'Allow location access');
   await typeInto(tester, 'Search for an address', 'গুলশান ২');
   await pumpUntil(tester, find.text('Gulshan 2'));
@@ -28,10 +27,22 @@ Future<void> signUp(
   await pumpUntil(tester, find.text('Services'));
 }
 
-/// From home, chooses one ceiling fan installation (C09) and opens the
-/// provider list (C10).
+/// Profile set-up (C05): a live selfie kept on review, both NID sides read
+/// by the stub reader, then gender.
+Future<void> verifyIdentity(WidgetTester tester) async {
+  await tapText(tester, 'Take a live selfie');
+  await tapText(tester, 'OK');
+  await tapText(tester, 'Front side');
+  await tapText(tester, 'Back side');
+  await pumpUntil(tester, find.textContaining('Scanned'));
+  await tapText(tester, 'Female');
+  await tapText(tester, 'Continue');
+}
+
+/// From the home bento, chooses one ceiling fan installation (C09) and
+/// opens the provider list (C10).
 Future<void> chooseService(WidgetTester tester) async {
-  await tapText(tester, 'Electrical');
+  await tapText(tester, 'Electrician');
   final tile = find.ancestor(
     of: find.text('Ceiling fan installation'),
     matching: find.byType(PaoCard),

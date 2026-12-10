@@ -15,10 +15,10 @@ namespace PAO.Core.Areas.Customer.Services;
 public sealed class CustomerPeers(IServiceProvider services)
 {
     /// <summary>
-    /// Checks that `mediaId` is a confirmed avatar upload owned by `ownerId` and marks it
-    /// attached; `customer.invalid_photo` otherwise.
+    /// Checks that `mediaId` is a confirmed upload with `purpose` owned by `ownerId` and marks
+    /// it attached; `customer.invalid_photo` otherwise.
     /// </summary>
-    public async Task AttachAvatar(Guid ownerId, Guid mediaId, CancellationToken cancellationToken)
+    public async Task Attach(Guid ownerId, Guid mediaId, string purpose, CancellationToken cancellationToken)
     {
         var media = services.GetRequiredService<IMediaSharedService>();
         MediaObject? found;
@@ -30,7 +30,7 @@ public sealed class CustomerPeers(IServiceProvider services)
         {
             found = null;
         }
-        if (found is null || found.OwnerId != ownerId || found.Purpose != MediaPurpose.Avatar || !found.Confirmed)
+        if (found is null || found.OwnerId != ownerId || found.Purpose != purpose || !found.Confirmed)
         {
             throw new DomainException(CustomerReasons.InvalidPhoto);
         }

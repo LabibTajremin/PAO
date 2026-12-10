@@ -27,6 +27,8 @@ public static partial class NotificationTemplates
         ["document_rejected"] = (new("Document needs attention", "Your {{item}} was not approved: {{reason}}"), new("নথি ঠিক করুন", "আপনার {{item}} অনুমোদিত হয়নি: {{reason}}")),
         ["document_expired"] = (new("Document expired", "Your {{item}} has expired. Renew it to receive bookings again."), new("নথির মেয়াদ শেষ", "আপনার {{item}}-এর মেয়াদ শেষ। আবার বুকিং পেতে নবায়ন করুন।")),
         ["document_expiring"] = (new("Document expiring soon", "Your {{item}} expires in {{days}} days."), new("নথির মেয়াদ শেষ হতে চলেছে", "আপনার {{item}}-এর মেয়াদ {{days}} দিনের মধ্যে শেষ হবে।")),
+        ["licence_expiring"] = (new("Licence expiring soon", "Your licence for {{service}} expires in {{days}} days. Renew it so customers keep trusting you."), new("লাইসেন্সের মেয়াদ শেষ হতে চলেছে", "{{service}}-এর লাইসেন্সের মেয়াদ {{days}} দিনের মধ্যে শেষ হবে। নবায়ন করে নিন।")),
+        ["licence_expired"] = (new("Licence expired", "Your licence for {{service}} has expired. Customers now see a warning; renew it and add the new one."), new("লাইসেন্সের মেয়াদ শেষ", "{{service}}-এর লাইসেন্সের মেয়াদ শেষ। গ্রাহকরা এখন সতর্কবার্তা দেখছেন; নবায়ন করে নতুনটি যোগ করুন।")),
         ["level2_scheduled"] = (new("Skill check scheduled", "Your Level 2 session is at {{location}} on {{when}}."), new("দক্ষতা যাচাই নির্ধারিত", "আপনার লেভেল ২ সেশন {{when}} তারিখে {{location}}-এ।")),
         ["commission_charged"] = (new("Commission added", "PAO commission of ৳{{amount}} was added. Your due is ৳{{due}}."), new("কমিশন যোগ হয়েছে", "৳{{amount}} পাও কমিশন যোগ হয়েছে। আপনার বকেয়া ৳{{due}}।")),
         ["due_limit_reached"] = (new("Pay your due to take jobs", "Your due is ৳{{due}}, above the limit. Pay it from Billing to accept new jobs."), new("কাজ নিতে বকেয়া পরিশোধ করুন", "আপনার বকেয়া ৳{{due}}, সীমার বেশি। নতুন কাজ নিতে বিলিং থেকে পরিশোধ করুন।")),
@@ -41,6 +43,10 @@ public static partial class NotificationTemplates
         ["delivery_declined"] = (new("Delivery not possible", "There is no {{service}} delivery on {{date}} for order {{number}}."), new("ডেলিভারি হবে না", "অর্ডার {{number}}-এর {{date}} তারিখে {{service}} ডেলিভারি হবে না।")),
         ["delivery_tomorrow"] = (new("Delivery tomorrow", "{{service}} arrives on {{date}} between {{window}}. Pay cash on delivery."), new("আগামীকাল ডেলিভারি", "{{date}} তারিখে {{window}}-এর মধ্যে {{service}} পৌঁছাবে। ডেলিভারির সময় নগদে পরিশোধ করুন।")),
         ["deliveries_tomorrow"] = (new("Delivery to prepare", "{{service}} for {{customer}} on {{date}}, {{window}} ({{number}})."), new("ডেলিভারির প্রস্তুতি", "{{date}}, {{window}}: {{customer}}-এর জন্য {{service}} ({{number}})।")),
+        ["call_from_provider"] = (new("{{provider}} is calling", "About booking {{number}}. Open PAO to answer."), new("{{provider}} কল করছেন", "বুকিং {{number}} নিয়ে। ধরতে PAO খুলুন।")),
+        ["call_from_customer"] = (new("{{customer}} is calling", "About job {{number}}. Open PAO Partner to answer."), new("{{customer}} কল করছেন", "কাজ {{number}} নিয়ে। ধরতে PAO Partner খুলুন।")),
+        ["missed_call_from_provider"] = (new("Missed call", "You missed a call from {{provider}} about booking {{number}}."), new("মিসড কল", "বুকিং {{number}} নিয়ে {{provider}}-এর কল ধরতে পারেননি।")),
+        ["missed_call_from_customer"] = (new("Missed call", "You missed a call from {{customer}} about job {{number}}."), new("মিসড কল", "কাজ {{number}} নিয়ে {{customer}}-এর কল ধরতে পারেননি।")),
         ["complaint_resolved"] = (new("Report resolved", "Your report {{ticket}} has been resolved."), new("অভিযোগের সমাধান", "আপনার অভিযোগ {{ticket}}-এর সমাধান হয়েছে।")),
     };
 

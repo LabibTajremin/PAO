@@ -113,7 +113,7 @@ abstract class CustomerL10n {
   /// C03 explanation
   ///
   /// In en, this message translates to:
-  /// **'We will text you a code to sign in.'**
+  /// **'Your everyday helping app in Bangladesh'**
   String get authPhoneBody;
 
   /// C03 sheet heading
@@ -145,18 +145,6 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Send code'**
   String get authSendCode;
-
-  /// C03 consent note
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to PAO\'s terms and privacy policy.'**
-  String get authTermsNote;
-
-  /// C03 link to C28
-  ///
-  /// In en, this message translates to:
-  /// **'Read the terms and privacy policy'**
-  String get authTermsLink;
 
   /// C04 heading
   ///
@@ -191,13 +179,13 @@ abstract class CustomerL10n {
   /// C05 explanation
   ///
   /// In en, this message translates to:
-  /// **'Tell providers what to call you. A photo is optional.'**
+  /// **'Start with a live selfie, then photograph your NID. We’ll read your details from it.'**
   String get authProfileBody;
 
   /// C05 name field
   ///
   /// In en, this message translates to:
-  /// **'Your name'**
+  /// **'Full name'**
   String get authProfileName;
 
   /// C05 invalid name
@@ -206,11 +194,233 @@ abstract class CustomerL10n {
   /// **'Enter a name of 2 to 80 characters.'**
   String get authProfileNameInvalid;
 
-  /// C05 photo button
+  /// C05 heading above the steps
   ///
   /// In en, this message translates to:
-  /// **'Add a photo'**
-  String get authProfileAddPhoto;
+  /// **'Verify it’s really you'**
+  String get authVerifyTitle;
+
+  /// C05 step 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Live selfie'**
+  String get authStepSelfie;
+
+  /// C05 step 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'2 · National ID card'**
+  String get authStepCard;
+
+  /// C05 step 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'3 · Your details'**
+  String get authStepDetails;
+
+  /// C05 required badge
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get authRequired;
+
+  /// C05 selfie button
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live selfie'**
+  String get authSelfieTake;
+
+  /// C05 selfie done title
+  ///
+  /// In en, this message translates to:
+  /// **'Selfie added'**
+  String get authSelfieAdded;
+
+  /// C05 selfie done body
+  ///
+  /// In en, this message translates to:
+  /// **'Taken with the camera just now.'**
+  String get authSelfieAddedBody;
+
+  /// C05 retake button
+  ///
+  /// In en, this message translates to:
+  /// **'Retake selfie'**
+  String get authSelfieRetake;
+
+  /// C05 selfie rule
+  ///
+  /// In en, this message translates to:
+  /// **'Camera only — gallery photos are not accepted.'**
+  String get authSelfieCameraOnly;
+
+  /// C05 selfie missing
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live selfie to continue.'**
+  String get authSelfieMissing;
+
+  /// C05c heading
+  ///
+  /// In en, this message translates to:
+  /// **'Check your selfie'**
+  String get authSelfieReviewTitle;
+
+  /// C05c question
+  ///
+  /// In en, this message translates to:
+  /// **'Is your face clear and well lit?'**
+  String get authSelfieReviewBody;
+
+  /// C05c retake
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get authRetake;
+
+  /// C05c accept
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get authSelfieOk;
+
+  /// C05 NID front slot
+  ///
+  /// In en, this message translates to:
+  /// **'Front side'**
+  String get authCardFront;
+
+  /// C05 NID back slot
+  ///
+  /// In en, this message translates to:
+  /// **'Back side'**
+  String get authCardBack;
+
+  /// C05 NID front done
+  ///
+  /// In en, this message translates to:
+  /// **'Front side added'**
+  String get authCardFrontAdded;
+
+  /// C05 NID back done
+  ///
+  /// In en, this message translates to:
+  /// **'Back side added'**
+  String get authCardBackAdded;
+
+  /// C05 NID slot hint
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to take a photo'**
+  String get authCardTake;
+
+  /// C05 NID missing
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph both sides of your NID.'**
+  String get authCardMissing;
+
+  /// C05 OCR running
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your NID…'**
+  String get authCardReading;
+
+  /// C05 OCR done
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned — we filled in your details below.'**
+  String get authCardScanned;
+
+  /// C05 OCR found nothing
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t read the card. Please type your details.'**
+  String get authCardUnread;
+
+  /// C05 details explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Read from your NID. Tap any field to change it.'**
+  String get authDetailsBody;
+
+  /// C05 chip on a field read from the card
+  ///
+  /// In en, this message translates to:
+  /// **'From NID'**
+  String get authFromNid;
+
+  /// C05 birth date field
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get authBirth;
+
+  /// C05 birth date missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your date of birth.'**
+  String get authBirthMissing;
+
+  /// C05 NID number field
+  ///
+  /// In en, this message translates to:
+  /// **'NID number (optional)'**
+  String get authNidNumber;
+
+  /// C05 invalid NID number
+  ///
+  /// In en, this message translates to:
+  /// **'An NID number has 10, 13 or 17 digits.'**
+  String get authNidInvalid;
+
+  /// C05 gender label
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get authGender;
+
+  /// C05 gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get authGenderMale;
+
+  /// C05 gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get authGenderFemale;
+
+  /// C05 why gender is asked
+  ///
+  /// In en, this message translates to:
+  /// **'Used for women-only services and to personalise the app.'**
+  String get authGenderHint;
+
+  /// C05 gender missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your gender.'**
+  String get authGenderMissing;
+
+  /// C05 email field
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get authEmail;
+
+  /// C05 invalid email
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authEmailInvalid;
+
+  /// C05 footnote
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit these details later in your profile.'**
+  String get authEditLater;
 
   /// Splash tagline
   ///
@@ -245,43 +455,43 @@ abstract class CustomerL10n {
   /// C02 title
   ///
   /// In en, this message translates to:
-  /// **'Find help nearby'**
+  /// **'Help, right at your door'**
   String get onbSlide1Title;
 
   /// C02 body
   ///
   /// In en, this message translates to:
-  /// **'Electricians, plumbers, cleaners and more, close to your home.'**
+  /// **'Electricians, plumbers, cleaners and more, close to you in Dhaka.'**
   String get onbSlide1Body;
 
   /// C31 title
   ///
   /// In en, this message translates to:
-  /// **'Verified providers'**
+  /// **'Every provider is verified'**
   String get onbSlide2Title;
 
   /// C31 body
   ///
   /// In en, this message translates to:
-  /// **'Every provider\'s NID, police clearance and skills are checked before they work.'**
+  /// **'Each one shows a national ID and, where the job needs it, a licence before they can work.'**
   String get onbSlide2Body;
 
   /// C32 title
   ///
   /// In en, this message translates to:
-  /// **'Fixed prices, pay in cash'**
+  /// **'Fair price. Pay in cash.'**
   String get onbSlide3Title;
 
   /// C32 body
   ///
   /// In en, this message translates to:
-  /// **'See the price before you book. Pay the provider in cash when the job is done.'**
+  /// **'See the price before you book, and pay only after the job is done.'**
   String get onbSlide3Body;
 
   /// C18 title
   ///
   /// In en, this message translates to:
-  /// **'My bookings'**
+  /// **'Activities'**
   String get bookingsTitle;
 
   /// C18 tab
@@ -299,25 +509,25 @@ abstract class CustomerL10n {
   /// C58 title
   ///
   /// In en, this message translates to:
-  /// **'No upcoming bookings'**
+  /// **'No upcoming activities'**
   String get bookingsEmptyUpcoming;
 
   /// C58 body
   ///
   /// In en, this message translates to:
-  /// **'Book a verified provider and the booking will show up here.'**
+  /// **'Book a verified provider and it will show up here.'**
   String get bookingsEmptyUpcomingBody;
 
   /// Empty past tab title
   ///
   /// In en, this message translates to:
-  /// **'No past bookings yet'**
+  /// **'No past activities yet'**
   String get bookingsEmptyPast;
 
   /// Empty past tab body
   ///
   /// In en, this message translates to:
-  /// **'Finished and cancelled bookings will appear here.'**
+  /// **'Finished and cancelled activities will appear here.'**
   String get bookingsEmptyPastBody;
 
   /// C58 button
@@ -1889,7 +2099,7 @@ abstract class CustomerL10n {
   /// C55 button
   ///
   /// In en, this message translates to:
-  /// **'My bookings'**
+  /// **'My activities'**
   String get ratingMyBookings;
 
   /// Booking screen could not refresh
@@ -2893,6 +3103,372 @@ abstract class CustomerL10n {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get deliveryCancelled;
+
+  /// C05 set-up, item 32
+  ///
+  /// In en, this message translates to:
+  /// **'Present address (optional)'**
+  String get authPresentAddress;
+
+  /// C05 set-up, item 32; filled from the NID's back
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent address (optional)'**
+  String get authPermanentAddress;
+
+  /// Activities (item 17, C18b)
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get activitiesAll;
+
+  /// Activities (item 17, C18b)
+  ///
+  /// In en, this message translates to:
+  /// **'Other services'**
+  String get activitiesOther;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get inboxAll;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get inboxOffers;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get inboxMessages;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get inboxEmpty;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and messages from PAO will appear here.'**
+  String get inboxEmptyBody;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String inboxOff(int percent);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'up to {amount}'**
+  String inboxUpTo(String amount);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String inboxValidUntil(String date);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get inboxExpired;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Use offer'**
+  String get inboxUseOffer;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code} copied. Enter it when you book.'**
+  String inboxCodeCopied(String code);
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get inboxUnread;
+
+  /// Inbox (item 18, C75)
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// Red badge on a provider card when the partner has no valid licence (C10)
+  ///
+  /// In en, this message translates to:
+  /// **'Licence expired'**
+  String get provLicenceExpired;
+
+  /// Title of the warning before booking a partner with a lapsed licence (C11b)
+  ///
+  /// In en, this message translates to:
+  /// **'This partner\'s licence has expired'**
+  String get provLicenceWarnTitle;
+
+  /// Body of the lapsed licence warning
+  ///
+  /// In en, this message translates to:
+  /// **'Their licence for this service is out of date or missing. You can still book them, or choose another partner.'**
+  String get provLicenceWarnBody;
+
+  /// Button that goes on to the partner anyway
+  ///
+  /// In en, this message translates to:
+  /// **'Book anyway'**
+  String get provLicenceWarnGo;
+
+  /// Button that returns to the partner list
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another partner'**
+  String get provLicenceWarnBack;
+
+  /// C71 section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your bazar list'**
+  String get bazarListTitle;
+
+  /// C71 explanation
+  ///
+  /// In en, this message translates to:
+  /// **'The shopper buys these and pays the shop. You pay the shopper fee plus the receipt, never more than your budget.'**
+  String get bazarListHint;
+
+  /// C71 item field
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get bazarItemLabel;
+
+  /// C71 item example
+  ///
+  /// In en, this message translates to:
+  /// **'Rui fish'**
+  String get bazarItemHint;
+
+  /// C71 quantity field
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get bazarQtyLabel;
+
+  /// C71 quantity example
+  ///
+  /// In en, this message translates to:
+  /// **'1 kg'**
+  String get bazarQtyHint;
+
+  /// C71 add button
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get bazarAdd;
+
+  /// C71 remove an item
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {item}'**
+  String bazarRemove(String item);
+
+  /// C71 item count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} items'**
+  String bazarCount(String count, String max);
+
+  /// C71 empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item.'**
+  String get bazarEmpty;
+
+  /// C71 budget field
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get bazarBudgetLabel;
+
+  /// C71 budget help
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max}. The shopper won\'t spend more.'**
+  String bazarBudgetHelp(String min, String max);
+
+  /// C71 budget error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a budget from {min} to {max}.'**
+  String bazarBudgetInvalid(String min, String max);
+
+  /// C71 photo heading
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a handwritten list (optional)'**
+  String get bazarPhotoTitle;
+
+  /// C71 photo upload failed
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed. Tap to try again.'**
+  String get bazarPhotoFailed;
+
+  /// C71 remove photo
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get bazarPhotoRemove;
+
+  /// C71 note under the bill
+  ///
+  /// In en, this message translates to:
+  /// **'Plus the receipt amount, up to {budget}. Pay in cash when the shopper delivers.'**
+  String bazarBillNote(String budget);
+
+  /// C71 list on the booking detail
+  ///
+  /// In en, this message translates to:
+  /// **'Bazar list'**
+  String get bazarCardTitle;
+
+  /// C71 budget on the booking detail
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount}'**
+  String bazarCardBudget(String amount);
+
+  /// C71 receipt amount recorded by the shopper
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {amount}'**
+  String bazarCardReceipt(String amount);
+
+  /// C71 receipt not recorded yet
+  ///
+  /// In en, this message translates to:
+  /// **'The shopper adds the receipt after buying.'**
+  String get bazarCardNoReceipt;
+
+  /// C71 handwritten list photo
+  ///
+  /// In en, this message translates to:
+  /// **'Your list photo'**
+  String get bazarCardListPhoto;
+
+  /// C71 receipt photos
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos'**
+  String get bazarCardReceiptPhotos;
+
+  /// C72 title
+  ///
+  /// In en, this message translates to:
+  /// **'Find a caterer'**
+  String get cateringTitle;
+
+  /// C72 office tab
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get cateringOffice;
+
+  /// C72 party tab
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get cateringParty;
+
+  /// C72 day chip for any day
+  ///
+  /// In en, this message translates to:
+  /// **'Any day'**
+  String get cateringAnyDay;
+
+  /// C72 empty title
+  ///
+  /// In en, this message translates to:
+  /// **'No caterer reaches you yet'**
+  String get cateringEmptyTitle;
+
+  /// C72 empty body
+  ///
+  /// In en, this message translates to:
+  /// **'Try another day, or switch between office and party.'**
+  String get cateringEmptyBody;
+
+  /// C72 lowest catalog price
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String cateringFrom(String price);
+
+  /// C73 days served
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks on {days}'**
+  String cateringDays(String days);
+
+  /// C73 all seven days
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get cateringEveryDay;
+
+  /// C73 delivery radius
+  ///
+  /// In en, this message translates to:
+  /// **'Delivers within {km} km'**
+  String cateringRadius(String km);
+
+  /// C73 office minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Office orders from {count} boxes'**
+  String cateringMinBoxes(String count);
+
+  /// C73 party minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Parties from {count} guests'**
+  String cateringMinGuests(String count);
+
+  /// C73 approved menu photos
+  ///
+  /// In en, this message translates to:
+  /// **'Menu photos'**
+  String get cateringMenu;
+
+  /// C73 no approved photos
+  ///
+  /// In en, this message translates to:
+  /// **'No menu photos yet.'**
+  String get cateringNoPhotos;
+
+  /// C73 order button
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get cateringOrder;
+
+  /// C73 catalog prices heading
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get cateringPrices;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

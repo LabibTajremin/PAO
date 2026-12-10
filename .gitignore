@@ -13,6 +13,7 @@
 .flutter-plugins
 .flutter-plugins-dependencies
 build/
+!docs/build/
 **/coverage/
 *.iml
 .idea/
@@ -34,3 +35,4 @@ Backend/appsettings.Local.json
 
 # Backend logs are written at run time, never committed.
 Backend/Logs/
+**/test/failures/

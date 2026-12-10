@@ -113,13 +113,13 @@ abstract class PartnerL10n {
   /// M03 body.
   ///
   /// In en, this message translates to:
-  /// **'We will text you a code to sign in.'**
+  /// **'Find work near you and get paid for your skills'**
   String get authPhoneBody;
 
   /// M03 sheet heading
   ///
   /// In en, this message translates to:
-  /// **'Welcome to PAO Partner'**
+  /// **'Welcome, partner'**
   String get authWelcome;
 
   /// M03 button
@@ -127,12 +127,6 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Send OTP'**
   String get authSendOtp;
-
-  /// M03 consent note
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to PAO\'s partner terms and privacy policy.'**
-  String get authTermsNote;
 
   /// Phone field label.
   ///
@@ -209,37 +203,37 @@ abstract class PartnerL10n {
   /// M02 slide 1 title.
   ///
   /// In en, this message translates to:
-  /// **'Get jobs near you'**
+  /// **'Jobs near you'**
   String get onbSlide1Title;
 
   /// M02 slide 1 body.
   ///
   /// In en, this message translates to:
-  /// **'Customers nearby book your services. Accept the jobs that suit you.'**
+  /// **'Get requests from customers close by, on your own schedule.'**
   String get onbSlide1Body;
 
   /// M02 slide 2 title.
   ///
   /// In en, this message translates to:
-  /// **'Fixed prices, cash in hand'**
+  /// **'Get verified once'**
   String get onbSlide2Title;
 
   /// M02 slide 2 body.
   ///
   /// In en, this message translates to:
-  /// **'PAO sets the prices, so there is no haggling. Customers pay you in cash when the job is done.'**
+  /// **'Add your NID, a live selfie and any licence your service needs.'**
   String get onbSlide2Body;
 
   /// M02 slide 3 title.
   ///
   /// In en, this message translates to:
-  /// **'Verified and trusted'**
+  /// **'Watch your earnings grow'**
   String get onbSlide3Title;
 
   /// M02 slide 3 body.
   ///
   /// In en, this message translates to:
-  /// **'Verify your documents once to earn the Verified badge and start getting requests.'**
+  /// **'Track every job and every taka in one place.'**
   String get onbSlide3Body;
 
   /// Enrolment wizard title while loading.
@@ -409,6 +403,12 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Choose up to 5 services you offer.'**
   String get enrolServicesHint;
+
+  /// Main button on the services step once some are picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · {count} selected'**
+  String enrolServicesContinue(int count);
 
   /// M06 validation.
   ///
@@ -2815,6 +2815,354 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get deliveryCancelled;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get homeTileEarnings;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Job requests'**
+  String get homeTileJobs;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get homeTileDocuments;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get homeTileSchedule;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get homeTileRatings;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get homeTileTraining;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get homeTileHelp;
+
+  /// M15 home tile or active-job banner (ADR-0046)
+  ///
+  /// In en, this message translates to:
+  /// **'Open job'**
+  String get homeActiveJobOpen;
+
+  /// M09b licence form title
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get licTitle;
+
+  /// M31 licences section
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licSectionTitle;
+
+  /// M09b intro
+  ///
+  /// In en, this message translates to:
+  /// **'Add clear photos of your licence. We read the number and expiry date from the first photo; check them before you send.'**
+  String get licIntro;
+
+  /// M09b camera button
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get licTakePhoto;
+
+  /// M09b gallery button
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get licFromGallery;
+
+  /// M09b remove a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get licRemovePhoto;
+
+  /// M09b photo upload failed
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed. Tap to try again.'**
+  String get licUploadFailed;
+
+  /// M09b number field
+  ///
+  /// In en, this message translates to:
+  /// **'Licence number'**
+  String get licNumber;
+
+  /// M09b expiry field
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get licExpiry;
+
+  /// M09b after OCR (item 31)
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in from the photo. Correct anything that is wrong.'**
+  String get licReadNote;
+
+  /// M09b submit
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get licSend;
+
+  /// M09b when the licence is not found
+  ///
+  /// In en, this message translates to:
+  /// **'This service no longer asks for a licence.'**
+  String get licGone;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get licStatusMissing;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get licStatusPending;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get licStatusApproved;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get licStatusRejected;
+
+  /// Licence status
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get licStatusExpired;
+
+  /// M31 licence row, required
+  ///
+  /// In en, this message translates to:
+  /// **'Required for {service}'**
+  String licRequired(String service);
+
+  /// M31 licence row, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Optional for {service}'**
+  String licOptional(String service);
+
+  /// Expired licence (item 14)
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}. You still get jobs, but customers see a warning.'**
+  String licExpiredOn(String date);
+
+  /// Licence expiring within 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'Expires on {date}. Renew it soon.'**
+  String licExpiresOn(String date);
+
+  /// M15c banner
+  ///
+  /// In en, this message translates to:
+  /// **'Your {licence} has expired. Customers see a warning before booking you. Renew it now.'**
+  String homeLicenceExpired(String licence);
+
+  /// M15 banner
+  ///
+  /// In en, this message translates to:
+  /// **'Your {licence} expires on {date}. Renew it so customers see no warning.'**
+  String homeLicenceExpiring(String licence, String date);
+
+  /// M38 title and profile menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Catering'**
+  String get catSetupTitle;
+
+  /// M38 saved snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Catering setup saved.'**
+  String get catSaved;
+
+  /// M38 banner before the first save
+  ///
+  /// In en, this message translates to:
+  /// **'Set up catering so customers can find you for office lunches and parties.'**
+  String get catNew;
+
+  /// M38 office switch
+  ///
+  /// In en, this message translates to:
+  /// **'Office lunch boxes'**
+  String get catOffice;
+
+  /// M38 party switch
+  ///
+  /// In en, this message translates to:
+  /// **'Parties and events'**
+  String get catParty;
+
+  /// M38 error when no type is on
+  ///
+  /// In en, this message translates to:
+  /// **'Choose office, party or both.'**
+  String get catPickType;
+
+  /// M38 days heading
+  ///
+  /// In en, this message translates to:
+  /// **'Days you cook'**
+  String get catDays;
+
+  /// M38 radius label
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver within {km} km'**
+  String catRadius(String km);
+
+  /// M38 minimum boxes field
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest office order (boxes)'**
+  String get catMinBoxes;
+
+  /// M38 minimum boxes error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 1,000 boxes.'**
+  String get catBadBoxes;
+
+  /// M38 minimum guests field
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest party (guests)'**
+  String get catMinGuests;
+
+  /// M38 minimum guests error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 2,000 guests.'**
+  String get catBadGuests;
+
+  /// M38 save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get catSave;
+
+  /// M39 title and link from M38
+  ///
+  /// In en, this message translates to:
+  /// **'Menu photos'**
+  String get catPhotosTitle;
+
+  /// M39 explanation
+  ///
+  /// In en, this message translates to:
+  /// **'PAO checks every photo first. Customers see approved photos only.'**
+  String get catPhotosHint;
+
+  /// M39 photo status
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get catApproved;
+
+  /// M39 photo status
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get catRejected;
+
+  /// M39 photo status
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get catPending;
+
+  /// Bazar list card on a job
+  ///
+  /// In en, this message translates to:
+  /// **'Bazar list'**
+  String get bazTitle;
+
+  /// Customer budget for the list
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount}'**
+  String bazBudget(String amount);
+
+  /// Receipt already recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {amount} added'**
+  String bazReceiptDone(String amount);
+
+  /// Opens the receipt form
+  ///
+  /// In en, this message translates to:
+  /// **'Add receipt'**
+  String get bazAddReceipt;
+
+  /// Receipt page title
+  ///
+  /// In en, this message translates to:
+  /// **'Bazar receipt'**
+  String get bazReceiptTitle;
+
+  /// Receipt amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get bazAmount;
+
+  /// Receipt amount error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter ৳1 up to the budget of {amount}.'**
+  String bazBadAmount(String amount);
+
+  /// Receipt photos heading
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos (up to 5)'**
+  String get bazPhotos;
+
+  /// Receipt save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save receipt'**
+  String get bazSave;
 }
 
 class _PartnerL10nDelegate extends LocalizationsDelegate<PartnerL10n> {

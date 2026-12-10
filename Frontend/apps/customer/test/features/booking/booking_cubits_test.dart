@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_api/pao_api.dart';
@@ -53,6 +54,21 @@ class _Repo implements BookingRepository {
     if (fail != null) throw fail!;
     return Booking.fromJson(json);
   }
+
+  final bazar = <BazarOrderInput>[];
+
+  @override
+  Future<Booking> createBazar(
+    BazarOrderInput request, {
+    required String key,
+  }) async {
+    keys.add(key);
+    bazar.add(request);
+    return Booking.fromJson(json);
+  }
+
+  @override
+  Future<String> uploadListPhoto(Uint8List bytes) async => 'm1';
 }
 
 void main() {
@@ -138,6 +154,22 @@ void main() {
       repo.fail = null;
       await c.confirm('Gate 4');
       expect(repo.keys, ['key-0', 'key-0', 'key-1', 'key-1']);
+      expect(c.state.booking, isNotNull);
+    });
+
+    test('a Bazar order sends the list with the booking', () async {
+      repo.model = 'shopping_list';
+      final c = cubit(draft);
+      expect(c.shopping, isFalse);
+      await c.load();
+      expect(c.shopping, isTrue);
+      final list = ShoppingListInput(
+        items: [ShoppingItem(name: 'Rice', quantity: '5 kg')],
+        budgetPaisa: 200000,
+      );
+      await c.confirm('', list: list);
+      expect(repo.bazar.single.list.budgetPaisa, 200000);
+      expect(repo.bazar.single.booking.providerId, 'p1');
       expect(c.state.booking, isNotNull);
     });
 

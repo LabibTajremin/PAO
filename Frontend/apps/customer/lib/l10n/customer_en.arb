@@ -8,7 +8,7 @@
   "@authPhoneTitle": {
     "description": "C03 heading"
   },
-  "authPhoneBody": "We will text you a code to sign in.",
+  "authPhoneBody": "Your everyday helping app in Bangladesh",
   "@authPhoneBody": {
     "description": "C03 explanation"
   },
@@ -31,14 +31,6 @@
   "authSendCode": "Send code",
   "@authSendCode": {
     "description": "C03 button"
-  },
-  "authTermsNote": "By continuing you agree to PAO's terms and privacy policy.",
-  "@authTermsNote": {
-    "description": "C03 consent note"
-  },
-  "authTermsLink": "Read the terms and privacy policy",
-  "@authTermsLink": {
-    "description": "C03 link to C28"
   },
   "authOtpTitle": "Enter the 6-digit code",
   "@authOtpTitle": {
@@ -70,11 +62,11 @@
   "@authProfileTitle": {
     "description": "C05 heading"
   },
-  "authProfileBody": "Tell providers what to call you. A photo is optional.",
+  "authProfileBody": "Start with a live selfie, then photograph your NID. We’ll read your details from it.",
   "@authProfileBody": {
     "description": "C05 explanation"
   },
-  "authProfileName": "Your name",
+  "authProfileName": "Full name",
   "@authProfileName": {
     "description": "C05 name field"
   },
@@ -82,9 +74,157 @@
   "@authProfileNameInvalid": {
     "description": "C05 invalid name"
   },
-  "authProfileAddPhoto": "Add a photo",
-  "@authProfileAddPhoto": {
-    "description": "C05 photo button"
+  "authVerifyTitle": "Verify it’s really you",
+  "@authVerifyTitle": {
+    "description": "C05 heading above the steps"
+  },
+  "authStepSelfie": "1 · Live selfie",
+  "@authStepSelfie": {
+    "description": "C05 step 1 title"
+  },
+  "authStepCard": "2 · National ID card",
+  "@authStepCard": {
+    "description": "C05 step 2 title"
+  },
+  "authStepDetails": "3 · Your details",
+  "@authStepDetails": {
+    "description": "C05 step 3 title"
+  },
+  "authRequired": "Required",
+  "@authRequired": {
+    "description": "C05 required badge"
+  },
+  "authSelfieTake": "Take a live selfie",
+  "@authSelfieTake": {
+    "description": "C05 selfie button"
+  },
+  "authSelfieAdded": "Selfie added",
+  "@authSelfieAdded": {
+    "description": "C05 selfie done title"
+  },
+  "authSelfieAddedBody": "Taken with the camera just now.",
+  "@authSelfieAddedBody": {
+    "description": "C05 selfie done body"
+  },
+  "authSelfieRetake": "Retake selfie",
+  "@authSelfieRetake": {
+    "description": "C05 retake button"
+  },
+  "authSelfieCameraOnly": "Camera only — gallery photos are not accepted.",
+  "@authSelfieCameraOnly": {
+    "description": "C05 selfie rule"
+  },
+  "authSelfieMissing": "Take a live selfie to continue.",
+  "@authSelfieMissing": {
+    "description": "C05 selfie missing"
+  },
+  "authSelfieReviewTitle": "Check your selfie",
+  "@authSelfieReviewTitle": {
+    "description": "C05c heading"
+  },
+  "authSelfieReviewBody": "Is your face clear and well lit?",
+  "@authSelfieReviewBody": {
+    "description": "C05c question"
+  },
+  "authRetake": "Retake",
+  "@authRetake": {
+    "description": "C05c retake"
+  },
+  "authSelfieOk": "OK",
+  "@authSelfieOk": {
+    "description": "C05c accept"
+  },
+  "authCardFront": "Front side",
+  "@authCardFront": {
+    "description": "C05 NID front slot"
+  },
+  "authCardBack": "Back side",
+  "@authCardBack": {
+    "description": "C05 NID back slot"
+  },
+  "authCardFrontAdded": "Front side added",
+  "@authCardFrontAdded": {
+    "description": "C05 NID front done"
+  },
+  "authCardBackAdded": "Back side added",
+  "@authCardBackAdded": {
+    "description": "C05 NID back done"
+  },
+  "authCardTake": "Tap to take a photo",
+  "@authCardTake": {
+    "description": "C05 NID slot hint"
+  },
+  "authCardMissing": "Photograph both sides of your NID.",
+  "@authCardMissing": {
+    "description": "C05 NID missing"
+  },
+  "authCardReading": "Reading your NID…",
+  "@authCardReading": {
+    "description": "C05 OCR running"
+  },
+  "authCardScanned": "Scanned — we filled in your details below.",
+  "@authCardScanned": {
+    "description": "C05 OCR done"
+  },
+  "authCardUnread": "We couldn’t read the card. Please type your details.",
+  "@authCardUnread": {
+    "description": "C05 OCR found nothing"
+  },
+  "authDetailsBody": "Read from your NID. Tap any field to change it.",
+  "@authDetailsBody": {
+    "description": "C05 details explanation"
+  },
+  "authFromNid": "From NID",
+  "@authFromNid": {
+    "description": "C05 chip on a field read from the card"
+  },
+  "authBirth": "Date of birth",
+  "@authBirth": {
+    "description": "C05 birth date field"
+  },
+  "authBirthMissing": "Choose your date of birth.",
+  "@authBirthMissing": {
+    "description": "C05 birth date missing"
+  },
+  "authNidNumber": "NID number (optional)",
+  "@authNidNumber": {
+    "description": "C05 NID number field"
+  },
+  "authNidInvalid": "An NID number has 10, 13 or 17 digits.",
+  "@authNidInvalid": {
+    "description": "C05 invalid NID number"
+  },
+  "authGender": "Gender",
+  "@authGender": {
+    "description": "C05 gender label"
+  },
+  "authGenderMale": "Male",
+  "@authGenderMale": {
+    "description": "C05 gender option"
+  },
+  "authGenderFemale": "Female",
+  "@authGenderFemale": {
+    "description": "C05 gender option"
+  },
+  "authGenderHint": "Used for women-only services and to personalise the app.",
+  "@authGenderHint": {
+    "description": "C05 why gender is asked"
+  },
+  "authGenderMissing": "Choose your gender.",
+  "@authGenderMissing": {
+    "description": "C05 gender missing"
+  },
+  "authEmail": "Email (optional)",
+  "@authEmail": {
+    "description": "C05 email field"
+  },
+  "authEmailInvalid": "Enter a valid email address.",
+  "@authEmailInvalid": {
+    "description": "C05 invalid email"
+  },
+  "authEditLater": "You can edit these details later in your profile.",
+  "@authEditLater": {
+    "description": "C05 footnote"
   },
   "onbTagline": "Trusted help at home",
   "@onbTagline": {
@@ -106,31 +246,31 @@
   "@onbStart": {
     "description": "Finish onboarding"
   },
-  "onbSlide1Title": "Find help nearby",
+  "onbSlide1Title": "Help, right at your door",
   "@onbSlide1Title": {
     "description": "C02 title"
   },
-  "onbSlide1Body": "Electricians, plumbers, cleaners and more, close to your home.",
+  "onbSlide1Body": "Electricians, plumbers, cleaners and more, close to you in Dhaka.",
   "@onbSlide1Body": {
     "description": "C02 body"
   },
-  "onbSlide2Title": "Verified providers",
+  "onbSlide2Title": "Every provider is verified",
   "@onbSlide2Title": {
     "description": "C31 title"
   },
-  "onbSlide2Body": "Every provider's NID, police clearance and skills are checked before they work.",
+  "onbSlide2Body": "Each one shows a national ID and, where the job needs it, a licence before they can work.",
   "@onbSlide2Body": {
     "description": "C31 body"
   },
-  "onbSlide3Title": "Fixed prices, pay in cash",
+  "onbSlide3Title": "Fair price. Pay in cash.",
   "@onbSlide3Title": {
     "description": "C32 title"
   },
-  "onbSlide3Body": "See the price before you book. Pay the provider in cash when the job is done.",
+  "onbSlide3Body": "See the price before you book, and pay only after the job is done.",
   "@onbSlide3Body": {
     "description": "C32 body"
   },
-  "bookingsTitle": "My bookings",
+  "bookingsTitle": "Activities",
   "@bookingsTitle": {
     "description": "C18 title"
   },
@@ -142,19 +282,19 @@
   "@bookingsPast": {
     "description": "C18b tab"
   },
-  "bookingsEmptyUpcoming": "No upcoming bookings",
+  "bookingsEmptyUpcoming": "No upcoming activities",
   "@bookingsEmptyUpcoming": {
     "description": "C58 title"
   },
-  "bookingsEmptyUpcomingBody": "Book a verified provider and the booking will show up here.",
+  "bookingsEmptyUpcomingBody": "Book a verified provider and it will show up here.",
   "@bookingsEmptyUpcomingBody": {
     "description": "C58 body"
   },
-  "bookingsEmptyPast": "No past bookings yet",
+  "bookingsEmptyPast": "No past activities yet",
   "@bookingsEmptyPast": {
     "description": "Empty past tab title"
   },
-  "bookingsEmptyPastBody": "Finished and cancelled bookings will appear here.",
+  "bookingsEmptyPastBody": "Finished and cancelled activities will appear here.",
   "@bookingsEmptyPastBody": {
     "description": "Empty past tab body"
   },
@@ -1339,7 +1479,7 @@
   "@ratingThanksBody": {
     "description": "C55 body"
   },
-  "ratingMyBookings": "My bookings",
+  "ratingMyBookings": "My activities",
   "@ratingMyBookings": {
     "description": "C55 button"
   },
@@ -2085,5 +2225,338 @@
   "deliveryCancelled": "Cancelled",
   "@deliveryCancelled": {
     "description": "P25 scheduled delivery"
+  },
+  "authPresentAddress": "Present address (optional)",
+  "authPermanentAddress": "Permanent address (optional)",
+  "@authPresentAddress": {
+    "description": "C05 set-up, item 32"
+  },
+  "@authPermanentAddress": {
+    "description": "C05 set-up, item 32; filled from the NID's back"
+  },
+  "activitiesAll": "All",
+  "@activitiesAll": {
+    "description": "Activities (item 17, C18b)"
+  },
+  "activitiesOther": "Other services",
+  "@activitiesOther": {
+    "description": "Activities (item 17, C18b)"
+  },
+  "inboxAll": "All",
+  "@inboxAll": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxOffers": "Offers",
+  "@inboxOffers": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxMessages": "Messages",
+  "@inboxMessages": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxEmpty": "Nothing here yet",
+  "@inboxEmpty": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxEmptyBody": "Offers and messages from PAO will appear here.",
+  "@inboxEmptyBody": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxOff": "{percent}% off",
+  "@inboxOff": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxUpTo": "up to {amount}",
+  "@inboxUpTo": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxValidUntil": "Valid until {date}",
+  "@inboxValidUntil": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxExpired": "Expired",
+  "@inboxExpired": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxUseOffer": "Use offer",
+  "@inboxUseOffer": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "inboxCodeCopied": "Code {code} copied. Enter it when you book.",
+  "@inboxCodeCopied": {
+    "description": "Inbox (item 18, C75)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxUnread": "Unread",
+  "@inboxUnread": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "homeNotifications": "Notifications",
+  "@homeNotifications": {
+    "description": "Inbox (item 18, C75)"
+  },
+  "provLicenceExpired": "Licence expired",
+  "@provLicenceExpired": {
+    "description": "Red badge on a provider card when the partner has no valid licence (C10)"
+  },
+  "provLicenceWarnTitle": "This partner's licence has expired",
+  "@provLicenceWarnTitle": {
+    "description": "Title of the warning before booking a partner with a lapsed licence (C11b)"
+  },
+  "provLicenceWarnBody": "Their licence for this service is out of date or missing. You can still book them, or choose another partner.",
+  "@provLicenceWarnBody": {
+    "description": "Body of the lapsed licence warning"
+  },
+  "provLicenceWarnGo": "Book anyway",
+  "@provLicenceWarnGo": {
+    "description": "Button that goes on to the partner anyway"
+  },
+  "provLicenceWarnBack": "Choose another partner",
+  "@provLicenceWarnBack": {
+    "description": "Button that returns to the partner list"
+  },
+  "bazarListTitle": "Your bazar list",
+  "@bazarListTitle": {
+    "description": "C71 section heading"
+  },
+  "bazarListHint": "The shopper buys these and pays the shop. You pay the shopper fee plus the receipt, never more than your budget.",
+  "@bazarListHint": {
+    "description": "C71 explanation"
+  },
+  "bazarItemLabel": "Item",
+  "@bazarItemLabel": {
+    "description": "C71 item field"
+  },
+  "bazarItemHint": "Rui fish",
+  "@bazarItemHint": {
+    "description": "C71 item example"
+  },
+  "bazarQtyLabel": "Quantity",
+  "@bazarQtyLabel": {
+    "description": "C71 quantity field"
+  },
+  "bazarQtyHint": "1 kg",
+  "@bazarQtyHint": {
+    "description": "C71 quantity example"
+  },
+  "bazarAdd": "Add item",
+  "@bazarAdd": {
+    "description": "C71 add button"
+  },
+  "bazarRemove": "Remove {item}",
+  "@bazarRemove": {
+    "description": "C71 remove an item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCount": "{count} of {max} items",
+  "@bazarCount": {
+    "description": "C71 item count",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarEmpty": "Add at least one item.",
+  "@bazarEmpty": {
+    "description": "C71 empty list"
+  },
+  "bazarBudgetLabel": "Budget",
+  "@bazarBudgetLabel": {
+    "description": "C71 budget field"
+  },
+  "bazarBudgetHelp": "{min} to {max}. The shopper won't spend more.",
+  "@bazarBudgetHelp": {
+    "description": "C71 budget help",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarBudgetInvalid": "Enter a budget from {min} to {max}.",
+  "@bazarBudgetInvalid": {
+    "description": "C71 budget error",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarPhotoTitle": "Photo of a handwritten list (optional)",
+  "@bazarPhotoTitle": {
+    "description": "C71 photo heading"
+  },
+  "bazarPhotoFailed": "Upload failed. Tap to try again.",
+  "@bazarPhotoFailed": {
+    "description": "C71 photo upload failed"
+  },
+  "bazarPhotoRemove": "Remove photo",
+  "@bazarPhotoRemove": {
+    "description": "C71 remove photo"
+  },
+  "bazarBillNote": "Plus the receipt amount, up to {budget}. Pay in cash when the shopper delivers.",
+  "@bazarBillNote": {
+    "description": "C71 note under the bill",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCardTitle": "Bazar list",
+  "@bazarCardTitle": {
+    "description": "C71 list on the booking detail"
+  },
+  "bazarCardBudget": "Budget {amount}",
+  "@bazarCardBudget": {
+    "description": "C71 budget on the booking detail",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCardReceipt": "Receipt {amount}",
+  "@bazarCardReceipt": {
+    "description": "C71 receipt amount recorded by the shopper",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bazarCardNoReceipt": "The shopper adds the receipt after buying.",
+  "@bazarCardNoReceipt": {
+    "description": "C71 receipt not recorded yet"
+  },
+  "bazarCardListPhoto": "Your list photo",
+  "@bazarCardListPhoto": {
+    "description": "C71 handwritten list photo"
+  },
+  "bazarCardReceiptPhotos": "Receipt photos",
+  "@bazarCardReceiptPhotos": {
+    "description": "C71 receipt photos"
+  },
+  "cateringTitle": "Find a caterer",
+  "@cateringTitle": {
+    "description": "C72 title"
+  },
+  "cateringOffice": "Office",
+  "@cateringOffice": {
+    "description": "C72 office tab"
+  },
+  "cateringParty": "Party",
+  "@cateringParty": {
+    "description": "C72 party tab"
+  },
+  "cateringAnyDay": "Any day",
+  "@cateringAnyDay": {
+    "description": "C72 day chip for any day"
+  },
+  "cateringEmptyTitle": "No caterer reaches you yet",
+  "@cateringEmptyTitle": {
+    "description": "C72 empty title"
+  },
+  "cateringEmptyBody": "Try another day, or switch between office and party.",
+  "@cateringEmptyBody": {
+    "description": "C72 empty body"
+  },
+  "cateringFrom": "From {price}",
+  "@cateringFrom": {
+    "description": "C72 lowest catalog price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringDays": "Cooks on {days}",
+  "@cateringDays": {
+    "description": "C73 days served",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringEveryDay": "every day",
+  "@cateringEveryDay": {
+    "description": "C73 all seven days"
+  },
+  "cateringRadius": "Delivers within {km} km",
+  "@cateringRadius": {
+    "description": "C73 delivery radius",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringMinBoxes": "Office orders from {count} boxes",
+  "@cateringMinBoxes": {
+    "description": "C73 office minimum",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringMinGuests": "Parties from {count} guests",
+  "@cateringMinGuests": {
+    "description": "C73 party minimum",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cateringMenu": "Menu photos",
+  "@cateringMenu": {
+    "description": "C73 approved menu photos"
+  },
+  "cateringNoPhotos": "No menu photos yet.",
+  "@cateringNoPhotos": {
+    "description": "C73 no approved photos"
+  },
+  "cateringOrder": "Order",
+  "@cateringOrder": {
+    "description": "C73 order button"
+  },
+  "cateringPrices": "Prices",
+  "@cateringPrices": {
+    "description": "C73 catalog prices heading"
   }
 }

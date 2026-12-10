@@ -99,7 +99,13 @@ class EnrolProgress {
 /// A service the provider may offer (M06).
 class ServiceOption {
   /// Creates the option.
-  const ServiceOption({required this.id, required this.en, required this.bn});
+  const ServiceOption({
+    required this.id,
+    required this.en,
+    required this.bn,
+    this.iconKey = 'tools',
+    this.iconUrl,
+  });
 
   /// Service ID.
   final String id;
@@ -109,6 +115,12 @@ class ServiceOption {
 
   /// Bangla name.
   final String bn;
+
+  /// Catalog icon key; it picks the painting on the card.
+  final String iconKey;
+
+  /// The admin's uploaded icon, if any.
+  final String? iconUrl;
 
   /// The name in [languageCode].
   String name(String languageCode) => languageCode == 'bn' ? bn : en;

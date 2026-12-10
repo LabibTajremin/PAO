@@ -10,19 +10,6 @@ namespace PAO.Core.Areas.Verification.Repositories;
 /// <summary>A keyset position over (time, id); `Limit` includes the look-ahead row.</summary>
 public sealed record Page(DateTimeOffset? At, Guid? Id, int Limit);
 
-/// <summary>A submitted merchant with items waiting for a decision (A-03).</summary>
-public sealed record QueueRow
-{
-    /// <summary>The merchant.</summary>
-    public Guid ProviderId { get; init; }
-    /// <summary>When the enrolment was submitted.</summary>
-    public DateTimeOffset SubmittedAt { get; init; }
-    /// <summary>The services offered.</summary>
-    public Guid[] ServiceIds { get; init; } = [];
-    /// <summary>Items waiting, by type.</summary>
-    public string[] PendingItems { get; init; } = [];
-}
-
 /// <summary>An approved item with an expiry date.</summary>
 public sealed record ExpiringItem
 {
@@ -52,21 +39,6 @@ public sealed class VerificationRepository(PaoDbContext db, IMapper mapper)
             JOIN verification.items i ON i.provider_id = l.provider_id AND i.status = 'pending'
             WHERE l.submitted_at IS NOT NULL
             """).ToListAsync(cancellationToken))[0];
-
-    /// <summary>Submitted merchants with pending items, oldest first, optionally narrowed by item and service.</summary>
-    public Task<List<QueueRow>> Queue(string? itemType, Guid? serviceId, Page page, CancellationToken cancellationToken) =>
-        db.Database.SqlQuery<QueueRow>($"""
-            SELECT l.provider_id AS "ProviderId", l.submitted_at AS "SubmittedAt", l.service_ids AS "ServiceIds",
-                array_agg(i.item_type ORDER BY i.item_type)::text[] AS "PendingItems"
-            FROM verification.levels l
-            JOIN verification.items i ON i.provider_id = l.provider_id AND i.status = 'pending'
-            WHERE l.submitted_at IS NOT NULL
-              AND ({serviceId}::uuid IS NULL OR {serviceId}::uuid = ANY(l.service_ids))
-              AND ({page.At}::timestamptz IS NULL OR (l.submitted_at, l.provider_id) > ({page.At}::timestamptz, {page.Id}::uuid))
-            GROUP BY l.provider_id, l.submitted_at, l.service_ids
-            HAVING {itemType}::text IS NULL OR {itemType}::text = ANY(array_agg(i.item_type))
-            ORDER BY l.submitted_at, l.provider_id LIMIT {page.Limit}
-            """).ToListAsync(cancellationToken);
 
     /// <summary>Sessions, newest first, optionally narrowed by merchant and status.</summary>
     public async Task<IReadOnlyList<Level2SessionState>> Sessions(Guid? providerId, string? status, Page page, CancellationToken cancellationToken) =>

@@ -5,10 +5,15 @@ import 'package:pao_partner/app/routes.dart';
 const _requestTypes = {'booking_requested', 'request_missed'};
 
 /// The screen a notification opens, from its `type` and `bookingId` (the
-/// push data and inbox fields set by the notification module).
+/// push data and inbox fields set by the notification module); a ringing
+/// call opens the call screen (M40).
 String pushRoute(Map<String, Object?> data) {
   final id = data['bookingId'];
   final type = data['type'];
+  final call = data['callId'];
+  if (type == 'call_from_customer' && call is String) {
+    return Routes.incomingCallOf(call, '${data['title'] ?? ''}');
+  }
   if (id is String && id.isNotEmpty) {
     return _requestTypes.contains(type)
         ? Routes.requestOf(id)

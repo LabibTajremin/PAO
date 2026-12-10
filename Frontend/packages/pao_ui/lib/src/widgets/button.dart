@@ -33,6 +33,7 @@ class PaoButton extends StatelessWidget {
     required this.onPressed,
     this.variant = PaoButtonVariant.primary,
     this.icon,
+    this.trailingIcon,
     this.loading = false,
     this.expand = true,
     super.key,
@@ -49,6 +50,9 @@ class PaoButton extends StatelessWidget {
 
   /// Optional leading icon.
   final IconData? icon;
+
+  /// Icon after the label, such as the paper plane of Send OTP.
+  final IconData? trailingIcon;
 
   /// Shows a spinner instead of the label.
   final bool loading;
@@ -81,6 +85,10 @@ class PaoButton extends StatelessWidget {
               const SizedBox(width: PaoSpace.sm),
             ],
             Flexible(child: Text(label, textAlign: TextAlign.center)),
+            if (trailingIcon != null) ...[
+              const SizedBox(width: PaoSpace.sm),
+              Icon(trailingIcon, size: 20),
+            ],
           ],
         );
 

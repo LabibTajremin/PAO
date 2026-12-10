@@ -75,9 +75,10 @@ public sealed class CatalogApiTests(MigratedDatabase database) : IClassFixture<M
         var svc = await api.Call(HttpMethod.Post, "/v1/admin/catalog/services", admin, serviceBody);
         Assert.Equal(HttpStatusCode.Created, svc.Status);
         var serviceId = svc.Body.GetProperty("id").GetString();
-        var subBody = new { serviceId, name = Name, unit = "job", initialPrice = 100_000, published = true, description = Name, inclusions = new[] { Name }, exclusions = Array.Empty<object>() };
+        var subBody = new { serviceId, name = Name, unit = "job", iconKey = "ceiling-fan", initialPrice = 100_000, published = true, description = Name, inclusions = new[] { Name }, exclusions = Array.Empty<object>() };
         var sub = await api.Call(HttpMethod.Post, "/v1/admin/catalog/sub-services", admin, subBody);
         Assert.Equal(HttpStatusCode.Created, sub.Status);
+        Assert.Equal("ceiling-fan", sub.Body.GetProperty("iconKey").GetString());
         var subId = Guid.Parse(sub.Body.GetProperty("id").GetString()!);
         using var scope = api.Services.CreateScope();
         var before = await Contract(scope).GetPriceSnapshot(subId, CancellationToken.None);
@@ -130,6 +131,8 @@ public sealed class CatalogApiTests(MigratedDatabase database) : IClassFixture<M
             (HttpMethod.Post, "/v1/admin/catalog/sub-services", new { serviceId = missing, name = Name, unit = "job", initialPrice = 1 }, HttpStatusCode.NotFound),
             (HttpMethod.Put, $"/v1/admin/catalog/sub-services/{missing}", new { serviceId = missing, name = Name, unit = "job" }, HttpStatusCode.NotFound),
             (HttpMethod.Put, $"/v1/admin/catalog/sub-services/{missing}", new { serviceId = missing, name = new { en = " ", bn = "x" }, unit = "job" }, HttpStatusCode.UnprocessableEntity),
+            (HttpMethod.Put, $"/v1/admin/catalog/sub-services/{missing}", new { serviceId = missing, name = Name, unit = "job", iconUrl = "https://elsewhere.example/fan.png" }, HttpStatusCode.UnprocessableEntity),
+            (HttpMethod.Post, "/v1/admin/catalog/sub-services", new { serviceId = missing, name = Name, unit = "job", initialPrice = 1, iconUrl = "https://elsewhere.example/fan.png" }, HttpStatusCode.UnprocessableEntity),
             (HttpMethod.Post, $"/v1/admin/catalog/sub-services/{missing}/prices", new { amount = 1 }, HttpStatusCode.NotFound),
             (HttpMethod.Get, $"/v1/admin/catalog/sub-services/{missing}/prices", null, HttpStatusCode.NotFound),
         };
@@ -153,7 +156,7 @@ public sealed class CatalogApiTests(MigratedDatabase database) : IClassFixture<M
         Assert.True(salon.WomenProvidersOnly);
         Assert.Equal(ServiceModel.OnDemand, salon.Model);
         Assert.Equal(2, salon.Level2Checklist.Count);
-        Assert.Equal(9, (await Contract(scope).ListServices(CancellationToken.None)).Count);
+        Assert.Equal(10, (await Contract(scope).ListServices(CancellationToken.None)).Count);
     }
 
     [Fact]

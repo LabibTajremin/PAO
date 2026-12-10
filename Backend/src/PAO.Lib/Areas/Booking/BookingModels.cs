@@ -40,7 +40,12 @@ public static class BookingReasons
     public const string CutoffPassed = "booking.cutoff_passed";
     /// <summary>The first delivery is sooner than the service's lead time allows.</summary>
     public const string LeadTime = "booking.lead_time";
-
+    /// <summary>A Bazar job cannot be completed before its receipt is recorded (ADR-0051).</summary>
+    public const string ReceiptMissing = "booking.receipt_missing";
+    /// <summary>Calls open once a provider accepts and close when the job ends (ADR-0053).</summary>
+    public const string CallNotAllowed = "booking.call_not_allowed";
+    /// <summary>The call was already answered elsewhere, hung up or refused.</summary>
+    public const string CallOver = "booking.call_over";
 }
 
 /// <summary>Who moves a booking.</summary>
@@ -124,6 +129,8 @@ public sealed record BookingRow
     public required string Status { get; init; }
     /// <summary>The service name.</summary>
     public required Text ServiceName { get; init; }
+    /// <summary>The service.</summary>
+    public Guid ServiceId { get; init; }
     /// <summary>The customer name.</summary>
     public required string CustomerName { get; init; }
     /// <summary>The provider name.</summary>

@@ -86,9 +86,13 @@ pw.Widget _body(Receipt receipt, ReceiptArt art, String tagline) => pw.Column(
     pw.Text(_t.bookingsPaidCash),
     pw.Text(_t.bookingsReceiptThanks),
     pw.Spacer(),
-    pw.Center(child: pw.Text(tagline)),
+    // The built-in PDF fonts have no Bengali glyphs, so a Bangla tagline is
+    // left off rather than printed as boxes.
+    if (_latin.hasMatch(tagline)) pw.Center(child: pw.Text(tagline)),
   ],
 );
+
+final _latin = RegExp(r'^[\x20-\x7E]+$');
 
 List<pw.Widget> _facts(Receipt r) => [
   _row(_t.bookingsReceiptService, r.serviceName.en),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pao_ui/src/tokens/colors.dart';
 import 'package:pao_ui/src/tokens/shape.dart';
+import 'package:pao_ui/src/widgets/service_art.dart';
 import 'package:pao_ui/src/widgets/service_icon.dart';
 
 /// An icon on a tinted small leaf, as on the service grid.
@@ -10,7 +11,9 @@ class PaoIconTile extends StatelessWidget {
     : iconKey = null,
       iconUrl = null;
 
-  /// Creates a tile with a category or service icon ([PaoServiceIcon]).
+  /// Creates a tile for a category or service: an uploaded painting (a
+  /// raster [iconUrl]) or the shipped one ([PaoServiceArt]) on a plate, else
+  /// the one-colour icon ([PaoServiceIcon]), e.g. an uploaded SVG.
   const PaoIconTile.service({
     required String this.iconKey,
     this.iconUrl,
@@ -32,6 +35,14 @@ class PaoIconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final key = iconKey;
+    final url = iconUrl;
+    if (key != null && url != null && isPaintingUrl(url)) {
+      return PaoServiceArt(key, url: url, size: size);
+    }
+    if (key != null && url == null && PaoServiceArt.has(key)) {
+      return PaoServiceArt(key, size: size);
+    }
     final c = context.pao;
     final glyph = icon;
     return Container(

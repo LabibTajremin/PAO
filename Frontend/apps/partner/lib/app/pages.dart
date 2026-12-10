@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pao_core/pao_core.dart';
 import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/app/services.dart';
 import 'package:pao_partner/features/auth/presentation/otp_page.dart';
 import 'package:pao_partner/features/auth/presentation/phone_page.dart';
+import 'package:pao_partner/features/bazar/presentation/receipt_page.dart';
 import 'package:pao_partner/features/billing/presentation/billing_page.dart';
 import 'package:pao_partner/features/billing/presentation/pay_page.dart';
 import 'package:pao_partner/features/delivery/presentation/order_page.dart';
@@ -56,6 +58,16 @@ List<RouteBase> entryRoutes(AppServices s) => [
   _page(Routes.pay, (_) => PayPage(services: s)),
   _page(Routes.orders, (_) => OrdersPage(services: s)),
   _page(
+    Routes.incomingCall,
+    (st) => CallPage.ringing(
+      api: s.calls,
+      media: s.callMedia(),
+      callId: st.pathParameters['id']!,
+      name: st.uri.queryParameters['caller'] ?? '',
+      about: '',
+    ),
+  ),
+  _page(
     Routes.order,
     (st) => OrderPage(services: s, subscriptionId: st.pathParameters['id']!),
   ),
@@ -73,6 +85,7 @@ List<RouteBase> workRoutes(AppServices s) {
     job('live', (id) => LiveJobPage(services: s, bookingId: id)),
     job('start', (id) => StartCodePage(services: s, bookingId: id)),
     job('extras', (id) => ExtrasPage(services: s, bookingId: id)),
+    job('receipt', (id) => ReceiptPage(services: s, bookingId: id)),
     job('complete', (id) => CompletePage(services: s, bookingId: id)),
     job('rate', (id) => RateCustomerPage(services: s, bookingId: id)),
     job('report', (id) => ReportPage(services: s, bookingId: id)),

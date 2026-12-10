@@ -35,10 +35,11 @@ Level2Info:
     retryAfter: { type: string, format: date-time, description: End of the cooling-off period after a failed session. }
 VerificationQueueItem:
   type: object
-  required: [providerId, name, pendingItems, submittedAt, ageHours]
+  required: [providerId, name, phone, pendingItems, submittedAt, ageHours]
   properties:
     providerId: { type: string, format: uuid }
     name: { type: string, example: Rahim Uddin }
+    phone: { type: string, example: "+8801711000000" }
     services: { type: array, items: { $ref: "./provider.yaml#/ServiceRef" } }
     pendingItems: { type: array, items: { $ref: "#/ItemType" } }
     submittedAt: { type: string, format: date-time }
@@ -49,6 +50,19 @@ VerificationQueue:
   properties:
     items: { type: array, items: { $ref: "#/VerificationQueueItem" } }
     nextCursor: { $ref: "./common.yaml#/PageCursor" }
+VerificationSection:
+  type: object
+  required: [itemType, pending, unclaimed]
+  properties:
+    itemType: { $ref: "#/ItemType" }
+    pending: { type: integer, description: Partners waiting for this section. }
+    unclaimed: { type: integer, description: "Of those, the ones no other reviewer holds." }
+    oldestSubmittedAt: { type: string, format: date-time }
+VerificationSections:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/VerificationSection" } }
 ReviewDocument:
   type: object
   required: [mediaId, kind]

@@ -28,6 +28,16 @@ Every action: `[Admin(Permission = "catalog:manage")]`.
 | createSubService, updateSubService | `POST /v1/admin/catalog/sub-services`, `PUT .../sub-services/{subServiceId}` |
 | changePrice, listPriceHistory | `POST`, `GET /v1/admin/catalog/sub-services/{subServiceId}/prices` |
 
+## LicenceTypeControllers
+
+| Controller | Operation | Route | Attribute |
+|---|---|---|---|
+| `AdminLicenceTypesController` | listLicenceTypes, createLicenceType (201) | `GET`, `POST /v1/admin/catalog/licence-types` | `[Admin(Permission = "catalog:manage")]` |
+| `AdminLicenceTypesController` | updateLicenceType | `PUT .../licence-types/{licenceTypeId}` | `[Admin(Permission = "catalog:manage")]` |
+
+A service's `licenceRequirement` (`off`, `optional`, `required`) and `licenceTypeId` travel with
+createService and updateService; anything but `off` needs an existing type (ADR-0050).
+
 ## BannerControllers
 
 | Controller | Operation | Route | Attribute |
@@ -37,3 +47,11 @@ Every action: `[Admin(Permission = "catalog:manage")]`.
 | `AdminBannersController` | updateBanner, deleteBanner | `PUT`, `DELETE .../banners/{bannerId}` | `[Admin(Permission = "catalog:manage")]` |
 | `AdminCatalogController` | listIconLibrary, uploadIcon | `GET`, `POST /v1/admin/catalog/icons` | `[Admin(Permission = "catalog:manage")]` |
 | `AdminCatalogController` | addIconFromLink | `POST /v1/admin/catalog/icons/from-link` | `[Admin(Permission = "catalog:manage")]` |
+
+## HomeLayoutControllers
+
+| Controller | Operation | Route | Attribute |
+|---|---|---|---|
+| `CustomerHomeLayoutController` | getCustomerHomeLayout | `GET /v1/customer/home/layout` | `[AllUserType(Permission = "catalog:read")]` |
+| `MerchantHomeLayoutController` | getProviderHomeLayout | `GET /v1/provider/home/layout` | `[AllUserType(Permission = "catalog:read")]` |
+| `AdminHomeLayoutController` | getAdminHomeLayout, saveHomeLayout | `GET`, `PUT /v1/admin/home/layout/{app}` | `[Admin(Permission = "catalog:manage")]` |

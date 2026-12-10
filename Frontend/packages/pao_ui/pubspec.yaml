@@ -30,6 +30,7 @@ flutter:
     - assets/brand/
     - assets/brand/opening/
     - assets/icons/
+    - assets/services/
   fonts:
     - family: Inter
       fonts:

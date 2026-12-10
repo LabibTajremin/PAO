@@ -667,12 +667,6 @@ class AdminL10nEn extends AdminL10n {
   String get verifyQueueEmpty => 'No providers are waiting for review.';
 
   @override
-  String get verifyFilterItem => 'Pending item';
-
-  @override
-  String get verifyFilterAll => 'All items';
-
-  @override
   String get verifyColProvider => 'Provider';
 
   @override
@@ -1806,7 +1800,7 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get iconRules =>
-      'A library icon, or your own: SVG up to 100 KB, or a square PNG or WebP with a transparent background, at least 96 × 96 and up to 200 KB. Apps draw it in the accent colour.';
+      'A library icon, or your own: a square PNG or WebP painting, at least 96 × 96 and up to 200 KB, shown on a white circle; or an SVG up to 100 KB, drawn in the accent colour.';
 
   @override
   String get iconTabLibrary => 'Library';
@@ -2007,4 +2001,442 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get catalogScheduleMin => 'Smallest order';
+
+  @override
+  String get homeLayoutOpen => 'Home layout';
+
+  @override
+  String get homeLayoutTitle => 'Home layout';
+
+  @override
+  String get homeLayoutSubtitle =>
+      'Tile order, badges and what each app shows on home';
+
+  @override
+  String get homeLayoutCustomer => 'Customer app';
+
+  @override
+  String get homeLayoutPartner => 'Partner app';
+
+  @override
+  String get homeLayoutPreview => 'Preview';
+
+  @override
+  String get homeLayoutLive => 'Live';
+
+  @override
+  String get homeLayoutPreviewBody => 'Unsaved changes show here first';
+
+  @override
+  String get homeLayoutShown => 'Show on home';
+
+  @override
+  String homeLayoutPlace(String place) {
+    return 'Place $place';
+  }
+
+  @override
+  String get homeLayoutOverflow => 'Only the first 7 fit';
+
+  @override
+  String get homeLayoutHidden => 'Hidden';
+
+  @override
+  String get homeLayoutBadgeNone => 'No badge';
+
+  @override
+  String get homeLayoutBadgeCustom => 'Own text';
+
+  @override
+  String get homeLayoutCustomTitle => 'Badge text';
+
+  @override
+  String get homeLayoutSaved => 'Home layout saved';
+
+  @override
+  String get homeLayoutTileEarnings => 'Earnings';
+
+  @override
+  String get homeLayoutTileJobs => 'Job requests';
+
+  @override
+  String get homeLayoutTileDocuments => 'Licences';
+
+  @override
+  String get homeLayoutTileSchedule => 'Schedule';
+
+  @override
+  String get homeLayoutTileRatings => 'Ratings';
+
+  @override
+  String get homeLayoutTileTraining => 'Training';
+
+  @override
+  String get homeLayoutTileHelp => 'Help';
+
+  @override
+  String get verifySearchHint => 'Search partner by name or phone';
+
+  @override
+  String get verifyColPhone => 'Phone';
+
+  @override
+  String verifySectionWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waiting',
+      one: '1 waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not claimed',
+      one: '1 not claimed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifySectionOldest(String when) {
+    return 'Oldest: $when';
+  }
+
+  @override
+  String get verifyClaimNext => 'Claim next';
+
+  @override
+  String get verifySectionClear => 'Nothing in this section is free right now.';
+
+  @override
+  String get verifySectionsNone =>
+      'You have no verification sections yet. Ask a super admin to give your role one.';
+
+  @override
+  String get navCampaigns => 'Offers';
+
+  @override
+  String get campaignsTitle => 'Offers and messages';
+
+  @override
+  String get campaignsSubtitle =>
+      'Send a personal offer or a message to customers\' Inbox';
+
+  @override
+  String get campaignOffer => 'Offer';
+
+  @override
+  String get campaignMessage => 'Message';
+
+  @override
+  String get campaignTitleField => 'Title';
+
+  @override
+  String get campaignBodyField => 'Text';
+
+  @override
+  String campaignNameHint(String token) {
+    return '$token becomes each customer\'s first name';
+  }
+
+  @override
+  String get campaignPercent => 'Discount %';
+
+  @override
+  String get campaignCap => 'Up to ৳ (optional)';
+
+  @override
+  String get campaignPrefix => 'Code starts with (optional)';
+
+  @override
+  String get campaignDays => 'Days it lasts (14 if empty)';
+
+  @override
+  String get campaignAudience => 'Send to';
+
+  @override
+  String get campaignOne => 'One customer';
+
+  @override
+  String get campaignSegment => 'A segment';
+
+  @override
+  String get campaignAll => 'Everyone';
+
+  @override
+  String get campaignCustomer => 'Customer phone or name';
+
+  @override
+  String get campaignService => 'Booked this service';
+
+  @override
+  String get campaignAnyService => 'Any service';
+
+  @override
+  String get campaignArea => 'Area contains';
+
+  @override
+  String get campaignIdle => 'Last booking at least this many days ago';
+
+  @override
+  String get campaignPush => 'Also send a push notification';
+
+  @override
+  String get campaignNow => 'Send now';
+
+  @override
+  String get campaignLater => 'Schedule';
+
+  @override
+  String get campaignPickTime => 'Pick a time';
+
+  @override
+  String get campaignSend => 'Send';
+
+  @override
+  String get campaignScheduled =>
+      'Scheduled. It goes out within a minute of its time.';
+
+  @override
+  String get campaignNoCustomer => 'No customer matches that phone or name.';
+
+  @override
+  String get campaignFailed =>
+      'Could not send. Check the fields and try again.';
+
+  @override
+  String get campaignListEmpty => 'Nothing sent yet';
+
+  @override
+  String campaignRecipients(int count) {
+    return '$count customers';
+  }
+
+  @override
+  String get campaignStatusScheduled => 'Scheduled';
+
+  @override
+  String get campaignStatusSent => 'Sent';
+
+  @override
+  String get catalogLicence => 'Licence';
+
+  @override
+  String get catalogLicenceOff => 'Off';
+
+  @override
+  String get catalogLicenceOptional => 'Optional';
+
+  @override
+  String get catalogLicenceRequired => 'Required';
+
+  @override
+  String get catalogLicenceType => 'Licence type';
+
+  @override
+  String get licenceTypesOpen => 'Licence types';
+
+  @override
+  String get licenceTypesTitle => 'Licence types';
+
+  @override
+  String get licenceTypesSubtitle =>
+      'Licences a service can ask its partners for.';
+
+  @override
+  String get licenceTypesEmpty => 'No licence types yet';
+
+  @override
+  String get licenceTypeNew => 'New licence type';
+
+  @override
+  String get licenceTypeEdit => 'Edit licence type';
+
+  @override
+  String get licenceTypeActive => 'Services can ask for it';
+
+  @override
+  String get licenceTypeActiveHint =>
+      'Turn off to stop new services using it; partners keep their licences.';
+
+  @override
+  String get licenceTypeOn => 'In use';
+
+  @override
+  String get licenceTypeOff => 'Off';
+
+  @override
+  String get licenceReviewTitle => 'Licences';
+
+  @override
+  String get licenceRejectTitle => 'Reject this licence';
+
+  @override
+  String licencePhoto(int n) {
+    return 'Photo $n';
+  }
+
+  @override
+  String licencePhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String licenceTyped(String number, String date) {
+    return 'Number $number · valid until $date';
+  }
+
+  @override
+  String get licenceExpired => 'Expired';
+
+  @override
+  String get licenceStatusMissing => 'Not added';
+
+  @override
+  String get licenceStatusPending => 'Waiting';
+
+  @override
+  String get licenceStatusApproved => 'Approved';
+
+  @override
+  String get licenceStatusRejected => 'Rejected';
+
+  @override
+  String get catalogModelShopping => 'Shopping list';
+
+  @override
+  String get menuPhotosTitle => 'Menu photos';
+
+  @override
+  String get menuPhotosSubtitle =>
+      'Customers see a caterer\'s photo only after it is approved';
+
+  @override
+  String get menuPhotosEmpty => 'No menu photos here';
+
+  @override
+  String get menuPhotoPending => 'Pending';
+
+  @override
+  String get menuPhotoApproved => 'Approved';
+
+  @override
+  String get menuPhotoRejected => 'Not approved';
+
+  @override
+  String get menuPhotoRejectTitle => 'Reject this menu photo';
+
+  @override
+  String menuPhotoUploaded(String date) {
+    return 'Uploaded $date';
+  }
+
+  @override
+  String get navInsights => 'Insights';
+
+  @override
+  String get insTitle => 'Insights';
+
+  @override
+  String insUpdated(String time) {
+    return 'Today in Dhaka · updated $time · refreshes every minute';
+  }
+
+  @override
+  String get insRequested => 'Services today';
+
+  @override
+  String get insCompleted => 'Completed';
+
+  @override
+  String get insMissed => 'Missed requests';
+
+  @override
+  String get insOnlineNow => 'Partners online now';
+
+  @override
+  String get insAverageOnline => 'Average online time';
+
+  @override
+  String insDuration(String hours, String minutes) {
+    return '$hours h $minutes m';
+  }
+
+  @override
+  String get insBusyHours => 'Busy hours · requests per hour, today';
+
+  @override
+  String insBusiest(String hour) {
+    return 'Busiest hour: $hour';
+  }
+
+  @override
+  String get insNoRequests => 'No requests yet today.';
+
+  @override
+  String insHourTip(String hour, String count) {
+    return '$hour: $count requests';
+  }
+
+  @override
+  String get insByCategory => 'Partners by category';
+
+  @override
+  String get insCategory => 'Category';
+
+  @override
+  String get insPartners => 'Partners';
+
+  @override
+  String get insToday => 'Today';
+
+  @override
+  String get insNoServices => 'No services yet.';
+
+  @override
+  String get insAreas => 'Area supply vs demand';
+
+  @override
+  String get insArea => 'Area';
+
+  @override
+  String get insNearby => 'Partners nearby';
+
+  @override
+  String get insWeekRequests => 'Requests (7 days)';
+
+  @override
+  String get insGap => 'Gap';
+
+  @override
+  String get insShort => 'Short';
+
+  @override
+  String get insNoAreas => 'No requests in the last 7 days.';
+
+  @override
+  String get insOnlineTime => 'Online time today';
+
+  @override
+  String get insPartner => 'Partner';
+
+  @override
+  String get insOnline => 'Online';
+
+  @override
+  String get insJobs => 'Jobs';
+
+  @override
+  String get insNoOnline => 'No partner has been online today.';
 }

@@ -20,6 +20,7 @@ public sealed class BookingRecordProfile : IMappingProfile
             Number = r.Number,
             Status = r.Status,
             ServiceName = new Text { En = r.ServiceNameEn, Bn = r.ServiceNameBn },
+            ServiceId = r.ServiceId,
             CustomerName = r.CustomerName,
             ProviderName = r.ProviderName,
             Scheduled = r.Timing == "scheduled",

@@ -120,6 +120,13 @@ class _Results extends StatelessWidget {
         ],
         for (final sub in results.subServices)
           PaoListRow(
+            leading: sub.iconKey == null && sub.iconUrl == null
+                ? null
+                : PaoIconTile.service(
+                    iconKey: sub.iconKey ?? paoFallbackIconKey,
+                    iconUrl: sub.iconUrl,
+                    size: 40,
+                  ),
             title: context.local(sub.name),
             subtitle: priceWithUnit(context, sub),
             onTap: () => context.push(

@@ -6,6 +6,7 @@ import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/app/routes.dart';
 import 'package:pao_customer/app/services.dart';
 import 'package:pao_customer/features/providers/data/api_providers_repository.dart';
+import 'package:pao_customer/features/providers/presentation/licence_warning.dart';
 import 'package:pao_customer/features/providers/presentation/provider_card.dart';
 import 'package:pao_customer/features/providers/presentation/providers_cubit.dart';
 import 'package:pao_customer/features/providers/presentation/sort_filter_sheet.dart';
@@ -115,12 +116,19 @@ class _List extends StatelessWidget {
       ],
       itemBuilder: (context, card) => ProviderCardView(
         card: card,
-        onTap: () => context.push(
-          Uri(
-            path: Routes.providerOf(card.id),
-            queryParameters: draft.toQuery(),
-          ).toString(),
-        ),
+        onTap: () async {
+          final go =
+              !(card.licenceExpired ?? false) ||
+              await confirmLapsedLicence(context);
+          if (go && context.mounted) {
+            await context.push(
+              Uri(
+                path: Routes.providerOf(card.id),
+                queryParameters: draft.toQuery(),
+              ).toString(),
+            );
+          }
+        },
       ),
       empty: PaoEmptyState(
         icon: Icons.person_search_outlined,

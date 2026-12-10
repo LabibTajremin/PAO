@@ -1,0 +1,87 @@
+# Home layout of both apps (ADR-0046).
+customer:
+  get:
+    operationId: getCustomerHomeLayout
+    tags:
+    - Customer
+    summary: The customer home tiles (C07), sized by place; the app adds "All" last
+    x-permission: catalog:read
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/catalog.yaml#/HomeLayout
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+provider:
+  get:
+    operationId: getProviderHomeLayout
+    tags:
+    - Provider
+    summary: The partner home tiles (M15), sized by place; the app adds "All" last
+    x-permission: catalog:read
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/catalog.yaml#/HomeLayout
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+admin:
+  parameters:
+  - name: app
+    in: path
+    required: true
+    schema: { $ref: ../schemas/catalog.yaml#/HomeApp }
+  get:
+    operationId: getAdminHomeLayout
+    tags:
+    - Admin catalog
+    summary: Every home tile of an app in order, hidden ones too (A15, A15b)
+    x-permission: catalog:manage
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/catalog.yaml#/HomeLayoutInput
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+  put:
+    operationId: saveHomeLayout
+    tags:
+    - Admin catalog
+    summary: Replace an app's home order, switches and badges; the list order is the tile order
+    x-permission: catalog:manage
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/catalog.yaml#/HomeLayoutInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/catalog.yaml#/HomeLayoutInput
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed

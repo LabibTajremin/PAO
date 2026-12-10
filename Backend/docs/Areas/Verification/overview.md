@@ -16,8 +16,11 @@ Code: `src/PAO.Core/Areas/Verification/`; contracts: `src/PAO.Lib/Areas/Verifica
 | `DocumentSteps` | The document steps of the wizard. |
 | `MerchantStatus` | Status screen, submission, re-review after a saved profile step. |
 | `ReviewItems` | Queue rows, the review screen and decisions. |
+| `ReviewScope` | The sections a reviewer's roles open (`verification:review:all` or `verification:review:<item_type>`, ADR-0047). |
 | `Level2Sessions` | Scheduling and recording Level 2 sessions. |
 | `DocumentLifecycle` | Expiry, reminders, blocking, closures and the retention purge. |
+| `Licences` | Partners' licences per service: the list per service that asks for one, saving, the review decision and who has no valid licence for a service (ADR-0050). |
+| `LicenceReminders` | Licence reminders 30, 7 and 1 days before the end, then weekly once expired (ADR-0050). |
 | `VerificationEventSubscriptions` | Subscribes to `provider.EnrolmentStepSaved`, `identity.AccountStatusChanged`, `identity.AccountDeleted`; also holds `DocumentExpiryHook`, the `/__test/verification/expire` hook. |
 
 ## Dhaka dates

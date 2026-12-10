@@ -84,6 +84,7 @@ public sealed class SeedCatalogHandler(CatalogRepository repository, CatalogChan
             Exclusions = [],
             Unit = sub.Unit,
             MaxQuantity = sub.MaxQuantity,
+            IconKey = sub.Icon,
             SortOrder = sortOrder,
             Published = true,
         }, cancellationToken);

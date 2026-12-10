@@ -10,16 +10,15 @@ class _Push extends NoPushService {
   int settingsOpened = 0;
 
   @override
-  Future<bool> allowed() async => on;
+  Future<bool> headsUp() async => on;
 
   @override
   Future<void> openSettings() async => settingsOpened++;
 }
 
 void main() {
-  testWidgets('shows while blocked, opens settings, hides after resume', (
-    tester,
-  ) async {
+  testWidgets('shows while alerts are silent, explains how to fix it, opens '
+      'settings and hides after resume', (tester) async {
     final push = _Push();
     await tester.pumpWidget(
       MaterialApp(
@@ -39,7 +38,17 @@ void main() {
       findsOneWidget,
     );
     await tester.tap(find.text('Turn on'));
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on pop-up alerts'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(push.settingsOpened, 0);
+    await tester.tap(find.text('Turn on'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open settings'));
+    await tester.pumpAndSettle();
     expect(push.settingsOpened, 1);
+    expect(find.text('Turn on pop-up alerts'), findsNothing);
     push.on = true;
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pumpAndSettle();

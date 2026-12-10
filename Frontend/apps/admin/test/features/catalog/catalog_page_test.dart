@@ -14,6 +14,7 @@ Future<Harness> _open(WidgetTester tester, [Object? reply]) async {
   desktop(tester);
   final h = Harness.create();
   await h.signIn(tester);
+  h.http.onGet(licenceTypesPath, (s) => s.reply(200, licenceTypeList()));
   h.http.onGet(catalogPath, (s) => s.reply(200, reply ?? tree()));
   await h.pumpApp(tester, Routes.catalog);
   return h;
@@ -47,6 +48,10 @@ void main() {
     await h.settle(tester);
     expect(find.text('Cleaning'), findsOneWidget);
     expect(find.text('Service details'), findsOneWidget);
+    await h.go(tester, Routes.catalog);
+    await tester.tap(find.text('Licence types'));
+    await h.settle(tester);
+    expect(find.text('Electrical licence'), findsOneWidget);
   });
 
   testWidgets('a new category is checked, refused, then saved', (tester) async {
@@ -131,6 +136,7 @@ void main() {
     narrow(tester);
     final h = Harness.create();
     await h.signIn(tester);
+    h.http.onGet(licenceTypesPath, (s) => s.reply(200, licenceTypeList()));
     h.services.locale.select(PaoLocales.bangla);
     h.http.onGet(catalogPath, (s) => s.reply(200, tree()));
     await h.pumpApp(tester, Routes.catalog);
@@ -147,6 +153,7 @@ void main() {
     addTearDown(tester.view.reset);
     final h = Harness.create();
     await h.signIn(tester);
+    h.http.onGet(licenceTypesPath, (s) => s.reply(200, licenceTypeList()));
     h.http.onGet(catalogPath, (s) => s.reply(200, tree()));
     await h.pumpApp(tester, Routes.catalog);
     await tester.tap(find.text('New category'));

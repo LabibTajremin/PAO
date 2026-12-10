@@ -21,6 +21,10 @@ abstract class _$SubServiceInputCWProxy {
 
   SubServiceInput maxQuantity(int? maxQuantity);
 
+  SubServiceInput iconKey(String? iconKey);
+
+  SubServiceInput iconUrl(String? iconUrl);
+
   SubServiceInput initialPrice(int? initialPrice);
 
   SubServiceInput published(bool? published);
@@ -41,6 +45,8 @@ abstract class _$SubServiceInputCWProxy {
     List<LocalizedText>? exclusions,
     PriceUnit unit,
     int? maxQuantity,
+    String? iconKey,
+    String? iconUrl,
     int? initialPrice,
     bool? published,
   });
@@ -79,6 +85,12 @@ class _$SubServiceInputCWProxyImpl implements _$SubServiceInputCWProxy {
       call(maxQuantity: maxQuantity);
 
   @override
+  SubServiceInput iconKey(String? iconKey) => call(iconKey: iconKey);
+
+  @override
+  SubServiceInput iconUrl(String? iconUrl) => call(iconUrl: iconUrl);
+
+  @override
   SubServiceInput initialPrice(int? initialPrice) =>
       call(initialPrice: initialPrice);
 
@@ -102,6 +114,8 @@ class _$SubServiceInputCWProxyImpl implements _$SubServiceInputCWProxy {
     Object? exclusions = const $CopyWithPlaceholder(),
     Object? unit = const $CopyWithPlaceholder(),
     Object? maxQuantity = const $CopyWithPlaceholder(),
+    Object? iconKey = const $CopyWithPlaceholder(),
+    Object? iconUrl = const $CopyWithPlaceholder(),
     Object? initialPrice = const $CopyWithPlaceholder(),
     Object? published = const $CopyWithPlaceholder(),
   }) {
@@ -134,6 +148,14 @@ class _$SubServiceInputCWProxyImpl implements _$SubServiceInputCWProxy {
           ? _value.maxQuantity
           // ignore: cast_nullable_to_non_nullable
           : maxQuantity as int?,
+      iconKey: iconKey == const $CopyWithPlaceholder()
+          ? _value.iconKey
+          // ignore: cast_nullable_to_non_nullable
+          : iconKey as String?,
+      iconUrl: iconUrl == const $CopyWithPlaceholder()
+          ? _value.iconUrl
+          // ignore: cast_nullable_to_non_nullable
+          : iconUrl as String?,
       initialPrice: initialPrice == const $CopyWithPlaceholder()
           ? _value.initialPrice
           // ignore: cast_nullable_to_non_nullable
@@ -186,6 +208,8 @@ SubServiceInput _$SubServiceInputFromJson(
     ),
     unit: $checkedConvert('unit', (v) => $enumDecode(_$PriceUnitEnumMap, v)),
     maxQuantity: $checkedConvert('maxQuantity', (v) => (v as num?)?.toInt()),
+    iconKey: $checkedConvert('iconKey', (v) => v as String?),
+    iconUrl: $checkedConvert('iconUrl', (v) => v as String?),
     initialPrice: $checkedConvert('initialPrice', (v) => (v as num?)?.toInt()),
     published: $checkedConvert('published', (v) => v as bool?),
   );
@@ -201,6 +225,8 @@ Map<String, dynamic> _$SubServiceInputToJson(SubServiceInput instance) =>
       'exclusions': ?instance.exclusions?.map((e) => e.toJson()).toList(),
       'unit': _$PriceUnitEnumMap[instance.unit]!,
       'maxQuantity': ?instance.maxQuantity,
+      'iconKey': ?instance.iconKey,
+      'iconUrl': ?instance.iconUrl,
       'initialPrice': ?instance.initialPrice,
       'published': ?instance.published,
     };

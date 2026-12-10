@@ -16,6 +16,7 @@ Map<String, Object?> card(
   String badge = 'verified',
   double rating = 4.8,
   int distance = 1200,
+  bool? licenceExpired,
 }) => {
   'id': id,
   'name': name,
@@ -25,6 +26,7 @@ Map<String, Object?> card(
   'ratingCount': 132,
   'completedJobs': 210,
   'distanceM': distance,
+  'licenceExpired': ?licenceExpired,
 };
 
 /// `GET /v1/customer/providers/nearby`.

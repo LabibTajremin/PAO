@@ -17,6 +17,11 @@ public sealed class CustomerMappingProfile : IMappingProfile
             Name = r.Name,
             PhotoMediaId = r.PhotoMediaId,
             Language = r.Language,
+            Gender = r.Gender,
+            DateOfBirth = r.DateOfBirth,
+            Email = r.Email,
+            PresentAddress = r.PresentAddress,
+            PermanentAddress = r.PermanentAddress,
         })
         .Add<AddressRecord, SavedAddress>((r, _) => new SavedAddress
         {
@@ -68,5 +73,10 @@ public sealed class CustomerMappingProfile : IMappingProfile
             Phone = d.Phone,
             PhotoUrl = d.PhotoUrl,
             Language = d.Profile.Language,
+            Gender = d.Profile.Gender,
+            DateOfBirth = d.Profile.DateOfBirth,
+            Email = d.Profile.Email,
+            PresentAddress = d.Profile.PresentAddress,
+            PermanentAddress = d.Profile.PermanentAddress,
         });
 }

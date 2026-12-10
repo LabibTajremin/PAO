@@ -1,4 +1,7 @@
-"""Draws the seed illustrations for every artwork slot (06-update §5, P24).
+"""Draws the seed illustration of the admin sign-in slot (06-update §5, P24).
+
+The mobile slots use the painted Figma illustrations instead (ADR-0044, plate.sh); a slot
+that has a .webp seed is skipped.
 
 Run: python3 design/illustrations/draw.py (the scenes are in scenes.py)
 It writes design/illustrations/<slot>.svg and copies them to the backend seed folder and the
@@ -205,6 +208,8 @@ if __name__ == "__main__":
     here = pathlib.Path(__file__).parent
     targets = [ROOT / "Backend" / "database" / "seed" / "artwork", ROOT / "Frontend" / "packages" / "pao_ui" / "assets" / "artwork"]
     for slot, text in all_scenes():
+        if (here / f"{slot}.webp").exists():
+            continue
         (here / f"{slot}.svg").write_text(text)
         for target in targets:
             shutil.copy(here / f"{slot}.svg", target / f"{slot}.svg")

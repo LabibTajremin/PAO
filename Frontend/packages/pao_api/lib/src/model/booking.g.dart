@@ -451,6 +451,7 @@ const _$ServiceModelEnumMap = {
   ServiceModel.listing: 'listing',
   ServiceModel.partnerReferral: 'partner_referral',
   ServiceModel.scheduledDelivery: 'scheduled_delivery',
+  ServiceModel.shoppingList: 'shopping_list',
 };
 
 const _$TimingEnumMap = {Timing.asap: 'asap', Timing.scheduled: 'scheduled'};

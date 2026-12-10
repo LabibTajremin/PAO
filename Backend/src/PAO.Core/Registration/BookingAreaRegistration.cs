@@ -20,5 +20,7 @@ public static class BookingAreaRegistration
         .AddScoped<SubscriptionAccess>()
         .AddScoped<IDeliverySweep, DeliverySweepHook>()
         .AddScoped<BookingPricing>()
+        .AddScoped<ShoppingLists>()
+        .AddScoped<Calls>()
         .AddScoped<IBookingSharedService, BookingSharedService>();
 }

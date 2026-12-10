@@ -7,7 +7,7 @@ namespace PAO.Core.Areas.Catalog.Services;
 public static class CatalogRules
 {
     /// <summary>The service models, in PRD order.</summary>
-    public static readonly IReadOnlyList<string> Models = [ServiceModel.OnDemand, ServiceModel.DurationHire, ServiceModel.Listing, ServiceModel.PartnerReferral, ServiceModel.ScheduledDelivery];
+    public static readonly IReadOnlyList<string> Models = [ServiceModel.OnDemand, ServiceModel.DurationHire, ServiceModel.Listing, ServiceModel.PartnerReferral, ServiceModel.ScheduledDelivery, ServiceModel.ShoppingList];
 
     /// <summary>What one quantity of a sub-service can mean.</summary>
     public static readonly IReadOnlyList<string> Units = [PriceUnit.Job, PriceUnit.Unit, PriceUnit.Hour, PriceUnit.Day];
@@ -23,12 +23,21 @@ public static class CatalogRules
         // A service that needs Level 2 before the first booking requires level 2 (D7).
         // Only a scheduled-delivery service has, and must have, valid ordering rules (ADR-0041).
         var scheduled = s.Model == ServiceModel.ScheduledDelivery ? s.Schedule?.IsValid == true : s.Schedule is null;
-        return wellFormed && scheduled && (!s.RequiresLevel2 || s.RequiredLevel >= 2);
+        // A licence rule other than off names the licence it asks for (ADR-0050).
+        var licence = s.LicenceRequirement == LicenceRequirements.Off || (LicenceRequirements.All.Contains(s.LicenceRequirement) && s.LicenceTypeId is not null);
+        return wellFormed && scheduled && licence && (!s.RequiresLevel2 || s.RequiredLevel >= 2);
     }
 
     /// <summary>Reports whether a sub-service has names, a known unit and a positive maximum.</summary>
     public static bool IsValidSubService(Text name, string unit, int maxQuantity) =>
         ValidName(name) && Units.Contains(unit) && maxQuantity >= 1;
+
+    /// <summary>
+    /// Reports whether an icon key is absent or names a library painting: lowercase words joined
+    /// by hyphens, as the apps' asset names are (ADR-0052).
+    /// </summary>
+    public static bool IsIconKeyOrAbsent(string? key) =>
+        key is null || (key.Length is >= 1 and <= 40 && key.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '-'));
 
     /// <summary>Reports whether an amount in paisa can be a price.</summary>
     public static bool IsValidPrice(long amount) => amount >= 0;
@@ -50,5 +59,6 @@ public static class CatalogRules
 
     private static bool Filled(string s) => !string.IsNullOrWhiteSpace(s);
 
-    private static bool ValidName(Text n) => Filled(n.En) && Filled(n.Bn);
+    /// <summary>Reports whether both names have text.</summary>
+    public static bool ValidName(Text n) => Filled(n.En) && Filled(n.Bn);
 }

@@ -15,6 +15,9 @@ abstract final class Routes {
   /// A02.
   static const dashboard = '/dashboard';
 
+  /// A18: demand, supply and online time; it shares the dashboard's screen ID.
+  static const insights = '/insights';
+
   /// A03.
   static const catalog = '/catalog';
 
@@ -24,11 +27,20 @@ abstract final class Routes {
   /// The customer home's banners, under the catalog's screen (A03).
   static const banners = '/catalog/banners';
 
+  /// Both apps' home tiles (A15, A15b), under the catalog's screen (A03).
+  static const homeLayout = '/catalog/home-layout';
+
+  /// Licence types (ADR-0050), under the catalog's screen (A03).
+  static const licenceTypes = '/catalog/licence-types';
+
   /// Appearance › Illustrations, under the settings screen (A12).
   static const appearance = '/settings/appearance/illustrations';
 
   /// A05.
   static const verification = '/verification';
+
+  /// Caterers' menu photos to review (A14), beside the verification queue.
+  static const menuPhotos = '/menu-photos';
 
   /// A06.
   static const review = '/verification/:providerId';
@@ -53,6 +65,9 @@ abstract final class Routes {
 
   /// A12.
   static const settings = '/settings';
+
+  /// A16: offers and messages to customers.
+  static const campaigns = '/campaigns';
 
   /// Merchant payments to confirm or reject (ADR-0035 §4).
   static const payments = '/billing/payments';
@@ -79,12 +94,16 @@ abstract final class Routes {
   /// Screen ID per route, checked against the admin's screens.
   static const Map<String, String> screens = {
     dashboard: 'A02',
+    insights: 'A02',
     catalog: 'A03',
     service: 'A04',
     banners: 'A03',
+    homeLayout: 'A03',
+    licenceTypes: 'A03',
     appearance: 'A12',
     verification: 'A05',
     review: 'A06',
+    menuPhotos: 'A05',
     level2: 'A07',
     providers: 'A08',
     '/providers/:id': 'A08',
@@ -98,6 +117,7 @@ abstract final class Routes {
     '/complaints/:id': 'A11',
     settings: 'A12',
     '/settings/:tab': 'A12',
+    campaigns: 'A16',
   };
 
   /// Open without signing in.

@@ -17,6 +17,7 @@ Map<String, Object?> queueRow({
 }) => {
   'providerId': id,
   'name': name,
+  'phone': '+8801711000000',
   'services': [
     {
       'id': 's1',
@@ -26,6 +27,19 @@ Map<String, Object?> queueRow({
   'pendingItems': pending,
   'submittedAt': '2026-10-08T10:00:00Z',
   'ageHours': age,
+};
+
+/// One section card of `GET /v1/admin/verifications/sections`.
+Map<String, Object?> section(
+  String type, {
+  int pending = 3,
+  int free = 2,
+  String? oldest = '2026-10-08T10:00:00Z',
+}) => {
+  'itemType': type,
+  'pending': pending,
+  'unclaimed': free,
+  'oldestSubmittedAt': ?oldest,
 };
 
 /// `GET /v1/admin/verifications`.
@@ -133,8 +147,16 @@ class FakeVerificationRepository implements VerificationRepository {
   @override
   Future<Paged<VerificationQueueItem>> queue({
     ItemType? itemType,
+    String? text,
     String? cursor,
   }) => _reply(Paged([VerificationQueueItem.fromJson(queueRow())]));
+
+  @override
+  Future<List<VerificationSection>> sections() =>
+      _reply([VerificationSection.fromJson(section('nid'))]);
+
+  @override
+  Future<String?> claim(ItemType type) => _reply(nextId);
 
   @override
   Future<VerificationReview> review(String providerId) => _reply(current);
