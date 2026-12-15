@@ -2439,4 +2439,46 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get insNoOnline => 'No partner has been online today.';
+
+  @override
+  String get payPhoneHint => 'Merchant phone number';
+
+  @override
+  String get payYear => 'Year';
+
+  @override
+  String get payAll => 'All';
+
+  @override
+  String get payCategories => 'Categories';
+
+  @override
+  String payShare(String section) {
+    return '$section share';
+  }
+
+  @override
+  String payShareOf(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String payToConfirm(int count) {
+    return '$count to confirm';
+  }
+
+  @override
+  String payFound(String name, String phone) {
+    return '$name · $phone';
+  }
+
+  @override
+  String payConfirmPart(String section) {
+    return 'Confirm $section part';
+  }
+
+  @override
+  String payPartConfirmed(String section) {
+    return '$section part confirmed.';
+  }
 }

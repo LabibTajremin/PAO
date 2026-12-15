@@ -136,7 +136,11 @@ import 'package:pao_api/src/model/notification_list.dart';
 import 'package:pao_api/src/model/otp_request.dart';
 import 'package:pao_api/src/model/otp_request_accepted.dart';
 import 'package:pao_api/src/model/otp_verify_request.dart';
+import 'package:pao_api/src/model/payment_merchant.dart';
+import 'package:pao_api/src/model/payment_part.dart';
 import 'package:pao_api/src/model/payment_reject_input.dart';
+import 'package:pao_api/src/model/payment_section.dart';
+import 'package:pao_api/src/model/payment_sections.dart';
 import 'package:pao_api/src/model/payment_submission.dart';
 import 'package:pao_api/src/model/payment_submission_input.dart';
 import 'package:pao_api/src/model/payment_submission_list.dart';
@@ -612,9 +616,20 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'OtpVerifyRequest':
       return OtpVerifyRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'PaymentMerchant':
+      return PaymentMerchant.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'PaymentMethodKind':
+    case 'PaymentPart':
+      return PaymentPart.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'PaymentRejectInput':
       return PaymentRejectInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PaymentSection':
+      return PaymentSection.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PaymentSections':
+      return PaymentSections.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PaymentSubmission':
       return PaymentSubmission.fromJson(value as Map<String, dynamic>)

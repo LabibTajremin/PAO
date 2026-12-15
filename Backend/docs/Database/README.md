@@ -100,5 +100,6 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `admin/0006_bangla_tagline.sql` | The seed tagline becomes "যাহা চাও, তাহা পাও" in both languages, unless the admin changed it. |
 | `audit/0001_init.sql` | Audit: the append-only trail of decisions and status changes (PRD §6.4, A-08). |
 | `billing/0001_init.sql` | Billing: the merchant ledger, payment submissions, outbox (ADR-0035). |
+| `billing/0002_payment_parts.sql` | `billing.payment_parts` and `ledger_entries.service_id`: payments split by service, confirmed per section (ADR-0055). |
 | `bundle/schema.sql` | Generated: every script above in one idempotent file (`migrate bundle`). |
 | `bundle/seed.sql` | Generated: the `migrate seed` catalog in one idempotent file (`migrate bundle`). |

@@ -5210,6 +5210,15 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/PaymentSubmissionStatus'
+        - $ref: '#/components/parameters/MerchantPhoneQuery'
+        - $ref: '#/components/parameters/PaymentYearQuery'
+        - name: serviceId
+          in: query
+          description: Only payments with a part for this service (a section); status then filters that part.
+          required: false
+          schema:
+            type: string
+            format: uuid
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
       responses:
@@ -5223,6 +5232,56 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/billing/payments/sections:
+    get:
+      operationId: listPaymentSections
+      tags:
+        - Admin billing
+      summary: One section per service the matching payments cover, busiest first
+      x-permission: billing:manage
+      parameters:
+        - $ref: '#/components/parameters/MerchantPhoneQuery'
+        - $ref: '#/components/parameters/PaymentYearQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentSections'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/billing/payments/{submissionId}/parts/{serviceId}/confirm:
+    post:
+      operationId: confirmPaymentPart
+      tags:
+        - Admin billing
+      summary: Confirm one service's part; the last part confirms the payment
+      x-permission: billing:manage
+      parameters:
+        - $ref: '#/components/parameters/SubmissionId'
+        - $ref: '#/components/parameters/ServiceId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentSubmission'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
   /v1/admin/billing/payments/{submissionId}/confirm:
@@ -5676,6 +5735,22 @@ components:
         pattern: ^[a-z0-9]+(\.[a-z0-9]+)*$
         maxLength: 60
         example: customer.signin.hero
+    MerchantPhoneQuery:
+      name: phone
+      in: query
+      description: Digits of the merchant's phone; any merchant whose phone contains them.
+      schema:
+        type: string
+        maxLength: 20
+    PaymentYearQuery:
+      name: year
+      in: query
+      description: The year the payment was sent, Asia/Dhaka time.
+      schema:
+        type: integer
+        format: int32
+        minimum: 2020
+        maximum: 2100
   responses:
     Unauthenticated:
       description: Missing, invalid or expired access token (UNAUTHENTICATED, TOKEN_EXPIRED) or a failed credential check.
@@ -8950,6 +9025,13 @@ components:
         reviewedAt:
           type: string
           format: date-time
+        merchant:
+          $ref: '#/components/schemas/PaymentMerchant'
+        parts:
+          type: array
+          description: One part per service whose commissions the payment settles, oldest first; the nil id is money beyond them (ADR-0055).
+          items:
+            $ref: '#/components/schemas/PaymentPart'
     PaymentSubmissionList:
       type: object
       required:
@@ -9966,6 +10048,36 @@ components:
           items:
             type: string
             format: uuid
+    PaymentMerchant:
+      type: object
+      required:
+        - name
+        - phone
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+    PaymentPart:
+      type: object
+      required:
+        - serviceId
+        - serviceName
+        - amount
+        - status
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        serviceName:
+          $ref: '#/components/schemas/LocalizedText'
+        amount:
+          $ref: '#/components/schemas/Money'
+        status:
+          $ref: '#/components/schemas/PaymentSubmissionStatus'
+        reviewedAt:
+          type: string
+          format: date-time
     Insights:
       type: object
       description: The admin insights panel (A18, ADR-0054); cached for a minute.
@@ -10460,3 +10572,36 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/VerificationSection'
+    PaymentSection:
+      type: object
+      required:
+        - serviceId
+        - serviceName
+        - payments
+        - amount
+        - pending
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        serviceName:
+          $ref: '#/components/schemas/LocalizedText'
+        payments:
+          type: integer
+          format: int32
+          description: Payments with a part for the service.
+        amount:
+          $ref: '#/components/schemas/Money'
+        pending:
+          type: integer
+          format: int32
+          description: Parts waiting for review.
+    PaymentSections:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentSection'

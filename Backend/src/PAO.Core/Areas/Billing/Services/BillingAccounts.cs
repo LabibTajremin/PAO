@@ -11,7 +11,7 @@ namespace PAO.Core.Areas.Billing.Services;
 public sealed record Page<T>(IReadOnlyList<T> Items, string? NextCursor);
 
 /// <summary>The due of a merchant judged by the admin settings, and the ledger paging every handler shares.</summary>
-public sealed class BillingAccounts(BillingRepository repository, IAdminSharedService admin)
+public sealed class BillingAccounts(BillingRepository repository, PaymentPartsRepository parts, IAdminSharedService admin)
 {
     /// <summary>The merchant's totals with the current rate and block limit.</summary>
     public async Task<DueWithLimits> Due(Guid providerId, CancellationToken cancellationToken)
@@ -32,11 +32,11 @@ public sealed class BillingAccounts(BillingRepository repository, IAdminSharedSe
         return Paged(rows, size, r => (r.CreatedAt, r.Id));
     }
 
-    /// <summary>One page of submissions, filtered by merchant and status when given.</summary>
-    public async Task<Page<PaymentSubmissionRecord>> Submissions(Guid? providerId, string? status, string? cursor, int? limit, CancellationToken cancellationToken)
+    /// <summary>One page of submissions matching `filter`, newest first.</summary>
+    public async Task<Page<PaymentSubmissionRecord>> Submissions(PaymentFilter filter, string? cursor, int? limit, CancellationToken cancellationToken)
     {
         var (at, id, size) = Position(cursor, limit);
-        var rows = await repository.Submissions(providerId, status, at, id, size + 1, cancellationToken);
+        var rows = await parts.Search(filter, at, id, size + 1, cancellationToken);
         return Paged(rows, size, r => (r.CreatedAt, r.Id));
     }
 

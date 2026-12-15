@@ -27,6 +27,10 @@ abstract class _$PaymentSubmissionCWProxy {
 
   PaymentSubmission reviewedAt(DateTime? reviewedAt);
 
+  PaymentSubmission merchant(PaymentMerchant? merchant);
+
+  PaymentSubmission parts(List<PaymentPart>? parts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentSubmission(...).copyWith.fieldName(value)`.
@@ -46,6 +50,8 @@ abstract class _$PaymentSubmissionCWProxy {
     String? reason,
     DateTime createdAt,
     DateTime? reviewedAt,
+    PaymentMerchant? merchant,
+    List<PaymentPart>? parts,
   });
 }
 
@@ -90,6 +96,13 @@ class _$PaymentSubmissionCWProxyImpl implements _$PaymentSubmissionCWProxy {
   PaymentSubmission reviewedAt(DateTime? reviewedAt) =>
       call(reviewedAt: reviewedAt);
 
+  @override
+  PaymentSubmission merchant(PaymentMerchant? merchant) =>
+      call(merchant: merchant);
+
+  @override
+  PaymentSubmission parts(List<PaymentPart>? parts) => call(parts: parts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentSubmission(...).copyWith.fieldName(value)`.
@@ -110,6 +123,8 @@ class _$PaymentSubmissionCWProxyImpl implements _$PaymentSubmissionCWProxy {
     Object? reason = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? reviewedAt = const $CopyWithPlaceholder(),
+    Object? merchant = const $CopyWithPlaceholder(),
+    Object? parts = const $CopyWithPlaceholder(),
   }) {
     return PaymentSubmission(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -153,6 +168,14 @@ class _$PaymentSubmissionCWProxyImpl implements _$PaymentSubmissionCWProxy {
           ? _value.reviewedAt
           // ignore: cast_nullable_to_non_nullable
           : reviewedAt as DateTime?,
+      merchant: merchant == const $CopyWithPlaceholder()
+          ? _value.merchant
+          // ignore: cast_nullable_to_non_nullable
+          : merchant as PaymentMerchant?,
+      parts: parts == const $CopyWithPlaceholder()
+          ? _value.parts
+          // ignore: cast_nullable_to_non_nullable
+          : parts as List<PaymentPart>?,
     );
   }
 }
@@ -206,6 +229,18 @@ PaymentSubmission _$PaymentSubmissionFromJson(Map<String, dynamic> json) =>
           'reviewedAt',
           (v) => v == null ? null : DateTime.parse(v as String),
         ),
+        merchant: $checkedConvert(
+          'merchant',
+          (v) => v == null
+              ? null
+              : PaymentMerchant.fromJson(v as Map<String, dynamic>),
+        ),
+        parts: $checkedConvert(
+          'parts',
+          (v) => (v as List<dynamic>?)
+              ?.map((e) => PaymentPart.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
       );
       return val;
     });
@@ -222,6 +257,8 @@ Map<String, dynamic> _$PaymentSubmissionToJson(PaymentSubmission instance) =>
       'reason': ?instance.reason,
       'createdAt': instance.createdAt.toIso8601String(),
       'reviewedAt': ?instance.reviewedAt?.toIso8601String(),
+      'merchant': ?instance.merchant?.toJson(),
+      'parts': ?instance.parts?.map((e) => e.toJson()).toList(),
     };
 
 const _$PaymentMethodKindEnumMap = {

@@ -77,6 +77,13 @@ Owner request 2026-12-08, illustration icons (ADR-0052):
   requests, online time (`provider.online_days`), busy hours, area supply vs demand;
   Figma frame 5:91, `apps/admin/lib/features/insights/`
 
+Owner request 2026-12-15, admin payments A19 (ADR-0055):
+- [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown
+- [x] Each payment split FIFO over the merchant's commissions by service (`billing/0002_payment_parts.sql`);
+  section chips per service, a payment shows in every section it pays; old payments are "Other"
+- [x] Each section confirms its own part; the last part credits the ledger; reject covers all parts;
+  Figma frame 9:95, `apps/admin/lib/features/billing/`
+
 P32 progress (started ahead of order at the owner's request, 2026-12-07):
 - [x] 1 Home bento grid (customer): `catalog.home_tiles`, `GET /v1/customer/home/layout`, `PaoBento`
 - [x] 2 Admin A15 at `/catalog/home-layout`: drag order, show-on-home switch, badges, live preview

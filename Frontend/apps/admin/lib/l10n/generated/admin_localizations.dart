@@ -4578,6 +4578,66 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'No partner has been online today.'**
   String get insNoOnline;
+
+  /// Search box on A19
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant phone number'**
+  String get payPhoneHint;
+
+  /// A19 year filter label
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get payYear;
+
+  /// A19 section chip for every payment
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get payAll;
+
+  /// A19 column of service tags
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get payCategories;
+
+  /// A19 column: the section's part of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'{section} share'**
+  String payShare(String section);
+
+  /// A19 under the share: the whole payment
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String payShareOf(String total);
+
+  /// A19 section chip: parts waiting
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to confirm'**
+  String payToConfirm(int count);
+
+  /// A19 line naming the merchant the phone found
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {phone}'**
+  String payFound(String name, String phone);
+
+  /// Confirms one section's part of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {section} part'**
+  String payConfirmPart(String section);
+
+  /// Snack after a part is confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'{section} part confirmed.'**
+  String payPartConfirmed(String section);
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

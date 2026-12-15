@@ -44,6 +44,7 @@ public sealed class ChargeCommissionHandler(BillingRepository repository, Billin
             BookingNumber = job.BookingNumber == 0 ? null : job.BookingNumber,
             JobTotalPaisa = job.FinalPricePaisa,
             RateBp = rate,
+            ServiceId = job.ServiceId == Guid.Empty ? null : job.ServiceId,
             CreatedAt = clock.Now,
         };
         if (await repository.AddCommission(entry, cancellationToken) && entry.AmountPaisa > 0)

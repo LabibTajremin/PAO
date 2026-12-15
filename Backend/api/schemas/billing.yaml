@@ -57,6 +57,40 @@ PaymentSubmission:
     reason: { type: string }
     createdAt: { type: string, format: date-time }
     reviewedAt: { type: string, format: date-time }
+    merchant: { $ref: "#/PaymentMerchant" }
+    parts:
+      type: array
+      description: "One part per service whose commissions the payment settles, oldest first; the nil id is money beyond them (ADR-0055)."
+      items: { $ref: "#/PaymentPart" }
+PaymentMerchant:
+  type: object
+  required: [name, phone]
+  properties:
+    name: { type: string }
+    phone: { type: string }
+PaymentPart:
+  type: object
+  required: [serviceId, serviceName, amount, status]
+  properties:
+    serviceId: { type: string, format: uuid }
+    serviceName: { $ref: "./common.yaml#/LocalizedText" }
+    amount: { $ref: "./common.yaml#/Money" }
+    status: { $ref: "#/PaymentSubmissionStatus" }
+    reviewedAt: { type: string, format: date-time }
+PaymentSection:
+  type: object
+  required: [serviceId, serviceName, payments, amount, pending]
+  properties:
+    serviceId: { type: string, format: uuid }
+    serviceName: { $ref: "./common.yaml#/LocalizedText" }
+    payments: { type: integer, format: int32, description: Payments with a part for the service. }
+    amount: { $ref: "./common.yaml#/Money" }
+    pending: { type: integer, format: int32, description: Parts waiting for review. }
+PaymentSections:
+  type: object
+  required: [items]
+  properties:
+    items: { type: array, items: { $ref: "#/PaymentSection" } }
 PaymentSubmissionList:
   type: object
   required: [items]

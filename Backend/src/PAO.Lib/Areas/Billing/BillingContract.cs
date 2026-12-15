@@ -25,6 +25,8 @@ public sealed record CommissionRequest
     public long BookingNumber { get; init; }
     /// <summary>The merchant id.</summary>
     public required Guid MerchantId { get; init; }
+    /// <summary>The booking's service, which names the payment section its commission is paid in.</summary>
+    public Guid ServiceId { get; init; }
     /// <summary>The final price paisa.</summary>
     public required long FinalPricePaisa { get; init; }
 }

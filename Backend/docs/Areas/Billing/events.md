@@ -17,4 +17,4 @@ partner app (`commission_charged`, or `due_limit_reached` when the commission cr
 limit; `payment_submitted`, `payment_confirmed`, `payment_rejected`).
 
 Consumed by `BillingSubscriptions` (handler `billing`): `booking.BookingCompleted`
-(`bookingId`, `providerId`, `number`, `totalPaisa`) charges the commission.
+(`bookingId`, `providerId`, `serviceId`, `number`, `totalPaisa`) charges the commission, tagged with the service.

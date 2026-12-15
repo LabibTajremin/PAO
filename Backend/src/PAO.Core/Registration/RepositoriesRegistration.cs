@@ -26,6 +26,7 @@ public static class RepositoriesRegistration
         .AddScoped<RatingRepository>()
         .AddScoped<PlaceRepository>()
         .AddScoped<BillingRepository>()
+        .AddScoped<PaymentPartsRepository>()
         .AddScoped<SettingsRepository>()
         .AddScoped<ArtworkRepository>()
         .AddScoped<ComplaintRepository>()

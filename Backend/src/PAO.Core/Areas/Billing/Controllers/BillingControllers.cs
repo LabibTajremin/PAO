@@ -62,13 +62,24 @@ public sealed class AdminBillingController(IMediator mediator) : ControllerBase
 
     /// <summary>listPaymentSubmissions.</summary>
     [HttpGet("payments")]
-    public Task<PaymentSubmissionListView> Payments([FromQuery] string? status, [FromQuery] string? cursor, [FromQuery] int? limit) =>
-        mediator.Send(new ListPayments(null, status, cursor, limit), HttpContext.RequestAborted);
+    public Task<PaymentSubmissionListView> Payments(
+        [FromQuery] string? status, [FromQuery] string? phone, [FromQuery] int? year, [FromQuery] Guid? serviceId, [FromQuery] string? cursor, [FromQuery] int? limit) =>
+        mediator.Send(new ListPayments(null, status, cursor, limit) { Phone = phone, Year = year, ServiceId = serviceId }, HttpContext.RequestAborted);
+
+    /// <summary>listPaymentSections.</summary>
+    [HttpGet("payments/sections")]
+    public Task<PaymentSectionsView> Sections([FromQuery] string? phone, [FromQuery] int? year) =>
+        mediator.Send(new GetPaymentSections(phone, year), HttpContext.RequestAborted);
 
     /// <summary>confirmPayment.</summary>
     [HttpPost("payments/{submissionId}/confirm")]
     public Task<PaymentSubmissionView> Confirm(Guid submissionId) =>
         mediator.Send(new ConfirmPayment(Me, submissionId), HttpContext.RequestAborted);
+
+    /// <summary>confirmPaymentPart.</summary>
+    [HttpPost("payments/{submissionId}/parts/{serviceId}/confirm")]
+    public Task<PaymentSubmissionView> ConfirmPart(Guid submissionId, Guid serviceId) =>
+        mediator.Send(new ConfirmPaymentPart(Me, submissionId, serviceId), HttpContext.RequestAborted);
 
     /// <summary>rejectPayment.</summary>
     [HttpPost("payments/{submissionId}/reject")]
@@ -80,3 +91,4 @@ public sealed class AdminBillingController(IMediator mediator) : ControllerBase
     public Task<MerchantLedgerView> Ledger(Guid providerId, [FromQuery] string? cursor, [FromQuery] int? limit) =>
         mediator.Send(new GetMerchantLedger(providerId, cursor, limit), HttpContext.RequestAborted);
 }
+

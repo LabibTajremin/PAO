@@ -30,15 +30,18 @@ public sealed class BillingRepository(PaoDbContext db, OutboxWriter outbox)
     /// </summary>
     public async Task<bool> AddCommission(LedgerEntryRecord e, CancellationToken cancellationToken) =>
         await db.Database.ExecuteSqlAsync($"""
-            INSERT INTO billing.ledger_entries (id, provider_id, kind, amount_paisa, booking_id, booking_number, job_total_paisa, rate_bp, created_at)
-            VALUES ({e.Id}, {e.ProviderId}, {BillingKinds.Commission}, {e.AmountPaisa}, {e.BookingId}, {e.BookingNumber}, {e.JobTotalPaisa}, {e.RateBp}, {e.CreatedAt.ToUniversalTime()})
+            INSERT INTO billing.ledger_entries (id, provider_id, kind, amount_paisa, booking_id, booking_number, job_total_paisa, rate_bp, service_id, created_at)
+            VALUES ({e.Id}, {e.ProviderId}, {BillingKinds.Commission}, {e.AmountPaisa}, {e.BookingId}, {e.BookingNumber}, {e.JobTotalPaisa}, {e.RateBp}, {e.ServiceId}, {e.CreatedAt.ToUniversalTime()})
             ON CONFLICT ON CONSTRAINT ledger_entries_booking_kind_key DO NOTHING
             """, cancellationToken) == 1;
 
-    /// <summary>Stores a new submission.</summary>
-    public async Task AddSubmission(PaymentSubmissionRecord s, CancellationToken cancellationToken)
+    /// <summary>Stores a new submission with its per-service parts.</summary>
+    public async Task AddSubmission(PaymentSubmissionRecord s, IReadOnlyList<PaymentPartRecord> parts, CancellationToken cancellationToken)
     {
         db.Add(s);
+        // EF knows no key between the two tables, so the parts go after their submission.
+        await db.SaveChangesAsync(cancellationToken);
+        db.AddRange(parts);
         await db.SaveChangesAsync(cancellationToken);
         db.ChangeTracker.Clear();
     }
@@ -62,6 +65,11 @@ public sealed class BillingRepository(PaoDbContext db, OutboxWriter outbox)
         throw new DomainException(exists ? BillingErrors.NotPending : BillingErrors.NotFound);
     }
 
+    /// <summary>One submission; an unknown one is `billing.not_found`.</summary>
+    public async Task<PaymentSubmissionRecord> Submission(Guid id, CancellationToken cancellationToken) =>
+        await db.Set<PaymentSubmissionRecord>().AsNoTracking().SingleOrDefaultAsync(s => s.Id == id, cancellationToken)
+        ?? throw new DomainException(BillingErrors.NotFound);
+
     /// <summary>Credits a confirmed payment; one credit per submission.</summary>
     public Task AddCredit(PaymentSubmissionRecord s, Guid entryId, DateTimeOffset at, CancellationToken cancellationToken) => db.Database.ExecuteSqlAsync($"""
         INSERT INTO billing.ledger_entries (id, provider_id, kind, amount_paisa, submission_id, created_at)
@@ -77,16 +85,6 @@ public sealed class BillingRepository(PaoDbContext db, OutboxWriter outbox)
         db.Set<LedgerEntryRecord>().FromSql($"""
             SELECT * FROM billing.ledger_entries
             WHERE provider_id = {providerId}
-              AND ({beforeAt}::timestamptz IS NULL OR (created_at, id) < ({beforeAt}::timestamptz, {beforeId ?? Guid.Empty}))
-            ORDER BY created_at DESC, id DESC LIMIT {limit}
-            """).AsNoTracking().ToListAsync(cancellationToken);
-
-    /// <summary>Submissions of one merchant and/or one status (null means any), newest first, strictly before (at, id).</summary>
-    public Task<List<PaymentSubmissionRecord>> Submissions(Guid? providerId, string? status, DateTimeOffset? beforeAt, Guid? beforeId, int limit, CancellationToken cancellationToken) =>
-        db.Set<PaymentSubmissionRecord>().FromSql($"""
-            SELECT * FROM billing.payment_submissions
-            WHERE ({providerId}::uuid IS NULL OR provider_id = {providerId}::uuid)
-              AND ({status}::text IS NULL OR status = {status}::text)
               AND ({beforeAt}::timestamptz IS NULL OR (created_at, id) < ({beforeAt}::timestamptz, {beforeId ?? Guid.Empty}))
             ORDER BY created_at DESC, id DESC LIMIT {limit}
             """).AsNoTracking().ToListAsync(cancellationToken);

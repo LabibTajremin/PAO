@@ -3,8 +3,10 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:pao_api/src/model/payment_part.dart';
 import 'package:pao_api/src/model/payment_submission_status.dart';
 import 'package:pao_api/src/model/payment_method_kind.dart';
+import 'package:pao_api/src/model/payment_merchant.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
@@ -40,6 +42,10 @@ class PaymentSubmission {
     required this.createdAt,
 
     this.reviewedAt,
+
+    this.merchant,
+
+    this.parts,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -73,6 +79,13 @@ class PaymentSubmission {
   @JsonKey(name: r'reviewedAt', required: false, includeIfNull: false)
   final DateTime? reviewedAt;
 
+  @JsonKey(name: r'merchant', required: false, includeIfNull: false)
+  final PaymentMerchant? merchant;
+
+  /// One part per service whose commissions the payment settles, oldest first; the nil id is money beyond them (ADR-0055).
+  @JsonKey(name: r'parts', required: false, includeIfNull: false)
+  final List<PaymentPart>? parts;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is PaymentSubmission &&
@@ -89,6 +102,8 @@ class PaymentSubmission {
                 reason,
                 createdAt,
                 reviewedAt,
+                merchant,
+                parts,
               ],
               [
                 other.id,
@@ -101,6 +116,8 @@ class PaymentSubmission {
                 other.reason,
                 other.createdAt,
                 other.reviewedAt,
+                other.merchant,
+                other.parts,
               ],
             );
   }
@@ -119,6 +136,8 @@ class PaymentSubmission {
         reason,
         createdAt,
         reviewedAt,
+        merchant,
+        parts,
       ]);
 
   factory PaymentSubmission.fromJson(Map<String, dynamic> json) =>
