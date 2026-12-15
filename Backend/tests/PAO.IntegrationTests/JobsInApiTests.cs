@@ -17,12 +17,13 @@ namespace PAO.IntegrationTests;
 /// <summary>JOBS_IN_API (ADR-0036 §14): the API host built as Program.cs builds it, with and without the worker's services.</summary>
 public sealed class JobsInApiTests(MigratedDatabase database) : IClassFixture<MigratedDatabase>
 {
-    private async Task<(WebApplication App, Task<int> Running)> StartApi(bool jobsInApi)
+    private async Task<(WebApplication App, Task<int> Running)> StartApi(bool jobsInApi, bool migrateOnStart = false)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = AppContext.BaseDirectory });
         builder.WebHost.UseTestServer();
         var environment = Hosts.Environment(database.Url);
         environment["JOBS_IN_API"] = jobsInApi ? "true" : "false";
+        environment["MIGRATE_ON_START"] = migrateOnStart ? "true" : "false";
         var settings = builder.AddPaoSettings(Hosts.Paths, environment, "api");
         settings.Logging.WriteFiles = false;
         builder.Services
@@ -88,9 +89,9 @@ public sealed class JobsInApiTests(MigratedDatabase database) : IClassFixture<Mi
     }
 
     [Fact]
-    public async Task Off_the_api_runs_no_relay_and_no_job()
+    public async Task Off_the_api_runs_no_relay_and_no_job_and_migrating_an_up_to_date_database_changes_nothing()
     {
-        var (app, running) = await StartApi(jobsInApi: false);
+        var (app, running) = await StartApi(jobsInApi: false, migrateOnStart: true);
         Assert.Empty(app.Services.GetServices<IHostedService>().OfType<WorkerLoop>());
         Assert.Null(app.Services.GetService<JobScheduler>());
         Assert.Null(app.Services.GetService<PAO.Infrastructure.Outbox.OutboxRelay>());

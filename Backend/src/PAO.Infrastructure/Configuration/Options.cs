@@ -46,6 +46,11 @@ public sealed class DatabaseOptions
     public const string Section = "Database";
     /// <summary>The URL.</summary>
     public string Url { get; set; } = string.Empty;
+    /// <summary>
+    /// When true the API applies pending migrations before it serves, for hosts with no
+    /// pre-deploy step such as Render's free plan (MIGRATE_ON_START).
+    /// </summary>
+    public bool MigrateOnStart { get; set; }
 }
 
 /// <summary>Redis (`config/redis.json`).</summary>

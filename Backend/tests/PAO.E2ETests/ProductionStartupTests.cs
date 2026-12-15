@@ -9,7 +9,7 @@ namespace PAO.E2ETests;
 
 /// <summary>
 /// The API started as Render starts it for the MVP: APP_ENV=prod, no SMS provider (every code
-/// is the fixed one), FCM, LiveKit and a hosted S3 store that refuses bucket-wide settings.
+/// is the fixed one), FCM, LiveKit, migrations at start and a hosted S3 store that refuses bucket-wide settings.
 /// Each failure a launch has hit becomes a case here.
 /// </summary>
 public sealed class ProductionStartupTests : IAsyncLifetime
@@ -18,11 +18,8 @@ public sealed class ProductionStartupTests : IAsyncLifetime
     private readonly Hosts hosts = new();
     private string databaseUrl = string.Empty;
 
-    public async ValueTask InitializeAsync()
-    {
-        databaseUrl = await TestDatabases.CreateEmpty();
-        Assert.Equal(0, await hosts.Migrate(TestSettings.Environment(databaseUrl), "up"));
-    }
+    // Empty, as on a host whose only start step is the API itself: MIGRATE_ON_START builds it.
+    public async ValueTask InitializeAsync() => databaseUrl = await TestDatabases.CreateEmpty();
 
     public async ValueTask DisposeAsync() => await TestDatabases.Drop(databaseUrl);
 
@@ -34,6 +31,7 @@ public sealed class ProductionStartupTests : IAsyncLifetime
         using var api = hosts.Start("PAO.Core", Production(storage.Endpoint, http));
         Assert.Equal(HttpStatusCode.OK, (await Hosts.Poll($"http://127.0.0.1:{http}/readyz")).StatusCode);
         Assert.True(await hosts.Printed("SMS verification is OFF"));
+        Assert.True(await hosts.Printed("database migrations applied at start"));
         Assert.True(await hosts.Printed("\"Variable\":\"S3_ENSURE_ENCRYPTION\""));
         Assert.True(await hosts.Printed("\"Variable\":\"S3_PUBLIC_READ_POLICY\""));
 
@@ -102,6 +100,7 @@ public sealed class ProductionStartupTests : IAsyncLifetime
         env["LIVEKIT_API_KEY"] = "APIpaotest";
         env["LIVEKIT_API_SECRET"] = new string('s', 40);
         env["JOBS_IN_API"] = "true";
+        env["MIGRATE_ON_START"] = "true";
         return env;
     }
 

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Npgsql;
 using PAO.Infrastructure.Configuration;
 using PAO.Infrastructure.Data;
+using PAO.Infrastructure.Hosting;
 using PAO.Infrastructure.Storage;
 using StackExchange.Redis;
 
@@ -26,9 +27,14 @@ public static class PlatformStartup
     public static async Task Prepare(this IServiceProvider services, string host, CancellationToken cancellationToken)
     {
         var settings = services.GetRequiredService<PaoSettings>();
-        await DatabaseSetup.Ping(services.GetRequiredService<NpgsqlDataSource>(), cancellationToken);
+        var dataSource = services.GetRequiredService<NpgsqlDataSource>();
+        await DatabaseSetup.Ping(dataSource, cancellationToken);
         await services.GetRequiredService<IConnectionMultiplexer>().GetDatabase().PingAsync();
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("PAO");
+        if (host == ApiHostName && settings.Database.MigrateOnStart)
+        {
+            await StartupMigrations.Run(dataSource, PaoPaths.Current().Migrations, logger, cancellationToken);
+        }
         await PrepareStorage(services.GetRequiredService<ObjectStore>(), settings.Storage, logger, cancellationToken);
         logger.LogInformation("platform ready {@Config}", settings.LogFields());
         WarnWhenSmsVerificationIsOff(settings, logger);
