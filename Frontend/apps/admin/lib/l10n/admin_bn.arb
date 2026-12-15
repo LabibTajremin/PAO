@@ -746,5 +746,15 @@
   "insPartner": "পার্টনার",
   "insOnline": "অনলাইন",
   "insJobs": "কাজ",
-  "insNoOnline": "আজ কোনো পার্টনার অনলাইনে আসেননি।"
+  "insNoOnline": "আজ কোনো পার্টনার অনলাইনে আসেননি।",
+  "payPhoneHint": "মার্চেন্টের ফোন নম্বর",
+  "payYear": "বছর",
+  "payAll": "সব",
+  "payCategories": "ক্যাটাগরি",
+  "payShare": "{section} অংশ",
+  "payShareOf": "{total} এর মধ্যে",
+  "payToConfirm": "{count}টি কনফার্ম বাকি",
+  "payFound": "{name} · {phone}",
+  "payConfirmPart": "{section} অংশ কনফার্ম",
+  "payPartConfirmed": "{section} অংশ কনফার্ম হয়েছে।"
 }

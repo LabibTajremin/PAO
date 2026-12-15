@@ -24,6 +24,8 @@ public sealed class LedgerEntryRecord
     public int? RateBp { get; set; }
     /// <summary>The submission of a payment.</summary>
     public Guid? SubmissionId { get; set; }
+    /// <summary>The service of a commission's booking.</summary>
+    public Guid? ServiceId { get; set; }
     /// <summary>When it was booked.</summary>
     public DateTimeOffset CreatedAt { get; set; }
 }
@@ -53,8 +55,26 @@ public sealed class PaymentSubmissionRecord
     public DateTimeOffset? ReviewedAt { get; set; }
 }
 
+/// <summary>A row of `billing.payment_parts`: the share of a payment that settles one service's commissions.</summary>
+public sealed class PaymentPartRecord
+{
+    /// <summary>The submission.</summary>
+    public Guid SubmissionId { get; set; }
+    /// <summary>The service; the nil id for money that settles no commission.</summary>
+    public Guid ServiceId { get; set; }
+    /// <summary>The share in paisa.</summary>
+    public long AmountPaisa { get; set; }
+    /// <summary>`pending`, `confirmed` or `rejected`.</summary>
+    public required string Status { get; set; }
+    /// <summary>The reviewing admin.</summary>
+    public Guid? ReviewerId { get; set; }
+    /// <summary>When it was reviewed.</summary>
+    public DateTimeOffset? ReviewedAt { get; set; }
+}
+
 /// <summary>Maps the Billing records to the `billing` schema.</summary>
-public sealed class BillingConfiguration : IEntityTypeConfiguration<LedgerEntryRecord>, IEntityTypeConfiguration<PaymentSubmissionRecord>
+public sealed class BillingConfiguration
+    : IEntityTypeConfiguration<LedgerEntryRecord>, IEntityTypeConfiguration<PaymentSubmissionRecord>, IEntityTypeConfiguration<PaymentPartRecord>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<LedgerEntryRecord> builder)
@@ -68,5 +88,12 @@ public sealed class BillingConfiguration : IEntityTypeConfiguration<LedgerEntryR
     {
         builder.ToTable("payment_submissions", Schemas.Billing);
         builder.HasKey(s => s.Id);
+    }
+
+    /// <inheritdoc />
+    public void Configure(EntityTypeBuilder<PaymentPartRecord> builder)
+    {
+        builder.ToTable("payment_parts", Schemas.Billing);
+        builder.HasKey(p => new { p.SubmissionId, p.ServiceId });
     }
 }

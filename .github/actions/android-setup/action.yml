@@ -1,0 +1,62 @@
+name: Android build setup
+description: Java, Flutter, the NDK and Gradle for the mobile release builds (ADR-0036).
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+      with: { distribution: temurin, java-version: "17" }
+    - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+      with:
+        flutter-version: 3.47.7
+        channel: stable
+        cache: true
+    # Gradle otherwise downloads the NDK Flutter asks for mid-build, and that download
+    # sometimes arrives corrupt on the runner and fails the job; fetch it first, retried.
+    - name: Install the Android NDK
+      shell: bash
+      run: |
+        flutter_root="${FLUTTER_ROOT:-$(dirname "$(dirname "$(readlink -f "$(command -v flutter)")")")}"
+        ndk=$(sed -nE 's/.*val ndkVersion: String = "([^"]+)".*/\1/p' \
+          "$flutter_root/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt")
+        if [[ -z "$ndk" ]]; then
+          echo "::error::Flutter's NDK version not found"
+          exit 1
+        fi
+        for attempt in 1 2 3; do
+          if "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null; then
+            exit 0
+          fi
+          echo "::warning::NDK $ndk install failed (attempt $attempt)"
+          rm -rf "$ANDROID_HOME/ndk/$ndk"
+          sleep 10
+        done
+        exit 1
+    # The Gradle wrapper's download redirects to GitHub Releases, which has answered with
+    # 504 for hours at a time. Fetch it from there or, failing that, a mirror, keep it only
+    # if it matches the checksum Gradle serves from its own host, and point the wrapper at
+    # the local copy (in this checkout only).
+    - name: Fetch the Gradle distribution
+      shell: bash
+      run: |
+        props=(Frontend/apps/*/android/gradle/wrapper/gradle-wrapper.properties)
+        url=$(sed -nE 's/^distributionUrl=(.*)$/\1/p' "${props[0]}" | sed 's/\\:/:/')
+        name="${url##*/}"
+        version=$(sed -nE 's/^gradle-(.+)-(all|bin)\.zip$/\1/p' <<<"$name")
+        zip="$RUNNER_TEMP/$name"
+        sum=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "$url.sha256")
+        matches() { [[ -f "$zip" ]] && echo "$sum  $zip" | sha256sum -c --status; }
+        for src in "$url" \
+          "https://mirrors.cloud.tencent.com/gradle/$name" \
+          "https://mirrors.aliyun.com/gradle/distributions/v$version/$name"; do
+          matches && break
+          curl -fsSL --retry 3 --retry-all-errors --retry-delay 5 -o "$zip" "$src" ||
+            echo "::warning::Gradle download from $src failed"
+        done
+        if ! matches; then
+          echo "::error::no download of $name matched $url.sha256"
+          exit 1
+        fi
+        sed -i "s#^distributionUrl=.*#distributionUrl=file\\\\:$zip#" "${props[@]}"
+    - name: Use Google's Maven Central mirror
+      shell: bash
+      run: install -D -m 644 .github/gradle/maven-mirror.gradle "$HOME/.gradle/init.d/maven-mirror.gradle"

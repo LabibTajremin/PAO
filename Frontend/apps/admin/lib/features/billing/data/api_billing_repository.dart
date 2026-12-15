@@ -12,19 +12,36 @@ class ApiBillingRepository implements BillingRepository {
 
   @override
   Future<Paged<PaymentSubmission>> payments(
-    PaymentSubmissionStatus? status,
+    PaymentQuery query,
     String? cursor,
   ) async {
     final page = (await _api.listPaymentSubmissions(
-      status: status,
+      status: query.status,
+      phone: query.phone.isEmpty ? null : query.phone,
+      year: query.year,
+      serviceId: query.serviceId,
       cursor: cursor,
     )).data!;
     return Paged(page.items, page.nextCursor);
   }
 
   @override
+  Future<List<PaymentSection>> sections(String phone, int? year) async =>
+      (await _api.listPaymentSections(
+        phone: phone.isEmpty ? null : phone,
+        year: year,
+      )).data!.items;
+
+  @override
   Future<PaymentSubmission> confirm(String id) async =>
       (await _api.confirmPayment(submissionId: id)).data!;
+
+  @override
+  Future<PaymentSubmission> confirmPart(String id, String serviceId) async =>
+      (await _api.confirmPaymentPart(
+        submissionId: id,
+        serviceId: serviceId,
+      )).data!;
 
   @override
   Future<PaymentSubmission> reject(String id, String reason) async =>

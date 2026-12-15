@@ -44,14 +44,6 @@ public sealed class Hosts
         return process;
     }
 
-    /// <summary>Runs the migrator to completion and returns its exit code.</summary>
-    public async Task<int> Migrate(IReadOnlyDictionary<string, string> environment, params string[] args)
-    {
-        using var migrate = Start("PAO.Migrator", environment, args);
-        await migrate.WaitForExitAsync();
-        return migrate.ExitCode;
-    }
-
     /// <summary>Waits until a line containing `text` was printed; output is read asynchronously.</summary>
     public async Task<bool> Printed(string text)
     {

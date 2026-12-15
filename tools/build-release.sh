@@ -8,7 +8,8 @@
 # must stay out of the repo are read from the environment when set:
 #   PAO_FCM_API_KEY, PAO_FCM_APP_ID, PAO_FCM_SENDER_ID,
 #   PAO_FCM_PROJECT_ID, PAO_PIN_SHA256, PAO_SENTRY_DSN, PAO_BUILD_NUMBER,
-#   PAO_WEB_BASE_HREF, PAO_IOS_EXPORT_OPTIONS.
+#   PAO_WEB_BASE_HREF, PAO_IOS_EXPORT_OPTIONS, PAO_BUILD_NAME (the version users see,
+#   e.g. 1.0 for an owner release; the pubspec version otherwise).
 # Firebase issues one App ID per platform and app, so PAO_FCM_APP_ID_<APP>_<ANDROID|IOS>
 # (e.g. PAO_FCM_APP_ID_CUSTOMER_IOS) wins over PAO_FCM_APP_ID when set (ADR-0036).
 # An unset or empty value leaves its feature off: no push, no pinning, no Sentry.
@@ -25,6 +26,7 @@ target="${3:-$default_target}"
 dir="$root/Frontend/apps/$app"
 args=(--release "--dart-define-from-file=config/$flavour.json")
 [[ -n "${PAO_BUILD_NUMBER:-}" ]] && args+=("--build-number=$PAO_BUILD_NUMBER")
+[[ -n "${PAO_BUILD_NAME:-}" ]] && args+=("--build-name=$PAO_BUILD_NAME")
 platform=ANDROID
 [[ "$target" == ipa ]] && platform=IOS
 # macOS runners ship bash 3.2, which has no ${var^^}.

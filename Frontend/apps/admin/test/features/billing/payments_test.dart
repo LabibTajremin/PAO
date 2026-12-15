@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http_mock_adapter/http_mock_adapter.dart';
@@ -28,15 +29,19 @@ Future<Harness> _open(WidgetTester tester, {List<String>? permissions}) async {
   desktop(tester);
   final h = Harness.create();
   await h.signIn(tester, permissions: permissions);
-  h.http.onGet(
-    _list,
-    (s) => s.reply(200, {
-      'items': [_payment()],
-    }),
-  );
+  h.http
+    ..onGet(
+      _list,
+      (s) => s.reply(200, {
+        'items': [_payment()],
+      }),
+    )
+    ..onGet('$_list/sections', (s) => s.reply(200, {'items': <Object>[]}));
   await h.pumpApp(tester, Routes.payments);
   return h;
 }
+
+RequestOptions _lastList(Harness h) => h.sent.lastWhere((o) => o.path == _list);
 
 Future<void> _openRow(WidgetTester tester, Harness h) async {
   await tester.tap(find.text('Agent Rahim'));
@@ -52,7 +57,7 @@ void main() {
     expect(find.text('33333333'), findsOneWidget);
     expect(find.text('৳620'), findsOneWidget);
     expect(find.text('Cash to agent'), findsOneWidget);
-    expect(h.sent.last.queryParameters['status'].toString(), 'pending');
+    expect(_lastList(h).queryParameters['status'].toString(), 'pending');
     h.http.onGet(
       _list,
       (s) => s.reply(200, {
@@ -60,7 +65,7 @@ void main() {
       }),
     );
     await choose(tester, h, 'Status: Pending', 'Any');
-    expect(h.sent.last.queryParameters.containsKey('status'), isFalse);
+    expect(_lastList(h).queryParameters.containsKey('status'), isFalse);
     await _openRow(tester, h);
     expect(find.text('Not received'), findsOneWidget);
     expect(find.text('Confirm payment'), findsNothing);

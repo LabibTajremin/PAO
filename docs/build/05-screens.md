@@ -136,4 +136,4 @@ tables, detail drawers), same tokens and accent theme. Screens follow PRD §8.3.
 | A12 | Settings, admin users, roles, audit log | `settings:manage`, `admin_user:manage`, `audit:read` | A-08, A-10 |
 | A14 | Menu photo review (`/menu-photos`, opened from A05): Pending / Approved / Not approved, approve or reject with a reason (P33) | `verification:review` | — |
 | A18 | Insights (`/insights`, under the dashboard's screen ID): today's requests, completed, missed, partners online, average online time; requests per hour; partners and requests per category; area supply vs demand; online time per partner (ADR-0054) | `dashboard:read` | — |
-| — | Merchant payments queue (confirm, reject with reason) and merchant ledger, `/billing/*`; no screen ID, the permission gates the menu and routes | `billing:manage` | ADR-0035 |
+| A19 | Merchant payments (`/billing/payments`): phone search, year and status filters, a section per service with its parts to confirm, confirm per part or whole, reject with reason; merchant ledger (`/billing/*`) | `billing:manage` | ADR-0035, ADR-0055 |

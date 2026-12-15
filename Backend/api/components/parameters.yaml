@@ -66,6 +66,8 @@ PeriodParam:
   required: true
   schema: { type: string, enum: [day, week, month] }
 SubmissionId: { name: submissionId, in: path, required: true, schema: { type: string, format: uuid } }
+MerchantPhoneQuery: { name: phone, in: query, description: "Digits of the merchant's phone; any merchant whose phone contains them.", schema: { type: string, maxLength: 20 } }
+PaymentYearQuery: { name: year, in: query, description: "The year the payment was sent, Asia/Dhaka time.", schema: { type: integer, format: int32, minimum: 2020, maximum: 2100 } }
 SubscriptionId: { name: subscriptionId, in: path, required: true, schema: { type: string, format: uuid } }
 DeliveryDatePath: { name: date, in: path, required: true, description: The delivery date in Asia/Dhaka., schema: { type: string, format: date } }
 SubscriptionStatusQuery: { name: status, in: query, schema: { $ref: "../schemas/delivery.yaml#/SubscriptionStatus" } }

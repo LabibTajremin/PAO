@@ -13,6 +13,13 @@ payments:
       required: false
       schema:
         $ref: ../schemas/billing.yaml#/PaymentSubmissionStatus
+    - $ref: ../components/parameters.yaml#/MerchantPhoneQuery
+    - $ref: ../components/parameters.yaml#/PaymentYearQuery
+    - name: serviceId
+      in: query
+      description: "Only payments with a part for this service (a section); status then filters that part."
+      required: false
+      schema: { type: string, format: uuid }
     - $ref: ../components/parameters.yaml#/Cursor
     - $ref: ../components/parameters.yaml#/Limit
     responses:
@@ -26,6 +33,56 @@ payments:
         $ref: ../components/responses.yaml#/Unauthenticated
       '403':
         $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+paymentSections:
+  get:
+    operationId: listPaymentSections
+    tags:
+    - Admin billing
+    summary: One section per service the matching payments cover, busiest first
+    x-permission: billing:manage
+    parameters:
+    - $ref: ../components/parameters.yaml#/MerchantPhoneQuery
+    - $ref: ../components/parameters.yaml#/PaymentYearQuery
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/billing.yaml#/PaymentSections
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+paymentPartConfirm:
+  post:
+    operationId: confirmPaymentPart
+    tags:
+    - Admin billing
+    summary: Confirm one service's part; the last part confirms the payment
+    x-permission: billing:manage
+    parameters:
+    - $ref: ../components/parameters.yaml#/SubmissionId
+    - $ref: ../components/parameters.yaml#/ServiceId
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/billing.yaml#/PaymentSubmission
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
       '422':
         $ref: ../components/responses.yaml#/ValidationFailed
 paymentConfirm:

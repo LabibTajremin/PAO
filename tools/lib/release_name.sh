@@ -22,3 +22,23 @@ release_version() {
 release_name() {
   printf 'pao-%s-%s-%s.%s\n' "$1" "$2" "$3" "$4"
 }
+
+# next_release [last tag] — the version the next owner release gets: 1.0 first, then the
+# minor number goes up by one (v1.0 → 1.1, v1.9 → 1.10). The owner names releases this way.
+next_release() {
+  local last="${1#v}"
+  if [[ -z "$last" ]]; then
+    echo "1.0"
+    return
+  fi
+  [[ "$last" =~ ^([0-9]+)\.([0-9]+)$ ]] || return 1
+  echo "${BASH_REMATCH[1]}.$((BASH_REMATCH[2] + 1))"
+}
+
+# release_code <x.y> — the Android versionCode of a release. Android installs an APK over an
+# older one only when this is higher; CI builds number from the run count, so releases start
+# far above it and every later release is higher still.
+release_code() {
+  [[ "$1" =~ ^([0-9]+)\.([0-9]+)$ ]] || return 1
+  echo "$((BASH_REMATCH[1] * 100000 + BASH_REMATCH[2] * 100))"
+}

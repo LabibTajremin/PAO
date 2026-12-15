@@ -192,8 +192,12 @@ lib/src/model/otp_purpose.dart
 lib/src/model/otp_request.dart
 lib/src/model/otp_request_accepted.dart
 lib/src/model/otp_verify_request.dart
+lib/src/model/payment_merchant.dart
 lib/src/model/payment_method_kind.dart
+lib/src/model/payment_part.dart
 lib/src/model/payment_reject_input.dart
+lib/src/model/payment_section.dart
+lib/src/model/payment_sections.dart
 lib/src/model/payment_submission.dart
 lib/src/model/payment_submission_input.dart
 lib/src/model/payment_submission_list.dart

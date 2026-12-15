@@ -414,6 +414,10 @@ paths:
     $ref: ./paths/admin-settings.yaml#/role
   /v1/admin/billing/payments:
     $ref: ./paths/admin-billing.yaml#/payments
+  /v1/admin/billing/payments/sections:
+    $ref: ./paths/admin-billing.yaml#/paymentSections
+  /v1/admin/billing/payments/{submissionId}/parts/{serviceId}/confirm:
+    $ref: ./paths/admin-billing.yaml#/paymentPartConfirm
   /v1/admin/billing/payments/{submissionId}/confirm:
     $ref: ./paths/admin-billing.yaml#/paymentConfirm
   /v1/admin/billing/payments/{submissionId}/reject:

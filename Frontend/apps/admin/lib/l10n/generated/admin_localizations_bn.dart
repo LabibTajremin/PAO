@@ -2421,4 +2421,46 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get insNoOnline => 'আজ কোনো পার্টনার অনলাইনে আসেননি।';
+
+  @override
+  String get payPhoneHint => 'মার্চেন্টের ফোন নম্বর';
+
+  @override
+  String get payYear => 'বছর';
+
+  @override
+  String get payAll => 'সব';
+
+  @override
+  String get payCategories => 'ক্যাটাগরি';
+
+  @override
+  String payShare(String section) {
+    return '$section অংশ';
+  }
+
+  @override
+  String payShareOf(String total) {
+    return '$total এর মধ্যে';
+  }
+
+  @override
+  String payToConfirm(int count) {
+    return '$countটি কনফার্ম বাকি';
+  }
+
+  @override
+  String payFound(String name, String phone) {
+    return '$name · $phone';
+  }
+
+  @override
+  String payConfirmPart(String section) {
+    return '$section অংশ কনফার্ম';
+  }
+
+  @override
+  String payPartConfirmed(String section) {
+    return '$section অংশ কনফার্ম হয়েছে।';
+  }
 }

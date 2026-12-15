@@ -303,6 +303,7 @@ line (`invalid configuration: …`). Give API, worker and migrate the same envir
 | `LIVEKIT_API_SECRET` | staging and prod | 32+ characters | signs call tokens; the same pair goes into the LiveKit server's `keys:` config |
 | `SEED_ADMIN_PASSWORD` | no | empty in prod | dev/staging only: password for the demo admins `seed` creates; ignored when `APP_ENV=prod` |
 | `ADMIN_PASSWORD` | only for `migrate create-admin` | — | the first super admin's password (§3.5); set it for that one run, never on the API or worker |
+| `MIGRATE_ON_START` | no (default `false`) | `true` on Render free | `true` makes the API run `migrate up` before it serves, for a host with no pre-deploy command (§3.4.1); a release step running `/app/migrate up` makes it unnecessary |
 | `JOBS_IN_API` | no (default `false`) | `true` on Render free, `false` with a worker | `true` makes the API also run the outbox relay and the scheduled jobs, for a deployment with no worker service (§3.4.1) |
 
 #### 3.2.1 MVP without an SMS provider
@@ -391,7 +392,7 @@ Background Workers, so for the MVP the API runs them itself:
 
 | Plan | API (`pao-api`) | Worker (`pao-worker`) |
 |---|---|---|
-| **Render free (MVP)** | free Web Service with `JOBS_IN_API=true` | **none**: do not create it |
+| **Render free (MVP)** | free Web Service with `JOBS_IN_API=true` and `MIGRATE_ON_START=true` | **none**: do not create it |
 | **Paid** (Render Starter or higher, Fly, Railway) | `JOBS_IN_API=false` (or unset) | Background Worker, `/app/worker`, as above |
 
 With `JOBS_IN_API=true` the API registers exactly the services the worker registers (the
@@ -410,10 +411,13 @@ Things to know on the free plan:
   only if the service is awake at that time; a missed purge or expiry is picked up the
   next day, but that day's document-expiry reminders are skipped. Waking takes up to a
   minute, which the first app request after a quiet period feels.
-- **Migrations.** If the plan offers no pre-deploy command, run `/app/migrate up` with
-  the same environment from a machine before deploying a release
-  (`docker run --rm --env-file prod.env --entrypoint /app/migrate <image> up`), or apply
-  `database/changes/bundle/schema.sql` as in §3.5 step 3.
+- **Migrations.** The free plan has no pre-deploy command, so set `MIGRATE_ON_START=true`:
+  the API applies pending migrations at every start, before it serves (it takes the
+  migrator's lock, so it is safe however often it runs). Without it a release whose
+  migrations were not applied fails on every screen that reads a new table or column.
+  Alternatives: run `/app/migrate up` with the same environment from a machine before
+  deploying (`docker run --rm --env-file prod.env --entrypoint /app/migrate <image> up`), or
+  run `database/changes/bundle/schema.sql` in the database's SQL editor (idempotent).
 - **Never both.** Run either a worker or `JOBS_IN_API=true`. Both at once is safe (job
   runs take an advisory lock, the relay claims rows with `SKIP LOCKED`, handlers are
   idempotent) but runs every sweep twice; a worker that sees `JOBS_IN_API=true` logs a

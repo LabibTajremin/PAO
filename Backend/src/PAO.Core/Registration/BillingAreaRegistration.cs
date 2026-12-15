@@ -16,5 +16,7 @@ public static class BillingAreaRegistration
     public static IServiceCollection AddBillingArea(this IServiceCollection services) => services
         .AddSingleton<IEventSubscriptions, BillingSubscriptions>()
         .AddScoped<BillingAccounts>()
+        .AddScoped<PaymentDetails>()
+        .AddScoped<PaymentReview>()
         .AddScoped<IBillingSharedService, BillingSharedService>();
 }

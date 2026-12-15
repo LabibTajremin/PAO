@@ -30,8 +30,11 @@ clamped to 0–10000 when read) and `billing.due_block_amount` (default 50000 pa
 |---|---|
 | `IBillingSharedService` | The only way other areas reach Billing (`Services/Shared/`). |
 | `BillingSharedService` | Its implementation; Booking calls `GetDueStatus` before an accept through `BookingPeers.EnsureCanAccept`. |
-| `BillingAccounts` | the due judged by the current settings (Admin's shared service), and keyset paging of ledgers and submissions |
+| `BillingAccounts` | the due judged by the current settings (Admin's shared service), and keyset paging of ledgers and payment searches |
 | `BillingRules` | the half-up commission and the payment methods |
+| `PaymentAllocation` | splits a payment FIFO over the merchant's commissions by service (ADR-0055) |
+| `PaymentDetails` | payment views with merchant name, phone and named parts; merchants by phone through Merchant's shared service |
+| `PaymentReview` | the whole-payment confirm and reject: submission, parts, credit and event together |
 | `PaymentSteps` | fills the event of each submission step |
 | `BillingSubscriptions` | charges the commission on `booking.BookingCompleted` (see [events](events.md)) |
 

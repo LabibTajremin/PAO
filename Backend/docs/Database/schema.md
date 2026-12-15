@@ -1584,7 +1584,7 @@ Handlers record events they have applied so redelivery is harmless. Created in `
 Keys: PK `PRIMARY KEY (handler, event_id)`.
 
 ## `billing`
-Tables: [`ledger_entries`](#billingledger_entries), [`outbox`](#billingoutbox), [`payment_submissions`](#billingpayment_submissions), [`processed_events`](#billingprocessed_events).
+Tables: [`ledger_entries`](#billingledger_entries), [`outbox`](#billingoutbox), [`payment_parts`](#billingpayment_parts), [`payment_submissions`](#billingpayment_submissions), [`processed_events`](#billingprocessed_events).
 
 ### billing.ledger_entries
 A commission is a debit, a confirmed payment a credit. Amounts are positive; the kind gives the sign. One commission per booking makes a redelivered completion harmless. Created in `billing/0001_init.sql`.
@@ -1601,6 +1601,7 @@ A commission is a debit, a confirmed payment a credit. Amounts are positive; the
 | `rate_bp` | integer | yes | — |
 | `submission_id` | uuid | yes | — |
 | `created_at` | timestamp with time zone | no | `now()` |
+| `service_id` | uuid | yes | — |
 
 Keys: PK `PRIMARY KEY (id)`.
 
@@ -1631,6 +1632,24 @@ Keys: PK `PRIMARY KEY (id)`.
 | Index | Columns | Kind | Serves |
 |---|---|---|---|
 | `outbox_pending_idx` | `(next_attempt_at, created_at) WHERE ((published_at IS NULL) AND (NOT dead))` | partial | Outbox relay: pending, not dead events oldest first (`FOR UPDATE SKIP LOCKED`, OutboxRelay); partial, so delivered rows cost nothing. |
+
+### billing.payment_parts
+One service's share of a payment, confirmed in that service's section; the nil service is money beyond every commission (ADR-0055). Created in `billing/0002_payment_parts.sql`.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `submission_id` | uuid | no | — |
+| `service_id` | uuid | no | — |
+| `amount_paisa` | bigint | no | — |
+| `status` | text | no | `'pending'::text` |
+| `reviewer_id` | uuid | yes | — |
+| `reviewed_at` | timestamp with time zone | yes | — |
+
+Keys: PK `PRIMARY KEY (submission_id, service_id)`; FK `FOREIGN KEY (submission_id) REFERENCES billing.payment_submissions(id)`.
+
+| Index | Columns | Kind | Serves |
+|---|---|---|---|
+| `payment_parts_service_idx` | `(service_id, status)` | — | A section's payments and its waiting parts (ADR-0055). |
 
 ### billing.payment_submissions
 Created in `billing/0001_init.sql`.

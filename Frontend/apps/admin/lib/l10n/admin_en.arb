@@ -3319,5 +3319,78 @@
   "insNoOnline": "No partner has been online today.",
   "@insNoOnline": {
     "description": "A18 empty online table"
+  },
+  "payPhoneHint": "Merchant phone number",
+  "@payPhoneHint": {
+    "description": "Search box on A19"
+  },
+  "payYear": "Year",
+  "@payYear": {
+    "description": "A19 year filter label"
+  },
+  "payAll": "All",
+  "@payAll": {
+    "description": "A19 section chip for every payment"
+  },
+  "payCategories": "Categories",
+  "@payCategories": {
+    "description": "A19 column of service tags"
+  },
+  "payShare": "{section} share",
+  "@payShare": {
+    "description": "A19 column: the section's part of a payment",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "payShareOf": "of {total}",
+  "@payShareOf": {
+    "description": "A19 under the share: the whole payment",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "payToConfirm": "{count} to confirm",
+  "@payToConfirm": {
+    "description": "A19 section chip: parts waiting",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payFound": "{name} · {phone}",
+  "@payFound": {
+    "description": "A19 line naming the merchant the phone found",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "payConfirmPart": "Confirm {section} part",
+  "@payConfirmPart": {
+    "description": "Confirms one section's part of a payment",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "payPartConfirmed": "{section} part confirmed.",
+  "@payPartConfirmed": {
+    "description": "Snack after a part is confirmed",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
   }
 }

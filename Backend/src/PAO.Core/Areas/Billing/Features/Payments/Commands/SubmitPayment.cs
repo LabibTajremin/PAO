@@ -4,7 +4,6 @@ using PAO.Core.Areas.Billing.Services;
 using PAO.EF.Billing;
 using PAO.Infrastructure.Data;
 using PAO.Lib.Areas.Billing;
-using PAO.Lib.Mapping;
 using PAO.Lib.Mediator;
 
 namespace PAO.Core.Areas.Billing.Features.Payments.Commands;
@@ -25,7 +24,8 @@ public sealed class SubmitPaymentValidator : AbstractValidator<SubmitPayment>
 }
 
 /// <summary>Answers <see cref="SubmitPayment"/>; the merchant is notified and the step audited through `billing.PaymentSubmitted`.</summary>
-public sealed class SubmitPaymentHandler(BillingRepository repository, BillingAccounts accounts, IClock clock, IIdGenerator ids, IMapper mapper)
+public sealed class SubmitPaymentHandler(
+    BillingRepository repository, PaymentPartsRepository parts, BillingAccounts accounts, PaymentDetails details, IClock clock, IIdGenerator ids)
     : IRequestHandler<SubmitPayment, PaymentSubmissionView>
 {
     /// <inheritdoc />
@@ -42,9 +42,19 @@ public sealed class SubmitPaymentHandler(BillingRepository repository, BillingAc
             Reason = string.Empty,
             CreatedAt = clock.Now,
         };
-        await repository.AddSubmission(s, cancellationToken);
+        var shares = PaymentAllocation.Split(
+            await parts.Commissions(s.ProviderId, cancellationToken), await parts.Covered(s.ProviderId, cancellationToken), s.AmountPaisa);
+        await repository.AddSubmission(s, [.. shares.Select(share => Part(s.Id, share))], cancellationToken);
         var due = await accounts.Due(s.ProviderId, cancellationToken);
         await repository.Publish(s.ProviderId, PaymentSteps.Event(new PaymentSubmitted(), s, due, request.ProviderId), cancellationToken);
-        return mapper.Map<PaymentSubmissionRecord, PaymentSubmissionView>(s);
+        return await details.View(s, cancellationToken);
     }
+
+    private static PaymentPartRecord Part(Guid submissionId, PaymentShare share) => new()
+    {
+        SubmissionId = submissionId,
+        ServiceId = share.ServiceId,
+        AmountPaisa = share.AmountPaisa,
+        Status = BillingKinds.Pending,
+    };
 }

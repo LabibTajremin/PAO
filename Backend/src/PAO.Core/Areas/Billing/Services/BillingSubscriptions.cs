@@ -35,6 +35,7 @@ public sealed class BillingSubscriptions(IServiceScopeFactory scopes) : IEventSu
         {
             BookingId = Guid.Parse(p.Id("bookingId")),
             MerchantId = Guid.Parse(p.Id("providerId")),
+            ServiceId = Guid.Parse(p.Id("serviceId")),
             BookingNumber = long.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : 0,
             // The Bazar receipt is the customer's groceries; commission is on the fee alone (ADR-0051).
             FinalPricePaisa = (long)p.Number("totalPaisa") - (long)p.Number("receiptPaisa"),

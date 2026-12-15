@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using PAO.Lib.Common;
 
 namespace PAO.Lib.Areas.Billing;
 
@@ -96,6 +97,58 @@ public sealed record PaymentSubmissionView
     /// <summary>When it was reviewed.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ReviewedAt { get; init; }
+    /// <summary>The merchant's name and phone.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PaymentMerchantView? Merchant { get; init; }
+    /// <summary>One share per service the payment settles.</summary>
+    public IReadOnlyList<PaymentPartView> Parts { get; init; } = [];
+}
+
+/// <summary>The spec's `PaymentMerchant`.</summary>
+public sealed record PaymentMerchantView
+{
+    /// <summary>The name.</summary>
+    public required string Name { get; init; }
+    /// <summary>The phone.</summary>
+    public required string Phone { get; init; }
+}
+
+/// <summary>The spec's `PaymentPart`: the share of a payment that settles one service's commissions.</summary>
+public sealed record PaymentPartView
+{
+    /// <summary>The service; the nil id for money that settles no commission.</summary>
+    public required Guid ServiceId { get; init; }
+    /// <summary>The service's name; "Other" for the nil id.</summary>
+    public required Text ServiceName { get; init; }
+    /// <summary>The share in paisa.</summary>
+    public required long Amount { get; init; }
+    /// <summary>`pending`, `confirmed` or `rejected`.</summary>
+    public required string Status { get; init; }
+    /// <summary>When it was reviewed.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReviewedAt { get; init; }
+}
+
+/// <summary>The spec's `PaymentSection`: one service's share of the payment list.</summary>
+public sealed record PaymentSectionView
+{
+    /// <summary>The service; the nil id for money that settles no commission.</summary>
+    public required Guid ServiceId { get; init; }
+    /// <summary>The service's name.</summary>
+    public required Text ServiceName { get; init; }
+    /// <summary>How many payments have a part here.</summary>
+    public required int Payments { get; init; }
+    /// <summary>Their parts' total in paisa, rejected parts left out.</summary>
+    public required long Amount { get; init; }
+    /// <summary>How many parts here wait for a review.</summary>
+    public required int Pending { get; init; }
+}
+
+/// <summary>The spec's `PaymentSections`.</summary>
+public sealed record PaymentSectionsView
+{
+    /// <summary>The sections, the one with most payments first.</summary>
+    public required IReadOnlyList<PaymentSectionView> Items { get; init; }
 }
 
 /// <summary>The spec's `PaymentSubmissionList`.</summary>
