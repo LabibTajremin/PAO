@@ -1,3 +1,4 @@
+using PAO.Core.Platform;
 using PAO.Infrastructure.Configuration;
 using PAO.Infrastructure.Health;
 using PAO.Infrastructure.Hosting;
@@ -18,11 +19,22 @@ public static class ApiHost
     public static async Task<int> RunApi(this WebApplication app, PaoSettings settings, Action<IWebHostBuilder>? configureMetrics = null)
     {
         await app.Services.Prepare(PlatformStartup.ApiHostName, CancellationToken.None);
+        if (settings.Database.SeedOnStart)
+        {
+            await SeedOnStart(app);
+        }
         await using var metrics = InternalServer.Build(settings.Http.MetricsAddress, app.Services, configureMetrics, InternalServer.Metrics);
         await metrics.StartAsync();
         await app.RunAsync();
         await metrics.StopAsync();
         return 0;
+    }
+
+    // Runs after the migrations Prepare may apply, so the seed always meets the current schema.
+    private static async Task SeedOnStart(WebApplication app)
+    {
+        var seeded = await ReferenceSeed.Run(app.Services, PaoPaths.Current(), onlyWhenChanged: true, CancellationToken.None);
+        app.Logger.LogInformation("reference seed at start: {Outcome}", seeded.Ran ? "loaded" : "unchanged");
     }
 
     /// <summary>The container health check: 0 when the local API answers /healthz with 200.</summary>

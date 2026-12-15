@@ -3,7 +3,7 @@ using PAO.Lib.Common;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 
-namespace PAO.Migrator;
+namespace PAO.Core.Platform;
 
 /// <summary>A demo admin of the seed file; Identity seeds them (dev and staging only).</summary>
 public sealed record SeedAdmin(string Email, string Name, IReadOnlyList<string> Roles);

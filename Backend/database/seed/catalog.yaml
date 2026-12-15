@@ -45,7 +45,7 @@ categories:
           - { key: tank-cleaning, name: { en: Water tank cleaning, bn: পানির ট্যাংক পরিষ্কার }, unit: job, price: 2000, max_quantity: 1, icon: water-tank }
   - key: appliances
     name: { en: Appliances, bn: যন্ত্রপাতি }
-    icon: appliance
+    icon: ac
     services:
       - key: ac-service
         name: { en: AC service, bn: এসি সার্ভিস }
@@ -64,7 +64,7 @@ categories:
           - { key: ac-uninstall, name: { en: AC uninstallation, bn: এসি খোলা }, unit: unit, price: 1500, max_quantity: 6, icon: ac-uninstall }
   - key: beauty
     name: { en: Beauty, bn: বিউটি }
-    icon: beauty
+    icon: salon
     services:
       - key: home-salon
         name: { en: Home salon, bn: হোম স্যালন }
@@ -105,7 +105,7 @@ categories:
     services:
       - key: home-catering
         name: { en: Home catering, bn: হোম ক্যাটারিং }
-        icon: chef
+        icon: catering
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 10000
@@ -121,11 +121,11 @@ categories:
   # ADR-0041: homemade food for offices and parties, delivered on a schedule.
   - key: homemade-food
     name: { en: Homemade food, bn: ঘরের রান্না }
-    icon: homemade-food
+    icon: lunch-box
     services:
       - key: office-lunch
         name: { en: Office lunch, bn: অফিস লাঞ্চ }
-        icon: homemade-food
+        icon: lunch-box
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 8000
@@ -138,7 +138,7 @@ categories:
           - { key: lunch-box-veg, name: { en: Vegetable lunch box, bn: সবজি লাঞ্চ বক্স }, unit: unit, price: 150, max_quantity: 50, icon: veg-lunch }
       - key: party-food
         name: { en: Party food, bn: পার্টির খাবার }
-        icon: food
+        icon: catering
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 10000
@@ -154,7 +154,7 @@ categories:
     services:
       - key: bazar-delivery
         name: { en: Monthly bazar delivery, bn: মাসিক বাজার ডেলিভারি }
-        icon: grocery
+        icon: bazar
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 8000

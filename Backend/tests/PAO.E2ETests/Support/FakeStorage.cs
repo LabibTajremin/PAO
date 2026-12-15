@@ -5,7 +5,7 @@ namespace PAO.E2ETests.Support;
 
 /// <summary>
 /// An S3 endpoint that behaves like the hosted stores PAO deploys on. Supabase Storage and
-/// Cloudflare R2 list objects but answer bucket ACL, encryption and policy calls with a bare
+/// Cloudflare R2 list and store objects but answer bucket ACL, encryption and policy calls with a bare
 /// 540; a paused Supabase project answers everything with 540.
 /// </summary>
 public sealed class FakeStorage : IDisposable
@@ -48,7 +48,11 @@ public sealed class FakeStorage : IDisposable
                 return;
             }
             var listing = !paused && context.Request.HttpMethod == "GET" && context.Request.QueryString["list-type"] == "2";
-            context.Response.StatusCode = listing ? 200 : 540;
+            // Object uploads (the seed's paintings and artwork) succeed; bucket-wide settings carry a query.
+            var upload = !paused && context.Request.HttpMethod == "PUT" && context.Request.QueryString.Count == 0
+                && context.Request.Url!.AbsolutePath.Trim('/').Contains('/', StringComparison.Ordinal);
+            await context.Request.InputStream.CopyToAsync(Stream.Null);
+            context.Response.StatusCode = listing || upload ? 200 : 540;
             context.Response.ContentType = "application/xml";
             await context.Response.OutputStream.WriteAsync(Encoding.UTF8.GetBytes(listing ? EmptyListing : string.Empty));
             context.Response.Close();

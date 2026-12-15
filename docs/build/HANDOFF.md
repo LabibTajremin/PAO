@@ -110,8 +110,10 @@ Work on branch `claude/redesign-2026-12` (create it from main if missing).
 - OTP is the fixed code `123456` for now (`SMS_VERIFICATION_ENABLED=false`, `SMS_ADAPTER=console`). It must keep working.
 - Migrations, either way:
   - Set `MIGRATE_ON_START=true` on Render and redeploy.
-  - Or run `Backend/database/changes/bundle/schema.sql` in Neon's SQL editor (database `pao`). It is idempotent.
-- Reference data: `Backend/database/changes/bundle/seed.sql`.
+  - Or run `Backend/database/changes/bundle/schema.sql` in Neon's SQL editor (database `neondb`). It is idempotent.
+- Reference data (catalog, service paintings, artwork): set `SEED_ON_START=true` on Render (ADR-0056).
+  The API seeds at start only when `Backend/database/seed/` changed, and keeps admin edits.
+  `bundle/seed.sql` writes icon keys only, no paintings.
 - App releases:
   - The "release apps" workflow publishes v1.0, v1.1, v1.2, … as GitHub Releases.
   - It needs 4 `PAO_ANDROID_*` secrets.
@@ -138,13 +140,11 @@ Open: PR #17 (README: "Where production runs").
    - Most likely cause: the migrations were run in Supabase, not in Neon, the real database.
    - Confirm that the owner ran `schema.sql` in Neon or set `MIGRATE_ON_START=true` on Render.
    - If it still fails, ask for the Render log lines of the failing request.
-2. **Service illustrations show a wrench icon** instead of the Figma paintings, in both the customer and the partner app.
-   - The 82 paintings ship in `Frontend/packages/pao_ui/assets/services/`.
-   - The app picks one by the service's `iconKey` (`PaoServiceArt`, `PaoIconTile.service`). The wrench means the key is unknown.
-   - The seed (`Backend/database/seed/catalog.yaml`) has valid keys (`electrician`, `plumbing`, `ac`, `salon`, `driver`, `chef`, `bazar`, …).
-   - So production's `catalog.services.icon_key` (or `icon_url`) probably doesn't match.
-   - Check what production returns, then fix the data with a small SQL that only sets the icon keys from the seed ids (don't overwrite names or prices). Or fix the code if it is a code bug.
-   - Owner's wish: the illustrations must show in both apps and in the admin, come from the seed data, and match Figma.
+2. **Service illustrations show a wrench icon**: fixed in code (ADR-0056), waiting for deploy.
+   - Cause, confirmed on Neon: the production catalog is the first seed (2026-11-06), with line-icon keys
+     (`wrench`, `bolt`, …), and `migrate seed` never ran, so no painting or artwork reached Supabase.
+   - After the PR is merged: set `SEED_ON_START=true` on Render and redeploy. The log then shows
+     `reference seed at start: loaded`. Check `SELECT icon_url FROM catalog.services` in Neon.
 
 ## 5. Environment notes for agents
 
@@ -170,9 +170,10 @@ Open: PR #17 (README: "Where production runs").
   `PAO_TEST_REDIS_URL=redis://localhost:6379/15`, `PAO_TEST_S3_ENDPOINT=http://localhost:9000`,
   `PAO_TEST_S3_ACCESS_KEY=pao-local`, `PAO_TEST_S3_SECRET_KEY=change-me-local-only`.
   Backend: `dotnet build PAO.sln -warnaserror`, `cd Backend && dotnet test tests/PAO.UnitTests`,
-  `dotnet test tests/PAO.IntegrationTests --no-build -- --filter-class "*XTests"`. With the
-  stand-in, `AppearanceApiTests` and `MediaApiTests.Each_app_keeps_its_upload_rules` fail
-  locally (they need real S3) and pass on CI.
+  `dotnet test tests/PAO.IntegrationTests --no-build -- --filter-class "*XTests"`. The
+  stand-in speaks HTTP/1.1 and decodes streaming uploads. Only
+  `MediaApiTests.Each_app_keeps_its_upload_rules` fails locally (it needs real S3's presigned
+  limits) and passes on CI.
 - Customer/partner/admin tests: `cd Frontend/apps/<app> && flutter test --coverage`; Dart
   lint for all packages: `./pao lint dart` (it fails on infos, so read
   `dart analyze --fatal-infos .` in `Frontend/` when the log is silent).

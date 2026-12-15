@@ -51,6 +51,11 @@ public sealed class DatabaseOptions
     /// pre-deploy step such as Render's free plan (MIGRATE_ON_START).
     /// </summary>
     public bool MigrateOnStart { get; set; }
+    /// <summary>
+    /// When true the API loads the reference seed (catalog, paintings, artwork) at start whenever
+    /// its files changed since the last seed, for hosts with no pre-deploy step (SEED_ON_START).
+    /// </summary>
+    public bool SeedOnStart { get; set; }
 }
 
 /// <summary>Redis (`config/redis.json`).</summary>

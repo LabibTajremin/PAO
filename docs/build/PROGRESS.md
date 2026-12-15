@@ -77,6 +77,16 @@ Owner request 2026-12-08, illustration icons (ADR-0052):
   requests, online time (`provider.online_days`), busy hours, area supply vs demand;
   Figma frame 5:91, `apps/admin/lib/features/insights/`
 
+Owner fix 2026-12-15, wrench instead of service pictures in production (ADR-0056):
+- [x] Cause confirmed on Neon (`neondb`): the catalog is the first seed of 2026-11-06 with
+  line-icon keys (`wrench`, `bolt`…) and `migrate seed` never ran, so no painting or artwork
+  ever reached the bucket (`admin.artwork_slots` empty)
+- [x] Seed keys are painting keys; 82 paintings in `database/seed/services/`, uploaded as
+  `catalog-icons/<hash>.webp` and set as `icon_url` (`SeedPaintings`), replaceable in the admin app
+- [x] `ReferenceSeed` + `SEED_ON_START` (API seeds when `database/seed/` changed, `catalog.seed_state`,
+  `catalog/0009`); a reseed keeps rows and prices an admin changed
+- [ ] Owner: set `SEED_ON_START=true` on Render after the PR is merged and deployed
+
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown
 - [x] Each payment split FIFO over the merchant's commissions by service (`billing/0002_payment_parts.sql`);
@@ -155,6 +165,11 @@ None.
 
 ## Log
 
+- 2026-12-15 Fix: service pictures in production (ADR-0056). Production showed line icons and
+  the wrench because the API only migrated: nothing seeded the paintings or artwork. The seed now
+  stores its paintings in the public bucket as catalog icons, and the API seeds at start when
+  the seed files changed (`SEED_ON_START`), keeping admin edits. The local S3 stand-in now
+  speaks HTTP/1.1 and decodes streaming uploads, so every storage test passes locally.
 - 2026-11-26 P28 Design polish & handover: screen tours in all three apps
   (`test/tour/`) check every main screen in light/dark × en/bn on every test run and write
   `docs/screenshots/` (124 images) with `--update-goldens`. Fixes found by the tours: chips

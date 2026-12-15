@@ -22,6 +22,7 @@ public static class EnvironmentVariables
         ["METRICS_ADDR"] = "Http:MetricsAddress",
         ["DATABASE_URL"] = "Database:Url",
         ["MIGRATE_ON_START"] = "Database:MigrateOnStart",
+        ["SEED_ON_START"] = "Database:SeedOnStart",
         ["REDIS_URL"] = "Redis:Url",
         ["S3_ENDPOINT"] = "Storage:Endpoint",
         ["S3_PUBLIC_ENDPOINT"] = "Storage:PublicEndpoint",

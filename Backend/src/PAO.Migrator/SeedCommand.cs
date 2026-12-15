@@ -1,11 +1,11 @@
 using System.Collections;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using PAO.Core;
-using PAO.Core.Areas.Admin.Features.Appearance.Commands;
-using PAO.Core.Areas.Catalog.Features.Seed.Commands;
 using PAO.Core.Areas.Customer.Features.Places.Commands;
 using PAO.Core.Areas.Identity.Features.AdminUsers.Commands;
+using PAO.Core.Platform;
 using PAO.Core.Registration;
 using PAO.Infrastructure.Configuration;
 using PAO.Infrastructure.Hosting;
@@ -16,20 +16,17 @@ using PAO.Lib.Mediator;
 namespace PAO.Migrator;
 
 /// <summary>
-/// `migrate seed`: loads `database/seed/catalog.yaml` idempotently through the areas that own the
-/// data: the catalog through Catalog, the sample places outside production and, outside production and only with
+/// `migrate seed`: loads `database/seed/` idempotently through the areas that own the
+/// data: the catalog, its paintings and the artwork (<see cref="ReferenceSeed"/>), the sample places outside production and, outside production and only with
 /// SEED_ADMIN_PASSWORD set, the demo admins through Identity.
 /// </summary>
 public static class SeedCommand
 {
     /// <summary>The seed file under the backend home.</summary>
-    public static string CatalogFile(PaoPaths paths) => Path.Combine(paths.Home, "database", "seed", "catalog.yaml");
+    public static string CatalogFile(PaoPaths paths) => ReferenceSeed.CatalogFile(paths);
 
     /// <summary>The few Dhaka places dev and e2e search (ADR-0042).</summary>
     public static string PlacesSample(PaoPaths paths) => Path.Combine(paths.Home, "database", "seed", "places-sample.geojsonseq");
-
-    /// <summary>The seed illustrations, one `&lt;slot&gt;.svg` per artwork slot (ADR-0040).</summary>
-    public static string ArtworkFolder(PaoPaths paths) => Path.Combine(paths.Home, "database", "seed", "artwork");
 
     /// <summary>A host with every area, configured from `environment`, for the seed commands.</summary>
     public static IHost BuildHost(PaoPaths paths, IDictionary environment)
@@ -50,13 +47,15 @@ public static class SeedCommand
     public static async Task<int> Run(PaoPaths paths, IDictionary environment, TextWriter output)
     {
         using var host = BuildHost(paths, environment);
-        var (categories, admins) = SeedFile.Parse(await File.ReadAllTextAsync(CatalogFile(paths)));
-        await using (var scope = host.Services.CreateAsyncScope())
-        {
-            await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new SeedCatalog(categories));
-        }
-        await output.WriteLineAsync($"migrate seed: {categories.Count} categories");
-        await output.WriteLineAsync($"migrate seed: {await SeedArtwork(host, paths)} artwork slots");
+        var (_, admins) = SeedFile.Parse(await File.ReadAllTextAsync(CatalogFile(paths)));
+        // The migrator runs before the API, so the public bucket may not exist yet; hosted stores
+        // refuse the encryption and policy calls, which only warns, as at API start.
+        await PlatformStartup.PrepareStorage(host.Services.GetRequiredService<ObjectStore>(), host.Services.GetRequiredService<PaoSettings>().Storage,
+            host.Services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(SeedCommand)), CancellationToken.None);
+        // The command always reseeds, so an operator can reload the files without changing them.
+        var seeded = await ReferenceSeed.Run(host.Services, paths, onlyWhenChanged: false, CancellationToken.None);
+        await output.WriteLineAsync($"migrate seed: {seeded.Categories} categories");
+        await output.WriteLineAsync($"migrate seed: {seeded.ArtworkSlots} artwork slots");
         var app = host.Services.GetRequiredService<PaoSettings>().App;
         if (app.Environment != AppEnvironments.Prod)
         {
@@ -78,19 +77,5 @@ public static class SeedCommand
         }
         await output.WriteLineAsync($"migrate seed: {admins.Count} admins");
         return 0;
-    }
-
-    // The migrator runs before the API, so the public bucket and its read policy may not exist yet.
-    private static async Task<int> SeedArtwork(IHost host, PaoPaths paths)
-    {
-        var storage = host.Services.GetRequiredService<PaoSettings>().Storage;
-        var store = host.Services.GetRequiredService<ObjectStore>();
-        await store.EnsureBucket(storage.BucketPublic, CancellationToken.None);
-        if (storage.PublicReadPolicy)
-        {
-            await store.AllowPublicRead(storage.BucketPublic, CancellationToken.None);
-        }
-        await using var scope = host.Services.CreateAsyncScope();
-        return await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new SeedArtwork(ArtworkFolder(paths)));
     }
 }

@@ -19,6 +19,7 @@ public static class CatalogAreaRegistration
             .AddSingleton<IconAddress>()
             .AddSingleton<PublicAddresses>()
             .AddScoped<IconFiles>()
+            .AddScoped<SeedPaintings>()
             .AddScoped<CatalogChanges>()
             .AddScoped<ICatalogSharedService, CatalogSharedService>();
         // Icon links are fetched without redirects or a proxy, only to public addresses (ADR-0039).

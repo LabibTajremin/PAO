@@ -15,6 +15,7 @@ Code: `src/PAO.Core/Areas/Catalog/`; contracts: `src/PAO.Lib/Areas/Catalog/`. Ba
 | `HomeLayoutService` | The keys an app can place (published services, or the partner screens) and its merged tile list. |
 | `CatalogChanges` | Runs a write in the command's transaction, bumps the version and publishes `CatalogChanged`. |
 | `IconAddress` | Where stored catalog icons live in the public bucket (`catalog-icons/`) and their URLs; a category or service only takes an icon URL that points there (ADR-0039). |
+| `SeedPaintings` | Stores the seed's service paintings (`database/seed/services/<key>.webp`) in the public bucket under content-hash names, so the seeded catalog carries them as `icon_url` an admin can replace (ADR-0056). |
 | `IconFiles` | Checks an icon file, stores the cleaned file in the public bucket under a new name and publishes `IconAdded`. |
 | `SvgSanitizer` | Keeps only the drawing elements and attributes of an SVG; no DTDs, scripts, handlers or external references. |
 | `RasterIcon` | Reads PNG and WebP headers for size and alpha and enforces square, 96 px or more, transparent. |

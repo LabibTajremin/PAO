@@ -1,3 +1,4 @@
+using PAO.Core.Platform;
 using PAO.Infrastructure.Data.Migrations;
 using PAO.Infrastructure.Hosting;
 

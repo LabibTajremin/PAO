@@ -77,7 +77,8 @@ public sealed class IconApiTests(MigratedDatabase database) : IClassFixture<Migr
         var tree = await api.Call(HttpMethod.Get, "/v1/customer/catalog", customer);
         var shown = tree.Body.GetProperty("categories").EnumerateArray().Single(c => c.GetProperty("id").GetString() == category.ToString());
         Assert.Equal(url, shown.GetProperty("iconUrl").GetString());
-        Assert.All(shown.GetProperty("services").EnumerateArray(), s => Assert.False(s.TryGetProperty("iconUrl", out _)));
+        // Services keep the painting the seed stored for them.
+        Assert.All(shown.GetProperty("services").EnumerateArray(), s => Assert.NotEqual(url, s.GetProperty("iconUrl").GetString()));
     }
 
     [Fact]
