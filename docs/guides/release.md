@@ -73,6 +73,21 @@ only the files from `build/release/`.
 - Tag each store release `customer-vX.Y.Z` / `partner-vX.Y.Z` / `admin-vX.Y.Z` on the
   commit CI built, and keep the symbols artifact of that run.
 
+### Owner releases (v1.0, v1.1, …)
+
+The owner numbers the Android apps they hand out as `v1.0`, `v1.1`, `v1.2`, … (2026-12-15).
+Actions → **release apps** → *Run workflow* (`.github/workflows/release-apps.yml`) on `main`:
+
+- reads the latest `vX.Y` tag and takes the next number (`next_release` in
+  `tools/lib/release_name.sh`): `v1.0` when there is none, then the minor number plus one;
+- builds the prod APK and app bundle of both apps with that version name and versionCode
+  `X × 100000 + Y × 100` (`release_code`), far above the run numbers the `android` job uses,
+  so a release always installs over any earlier build of the same key;
+- refuses to run without the upload key: a debug key differs per runner, and Android
+  installs an update only when the signature matches the installed app;
+- publishes a GitHub release `vX.Y` with `PAO-Customer-vX.Y.apk`, `PAO-Partner-vX.Y.apk`,
+  the `.aab` files and the symbols, under the repository's **Releases**.
+
 ## Signing
 
 ### Android (Play App Signing)

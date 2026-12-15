@@ -123,6 +123,22 @@ setup() {
   [ "$(release_version "$pubspec")" = "2.0.1-0" ]
 }
 
+@test "owner releases count 1.0, 1.1, 1.2 and each installs over the last" {
+  source "$ROOT/tools/lib/release_name.sh"
+  [ "$(next_release "")" = "1.0" ]
+  [ "$(next_release v1.0)" = "1.1" ]
+  [ "$(next_release v1.9)" = "1.10" ]
+  [ "$(next_release v2.3)" = "2.4" ]
+  run next_release v1.0.1
+  [ "$status" -eq 1 ]
+  [ "$(release_code 1.0)" = "100000" ]
+  [ "$(release_code 1.1)" -gt "$(release_code 1.0)" ]
+  [ "$(release_code 1.10)" -gt "$(release_code 1.9)" ]
+  [ "$(release_code 2.0)" -gt "$(release_code 1.99)" ]
+  run release_code beta
+  [ "$status" -eq 1 ]
+}
+
 @test "the mobile apps' release builds never keep Flutter's app-release name" {
   run grep -n 'app-release\|\*-release\.apk' "$ROOT/.github/workflows/frontend.yml"
   [ "$status" -eq 1 ]
