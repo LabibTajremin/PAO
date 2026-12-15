@@ -1,3 +1,4 @@
+using Amazon.S3;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Npgsql;
@@ -27,17 +28,45 @@ public static class PlatformStartup
         var settings = services.GetRequiredService<PaoSettings>();
         await DatabaseSetup.Ping(services.GetRequiredService<NpgsqlDataSource>(), cancellationToken);
         await services.GetRequiredService<IConnectionMultiplexer>().GetDatabase().PingAsync();
-        var store = services.GetRequiredService<ObjectStore>();
-        await store.EnsureBucket(settings.Storage.BucketPrivate, cancellationToken);
-        await store.EnsureBucket(settings.Storage.BucketPublic, cancellationToken);
-        if (settings.Storage.PublicReadPolicy)
-        {
-            await store.AllowPublicRead(settings.Storage.BucketPublic, cancellationToken);
-        }
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("PAO");
+        await PrepareStorage(services.GetRequiredService<ObjectStore>(), settings.Storage, logger, cancellationToken);
         logger.LogInformation("platform ready {@Config}", settings.LogFields());
         WarnWhenSmsVerificationIsOff(settings, logger);
         LogBackgroundJobs(settings, host, logger);
+    }
+
+    /// <summary>
+    /// Makes sure both buckets exist, then asks for default encryption and the public-read
+    /// policy. Supabase and R2 encrypt at rest themselves and refuse those two calls with
+    /// non-standard errors, so a refusal there is a warning naming the variable that skips
+    /// it; a bucket that cannot be reached still stops the start.
+    /// </summary>
+    public static async Task PrepareStorage(ObjectStore store, StorageOptions storage, ILogger logger, CancellationToken cancellationToken)
+    {
+        foreach (var bucket in new[] { storage.BucketPrivate, storage.BucketPublic })
+        {
+            await Optional(() => store.EnsureBucket(bucket, cancellationToken), $"default encryption on {bucket}", "S3_ENSURE_ENCRYPTION", logger);
+        }
+        if (storage.PublicReadPolicy)
+        {
+            await Optional(() => store.AllowPublicRead(storage.BucketPublic, cancellationToken), $"the public-read policy on {storage.BucketPublic}", "S3_PUBLIC_READ_POLICY", logger);
+        }
+    }
+
+    private static async Task Optional(Func<Task> step, string what, string variable, ILogger logger)
+    {
+        try
+        {
+            await step();
+        }
+        catch (StorageSetupException error)
+        {
+            throw new InvalidOperationException($"storage: {error.Message}; check S3_ENDPOINT, S3_ACCESS_KEY and S3_SECRET_KEY", error.InnerException);
+        }
+        catch (AmazonS3Exception error)
+        {
+            logger.LogWarning("storage refused {What} ({Error}); set {Variable}=false to skip it", what, error.Message, variable);
+        }
     }
 
     /// <summary>

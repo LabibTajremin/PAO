@@ -99,16 +99,13 @@ public sealed class ObjectStore : IDisposable
     /// </summary>
     public async Task EnsureBucket(string bucket, CancellationToken cancellationToken)
     {
-        if (!await Amazon.S3.Util.AmazonS3Util.DoesS3BucketExistV2Async(client, bucket))
+        try
         {
-            try
-            {
-                await client.PutBucketAsync(new PutBucketRequest { BucketName = bucket }, cancellationToken);
-            }
-            catch (AmazonS3Exception error) when (error.ErrorCode == "BucketAlreadyOwnedByYou")
-            {
-                // The API and the worker start together; whichever creates it second lands here.
-            }
+            await Create(bucket, cancellationToken);
+        }
+        catch (AmazonServiceException error)
+        {
+            throw new StorageSetupException($"bucket {bucket} is not reachable ({error.Message})", error);
         }
         if (!ensureEncryption)
         {
@@ -122,6 +119,29 @@ public sealed class ObjectStore : IDisposable
                 ServerSideEncryptionRules = [new ServerSideEncryptionRule { ServerSideEncryptionByDefault = new ServerSideEncryptionByDefault { ServerSideEncryptionAlgorithm = ServerSideEncryptionMethod.AES256 } }],
             },
         }, cancellationToken);
+    }
+
+    private async Task Create(string bucket, CancellationToken cancellationToken)
+    {
+        try
+        {
+            // A one-key listing, not the SDK's ACL-based existence check: Supabase and R2
+            // implement listing but not bucket ACLs.
+            await List(bucket, cancellationToken);
+            return;
+        }
+        catch (AmazonS3Exception error) when (error.StatusCode == HttpStatusCode.NotFound)
+        {
+            // Missing: create it below.
+        }
+        try
+        {
+            await client.PutBucketAsync(new PutBucketRequest { BucketName = bucket }, cancellationToken);
+        }
+        catch (AmazonS3Exception error) when (error.ErrorCode == "BucketAlreadyOwnedByYou")
+        {
+            // The API and the worker start together; whichever creates it second lands here.
+        }
     }
 
     /// <summary>The public bucket's folder of catalog icons (ADR-0039).</summary>
@@ -155,8 +175,10 @@ public sealed class ObjectStore : IDisposable
         : s.PublicBaseUrl.TrimEnd('/');
 
     /// <summary>Checks that storage answers and the bucket exists, for readiness.</summary>
-    public Task Ping(string bucket, CancellationToken cancellationToken) =>
-        client.GetBucketLocationAsync(new GetBucketLocationRequest { BucketName = bucket }, cancellationToken);
+    public Task Ping(string bucket, CancellationToken cancellationToken) => List(bucket, cancellationToken);
+
+    private Task List(string bucket, CancellationToken cancellationToken) =>
+        client.ListObjectsV2Async(new ListObjectsV2Request { BucketName = bucket, MaxKeys = 1 }, cancellationToken);
 
     /// <summary>Closes the HTTP connections.</summary>
     public void Dispose()

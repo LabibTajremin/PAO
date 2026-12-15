@@ -689,7 +689,8 @@ certificate change.
 | `production needs real SMS_ADAPTER and PUSH_ADAPTER` | `APP_ENV=prod` with `console`/`log` adapters; set `SMS_VERIFICATION_ENABLED=false` to launch without SMS (§3.2.1) |
 | `production needs a real PUSH_ADAPTER` | `APP_ENV=prod`, SMS verification off, `PUSH_ADAPTER=log` |
 | `SMS_FIXED_CODE must be 6 digits` | `SMS_FIXED_CODE` is not exactly six ASCII digits |
-| `prepare storage` at start-up | Wrong S3 endpoint/credentials, or the token may not create buckets or set encryption |
+| `storage: bucket … is not reachable` at start-up | Wrong `S3_ENDPOINT` (Supabase: `https://<ref>.storage.supabase.co/storage/v1/s3`), keys or bucket names; the API stops |
+| `storage refused default encryption …` / `… the public-read policy …` warning | The provider (Supabase, R2) does not take that call; the API starts anyway. Set `S3_ENSURE_ENCRYPTION=false` / `S3_PUBLIC_READ_POLICY=false` to skip it and make the public bucket public in the provider's dashboard |
 | `/readyz` fails, `/healthz` passes | Database, Redis or storage unreachable (TLS: use `sslmode=require` / `rediss://`) |
 | Admin panel: network errors, CORS in console | `ADMIN_CORS_ORIGIN` not exactly the browser origin, or a preview URL |
 | Admin panel: blank page, CSP errors | API or storage host missing from `connect-src`/`img-src` |
