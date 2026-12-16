@@ -99,6 +99,14 @@ Owner request 2026-12-16, blue-theme illustrations and A20 (ADR-0052):
 - [x] Eight category paintings (`electrical`, `plumbing-home`, `appliances`, `beauty`,
   `transport`, `catering-events`, `homemade-food`, `monthly-bazar`), so no category repeats a
   service's picture; library grid in Figma now 96
+- [x] Production seeded from a session, not SEED_ON_START (owner's call, 2026-12-16): `migrate seed`
+  run locally with prod settings and `S3_PUBLIC_BASE_URL=https://pdohyfrrafxoxghcakzk.supabase.co/storage/v1/object/public/pao-prod-public`;
+  its 79 objects (54 catalog icons, 25 artwork) uploaded to Supabase `pao-prod-public` (now a
+  public bucket) and its rows applied to Neon in one transaction (catalog 0009, 8 categories,
+  10 services, 36 sub-services, 5 new prices, 25 artwork slots, version 3, seed_state with the
+  `0520682` fingerprint, so a SEED_ON_START deploy of that tree skips). Rehearsed on Neon branch
+  `seed-rehearsal-2026-12-16`; backup branch `backup-before-seed-2026-12-16`. Owner: set Render's
+  `S3_PUBLIC_BASE_URL` to the value above so admin uploads get readable URLs too
 
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown
