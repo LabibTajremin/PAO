@@ -125,7 +125,7 @@ categories:
     services:
       - key: office-lunch
         name: { en: Office lunch, bn: অফিস লাঞ্চ }
-        icon: lunch-box
+        icon: office-lunch
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 8000
@@ -138,7 +138,7 @@ categories:
           - { key: lunch-box-veg, name: { en: Vegetable lunch box, bn: সবজি লাঞ্চ বক্স }, unit: unit, price: 150, max_quantity: 50, icon: veg-lunch }
       - key: party-food
         name: { en: Party food, bn: পার্টির খাবার }
-        icon: catering
+        icon: party-food
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 10000
@@ -147,7 +147,7 @@ categories:
         schedule: { patterns: [once], windows: ["12:00-14:00", "19:00-21:00"], lead_hours: 24, cutoff: "18:00", unit: guests, min_quantity: 5, max_quantity: 300 }
         sub_services:
           - { key: party-plate, name: { en: Party plate (per guest), bn: পার্টি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 350, max_quantity: 300, icon: party-platter }
-          - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300, icon: biryani }
+          - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300, icon: party-biryani }
   - key: monthly-bazar
     name: { en: Monthly Bazar, bn: মাসিক বাজার }
     icon: bazar
@@ -169,7 +169,7 @@ categories:
           - { key: bazar-shopping-service, name: { en: Shopping and delivery service, bn: কেনাকাটা ও ডেলিভারি সেবা }, unit: job, price: 300, max_quantity: 1, icon: grocery-delivery }
       - key: bazar-shopping
         name: { en: Bazar shopping, bn: বাজার করে দেওয়া }
-        icon: bazar
+        icon: personal-shopper
         model: shopping_list
         required_level: 1
         search_radius_m: 6000

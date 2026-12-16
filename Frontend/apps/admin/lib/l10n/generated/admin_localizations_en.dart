@@ -2481,4 +2481,57 @@ class AdminL10nEn extends AdminL10n {
   String payPartConfirmed(String section) {
     return '$section part confirmed.';
   }
+
+  @override
+  String get illustrationsOpen => 'Illustrations';
+
+  @override
+  String get illustrationsTitle => 'Illustrations';
+
+  @override
+  String get illustrationsSubtitle =>
+      'Each category, service and sub-service has its own illustration';
+
+  @override
+  String get illustrationsSearch => 'Search category, service or sub-service';
+
+  @override
+  String get illustrationsCategory => 'Category';
+
+  @override
+  String get illustrationsService => 'Service';
+
+  @override
+  String get illustrationsSubService => 'Sub-service';
+
+  @override
+  String get illustrationsChange => 'Change';
+
+  @override
+  String get illustrationsEditing => 'Editing';
+
+  @override
+  String get illustrationsPickRow =>
+      'Pick a row to see its illustration and change it.';
+
+  @override
+  String get illustrationsCurrent => 'Current (live)';
+
+  @override
+  String get illustrationsNew => 'New (preview)';
+
+  @override
+  String get illustrationsChoose => 'Choose illustration';
+
+  @override
+  String get illustrationsPreview => 'Customer app preview';
+
+  @override
+  String get illustrationsNotLive => 'Preview · not live yet';
+
+  @override
+  String get illustrationsPublish => 'Save & publish';
+
+  @override
+  String get illustrationsSaved => 'Illustration published';
 }

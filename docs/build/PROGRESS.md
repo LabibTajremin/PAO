@@ -87,6 +87,18 @@ Owner fix 2026-12-15, wrench instead of service pictures in production (ADR-0056
   `catalog/0009`); a reseed keeps rows and prices an admin changed
 - [ ] Owner: set `SEED_ON_START=true` on Render after the PR is merged and deployed
 
+Owner request 2026-12-16, blue-theme illustrations and A20 (ADR-0052):
+- [x] 88 semi-realistic paintings made with Figma AI (own colours, containers and tools pulled to
+  royal blue); replaced in place on every Figma screen, page `Illustrations · premium` re-laid out
+- [x] Every sub-service row in Figma has its own picture; six new keys (`fan-repair`,
+  `exhaust-fan`, `office-lunch`, `party-food`, `party-biryani`, `personal-shopper`) so no two
+  seed items share one; `pao_ui` painting list in `service_paintings.dart`
+- [x] Admin A20 `/catalog/illustrations`: every category, service and sub-service with its live
+  picture, library/upload/link pick, current vs new, customer-app preview, Save & publish;
+  Figma frame 208:501, `apps/admin/lib/features/illustrations/`
+- [ ] Open: categories with one service share its picture (e.g. Electrical/Electrician); about
+  nine more paintings if the owner wants them distinct
+
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown
 - [x] Each payment split FIFO over the merchant's commissions by service (`billing/0002_payment_parts.sql`);

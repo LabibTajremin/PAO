@@ -46,6 +46,13 @@ class CatalogPage extends StatelessWidget {
               onPressed: () => context.push(Routes.homeLayout),
             ),
             PaoButton(
+              label: context.t.illustrationsOpen,
+              icon: Icons.image_outlined,
+              variant: PaoButtonVariant.outline,
+              expand: false,
+              onPressed: () => context.push(Routes.illustrations),
+            ),
+            PaoButton(
               label: context.t.licenceTypesOpen,
               icon: Icons.badge_outlined,
               variant: PaoButtonVariant.outline,

@@ -3392,5 +3392,73 @@
         "type": "String"
       }
     }
+  },
+  "illustrationsOpen": "Illustrations",
+  "@illustrationsOpen": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsTitle": "Illustrations",
+  "@illustrationsTitle": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsSubtitle": "Each category, service and sub-service has its own illustration",
+  "@illustrationsSubtitle": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsSearch": "Search category, service or sub-service",
+  "@illustrationsSearch": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsCategory": "Category",
+  "@illustrationsCategory": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsService": "Service",
+  "@illustrationsService": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsSubService": "Sub-service",
+  "@illustrationsSubService": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsChange": "Change",
+  "@illustrationsChange": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsEditing": "Editing",
+  "@illustrationsEditing": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsPickRow": "Pick a row to see its illustration and change it.",
+  "@illustrationsPickRow": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsCurrent": "Current (live)",
+  "@illustrationsCurrent": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsNew": "New (preview)",
+  "@illustrationsNew": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsChoose": "Choose illustration",
+  "@illustrationsChoose": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsPreview": "Customer app preview",
+  "@illustrationsPreview": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsNotLive": "Preview · not live yet",
+  "@illustrationsNotLive": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsPublish": "Save & publish",
+  "@illustrationsPublish": {
+    "description": "A20 service illustrations"
+  },
+  "illustrationsSaved": "Illustration published",
+  "@illustrationsSaved": {
+    "description": "A20 service illustrations"
   }
 }

@@ -4638,6 +4638,108 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'{section} part confirmed.'**
   String payPartConfirmed(String section);
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrations'**
+  String get illustrationsOpen;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrations'**
+  String get illustrationsTitle;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Each category, service and sub-service has its own illustration'**
+  String get illustrationsSubtitle;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Search category, service or sub-service'**
+  String get illustrationsSearch;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get illustrationsCategory;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get illustrationsService;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-service'**
+  String get illustrationsSubService;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get illustrationsChange;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Editing'**
+  String get illustrationsEditing;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a row to see its illustration and change it.'**
+  String get illustrationsPickRow;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Current (live)'**
+  String get illustrationsCurrent;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'New (preview)'**
+  String get illustrationsNew;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Choose illustration'**
+  String get illustrationsChoose;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Customer app preview'**
+  String get illustrationsPreview;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Preview · not live yet'**
+  String get illustrationsNotLive;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Save & publish'**
+  String get illustrationsPublish;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Illustration published'**
+  String get illustrationsSaved;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

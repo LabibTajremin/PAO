@@ -44,6 +44,7 @@ export 'src/widgets/rating_stars.dart';
 export 'src/widgets/segmented.dart';
 export 'src/widgets/service_art.dart';
 export 'src/widgets/service_icon.dart';
+export 'src/widgets/service_paintings.dart';
 export 'src/widgets/session_views.dart';
 export 'src/widgets/sheet.dart';
 export 'src/widgets/sign_in_layout.dart';

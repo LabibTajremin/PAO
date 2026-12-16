@@ -2463,4 +2463,57 @@ class AdminL10nBn extends AdminL10n {
   String payPartConfirmed(String section) {
     return '$section অংশ কনফার্ম হয়েছে।';
   }
+
+  @override
+  String get illustrationsOpen => 'ইলাস্ট্রেশন';
+
+  @override
+  String get illustrationsTitle => 'ইলাস্ট্রেশন';
+
+  @override
+  String get illustrationsSubtitle =>
+      'প্রতিটি ক্যাটাগরি, সার্ভিস ও সাব-সার্ভিসের নিজের ইলাস্ট্রেশন';
+
+  @override
+  String get illustrationsSearch => 'ক্যাটাগরি, সার্ভিস বা সাব-সার্ভিস খুঁজুন';
+
+  @override
+  String get illustrationsCategory => 'ক্যাটাগরি';
+
+  @override
+  String get illustrationsService => 'সার্ভিস';
+
+  @override
+  String get illustrationsSubService => 'সাব-সার্ভিস';
+
+  @override
+  String get illustrationsChange => 'বদলান';
+
+  @override
+  String get illustrationsEditing => 'বদলানো হচ্ছে';
+
+  @override
+  String get illustrationsPickRow =>
+      'কোনো সারি বেছে নিন, তার ইলাস্ট্রেশন দেখে বদলাতে পারবেন।';
+
+  @override
+  String get illustrationsCurrent => 'এখনকার (লাইভ)';
+
+  @override
+  String get illustrationsNew => 'নতুন (প্রিভিউ)';
+
+  @override
+  String get illustrationsChoose => 'ইলাস্ট্রেশন বাছুন';
+
+  @override
+  String get illustrationsPreview => 'কাস্টমার অ্যাপ প্রিভিউ';
+
+  @override
+  String get illustrationsNotLive => 'প্রিভিউ · এখনো লাইভ নয়';
+
+  @override
+  String get illustrationsPublish => 'সেভ ও প্রকাশ';
+
+  @override
+  String get illustrationsSaved => 'ইলাস্ট্রেশন প্রকাশিত হয়েছে';
 }

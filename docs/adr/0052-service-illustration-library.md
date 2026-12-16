@@ -36,3 +36,12 @@ services that are likely to open later, and admin uploads of the same kind of pi
 - Customers see what a job is at a glance on the service page and in search.
 - A painting that fails to load falls back to the shipped painting for its key, then to nothing,
   so a broken link never breaks a row.
+
+## Update 2026-12-16: blue theme, one picture per item, A20
+
+- The 88 paintings were redrawn semi-realistic with Figma AI: each object keeps its own colours,
+  while containers, tools and accents use the royal blue palette, so food and goods never turn blue.
+- No two seeded items share a key; the six keys added for that are listed in PROGRESS.
+- Admin screen A20 (`/catalog/illustrations`) edits the picture of any category, service or
+  sub-service through the normal catalog update calls, which replace a whole item, so it resends
+  the other fields as loaded. The new pick shows in a preview and goes live only on publish.
