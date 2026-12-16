@@ -39,7 +39,7 @@ services that are likely to open later, and admin uploads of the same kind of pi
 
 ## Update 2026-12-16: blue theme, one picture per item, A20
 
-- The 88 paintings were redrawn semi-realistic with Figma AI: each object keeps its own colours,
+- The 88 service paintings (96 with the eight category ones) were redrawn semi-realistic with Figma AI: each object keeps its own colours,
   while containers, tools and accents use the royal blue palette, so food and goods never turn blue.
 - No two seeded items share a key; the six keys added for that are listed in PROGRESS.
 - Admin screen A20 (`/catalog/illustrations`) edits the picture of any category, service or

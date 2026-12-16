@@ -5,7 +5,7 @@
 categories:
   - key: electrical
     name: { en: Electrical, bn: বৈদ্যুতিক }
-    icon: electrician
+    icon: electrical
     services:
       - key: electrician
         name: { en: Electrician, bn: ইলেকট্রিশিয়ান }
@@ -25,7 +25,7 @@ categories:
           - { key: wiring-inspection, name: { en: Wiring inspection, bn: ওয়্যারিং পরিদর্শন }, unit: job, price: 800, max_quantity: 1, icon: wiring }
   - key: plumbing
     name: { en: Plumbing, bn: প্লাম্বিং }
-    icon: plumbing
+    icon: plumbing-home
     services:
       - key: plumber
         name: { en: Plumber, bn: প্লাম্বার }
@@ -45,7 +45,7 @@ categories:
           - { key: tank-cleaning, name: { en: Water tank cleaning, bn: পানির ট্যাংক পরিষ্কার }, unit: job, price: 2000, max_quantity: 1, icon: water-tank }
   - key: appliances
     name: { en: Appliances, bn: যন্ত্রপাতি }
-    icon: ac
+    icon: appliances
     services:
       - key: ac-service
         name: { en: AC service, bn: এসি সার্ভিস }
@@ -64,7 +64,7 @@ categories:
           - { key: ac-uninstall, name: { en: AC uninstallation, bn: এসি খোলা }, unit: unit, price: 1500, max_quantity: 6, icon: ac-uninstall }
   - key: beauty
     name: { en: Beauty, bn: বিউটি }
-    icon: salon
+    icon: beauty
     services:
       - key: home-salon
         name: { en: Home salon, bn: হোম স্যালন }
@@ -85,7 +85,7 @@ categories:
           - { key: threading, name: { en: Eyebrow threading, bn: ভ্রু থ্রেডিং }, unit: unit, price: 200, max_quantity: 3, icon: threading }
   - key: transport
     name: { en: Transport, bn: পরিবহন }
-    icon: driver
+    icon: transport
     services:
       - key: driver
         name: { en: Driver, bn: ড্রাইভার }
@@ -101,7 +101,7 @@ categories:
   # ADR-0035 §5: two categories added on the owner's request; prices are fixed per unit.
   - key: catering
     name: { en: Catering, bn: ক্যাটারিং }
-    icon: catering
+    icon: catering-events
     services:
       - key: home-catering
         name: { en: Home catering, bn: হোম ক্যাটারিং }
@@ -121,7 +121,7 @@ categories:
   # ADR-0041: homemade food for offices and parties, delivered on a schedule.
   - key: homemade-food
     name: { en: Homemade food, bn: ঘরের রান্না }
-    icon: lunch-box
+    icon: homemade-food
     services:
       - key: office-lunch
         name: { en: Office lunch, bn: অফিস লাঞ্চ }
@@ -150,7 +150,7 @@ categories:
           - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300, icon: party-biryani }
   - key: monthly-bazar
     name: { en: Monthly Bazar, bn: মাসিক বাজার }
-    icon: bazar
+    icon: monthly-bazar
     services:
       - key: bazar-delivery
         name: { en: Monthly bazar delivery, bn: মাসিক বাজার ডেলিভারি }

@@ -96,8 +96,9 @@ Owner request 2026-12-16, blue-theme illustrations and A20 (ADR-0052):
 - [x] Admin A20 `/catalog/illustrations`: every category, service and sub-service with its live
   picture, library/upload/link pick, current vs new, customer-app preview, Save & publish;
   Figma frame 208:501, `apps/admin/lib/features/illustrations/`
-- [ ] Open: categories with one service share its picture (e.g. Electrical/Electrician); about
-  nine more paintings if the owner wants them distinct
+- [x] Eight category paintings (`electrical`, `plumbing-home`, `appliances`, `beauty`,
+  `transport`, `catering-events`, `homemade-food`, `monthly-bazar`), so no category repeats a
+  service's picture; library grid in Figma now 96
 
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown

@@ -99,18 +99,25 @@ const paoServicePaintings = [
   'tailor',
   'photographer',
   'decoration',
+  // Categories, so a category never repeats its first service's picture.
+  'electrical',
+  'plumbing-home',
+  'appliances',
+  'beauty',
+  'transport',
+  'catering-events',
+  'homemade-food',
+  'monthly-bazar',
 ];
 
 /// Older catalog icon keys and the painting each shows, so a category or
 /// service keyed before the library grew still gets a painting (item 30).
 const paoServiceArtAliases = {
   'appliance': 'ac',
-  'beauty': 'salon',
   'grooming': 'salon',
   'grocery': 'bazar',
   'chef': 'catering',
   'food': 'catering',
-  'homemade-food': 'lunch-box',
   'deep-clean': 'cleaning',
   'laundry': 'ironing',
   'painting': 'painter',
