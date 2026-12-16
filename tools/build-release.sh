@@ -61,7 +61,21 @@ case "$target" in
 esac
 
 cd "$dir"
-flutter build "$target" "${args[@]}"
+# livekit_ffi's build hook fetches its native library from GitHub releases in one
+# 60-second attempt, so a slow release host fails the whole build (CI run of 2b9ee4e).
+# Only that failure is retried; any other build error stops at once.
+log="$(mktemp)"
+trap 'rm -f "$log"' EXIT
+for attempt in 1 2 3; do
+  if flutter build "$target" "${args[@]}" 2>&1 | tee "$log"; then break; fi
+  if ((attempt < 3)) && grep -q "Building assets for package:livekit_ffi failed" "$log" &&
+    grep -q "_downloadAndVerify" "$log"; then
+    echo "::warning::livekit_ffi native library download failed (attempt $attempt), retrying"
+    sleep $((attempt * 30))
+    continue
+  fi
+  exit 1
+done
 
 # shellcheck source=/dev/null
 source "$root/tools/lib/release_name.sh"
