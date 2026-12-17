@@ -15,7 +15,7 @@ import '../providers/fixtures.dart';
 const _list = '/v1/admin/subscriptions';
 
 Map<String, Object?> _order({String status = 'active'}) => {
-  'id': 'o1',
+  'id': '44444444-4444-4444-8444-444444444444',
   'number': 'PAO-S-500001',
   'status': status,
   'serviceId': 's1',
@@ -66,7 +66,10 @@ void main() {
           },
         ),
       )
-      ..onGet('$_list/o1', (s) => s.reply(200, _order()))
+      ..onGet(
+        '$_list/44444444-4444-4444-8444-444444444444',
+        (s) => s.reply(200, _order()),
+      )
       ..onGet('/v1/admin/bookings/$bookingId', (s) => s.reply(200, booking()));
     await h.pumpApp(tester, Routes.bookings);
     await tester.tap(find.text('Scheduled orders'));

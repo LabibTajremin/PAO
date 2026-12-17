@@ -81,6 +81,13 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await h.settle(tester);
     expect(_lastQueue(h)['q'], '01711');
+    h.http.onGet(_queue, (s) => s.reply(200, queue([])));
+    await tester.enterText(find.byType(TextField), 'z' * 300);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await h.settle(tester);
+    expect(_lastQueue(h)['q'], hasLength(80));
+    expect(find.text('Nothing matches your search'), findsOneWidget);
+    expect(find.text('No providers are waiting for review.'), findsNothing);
   });
 
   testWidgets('claim next opens the claimed provider or says none is free', (

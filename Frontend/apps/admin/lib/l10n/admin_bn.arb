@@ -207,6 +207,8 @@
   "complaintsResolutionTitle": "সমাধান",
   "verifyQueueTitle": "যাচাইয়ের সারি",
   "verifyQueueEmpty": "পর্যালোচনার অপেক্ষায় কোনো প্রোভাইডার নেই।",
+  "searchNoMatch": "আপনার খোঁজের সাথে কিছু মেলেনি",
+  "searchNoMatchBody": "অন্য শব্দ দিয়ে খুঁজুন, অথবা খোঁজ মুছে দিন।",
   "verifyColProvider": "প্রোভাইডার",
   "verifyColServices": "সেবা",
   "verifyColPending": "পর্যালোচনার অপেক্ষায়",

@@ -121,8 +121,19 @@ QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait 
   checklist and an already-expired licence give 422; racing refreshes of one token rotate once
   (Redis compare-and-set); reverse lookup falls back to the nearest area within 1.5 km.
   Left for the owner: APIC-0048 needs a Dhaka launch-area polygon (D5) in the settings
-- [ ] 3 Admin web: access denied, not-found and empty states, audit search, date ranges, payments filter
+- [x] 3 Admin web: denied screens read "No access" with a way home; a link with a malformed ID shows
+  "Not found" without calling the API (providers, customers, bookings, orders, complaints, verification
+  review, ledger); API 403/404 failures get those headings in every app; a search that finds nothing
+  says so (verification, illustrations); search boxes are cut to the API's limit (80, phone 20) so long
+  text searches instead of failing. Checked, no change: audit actor ID and both bad date ranges are
+  already refused with a message (now under test); WLST-0114 is by design (the list opens on
+  "Pending", "Any" shows every status); WADM-0015 was the batch-1 provider crash
 - [ ] 4 Design defects (Figma first where layout changes)
+
+Owner request 2026-12-17:
+- [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)
+- [ ] Home services bento: bigger plate-less illustrations, white cards, hairline border (Figma C07
+  updated; waiting for the owner's approval before code)
 
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown

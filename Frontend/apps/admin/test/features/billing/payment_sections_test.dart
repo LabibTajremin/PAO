@@ -88,6 +88,11 @@ void main() {
     expect(find.text('Plumber'), findsOneWidget);
     expect(find.text('Plumber (2) · ৳400 · 1 to confirm'), findsOneWidget);
     expect(find.text('Electrician (1) · ৳200'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '0' * 300);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      hasLength(20),
+    );
     await tester.enterText(find.byType(TextField), ' 01712 ');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await h.settle(tester);

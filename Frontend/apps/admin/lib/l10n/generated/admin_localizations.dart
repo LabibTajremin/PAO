@@ -1339,6 +1339,18 @@ abstract class AdminL10n {
   /// **'No providers are waiting for review.'**
   String get verifyQueueEmpty;
 
+  /// Empty state when a search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search'**
+  String get searchNoMatch;
+
+  /// Hint under searchNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or clear the search.'**
+  String get searchNoMatchBody;
+
   /// A05 column
   ///
   /// In en, this message translates to:

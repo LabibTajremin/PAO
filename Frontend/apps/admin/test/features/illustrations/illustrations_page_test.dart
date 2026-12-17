@@ -66,6 +66,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Electrician'), findsNothing);
     expect(find.text('Socket repair'), findsOneWidget);
+    expect(find.text('Nothing matches your search'), findsNothing);
+    await tester.enterText(find.byType(TextField).first, 'zzqx');
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing matches your search'), findsOneWidget);
   });
 
   testWidgets('a sub-service pick is previewed, cancelled, then published', (

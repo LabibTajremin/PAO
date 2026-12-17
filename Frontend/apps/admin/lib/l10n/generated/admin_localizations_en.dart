@@ -667,6 +667,12 @@ class AdminL10nEn extends AdminL10n {
   String get verifyQueueEmpty => 'No providers are waiting for review.';
 
   @override
+  String get searchNoMatch => 'Nothing matches your search';
+
+  @override
+  String get searchNoMatchBody => 'Try other words, or clear the search.';
+
+  @override
   String get verifyColProvider => 'Provider';
 
   @override

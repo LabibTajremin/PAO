@@ -909,6 +909,14 @@
   "@verifyQueueEmpty": {
     "description": "A05 empty state"
   },
+  "searchNoMatch": "Nothing matches your search",
+  "@searchNoMatch": {
+    "description": "Empty state when a search finds nothing."
+  },
+  "searchNoMatchBody": "Try other words, or clear the search.",
+  "@searchNoMatchBody": {
+    "description": "Hint under searchNoMatch."
+  },
   "verifyColProvider": "Provider",
   "@verifyColProvider": {
     "description": "A05 column"

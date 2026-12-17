@@ -665,6 +665,12 @@ class AdminL10nBn extends AdminL10n {
   String get verifyQueueEmpty => 'পর্যালোচনার অপেক্ষায় কোনো প্রোভাইডার নেই।';
 
   @override
+  String get searchNoMatch => 'আপনার খোঁজের সাথে কিছু মেলেনি';
+
+  @override
+  String get searchNoMatchBody => 'অন্য শব্দ দিয়ে খুঁজুন, অথবা খোঁজ মুছে দিন।';
+
+  @override
   String get verifyColProvider => 'প্রোভাইডার';
 
   @override

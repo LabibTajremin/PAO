@@ -55,7 +55,7 @@ class ViewStateView<T> extends StatelessWidget {
         child: PaoSkeletonList(semanticLabel: l10n.loading),
       ),
       ViewFailure(:final failure) => PaoErrorState(
-        title: l10n.errorTitle,
+        title: failureTitle(l10n, failure.code),
         message: failureMessage(l10n, failure.code),
         onRetry: onRetry,
         retryLabel: l10n.actionRetry,

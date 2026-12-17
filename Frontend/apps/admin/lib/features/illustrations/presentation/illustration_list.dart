@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pao_admin/features/illustrations/domain/illustration_target.dart';
 import 'package:pao_admin/shared/console_formats.dart';
 import 'package:pao_admin/shared/l10n.dart';
+import 'package:pao_admin/shared/no_match.dart';
 import 'package:pao_ui/pao_ui.dart';
 
 /// Every catalog item with the illustration the apps draw now, filtered by a
@@ -49,14 +50,16 @@ class _IllustrationListState extends State<IllustrationList> {
         ),
         const SizedBox(height: PaoSpace.md),
         Expanded(
-          child: ListView.builder(
-            itemCount: shown.length,
-            itemBuilder: (context, i) => _Row(
-              target: shown[i],
-              editing: shown[i].id == widget.selectedId,
-              onTap: () => widget.onSelect(shown[i]),
-            ),
-          ),
+          child: shown.isEmpty
+              ? const NoMatch()
+              : ListView.builder(
+                  itemCount: shown.length,
+                  itemBuilder: (context, i) => _Row(
+                    target: shown[i],
+                    editing: shown[i].id == widget.selectedId,
+                    onTap: () => widget.onSelect(shown[i]),
+                  ),
+                ),
         ),
       ],
     );

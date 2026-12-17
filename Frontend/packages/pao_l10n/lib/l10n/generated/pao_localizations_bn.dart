@@ -65,6 +65,18 @@ class PaoL10nBn extends PaoL10n {
   String get accessDenied => 'এই স্ক্রিনে আপনার প্রবেশাধিকার নেই।';
 
   @override
+  String get accessDeniedTitle => 'প্রবেশাধিকার নেই';
+
+  @override
+  String get notFoundTitle => 'পাওয়া যায়নি';
+
+  @override
+  String get notFoundBody => 'এই তথ্যটি নেই, অথবা লিংকটি ভুল।';
+
+  @override
+  String get actionBackHome => 'হোমে ফিরুন';
+
+  @override
   String get sessionExpiredTitle => 'আবার স্বাগতম';
 
   @override

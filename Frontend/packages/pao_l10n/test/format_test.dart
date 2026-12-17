@@ -44,6 +44,9 @@ void main() {
     expect(codes, hasLength(65));
     final en = await PaoL10n.delegate.load(const Locale('en'));
     expect(failureMessage(en, 'WHO_KNOWS'), en.failureUnexpected);
+    expect(failureTitle(en, 'FORBIDDEN'), 'No access');
+    expect(failureTitle(en, 'NOT_FOUND'), 'Not found');
+    expect(failureTitle(en, 'NETWORK'), en.errorTitle);
     expect(en.itemCount(2), '2 items');
     expect(en.ratingLabel('4.5'), '4.5 out of 5 stars');
   });

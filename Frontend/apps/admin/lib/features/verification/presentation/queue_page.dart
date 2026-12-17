@@ -9,6 +9,7 @@ import 'package:pao_admin/features/verification/presentation/page_header.dart';
 import 'package:pao_admin/features/verification/presentation/section_strip.dart';
 import 'package:pao_admin/shared/filter_bar.dart';
 import 'package:pao_admin/shared/l10n.dart';
+import 'package:pao_admin/shared/no_match.dart';
 import 'package:pao_admin/shared/paged_table.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
@@ -71,10 +72,12 @@ class _QueuePageState extends State<QueuePage> {
               ),
             ],
             columns: _columns(context),
-            empty: PaoEmptyState(
-              icon: Icons.task_alt,
-              title: context.t.verifyQueueEmpty,
-            ),
+            empty: _text.isEmpty
+                ? PaoEmptyState(
+                    icon: Icons.task_alt,
+                    title: context.t.verifyQueueEmpty,
+                  )
+                : const NoMatch(),
             onOpen: (row) => context.go(Routes.reviewOf(row.providerId)),
           ),
         ),

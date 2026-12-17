@@ -9,6 +9,7 @@ import 'package:pao_admin/features/insights/presentation/insights_page.dart';
 import 'package:pao_admin/features/settings/presentation/settings_page.dart';
 import 'package:pao_ui/pao_ui.dart';
 
+import '../features/providers/fixtures.dart';
 import '../support/harness.dart';
 
 /// The page that renders screen [id]; screens still being built show their ID.
@@ -57,17 +58,37 @@ void main() {
     }
     for (final (path, screen) in [
       (Routes.serviceOf('s1'), 'A04'),
-      (Routes.reviewOf('p1'), 'Verification review'),
-      (Routes.detail(Routes.providers, 'p1'), 'All providers'),
-      (Routes.detail(Routes.customers, 'c1'), 'All customers'),
-      (Routes.detail(Routes.bookings, 'b1'), 'All bookings'),
-      (Routes.detail(Routes.complaints, 'k1'), 'All complaints'),
+      (
+        Routes.reviewOf('10000000-0000-4000-8000-000000000001'),
+        'Verification review',
+      ),
+      (Routes.detail(Routes.providers, providerId), 'All providers'),
+      (Routes.detail(Routes.customers, customerId), 'All customers'),
+      (Routes.detail(Routes.bookings, bookingId), 'All bookings'),
+      (Routes.detail(Routes.complaints, providerId), 'All complaints'),
       (Routes.settingsTab('audit'), 'A12'),
       (Routes.settingsTab(''), 'A12'),
     ]) {
       await h.go(tester, path);
       expect(_screen(screen), findsOneWidget, reason: path);
     }
+  });
+
+  testWidgets('a link with a malformed ID is not found and leads home', (
+    tester,
+  ) async {
+    desktop(tester);
+    final h = Harness.create();
+    await h.signIn(tester);
+    await h.pumpApp(tester);
+    for (final list in [Routes.providers, Routes.bookings, Routes.orders]) {
+      await h.go(tester, Routes.detail(list, 'not-an-id'));
+      expect(find.text('Not found'), findsOneWidget, reason: list);
+    }
+    await h.go(tester, Routes.reviewOf('n'));
+    await tester.tap(find.text('Back to home'));
+    await h.settle(tester);
+    expect(find.byType(DashboardPage), findsOneWidget);
   });
 
   testWidgets('the menu shows only permitted screens; others are denied', (

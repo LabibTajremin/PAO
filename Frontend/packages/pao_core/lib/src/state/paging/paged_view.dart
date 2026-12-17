@@ -78,7 +78,7 @@ class PagedView<T> extends StatelessWidget {
     if (s.loading) return PaoSkeletonList(semanticLabel: common.loading);
     if (s.failure == null) return empty;
     return PaoErrorState(
-      title: common.errorTitle,
+      title: failureTitle(common, s.failure!.code),
       message: failureMessage(common, s.failure!.code),
       onRetry: context.read<PagedCubit<T>>().load,
       retryLabel: common.actionRetry,

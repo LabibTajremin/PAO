@@ -65,6 +65,19 @@ class PaoL10nEn extends PaoL10n {
   String get accessDenied => 'You do not have access to this screen.';
 
   @override
+  String get accessDeniedTitle => 'No access';
+
+  @override
+  String get notFoundTitle => 'Not found';
+
+  @override
+  String get notFoundBody =>
+      'This record does not exist, or the link is wrong.';
+
+  @override
+  String get actionBackHome => 'Back to home';
+
+  @override
   String get sessionExpiredTitle => 'Welcome back';
 
   @override
