@@ -31,7 +31,8 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
     public async Task<LicenceListView> Save(Guid providerId, Guid serviceId, LicenceInput input, CancellationToken cancellationToken)
     {
         var number = input.Number.Trim();
-        if (number.Length is 0 or > 40 || input.MediaIds.Count is 0 or > 5 || input.MediaIds.Distinct().Count() != input.MediaIds.Count)
+        var expired = input.ExpiresOn < Today;
+        if (number.Length is 0 or > 40 || expired || input.MediaIds.Count is 0 or > 5 || input.MediaIds.Distinct().Count() != input.MediaIds.Count)
         {
             throw new DomainException(VerificationReasons.Invalid);
         }
@@ -65,6 +66,7 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
         {
             throw new DomainException(VerificationReasons.Invalid);
         }
+        await peers.Merchant(providerId, cancellationToken);
         if (!await repository.Decide(providerId, serviceId, approve, approve ? null : reason!.Trim(), cancellationToken))
         {
             throw new DomainException(VerificationReasons.NotPending);

@@ -1,7 +1,9 @@
 using FluentValidation;
 using PAO.Core.Areas.Billing.Services;
+using PAO.Core.Areas.Merchant.Services.Shared;
 using PAO.EF.Billing;
 using PAO.Lib.Areas.Billing;
+using PAO.Lib.Errors;
 using PAO.Lib.Mapping;
 using PAO.Lib.Mediator;
 
@@ -57,11 +59,15 @@ public sealed class ListLedgerHandler(BillingAccounts accounts, IMapper mapper) 
 }
 
 /// <summary>Answers <see cref="GetMerchantLedger"/>.</summary>
-public sealed class GetMerchantLedgerHandler(BillingAccounts accounts, IMapper mapper) : IRequestHandler<GetMerchantLedger, MerchantLedgerView>
+public sealed class GetMerchantLedgerHandler(BillingAccounts accounts, IMerchantSharedService merchants, IMapper mapper) : IRequestHandler<GetMerchantLedger, MerchantLedgerView>
 {
     /// <inheritdoc />
     public async Task<MerchantLedgerView> Handle(GetMerchantLedger request, CancellationToken cancellationToken)
     {
+        if (!(await merchants.GetMerchants([request.ProviderId], cancellationToken)).ContainsKey(request.ProviderId))
+        {
+            throw new DomainException(BillingErrors.NotFound);
+        }
         var due = await accounts.Due(request.ProviderId, cancellationToken);
         var page = await accounts.Ledger(request.ProviderId, request.Cursor, request.Limit, cancellationToken);
         return new MerchantLedgerView

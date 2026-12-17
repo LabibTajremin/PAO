@@ -45,7 +45,8 @@ public sealed class VerificationLifecycleTests(MigratedDatabase database) : Veri
         Clock.Advance(TimeSpan.FromDays(15));
         var again = await Api.Call(HttpMethod.Post, sessions, Verifier, body with { scheduledAt = At(Clock.Now.AddHours(1)) });
         var second = again.Body.GetProperty("id").GetString();
-        var bad = new { result = "pass", checklist = Array.Empty<object>(), photoMediaIds = new[] { Media.Add(Guid.NewGuid(), "level2_photo") } };
+        Assert.Equal("VALIDATION_FAILED", Code(await Api.Call(HttpMethod.Post, $"{sessions}/{second}/result", Verifier, new { result = "pass", checklist = Array.Empty<object>() })));
+        var bad = new { result = "pass", checklist = new[] { new { item = "Safe wiring", passed = true } }, photoMediaIds = new[] { Media.Add(Guid.NewGuid(), "level2_photo") } };
         Assert.Equal("UPLOAD_INVALID", Code(await Api.Call(HttpMethod.Post, $"{sessions}/{second}/result", Verifier, bad)));
         var pass = new { result = "pass", checklist = new[] { new { item = "Safe wiring", passed = true } } };
         var passed = await Api.Call(HttpMethod.Post, $"{sessions}/{second}/result", Verifier, pass);

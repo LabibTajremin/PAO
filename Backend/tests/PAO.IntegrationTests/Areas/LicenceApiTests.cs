@@ -107,6 +107,8 @@ public sealed class LicenceApiTests : IAsyncLifetime
         object Body(params Guid[] media) => new { number = " DK-0123 ", expiresOn = Today(10), mediaIds = media };
         Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body())));
         Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body(front, front))));
+        var lapsed = new { number = "DK-0123", expiresOn = Today(-1), mediaIds = new[] { front } };
+        Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", lapsed)));
         Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{MerchantSteps.HomeSalon}", Body(front))));
         Assert.Equal("UPLOAD_INVALID", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body(avatar))));
         var saved = Assert.Single((await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body(front, back))).Body.GetProperty("items").EnumerateArray());

@@ -113,7 +113,14 @@ QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait 
   super admin (409), SVG with script or event handlers refused (422), `serviceId` on recent bookings
   (provider detail crash), impossible delivery-window time gives 422 not 500 (window times are methods
   so model validation never parses them)
-- [ ] 2 API: nullable fields, missing error codes, 404 for unknown and malformed IDs, validation gaps
+- [x] 2 API: responses omit absent fields instead of sending null (the contract has no nullable field);
+  404/422 documented on every operation with an ID in its path; ALREADY_DECIDED and CALL_NOT_ALLOWED in
+  the error enum; unknown provider gives 404 on ledger, reviews and verification decisions; unknown
+  booking gives 404 on review; a review sent the moment a job completes is accepted (Rating asks Booking
+  before the event arrives); level filter 0–2; past campaign send time, a Level 2 pass without a
+  checklist and an already-expired licence give 422; racing refreshes of one token rotate once
+  (Redis compare-and-set); reverse lookup falls back to the nearest area within 1.5 km.
+  Left for the owner: APIC-0048 needs a Dhaka launch-area polygon (D5) in the settings
 - [ ] 3 Admin web: access denied, not-found and empty states, audit search, date ranges, payments filter
 - [ ] 4 Design defects (Figma first where layout changes)
 

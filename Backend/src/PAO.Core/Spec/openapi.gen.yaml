@@ -1200,6 +1200,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
     get:
       operationId: listBookingCalls
       tags:
@@ -1221,6 +1223,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/calls/{callId}/answer:
     post:
       operationId: answerCustomerCall
@@ -1245,6 +1249,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/calls/{callId}/end:
     post:
       operationId: endCustomerCall
@@ -1267,6 +1273,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/bookings/{bookingId}/shopping-list:
     get:
       operationId: getBookingShoppingList
@@ -1289,6 +1297,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/subscriptions:
     post:
       operationId: createSubscription
@@ -2271,6 +2281,8 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/ValidationFailed'
   /v1/provider/catering:
@@ -2381,6 +2393,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/verification:
     get:
       operationId: getVerificationStatus
@@ -3028,6 +3042,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
     get:
       operationId: listJobCalls
       tags:
@@ -3049,6 +3065,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/calls/{callId}/answer:
     post:
       operationId: answerProviderCall
@@ -3073,6 +3091,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/calls/{callId}/end:
     post:
       operationId: endProviderCall
@@ -3095,6 +3115,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/jobs/{bookingId}/shopping-list:
     get:
       operationId: getJobShoppingList
@@ -3117,6 +3139,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/jobs/{bookingId}/shopping-receipt:
     put:
       operationId: saveShoppingReceipt
@@ -3453,6 +3477,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/verifications/{providerId}/licences/{serviceId}/approve:
     post:
       operationId: approveLicence
@@ -3478,6 +3504,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/verifications/{providerId}/licences/{serviceId}/reject:
     post:
       operationId: rejectLicence
@@ -3535,6 +3563,8 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/menu-photos/{photoId}/approve:
     post:
       operationId: approveMenuPhoto
@@ -3559,6 +3589,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/menu-photos/{photoId}/reject:
     post:
       operationId: rejectMenuPhoto
@@ -4005,6 +4037,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/catalog/icons:
     get:
       operationId: listIconLibrary
@@ -4499,7 +4533,7 @@ paths:
           description: Verification level.
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Level'
         - name: flagged
           in: query
           description: Only providers flagged for review.
@@ -5366,6 +5400,8 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/ValidationFailed'
 components:
@@ -5915,6 +5951,8 @@ components:
         - DELIVERY_CUTOFF_PASSED
         - PAYMENT_NOT_PENDING
         - OUT_OF_SECTION
+        - ALREADY_DECIDED
+        - CALL_NOT_ALLOWED
     Money:
       type: integer
       format: int64

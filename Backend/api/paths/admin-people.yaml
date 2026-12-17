@@ -29,7 +29,7 @@ providers:
       description: Verification level.
       required: false
       schema:
-        type: integer
+        $ref: ../schemas/common.yaml#/Level
     - name: flagged
       in: query
       description: Only providers flagged for review.

@@ -14,6 +14,9 @@ public sealed class PlaceRepository(NpgsqlDataSource data)
     /// <summary>How close a place must be to answer a reverse lookup, in metres.</summary>
     public const double ReverseRadiusM = 300;
 
+    /// <summary>How far an area's centre may be when no street or place is near: a pin in a quiet block still gets its neighbourhood.</summary>
+    public const double ReverseAreaRadiusM = 1500;
+
     /// <summary>How far an area may be to name a place's area, in metres.</summary>
     public const double AreaRadiusM = 3000;
 
@@ -87,14 +90,15 @@ public sealed class PlaceRepository(NpgsqlDataSource data)
         return await Read(cmd, cancellationToken);
     }
 
-    /// <summary>The nearest place within <see cref="ReverseRadiusM"/> of <paramref name="point"/>, streets and places first.</summary>
+    /// <summary>The nearest street or place within <see cref="ReverseRadiusM"/> of <paramref name="point"/>, else the nearest area within <see cref="ReverseAreaRadiusM"/>.</summary>
     public async Task<PlaceRow?> Nearest(GeoPoint point, CancellationToken cancellationToken)
     {
         await using var conn = await data.OpenConnectionAsync(cancellationToken);
         await using var cmd = new NpgsqlCommand($"""
             SELECT id, kind, name_en, name_bn, area, ST_Y(location::geometry), ST_X(location::geometry) FROM customer.places
-            WHERE kind <> 'area' AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(@lng, @lat), 4326)::geography, {ReverseRadiusM})
-            ORDER BY location <-> ST_SetSRID(ST_MakePoint(@lng, @lat), 4326)::geography LIMIT 1
+            WHERE (kind <> 'area' AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(@lng, @lat), 4326)::geography, {ReverseRadiusM}))
+               OR (kind = 'area' AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(@lng, @lat), 4326)::geography, {ReverseAreaRadiusM}))
+            ORDER BY kind = 'area', location <-> ST_SetSRID(ST_MakePoint(@lng, @lat), 4326)::geography LIMIT 1
             """, conn);
         cmd.Parameters.AddWithValue("lat", point.Lat);
         cmd.Parameters.AddWithValue("lng", point.Lng);

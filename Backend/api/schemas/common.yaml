@@ -89,6 +89,8 @@ ErrorCode:
     - DELIVERY_CUTOFF_PASSED
     - PAYMENT_NOT_PENDING
     - OUT_OF_SECTION
+    - ALREADY_DECIDED
+    - CALL_NOT_ALLOWED
 Money:
   type: integer
   format: int64

@@ -133,6 +133,7 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
             new { kind = "message", title = "  ", body = "B", audience = "all" },
             new { kind = "offer", title = "T", body = "B", audience = "all", discountPercent = 10, codePrefix = "bad prefix" },
             new { kind = "message", title = "T", body = "B", audience = "nobody" },
+            new { kind = "message", title = "T", body = "B", audience = "all", sendAt = "2020-01-01T09:00:00Z" },
         ];
         foreach (var body in broken)
         {

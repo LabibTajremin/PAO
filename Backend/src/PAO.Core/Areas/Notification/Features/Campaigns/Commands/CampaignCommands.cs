@@ -16,7 +16,9 @@ public sealed class CreateCampaignHandler(InboxRepository repository, IClock clo
     /// <inheritdoc />
     public async Task<CampaignView> Handle(CreateCampaign request, CancellationToken cancellationToken)
     {
-        if (!CampaignRules.IsValid(request.Input))
+        // A minute's grace keeps a "send now" from a browser with a slightly fast clock valid.
+        var past = request.Input.SendAt is { } at && at < clock.Now.AddMinutes(-1);
+        if (!CampaignRules.IsValid(request.Input) || past)
         {
             throw new DomainException(NotificationReasons.Invalid);
         }
