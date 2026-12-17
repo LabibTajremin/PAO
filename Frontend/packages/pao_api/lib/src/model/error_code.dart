@@ -253,7 +253,15 @@ enum ErrorCode {
 
   /// Stable error codes the apps translate (04-decisions.md E11).
   @JsonValue(r'OUT_OF_SECTION')
-  OUT_OF_SECTION(r'OUT_OF_SECTION');
+  OUT_OF_SECTION(r'OUT_OF_SECTION'),
+
+  /// Stable error codes the apps translate (04-decisions.md E11).
+  @JsonValue(r'ALREADY_DECIDED')
+  ALREADY_DECIDED(r'ALREADY_DECIDED'),
+
+  /// Stable error codes the apps translate (04-decisions.md E11).
+  @JsonValue(r'CALL_NOT_ALLOWED')
+  CALL_NOT_ALLOWED(r'CALL_NOT_ALLOWED');
 
   const ErrorCode(this.value);
 
