@@ -28,6 +28,9 @@ abstract final class PaoMotion {
   /// Between the logo letters on opening.
   static const letterStagger = Duration(milliseconds: 60);
 
+  /// The rest before the opening letters pop again while a slow load runs.
+  static const openingRest = Duration(milliseconds: 900);
+
   /// Between the first list items on first load.
   static const itemStagger = Duration(milliseconds: 30);
 

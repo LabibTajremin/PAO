@@ -1,11 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:pao_ui/src/motion/opening_logo.dart';
 import 'package:pao_ui/src/tokens/motion.dart';
 
 /// The cold-start opening (P27): the splash tile, then the letters settle
 /// while [ready] loads, then the logo rises and fades as [child] fades in and
-/// rises 12 dp — about 560 ms when loading is quick. A slow load keeps the
-/// settled logo with a slim progress line, never a spinner. [child] is built
+/// rises 12 dp — about 560 ms when loading is quick. A slow load shows a slim
+/// progress line, never a spinner, and the letters pop again after each
+/// [PaoMotion.openingRest] so the wait reads as alive. [child] is built
 /// only once [ready] is done, so routing starts with the session loaded.
 /// Without [ready] (warm starts, tests) [child] shows at once.
 class PaoOpening extends StatefulWidget {
@@ -33,12 +36,20 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
   );
   late bool _loaded = widget.ready == null;
   late bool _gone = widget.ready == null;
+  bool _settled = false;
+  bool _still = false;
+  Timer? _again;
 
   @override
   void initState() {
     super.initState();
     if (_gone) return;
-    _settle.addStatusListener((_) => _maybeLeave());
+    _settle.addStatusListener((s) {
+      if (s != AnimationStatus.completed) return;
+      if (!_settled) setState(() => _settled = true);
+      _maybeLeave();
+      _popAgain();
+    });
     _leave.addStatusListener((s) {
       if (s == AnimationStatus.completed && mounted) {
         setState(() => _gone = true);
@@ -46,6 +57,7 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
     });
     widget.ready!.whenComplete(() {
       if (!mounted) return;
+      _again?.cancel();
       setState(() => _loaded = true);
       _maybeLeave();
     }).ignore();
@@ -57,11 +69,19 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
     if (_gone || _settle.isAnimating || _settle.isCompleted) return;
     // The light set skips the settle and only cross-fades.
     if (context.lightMotion) {
+      _still = true;
       _settle.value = 1;
       _leave.duration = context.motion(PaoMotion.base);
     } else {
       _settle.forward();
     }
+  }
+
+  void _popAgain() {
+    if (_loaded || _still) return;
+    _again = Timer(PaoMotion.openingRest, () {
+      if (mounted && !_loaded) _settle.forward(from: 0);
+    });
   }
 
   void _maybeLeave() {
@@ -70,6 +90,7 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    _again?.cancel();
     _settle.dispose();
     _leave.dispose();
     super.dispose();
@@ -104,7 +125,7 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
               child: _Logo(
                 settle: _settle,
                 leave: leave,
-                waiting: !_loaded,
+                waiting: !_loaded && _settled,
                 still: still,
               ),
             ),
@@ -150,17 +171,15 @@ class _Logo extends StatelessWidget {
                 SizedBox(
                   width: PaoSplash.tile * 0.6,
                   height: _line,
-                  child: AnimatedBuilder(
-                    animation: settle,
-                    builder: (_, line) => waiting && settle.isCompleted
-                        ? line!
-                        : const SizedBox(),
-                    child: LinearProgressIndicator(
-                      minHeight: _line,
-                      color: PaoSplash.ink,
-                      backgroundColor: PaoSplash.ink.withValues(alpha: 0.24),
-                    ),
-                  ),
+                  child: waiting
+                      ? LinearProgressIndicator(
+                          minHeight: _line,
+                          color: PaoSplash.ink,
+                          backgroundColor: PaoSplash.ink.withValues(
+                            alpha: 0.24,
+                          ),
+                        )
+                      : null,
                 ),
               ],
             ),

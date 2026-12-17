@@ -70,6 +70,31 @@ void main() {
     expect(find.text('home'), findsOneWidget);
   });
 
+  testWidgets('a slow load pops the letters again after a rest', (
+    tester,
+  ) async {
+    final load = Completer<void>();
+    await tester.pumpWidget(_app(load.future));
+    List<double> scales() => tester
+        .widgetList<ScaleTransition>(
+          find.descendant(
+            of: find.byType(OpeningLogo),
+            matching: find.byType(ScaleTransition),
+          ),
+        )
+        .map((s) => s.scale.value)
+        .toList();
+    await _run(tester, openingSettle + PaoMotion.openingRest ~/ 2);
+    expect(scales(), everyElement(1));
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await _run(tester, PaoMotion.openingRest ~/ 2 + PaoMotion.itemStagger * 2);
+    expect(scales().first, lessThan(1));
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    load.complete();
+    await _run(tester, openingSettle + PaoMotion.base * 2);
+    expect(find.text('home'), findsOneWidget);
+  });
+
   testWidgets(
     'reduced motion skips the settle; dark mode keeps the blue splash',
     (tester) async {
