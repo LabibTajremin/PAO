@@ -26,7 +26,11 @@ ENV PAO_HOME=/app DOTNET_CLI_TELEMETRY_OPTOUT=1
 RUN n=0; until apt-get update -o Acquire::Retries=3; do \
       n=$((n + 1)); [ "$n" -ge 5 ] && exit 1; sleep $((n * 20)); \
     done \
-    && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+    && apt-get upgrade -y --no-install-recommends \
+    # The service never logs in or edits accounts (the base image ships the app user), so
+    # shadow-utils is only attack surface; CVE-2026-150246 in it has no Ubuntu fix yet.
+    && apt-get purge -y --allow-remove-essential login passwd \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /out ./
 COPY config ./config
