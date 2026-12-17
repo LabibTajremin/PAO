@@ -1,0 +1,49 @@
+{
+ "total": 4946,
+ "Pass": 4780,
+ "Fail": 149,
+ "Blocked": 17,
+ "severity": {
+  "Critical": 3,
+  "High": 5,
+  "Medium": 44,
+  "Low": 97
+ },
+ "by_area": {
+  "API": {
+   "Pass": 1854,
+   "Fail": 35,
+   "Blocked": 0
+  },
+  "Admin": {
+   "Pass": 1093,
+   "Fail": 49,
+   "Blocked": 11
+  },
+  "Backend": {
+   "Pass": 925,
+   "Fail": 0,
+   "Blocked": 3
+  },
+  "Customer": {
+   "Pass": 308,
+   "Fail": 1,
+   "Blocked": 1
+  },
+  "Design": {
+   "Pass": 15,
+   "Fail": 33,
+   "Blocked": 0
+  },
+  "Partner": {
+   "Pass": 329,
+   "Fail": 31,
+   "Blocked": 2
+  },
+  "Shared": {
+   "Pass": 256,
+   "Fail": 0,
+   "Blocked": 0
+  }
+ }
+}

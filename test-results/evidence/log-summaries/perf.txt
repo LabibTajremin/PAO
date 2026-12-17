@@ -1,0 +1,5 @@
+# perf.log: 5 matching lines; last 25 and every failure line (max 40)
+ Container pao-e2e-migrate-1 Exited
+nearby warm-up: 250 requests, p50 500.9 ms, p95 1896.7 ms, max 2159.7 ms, failures 0.00 %, checks 100.00 %
+nearby: 1500 requests, p50 11.7 ms, p95 19.3 ms, max 61.2 ms, failures 0.00 %, checks 100.00 %
+[1;32m✔[0m performance thresholds met

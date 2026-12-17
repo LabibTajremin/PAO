@@ -1,0 +1,4 @@
+# security.log: 3 matching lines; last 25 and every failure line (max 40)
+[90m7:44PM[0m [32mINF[0m 254 commits scanned.
+[90m7:44PM[0m [32mINF[0m no leaks found
+[1;32m✔[0m security scans clean

@@ -1,0 +1,13 @@
+# backend-smoke.log: 12 matching lines; last 25 and every failure line (max 40)
+passed PAO.E2ETests.StartupSmokeTests.A_host_with_invalid_configuration_exits_with_an_error (191ms)
+passed PAO.E2ETests.StartupSmokeTests.The_migrator_api_and_worker_start_and_answer (5s 002ms)
+passed PAO.E2ETests.ProductionStartupTests.On_hosted_storage_without_sms_the_api_starts_and_the_fixed_code_signs_in (5s 992ms)
+passed PAO.E2ETests.ProductionStartupTests.Production_without_livekit_names_the_variables_to_set (664ms)
+passed PAO.E2ETests.StartupSmokeTests.With_jobs_in_api_the_api_alone_runs_the_background_jobs (3s 687ms)
+passed PAO.E2ETests.ProductionStartupTests.Paused_storage_stops_the_api_and_names_what_to_check (2s 767ms)
+passed PAO.E2ETests.ProductionStartupTests.Production_with_sms_on_needs_a_real_provider (251ms)
+/home/user/PAO/Backend/tests/PAO.E2ETests/bin/Debug/net10.0/PAO.E2ETests.dll (net10.0|x64) passed (10s 115ms)
+Test run summary: Passed!
+  total: 7
+  failed: 0
+  succeeded: 7

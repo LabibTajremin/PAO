@@ -1,0 +1,22 @@
+# backend-gates.log: 21 matching lines; last 25 and every failure line (max 40)
+passed PAO.UnitTests.Architecture.MappingProfileTests.Every_profile_in_PAO_Lib_is_registered_once_by_the_mediator_scan (68ms)
+passed PAO.UnitTests.Architecture.GateTests.Every_area_feature_controller_job_config_and_script_is_documented (119ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Projects_depend_only_downwards(project: "PAO.EF", forbidden: ["PAO.Lib", "PAO.Infrastructure", "PAO.Core", "PAO.BackgroundJobs", "PAO.Worker", ···]) (134ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Projects_depend_only_downwards(project: "PAO.BackgroundJobs", forbidden: ["PAO.Core", "PAO.Worker", "PAO.Migrator"]) (6ms)
+passed PAO.UnitTests.Architecture.AuthorizationTests.The_audit_catches_missing_and_wrong_attributes (211ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Projects_depend_only_downwards(project: "PAO.Infrastructure", forbidden: ["PAO.Core", "PAO.BackgroundJobs", "PAO.Worker", "PAO.Migrator"]) (70ms)
+passed PAO.UnitTests.Architecture.AuthorizationTests.Every_attribute_matches_the_spec_permission_and_security (86ms)
+passed PAO.UnitTests.Architecture.AuthorizationTests.Every_operation_is_served_leaving_nothing_to_the_501_catch_all (13ms)
+passed PAO.UnitTests.Architecture.AuthorizationTests.Every_controller_action_carries_an_authorisation_attribute (3ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Projects_depend_only_downwards(project: "PAO.Core", forbidden: ["PAO.Worker", "PAO.Migrator"]) (325ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Projects_depend_only_downwards(project: "PAO.Lib", forbidden: ["PAO.Infrastructure", "PAO.Core", "PAO.BackgroundJobs", "PAO.Worker", "PAO.Migrator"]) (132ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Controllers_depend_only_on_the_mediator_and_areas_name_their_area (4ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Every_area_has_its_folders_shared_service_and_registration (6ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Areas_reach_other_areas_only_through_their_shared_services (504ms)
+passed PAO.UnitTests.Architecture.ArchitectureTests.Only_the_jobs_in_api_registration_uses_the_background_jobs (244ms)
+passed PAO.UnitTests.Architecture.GateTests.Every_csharp_file_and_method_is_within_its_size_limit (1s 525ms)
+/home/user/PAO/Backend/tests/PAO.UnitTests/bin/Debug/net10.0/PAO.UnitTests.dll (net10.0|x64) passed (2s 241ms)
+Test run summary: Passed!
+  total: 16
+  failed: 0
+  succeeded: 16

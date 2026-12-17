@@ -1,0 +1,4 @@
+# cli-bats.log: 3 matching lines; last 25 and every failure line (max 40)
+ok 1 no command prints usage and exits 2
+ok 2 help exits 0
+ok 3 unknown command exits 2

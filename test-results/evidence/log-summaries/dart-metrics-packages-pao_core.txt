@@ -1,0 +1,2 @@
+# dart-metrics-packages-pao_core.log: 1 matching lines; last 25 and every failure line (max 40)
+✔ Analysis is completed. Preparing the results: 9.9s

@@ -1,0 +1,4 @@
+# dart-metrics-apps-customer.log: 3 matching lines; last 25 and every failure line (max 40)
+✔ Analysis is completed. Preparing the results: 17.2s
+        cyclomatic complexity: 10
+        cyclomatic complexity: 14
