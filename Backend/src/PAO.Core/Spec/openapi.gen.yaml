@@ -9345,6 +9345,12 @@ components:
           description: Places 1–2 large, 3–4 medium, 5–7 small.
         badge:
           $ref: '#/components/schemas/HomeBadge'
+        title:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's title, 1–40 characters; absent keeps what the app derives.
+        subtitle:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's line under the title, 1–60 characters; absent keeps what the app derives.
     HomeLayout:
       type: object
       required:
@@ -10424,6 +10430,12 @@ components:
           type: boolean
         badge:
           $ref: '#/components/schemas/HomeBadge'
+        title:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's title, 1–40 characters; absent keeps what the app derives.
+        subtitle:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's line under the title, 1–60 characters; absent keeps what the app derives.
     HomeLayoutInput:
       type: object
       required:

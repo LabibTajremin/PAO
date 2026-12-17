@@ -2540,4 +2540,17 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get illustrationsSaved => 'Illustration published';
+
+  @override
+  String get homeLayoutText => 'Tile text';
+
+  @override
+  String get homeLayoutTextTitle => 'Title';
+
+  @override
+  String get homeLayoutTextSubtitle => 'Line under the title';
+
+  @override
+  String get homeLayoutTextHint =>
+      'Every app shows this at once, without an update. Leave both languages blank to keep the app\'s own text.';
 }

@@ -1755,4 +1755,16 @@ class PartnerL10nEn extends PartnerL10n {
 
   @override
   String get bazSave => 'Save receipt';
+
+  @override
+  String homeTileJobsSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests nearby',
+      one: '1 request nearby',
+      zero: 'No requests nearby',
+    );
+    return '$_temp0';
+  }
 }

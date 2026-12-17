@@ -3468,5 +3468,21 @@
   "illustrationsSaved": "Illustration published",
   "@illustrationsSaved": {
     "description": "A20 service illustrations"
+  },
+  "homeLayoutText": "Tile text",
+  "@homeLayoutText": {
+    "description": "A15/A15b home tile text"
+  },
+  "homeLayoutTextTitle": "Title",
+  "@homeLayoutTextTitle": {
+    "description": "A15/A15b home tile text"
+  },
+  "homeLayoutTextSubtitle": "Line under the title",
+  "@homeLayoutTextSubtitle": {
+    "description": "A15/A15b home tile text"
+  },
+  "homeLayoutTextHint": "Every app shows this at once, without an update. Leave both languages blank to keep the app's own text.",
+  "@homeLayoutTextHint": {
+    "description": "A15/A15b home tile text"
   }
 }

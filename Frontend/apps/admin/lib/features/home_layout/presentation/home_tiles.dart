@@ -30,8 +30,10 @@ List<int?> homePlaces(List<HomeLayoutItem> items) {
 
 /// Names and draws the tiles of the app being edited.
 extension HomeTileLook on HomeLayoutState {
-  /// The tile's name as the app shows it.
-  String title(BuildContext context, String key) {
+  /// The tile's name as the app shows it: the admin's own, else the app's.
+  String title(BuildContext context, HomeLayoutItem item) {
+    final key = item.key;
+    if (item.title case final own?) return context.local(own);
     if (app == HomeApp.customer) {
       final service = services[key];
       return service == null ? key : context.local(service.name);
@@ -47,6 +49,15 @@ extension HomeTileLook on HomeLayoutState {
       'help' => t.homeLayoutTileHelp,
       _ => key,
     };
+  }
+
+  /// The line under the title as the app shows it, when the admin wrote one
+  /// or the service has sub-services to name.
+  String? subtitle(BuildContext context, HomeLayoutItem item) {
+    if (item.subtitle case final own?) return context.local(own);
+    final subs = services[item.key]?.subServices ?? const <SubService>[];
+    if (app == HomeApp.partner || subs.isEmpty) return null;
+    return subs.take(3).map((s) => context.local(s.name)).join(', ');
   }
 
   /// The tile's illustration as the app draws it.

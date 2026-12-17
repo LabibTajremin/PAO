@@ -42,7 +42,8 @@ class HomePreview extends StatelessWidget {
               for (final (place, item) in shown.indexed)
                 PaoBentoTile(
                   size: homeTileSize(place)!,
-                  title: state.title(context, item.key),
+                  title: state.title(context, item),
+                  subtitle: state.subtitle(context, item),
                   art: state.art(item.key),
                   badge: state.badgeText(context, item.badge),
                 ),
@@ -50,7 +51,7 @@ class HomePreview extends StatelessWidget {
             all: PaoBentoTile(
               size: PaoBentoSize.small,
               title: context.common.homeAll,
-              art: Icon(Icons.apps_rounded, color: context.pao.action),
+              art: const Icon(Icons.apps_rounded),
             ),
           ),
         ],

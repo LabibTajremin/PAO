@@ -28,7 +28,7 @@ public static class HomeLayoutRules
     /// <summary>The first seven visible tiles, sized by place.</summary>
     public static HomeLayoutView Public(IReadOnlyList<HomeLayoutItem> items) => new()
     {
-        Tiles = [.. items.Where(i => i.Visible).Take(Shown).Select((i, n) => new HomeTileView { Key = i.Key, Size = SizeAt(n), Badge = i.Badge })],
+        Tiles = [.. items.Where(i => i.Visible).Take(Shown).Select((i, n) => new HomeTileView { Key = i.Key, Size = SizeAt(n), Badge = i.Badge, Title = i.Title, Subtitle = i.Subtitle })],
     };
 
     /// <summary>`large` for places 1–2, `medium` for 3–4, `small` after.</summary>
@@ -39,11 +39,11 @@ public static class HomeLayoutRules
         _ => "small",
     };
 
-    /// <summary>Whether every key is known and used once, and every badge is whole.</summary>
+    /// <summary>Whether every key is known and used once, and every badge and text is whole.</summary>
     public static bool IsValid(HomeLayoutInput input, IReadOnlyList<string> keys)
     {
         var known = keys.ToHashSet();
-        return input.Items.All(i => known.Contains(i.Key) && ValidBadge(i.Badge))
+        return input.Items.All(i => known.Contains(i.Key) && ValidBadge(i.Badge) && Fits(i.Title, 40) && Fits(i.Subtitle, 60))
             && input.Items.Select(i => i.Key).Distinct().Count() == input.Items.Count;
     }
 
@@ -58,6 +58,10 @@ public static class HomeLayoutRules
             BadgeKind = i.Badge?.Kind,
             BadgeTextEn = i.Badge?.Text?.En.Trim(),
             BadgeTextBn = i.Badge?.Text?.Bn.Trim(),
+            TitleEn = i.Title?.En.Trim(),
+            TitleBn = i.Title?.Bn.Trim(),
+            SubtitleEn = i.Subtitle?.En.Trim(),
+            SubtitleBn = i.Subtitle?.Bn.Trim(),
         })];
 
     private static bool ValidBadge(HomeBadge? badge) => badge is null
@@ -65,6 +69,13 @@ public static class HomeLayoutRules
             && (badge.Text is null || (Whole(badge.Text.En) && Whole(badge.Text.Bn))));
 
     private static bool Whole(string text) => text.Trim().Length is > 0 and <= 24;
+
+    private static bool Fits(Text? text, int max) =>
+        text is null || (Within(text.En, max) && Within(text.Bn, max));
+
+    private static bool Within(string text, int max) => text.Trim().Length >= 1 && text.Trim().Length <= max;
+
+    private static Text? Pair(string? en, string? bn) => en is null || bn is null ? null : new Text { En = en, Bn = bn };
 
     private static HomeLayoutItem Item(HomeTileRecord r) => new()
     {
@@ -75,5 +86,7 @@ public static class HomeLayoutRules
             Kind = r.BadgeKind,
             Text = r.BadgeTextEn is null ? null : new Text { En = r.BadgeTextEn, Bn = r.BadgeTextBn! },
         },
+        Title = Pair(r.TitleEn, r.TitleBn),
+        Subtitle = Pair(r.SubtitleEn, r.SubtitleBn),
     };
 }

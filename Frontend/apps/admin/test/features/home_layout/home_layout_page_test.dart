@@ -131,6 +131,57 @@ void main() {
     expect(tester.widget<PaoButton>(save).onPressed, isNull);
   });
 
+  testWidgets('admins write a tile title and line every app shows', (
+    tester,
+  ) async {
+    final h = await _open(tester);
+    Future<void> edit() async {
+      await tester.tap(
+        find.descendant(
+          of: _rowOf('Electrician'),
+          matching: find.byIcon(Icons.edit_note),
+        ),
+      );
+      await h.settle(tester);
+    }
+
+    Future<void> save() async {
+      await tester.tap(find.text('Save').last);
+      await h.settle(tester);
+    }
+
+    Finder field(int i) => find.byType(TextField).at(i);
+    await edit();
+    expect(find.text('Tile text'), findsOneWidget);
+    await tester.enterText(field(0), 'Wiring pro');
+    await tester.enterText(field(2), 'x' * 61);
+    await tester.enterText(field(3), 'ফ্যান');
+    await save();
+    expect(find.text('Fill this in.'), findsOneWidget);
+    expect(find.text('Keep it to 60 characters or fewer.'), findsOneWidget);
+    await tester.enterText(field(1), 'ওয়্যারিং প্রো');
+    await tester.enterText(field(2), 'Fans and lights');
+    await save();
+    expect(find.text('Wiring pro'), findsWidgets);
+    expect(find.text('Fans and lights'), findsOneWidget);
+    await _badge(tester, h, 'Wiring pro', 'NEW');
+    h.http.onPut(_customer, (s) => s.reply(200, {'items': _customerItems}));
+    await tester.tap(find.widgetWithText(PaoButton, 'Save'));
+    await h.settle(tester);
+    final sent = h.bodyOf(_customer)! as Map;
+    final first = (sent['items'] as List).first as Map;
+    expect(first['title'], {'en': 'Wiring pro', 'bn': 'ওয়্যারিং প্রো'});
+    expect(first['subtitle'], {'en': 'Fans and lights', 'bn': 'ফ্যান'});
+    expect(first['badge'], {'kind': 'new'});
+    await edit();
+    for (var i = 0; i < 4; i++) {
+      await tester.enterText(field(i), '');
+    }
+    await save();
+    expect(find.text('Wiring pro'), findsNothing);
+    expect(find.text('Electrician'), findsWidgets);
+  });
+
   testWidgets('the partner app shows its own tiles', (tester) async {
     final h = await _open(tester);
     h.http.onGet(

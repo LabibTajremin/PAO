@@ -1746,4 +1746,15 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String get bazSave => 'রসিদ সেভ করুন';
+
+  @override
+  String homeTileJobsSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'কাছে $countটি অনুরোধ',
+      zero: 'কাছে কোনো অনুরোধ নেই',
+    );
+    return '$_temp0';
+  }
 }

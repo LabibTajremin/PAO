@@ -2522,4 +2522,17 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get illustrationsSaved => 'ইলাস্ট্রেশন প্রকাশিত হয়েছে';
+
+  @override
+  String get homeLayoutText => 'টাইলের লেখা';
+
+  @override
+  String get homeLayoutTextTitle => 'শিরোনাম';
+
+  @override
+  String get homeLayoutTextSubtitle => 'শিরোনামের নিচের লাইন';
+
+  @override
+  String get homeLayoutTextHint =>
+      'আপডেট ছাড়াই সব অ্যাপে সাথে সাথে দেখাবে। অ্যাপের নিজের লেখা রাখতে দুই ভাষাই ফাঁকা রাখুন।';
 }

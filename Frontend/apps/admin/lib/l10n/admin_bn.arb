@@ -775,5 +775,9 @@
   "illustrationsPreview": "কাস্টমার অ্যাপ প্রিভিউ",
   "illustrationsNotLive": "প্রিভিউ · এখনো লাইভ নয়",
   "illustrationsPublish": "সেভ ও প্রকাশ",
-  "illustrationsSaved": "ইলাস্ট্রেশন প্রকাশিত হয়েছে"
+  "illustrationsSaved": "ইলাস্ট্রেশন প্রকাশিত হয়েছে",
+  "homeLayoutText": "টাইলের লেখা",
+  "homeLayoutTextTitle": "শিরোনাম",
+  "homeLayoutTextSubtitle": "শিরোনামের নিচের লাইন",
+  "homeLayoutTextHint": "আপডেট ছাড়াই সব অ্যাপে সাথে সাথে দেখাবে। অ্যাপের নিজের লেখা রাখতে দুই ভাষাই ফাঁকা রাখুন।"
 }

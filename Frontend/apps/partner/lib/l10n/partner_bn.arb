@@ -509,5 +509,6 @@
   "bazAmount": "পরিশোধিত টাকা",
   "bazBadAmount": "৳১ থেকে বাজেট {amount} পর্যন্ত লিখুন।",
   "bazPhotos": "রসিদের ছবি (সর্বোচ্চ ৫টি)",
-  "bazSave": "রসিদ সেভ করুন"
+  "bazSave": "রসিদ সেভ করুন",
+  "homeTileJobsSub": "{count, plural, =0{কাছে কোনো অনুরোধ নেই} other{কাছে {count}টি অনুরোধ}}"
 }

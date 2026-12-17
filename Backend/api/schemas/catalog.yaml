@@ -198,6 +198,8 @@ HomeLayoutItem:
     key: { type: string, minLength: 1, maxLength: 60, description: "A service id (customer) or a partner screen: earnings, jobs, documents, schedule, ratings, training, help." }
     visible: { type: boolean }
     badge: { $ref: "#/HomeBadge" }
+    title: { $ref: "./common.yaml#/LocalizedText", description: "The admin's title, 1–40 characters; absent keeps what the app derives." }
+    subtitle: { $ref: "./common.yaml#/LocalizedText", description: "The admin's line under the title, 1–60 characters; absent keeps what the app derives." }
 HomeLayoutInput:
   type: object
   required: [items]
@@ -210,6 +212,8 @@ HomeTile:
     key: { type: string }
     size: { type: string, enum: [large, medium, small], description: "Places 1–2 large, 3–4 medium, 5–7 small." }
     badge: { $ref: "#/HomeBadge" }
+    title: { $ref: "./common.yaml#/LocalizedText", description: "The admin's title, 1–40 characters; absent keeps what the app derives." }
+    subtitle: { $ref: "./common.yaml#/LocalizedText", description: "The admin's line under the title, 1–60 characters; absent keeps what the app derives." }
 HomeLayout:
   type: object
   required: [tiles]

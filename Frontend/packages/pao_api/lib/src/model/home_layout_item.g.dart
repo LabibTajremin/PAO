@@ -13,6 +13,10 @@ abstract class _$HomeLayoutItemCWProxy {
 
   HomeLayoutItem badge(HomeBadge? badge);
 
+  HomeLayoutItem title(LocalizedText? title);
+
+  HomeLayoutItem subtitle(LocalizedText? subtitle);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `HomeLayoutItem(...).copyWith.fieldName(value)`.
@@ -21,7 +25,13 @@ abstract class _$HomeLayoutItemCWProxy {
   /// ```dart
   /// HomeLayoutItem(...).copyWith(id: 12, name: "My name")
   /// ```
-  HomeLayoutItem call({String key, bool visible, HomeBadge? badge});
+  HomeLayoutItem call({
+    String key,
+    bool visible,
+    HomeBadge? badge,
+    LocalizedText? title,
+    LocalizedText? subtitle,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +50,12 @@ class _$HomeLayoutItemCWProxyImpl implements _$HomeLayoutItemCWProxy {
   @override
   HomeLayoutItem badge(HomeBadge? badge) => call(badge: badge);
 
+  @override
+  HomeLayoutItem title(LocalizedText? title) => call(title: title);
+
+  @override
+  HomeLayoutItem subtitle(LocalizedText? subtitle) => call(subtitle: subtitle);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `HomeLayoutItem(...).copyWith.fieldName(value)`.
@@ -53,6 +69,8 @@ class _$HomeLayoutItemCWProxyImpl implements _$HomeLayoutItemCWProxy {
     Object? key = const $CopyWithPlaceholder(),
     Object? visible = const $CopyWithPlaceholder(),
     Object? badge = const $CopyWithPlaceholder(),
+    Object? title = const $CopyWithPlaceholder(),
+    Object? subtitle = const $CopyWithPlaceholder(),
   }) {
     return HomeLayoutItem(
       key: key == const $CopyWithPlaceholder() || key == null
@@ -67,6 +85,14 @@ class _$HomeLayoutItemCWProxyImpl implements _$HomeLayoutItemCWProxy {
           ? _value.badge
           // ignore: cast_nullable_to_non_nullable
           : badge as HomeBadge?,
+      title: title == const $CopyWithPlaceholder()
+          ? _value.title
+          // ignore: cast_nullable_to_non_nullable
+          : title as LocalizedText?,
+      subtitle: subtitle == const $CopyWithPlaceholder()
+          ? _value.subtitle
+          // ignore: cast_nullable_to_non_nullable
+          : subtitle as LocalizedText?,
     );
   }
 }
@@ -82,24 +108,36 @@ extension $HomeLayoutItemCopyWith on HomeLayoutItem {
 // JsonSerializableGenerator
 // **************************************************************************
 
-HomeLayoutItem _$HomeLayoutItemFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('HomeLayoutItem', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['key', 'visible']);
-      final val = HomeLayoutItem(
-        key: $checkedConvert('key', (v) => v as String),
-        visible: $checkedConvert('visible', (v) => v as bool),
-        badge: $checkedConvert(
-          'badge',
-          (v) =>
-              v == null ? null : HomeBadge.fromJson(v as Map<String, dynamic>),
-        ),
-      );
-      return val;
-    });
+HomeLayoutItem _$HomeLayoutItemFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('HomeLayoutItem', json, ($checkedConvert) {
+  $checkKeys(json, requiredKeys: const ['key', 'visible']);
+  final val = HomeLayoutItem(
+    key: $checkedConvert('key', (v) => v as String),
+    visible: $checkedConvert('visible', (v) => v as bool),
+    badge: $checkedConvert(
+      'badge',
+      (v) => v == null ? null : HomeBadge.fromJson(v as Map<String, dynamic>),
+    ),
+    title: $checkedConvert(
+      'title',
+      (v) =>
+          v == null ? null : LocalizedText.fromJson(v as Map<String, dynamic>),
+    ),
+    subtitle: $checkedConvert(
+      'subtitle',
+      (v) =>
+          v == null ? null : LocalizedText.fromJson(v as Map<String, dynamic>),
+    ),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$HomeLayoutItemToJson(HomeLayoutItem instance) =>
     <String, dynamic>{
       'key': instance.key,
       'visible': instance.visible,
       'badge': ?instance.badge?.toJson(),
+      'title': ?instance.title?.toJson(),
+      'subtitle': ?instance.subtitle?.toJson(),
     };

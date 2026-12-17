@@ -34,7 +34,13 @@ class HomeFeed extends StatelessWidget {
           ),
           const SizedBox(height: PaoSpace.lg),
         ],
-        PartnerBento(tiles: summary.tiles),
+        PartnerBento(
+          tiles: summary.tiles,
+          subtitles: {
+            'earnings': t.homeJobsToday(summary.jobsToday),
+            'jobs': t.homeTileJobsSub(summary.requests.length),
+          },
+        ),
         const SizedBox(height: PaoSpace.lg),
         _earnings(context),
         const SizedBox(height: PaoSpace.lg),

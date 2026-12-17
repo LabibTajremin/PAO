@@ -44,8 +44,15 @@ void main() {
         'badge': {'kind': 'custom', 'text': named('Eid')},
       },
       {'key': 'e0000000-0000-4000-8000-0000000000ff', 'size': 'medium'},
-      {'key': driverId, 'size': 'medium'},
+      {
+        'key': driverId,
+        'size': 'medium',
+        'title': named('Car with driver'),
+        'subtitle': named('Hourly or daily'),
+      },
     ]);
+    expect(find.text('Car with driver'), findsOneWidget);
+    expect(find.text('Hourly or daily'), findsOneWidget);
     expect(find.byType(ServiceBento), findsOneWidget);
     expect(find.byType(CategoryGrid), findsNothing);
     expect(find.text('Promo'), findsOneWidget);

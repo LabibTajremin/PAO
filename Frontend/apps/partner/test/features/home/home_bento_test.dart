@@ -58,7 +58,15 @@ void main() {
         },
       },
       {'key': 'wallet', 'size': 'medium'},
+      {
+        'key': 'schedule',
+        'size': 'medium',
+        'title': {'en': 'My hours', 'bn': 'আমার সময়'},
+        'subtitle': {'en': 'Pick your days', 'bn': 'দিন বাছুন'},
+      },
     ]);
+    expect(find.text('My hours'), findsOneWidget);
+    expect(find.text('Pick your days'), findsOneWidget);
     expect(find.byType(ActiveJobBanner), findsOneWidget);
     expect(find.text('NEW'), findsOneWidget);
     expect(find.text('Ask us'), findsOneWidget);

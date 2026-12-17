@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:pao_api/src/model/home_badge.dart';
+import 'package:pao_api/src/model/localized_text.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
@@ -19,7 +20,17 @@ part 'home_layout_item.g.dart';
 )
 class HomeLayoutItem {
   /// Returns a new [HomeLayoutItem] instance.
-  HomeLayoutItem({required this.key, required this.visible, this.badge});
+  HomeLayoutItem({
+    required this.key,
+
+    required this.visible,
+
+    this.badge,
+
+    this.title,
+
+    this.subtitle,
+  });
 
   /// A service id (customer) or a partner screen: earnings, jobs, documents, schedule, ratings, training, help.
   @JsonKey(name: r'key', required: true, includeIfNull: false)
@@ -31,19 +42,34 @@ class HomeLayoutItem {
   @JsonKey(name: r'badge', required: false, includeIfNull: false)
   final HomeBadge? badge;
 
+  /// The admin's title, 1–40 characters; absent keeps what the app derives.
+  @JsonKey(name: r'title', required: false, includeIfNull: false)
+  final LocalizedText? title;
+
+  /// The admin's line under the title, 1–60 characters; absent keeps what the app derives.
+  @JsonKey(name: r'subtitle', required: false, includeIfNull: false)
+  final LocalizedText? subtitle;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is HomeLayoutItem &&
             runtimeType == other.runtimeType &&
             equals(
-              [key, visible, badge],
-              [other.key, other.visible, other.badge],
+              [key, visible, badge, title, subtitle],
+              [
+                other.key,
+                other.visible,
+                other.badge,
+                other.title,
+                other.subtitle,
+              ],
             );
   }
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([key, visible, badge]);
+      runtimeType.hashCode ^
+      mapPropsToHashCode([key, visible, badge, title, subtitle]);
 
   factory HomeLayoutItem.fromJson(Map<String, dynamic> json) =>
       _$HomeLayoutItemFromJson(json);

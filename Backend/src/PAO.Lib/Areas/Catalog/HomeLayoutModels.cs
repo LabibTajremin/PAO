@@ -44,6 +44,12 @@ public sealed record HomeLayoutItem
     /// <summary>The badge; absent for none.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public HomeBadge? Badge { get; init; }
+    /// <summary>The title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Title { get; init; }
+    /// <summary>The line under the title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Subtitle { get; init; }
 }
 
 /// <summary>The body of saveHomeLayout and the shape of getAdminHomeLayout.</summary>
@@ -63,6 +69,12 @@ public sealed record HomeTileView
     /// <summary>The badge; absent for none.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public HomeBadge? Badge { get; init; }
+    /// <summary>The title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Title { get; init; }
+    /// <summary>The line under the title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Subtitle { get; init; }
 }
 
 /// <summary>The home of one app: at most seven tiles; "All" follows them in the app.</summary>

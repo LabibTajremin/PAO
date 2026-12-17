@@ -81,6 +81,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0007_shopping_list.sql` | The `shopping_list` service model: a shopper buys the customer's own bazar list (ADR-0051). |
 | `catalog/0008_sub_service_icons.sql` | A sub-service's own painting (`icon_key`) or uploaded icon (`icon_url`), shown instead of its service's (ADR-0052). |
 | `catalog/0009_seed_state.sql` | `catalog.seed_state`: the last reference seed's fingerprint and time, so SEED_ON_START seeds only changed files and a reseed keeps admin edits (ADR-0056). |
+| `catalog/0010_home_tile_text.sql` | `catalog.home_tiles` gains the admin's own title and line under it in both languages, so tile text reaches every app without an update; seeds the partner home text of M15. |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |

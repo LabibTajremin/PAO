@@ -132,8 +132,13 @@ QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait 
 
 Owner request 2026-12-17:
 - [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)
-- [ ] Home services bento: bigger plate-less illustrations, white cards, hairline border (Figma C07
-  updated; waiting for the owner's approval before code)
+- [x] Home bento (C07 and M15, owner approved): bigger plate-less art, white cards, rows 184/96/112,
+  bold title with a line under it, filled "All" tile (`pao_ui` `bento*.dart`); 96 service paintings and
+  the 7 partner tiles re-exported at full quality from Figma (new Figma AI art for every partner tile)
+- [x] Tile text from the API, so a change needs no app update: `catalog/0010_home_tile_text.sql` adds the
+  admin's own title and line (both languages, seeded for the partner home); A15/A15b edit them in the
+  "Tile text" dialog (Figma A15c); customer tiles fall back to the service name and its sub-services,
+  partner Earnings and Job requests to their live counts
 
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown

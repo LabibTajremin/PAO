@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pao_admin/features/home_layout/presentation/badge_picker.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_layout_cubit.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_tiles.dart';
+import 'package:pao_admin/features/home_layout/presentation/tile_text_dialog.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -66,6 +67,10 @@ class _Row extends StatelessWidget {
           ),
           const SizedBox(width: PaoSpace.md),
           Expanded(child: _name(context, item)),
+          TileTextButton(
+            item: item,
+            onChanged: (text) => cubit.text(index, text),
+          ),
           BadgePicker(
             badge: item.badge,
             onChanged: (badge) => cubit.badge(index, badge),
@@ -93,7 +98,7 @@ class _Row extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(state.title(context, item.key)),
+        Text(state.title(context, item)),
         Text(
           where,
           style: Theme.of(context).textTheme.bodySmall

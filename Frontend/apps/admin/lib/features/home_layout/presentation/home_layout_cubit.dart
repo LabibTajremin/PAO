@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pao_admin/features/home_layout/domain/home_layout_repository.dart';
+import 'package:pao_admin/features/home_layout/presentation/tile_text_dialog.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
 
@@ -87,6 +88,20 @@ class HomeLayoutCubit extends Cubit<HomeLayoutState> {
         key: items[index].key,
         visible: items[index].visible,
         badge: badge,
+        title: items[index].title,
+        subtitle: items[index].subtitle,
+      ),
+  );
+
+  /// Sets or clears the admin's own title and line of the tile at [index].
+  void text(int index, TileText text) => _edit(
+    (items) => items
+      ..[index] = HomeLayoutItem(
+        key: items[index].key,
+        visible: items[index].visible,
+        badge: items[index].badge,
+        title: text.title,
+        subtitle: text.subtitle,
       ),
   );
 

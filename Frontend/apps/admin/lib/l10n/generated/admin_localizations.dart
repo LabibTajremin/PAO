@@ -4752,6 +4752,30 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Illustration published'**
   String get illustrationsSaved;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Tile text'**
+  String get homeLayoutText;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get homeLayoutTextTitle;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Line under the title'**
+  String get homeLayoutTextSubtitle;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Every app shows this at once, without an update. Leave both languages blank to keep the app\'s own text.'**
+  String get homeLayoutTextHint;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {
