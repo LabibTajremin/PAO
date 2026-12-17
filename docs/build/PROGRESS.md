@@ -139,6 +139,10 @@ Owner request 2026-12-17:
   admin's own title and line (both languages, seeded for the partner home); A15/A15b edit them in the
   "Tile text" dialog (Figma A15c); customer tiles fall back to the service name and its sub-services,
   partner Earnings and Job requests to their live counts
+- [x] Production seed run from the session (before merge): 61 new images in Supabase, Neon catalog and
+  partner tile art updated; the tile-text migration goes live with the Render deploy after merge
+- [x] Partner app icon (owner picked option B, Figma Logo page): blue PAO on cream with a "PARTNER"
+  ribbon replaces the orange wrench badge; `design/brand/app-icons/partner/make.sh`, cream adaptive background
 
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Writes the launcher icons of both apps and the admin web icons from design/brand/app-icons.
-# The partner app uses design/brand/app-icons/partner (the same mark with a tool badge).
+# The partner app uses design/brand/app-icons/partner (blue PAO on cream with a PARTNER ribbon).
 # flutter_launcher_icons would do this, but it cannot share a workspace with melos (cli_util),
 # so this script does the same with ImageMagick. Run it after changing the artwork; commit what
 # it writes.
@@ -13,8 +13,8 @@ apps="$root/Frontend/apps"
 # Android densities: legacy launcher size and adaptive layer size (108 dp).
 densities=(mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432)
 
-android() { # app, source folder
-  local res="$apps/$1/android/app/src/main/res" src="$2" d name legacy layer
+android() { # app, source folder, adaptive background colour
+  local res="$apps/$1/android/app/src/main/res" src="$2" bg="$3" d name legacy layer
   for d in "${densities[@]}"; do
     IFS=: read -r name legacy layer <<<"$d"
     mkdir -p "$res/mipmap-$name"
@@ -30,10 +30,10 @@ android() { # app, source folder
     <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
 </adaptive-icon>
 XML
-  cat >"$res/values/ic_launcher_background.xml" <<'XML'
+  cat >"$res/values/ic_launcher_background.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#1E3FAE</color>
+    <color name="ic_launcher_background">$bg</color>
 </resources>
 XML
 }
@@ -69,8 +69,8 @@ web() { # the admin panel
   cp "$src/icon-maskable-512.png" "$web/icons/Icon-maskable-512.png"
 }
 
-android customer "$icons/android"
-android partner "$icons/partner"
+android customer "$icons/android" "#1E3FAE"
+android partner "$icons/partner" "#FBF9F5"
 # The partner set keeps the Android names; its iOS files sit beside them.
 ios customer "$icons/ios"
 ios partner "$icons/partner"
