@@ -32,7 +32,7 @@ public sealed class AdminUsersController(IMediator mediator) : ControllerBase
     [HttpPatch("{adminUserId}")]
     [Admin(Permission = "admin_user:manage")]
     public Task<AdminUserView> Update(Guid adminUserId, [FromBody] AdminUserUpdateBody body) =>
-        mediator.Send(new UpdateAdminUserCommand(adminUserId, body.Roles, body.Active));
+        mediator.Send(new UpdateAdminUserCommand(adminUserId, body.Roles, body.Active, HttpContext.Caller().AccountId));
 }
 
 /// <summary>The role editor (A-10).</summary>

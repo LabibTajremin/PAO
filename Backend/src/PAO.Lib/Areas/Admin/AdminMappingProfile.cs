@@ -65,6 +65,7 @@ public sealed class AdminMappingProfile : IMappingProfile
             Number = b.Number,
             Status = b.Status,
             ServiceName = b.ServiceName,
+            ServiceId = b.ServiceId,
             Total = b.TotalPaisa,
             CreatedAt = IsoTime.Format(b.CreatedAt),
         })

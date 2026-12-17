@@ -9,7 +9,9 @@ namespace PAO.Infrastructure.Images;
 /// Keeps only the drawing parts of an uploaded SVG (ADR-0039, ADR-0040): an allow-list of shape,
 /// grouping and gradient elements and their presentation attributes. Scripts, event handlers,
 /// `foreignObject`, images, external references and CSS `url()` to anything but a local
-/// fragment are dropped, as is everything in an editor's own namespace.
+/// fragment are dropped, as is everything in an editor's own namespace. A file that tries to run
+/// code (a script, an event handler, a `javascript:` value) is refused rather than cleaned, so an
+/// admin learns the file is unsafe instead of getting an icon that silently lost parts.
 /// </summary>
 public static class SvgSanitizer
 {
@@ -38,6 +40,10 @@ public static class SvgSanitizer
         if (root is null || root.Name != Svg + "svg")
         {
             throw new ImageFormatException("not an SVG document");
+        }
+        if (root.DescendantsAndSelf().Any(e => Active.Contains(e.Name.LocalName) || e.Attributes().Any(IsActive)))
+        {
+            throw new ImageFormatException("the SVG contains a script or event handler");
         }
         CleanElement(root);
         var output = new StringBuilder();
@@ -80,6 +86,8 @@ public static class SvgSanitizer
         }
     }
 
+    private static readonly HashSet<string> Active = ["script", "foreignObject", "iframe", "embed", "object", "handler"];
+
     private static void CleanElement(XElement element)
     {
         element.Elements().Where(e => e.Name.Namespace != Svg || !Elements.Contains(e.Name.LocalName)).Remove();
@@ -89,6 +97,10 @@ public static class SvgSanitizer
             CleanElement(child);
         }
     }
+
+    private static bool IsActive(XAttribute attribute) =>
+        attribute.Name.LocalName.StartsWith("on", StringComparison.OrdinalIgnoreCase)
+        || attribute.Value.Contains("javascript:", StringComparison.OrdinalIgnoreCase);
 
     private static bool Keep(XAttribute attribute)
     {

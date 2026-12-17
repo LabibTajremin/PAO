@@ -67,6 +67,8 @@ public sealed record BookingSummary
     public required string Status { get; init; }
     /// <summary>The service name.</summary>
     public required Text ServiceName { get; init; }
+    /// <summary>The service.</summary>
+    public required Guid ServiceId { get; init; }
     /// <summary>The total paisa.</summary>
     public required long TotalPaisa { get; init; }
     /// <summary>The created at.</summary>

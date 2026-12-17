@@ -8,7 +8,7 @@ using PAO.Lib.Mediator;
 
 namespace PAO.Core.Areas.Identity.Features.RoleEditor.Commands;
 
-/// <summary>Replaces a role's permissions and screens (A-10).</summary>
+/// <summary>Replaces a role's permissions and screens (A-10); super_admin's are fixed.</summary>
 public sealed record UpdateRoleCommand(string Role, IReadOnlyList<string> Permissions, IReadOnlyList<string> Screens) : ICommand<RoleDefinitionView>;
 
 /// <summary>Validates <see cref="UpdateRoleCommand"/>; unknown names are a business rule.</summary>
@@ -24,6 +24,10 @@ public sealed class UpdateRoleHandler(IIdentityRepository repository, IRbacGrant
     /// <inheritdoc />
     public async Task<RoleDefinitionView> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
     {
+        if (request.Role == Roles.SuperAdmin)
+        {
+            throw new DomainException(IdentityReasons.RoleLocked);
+        }
         var roles = await repository.ListRoles(cancellationToken);
         var (permissions, screens) = await repository.Catalogue(cancellationToken);
         var valid = roles.Contains(request.Role) && request.Permissions.All(permissions.Contains) && request.Screens.All(screens.Contains);

@@ -83,6 +83,28 @@ public sealed class AdminApiTests(MigratedDatabase database) : IClassFixture<Mig
     }
 
     [Fact]
+    public async Task Keeps_at_least_one_active_super_admin_who_cannot_lock_themself_out()
+    {
+        var me = await api.Admin(["super_admin"]);
+        var other = await api.Admin(["super_admin"]);
+        var token = me.AccessToken;
+        var fixedRole = new { permissions = new[] { "dashboard:read" }, screens = new[] { "A01" } };
+        Assert.Equal(HttpStatusCode.Conflict, (await api.Do(HttpMethod.Put, "/v1/admin/roles/super_admin", fixedRole, token)).Status);
+        var self = await api.Do(HttpMethod.Patch, $"/v1/admin/admin-users/{me.Id}", new { active = false }, token);
+        Assert.Equal((HttpStatusCode.Conflict, "CONFLICT"), (self.Status, self.Code));
+        var demoted = await api.Do(HttpMethod.Patch, $"/v1/admin/admin-users/{other.Id}", new { roles = new[] { "verifier" } }, token);
+        Assert.Equal(HttpStatusCode.OK, demoted.Status);
+        var admins = (await api.Do(HttpMethod.Get, "/v1/admin/admin-users", token: token)).Body.GetProperty("items").EnumerateArray();
+        foreach (var id in admins.Where(a => a.GetProperty("id").GetString() != me.Id.ToString()).Select(a => a.GetProperty("id").GetString()))
+        {
+            await api.Do(HttpMethod.Patch, $"/v1/admin/admin-users/{id}", new { active = false }, token);
+        }
+        var last = await api.Do(HttpMethod.Patch, $"/v1/admin/admin-users/{me.Id}", new { roles = new[] { "verifier" } }, token);
+        Assert.Equal((HttpStatusCode.Conflict, "CONFLICT"), (last.Status, last.Code));
+        Assert.Equal(HttpStatusCode.OK, (await api.Do(HttpMethod.Patch, $"/v1/admin/admin-users/{me.Id}", new { active = true }, token)).Status);
+    }
+
+    [Fact]
     public async Task Answers_404_to_a_customer_changing_an_admin_password()
     {
         var customer = (await api.SignIn("01712345670", "customer")).GetProperty("accessToken").GetString();

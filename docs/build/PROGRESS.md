@@ -108,6 +108,15 @@ Owner request 2026-12-16, blue-theme illustrations and A20 (ADR-0052):
   `seed-rehearsal-2026-12-16`; backup branch `backup-before-seed-2026-12-16`. Owner: set Render's
   `S3_PUBLIC_BASE_URL` to the value above so admin uploads get readable URLs too
 
+QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait for the owner):
+- [x] 1 Critical/High: super_admin role fixed (409), no self-deactivation or losing the last active
+  super admin (409), SVG with script or event handlers refused (422), `serviceId` on recent bookings
+  (provider detail crash), impossible delivery-window time gives 422 not 500 (window times are methods
+  so model validation never parses them)
+- [ ] 2 API: nullable fields, missing error codes, 404 for unknown and malformed IDs, validation gaps
+- [ ] 3 Admin web: access denied, not-found and empty states, audit search, date ranges, payments filter
+- [ ] 4 Design defects (Figma first where layout changes)
+
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown
 - [x] Each payment split FIFO over the merchant's commissions by service (`billing/0002_payment_parts.sql`);

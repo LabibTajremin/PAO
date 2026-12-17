@@ -22,7 +22,7 @@ public sealed class CreateSubscriptionValidator : AbstractValidator<CreateSubscr
     public CreateSubscriptionValidator() => RuleFor(r => r).Custom((r, _) =>
     {
         var i = r.Input;
-        var invalid = string.IsNullOrWhiteSpace(r.IdempotencyKey) || i.Items.Count is 0 or > 10 || i.Window is null
+        var invalid = string.IsNullOrWhiteSpace(r.IdempotencyKey) || i.Items.Count is 0 or > 10 || i.Window is not { IsValid: true }
             || EarningsCalendar.Parse(i.StartDate) is null || (i.EndDate is not null && EarningsCalendar.Parse(i.EndDate) is null)
             || (i.Note ?? string.Empty).EnumerateRunes().Count() > 500;
         if (invalid)
@@ -98,7 +98,7 @@ public sealed class CreateSubscriptionHandler(SubscriptionAccess access, Booking
         var first = DeliveryCalendar.Dates(plan, plan.StartDate.AddDays(400), holidays).Cast<DateOnly?>().FirstOrDefault()
             ?? throw new DomainException(BookingReasons.Invalid);
         var now = access.Now;
-        if (DeliveryCalendar.At(first, window.From) - now < TimeSpan.FromHours(schedule.LeadHours) || now >= DeliveryCalendar.Cutoff(first, schedule.CutoffTime))
+        if (DeliveryCalendar.At(first, window.From()) - now < TimeSpan.FromHours(schedule.LeadHours) || now >= DeliveryCalendar.Cutoff(first, schedule.CutoffTime))
         {
             throw new DomainException(BookingReasons.LeadTime);
         }

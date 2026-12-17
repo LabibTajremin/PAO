@@ -35,11 +35,12 @@ public sealed record DeliveryWindow
     /// <summary>The end.</summary>
     public required string End { get; init; }
 
-    /// <summary>The start as a time of day.</summary>
-    public TimeOnly From => ScheduleTime.Parse(Start)!.Value;
+    // Methods, not properties: request model validation reads every property, and a bad time must reach the validator as a 422, not throw here.
+    /// <summary>The start as a time of day; call only on a valid window.</summary>
+    public TimeOnly From() => ScheduleTime.Parse(Start)!.Value;
 
-    /// <summary>The end as a time of day.</summary>
-    public TimeOnly To => ScheduleTime.Parse(End)!.Value;
+    /// <summary>The end as a time of day; call only on a valid window.</summary>
+    public TimeOnly To() => ScheduleTime.Parse(End)!.Value;
 
     /// <summary>Whether both ends are times and the window has length.</summary>
     public bool IsValid => ScheduleTime.Parse(Start) is { } from && ScheduleTime.Parse(End) is { } to && from < to;

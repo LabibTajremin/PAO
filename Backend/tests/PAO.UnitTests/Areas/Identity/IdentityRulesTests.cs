@@ -52,7 +52,7 @@ public sealed class IdentityRulesTests
         Assert.Equal((900, 2_592_000), ((int)IdentityRules.AccessTtl.TotalSeconds, (int)IdentityRules.RefreshTtl.TotalSeconds));
         Assert.Equal(14, IdentityRules.ProviderGateScreens.Count);
         Assert.Equal("M14", IdentityRules.ProviderGateScreens[^1]);
-        Assert.Equal(19, new IdentityErrorMap().Errors.Count);
+        Assert.Equal(22, new IdentityErrorMap().Errors.Count);
     }
 
     [Fact]
