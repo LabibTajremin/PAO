@@ -132,6 +132,9 @@ QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait 
 
 Owner request 2026-12-17:
 - [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)
+- [x] Splash per app in its icon's colours, the skyline option dropped: customer cream PAO on blue, partner
+  blue PAO + "Partner" on the owner's Ground cream `#F4F1EA` (also the partner icon's cream); native splash
+  (`splash.sh`) and Flutter `PaoSplash.customer`/`.partner` match, pop loop and loading line on both
 - [x] Home bento (C07 and M15, owner approved): bigger plate-less art, white cards, rows 184/96/112,
   bold title with a line under it, filled "All" tile (`pao_ui` `bento*.dart`); 96 service paintings and
   the 7 partner tiles re-exported at full quality from Figma (new Figma AI art for every partner tile)

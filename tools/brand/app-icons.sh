@@ -70,7 +70,7 @@ web() { # the admin panel
 }
 
 android customer "$icons/android" "#1E3FAE"
-android partner "$icons/partner" "#FBF9F5"
+android partner "$icons/partner" "#F4F1EA"
 # The partner set keeps the Android names; its iOS files sit beside them.
 ios customer "$icons/ios"
 ios partner "$icons/partner"

@@ -22,7 +22,7 @@ Future<void> _run(WidgetTester tester, Duration time) async {
 }
 
 Finder get _splash => find.byWidgetPredicate(
-  (w) => w is ColoredBox && w.color == PaoSplash.background,
+  (w) => w is ColoredBox && w.color == PaoSplash.customer.background,
 );
 
 void main() {
@@ -103,13 +103,49 @@ void main() {
       final load = Completer<void>();
       await tester.pumpWidget(_app(load.future, reduced: true));
       await tester.pump();
-      expect(tester.widget<ColoredBox>(_splash).color, PaoSplash.background);
+      expect(
+        tester.widget<ColoredBox>(_splash).color,
+        PaoSplash.customer.background,
+      );
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       load.complete();
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);
     },
   );
+
+  testWidgets('the partner opening is cream with its blue logo and line', (
+    tester,
+  ) async {
+    await tester.runAsync(() => precacheOpening(PaoSplash.partner));
+    final load = Completer<void>();
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (_, child) => PaoOpening(
+          splash: PaoSplash.partner,
+          ready: load.future,
+          child: child!,
+        ),
+        home: const Text('home'),
+      ),
+    );
+    await _run(tester, openingSettle + PaoMotion.openingRest);
+    final cream = find.byWidgetPredicate(
+      (w) => w is ColoredBox && w.color == PaoSplash.partner.background,
+    );
+    expect(cream, findsOneWidget);
+    final line = tester.widget<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
+    );
+    expect(line.color, PaoSplash.partner.ink);
+    expect(
+      tester.widget<OpeningLogo>(find.byType(OpeningLogo)).splash,
+      PaoSplash.partner,
+    );
+    load.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('home'), findsOneWidget);
+  });
 
   testWidgets('leaving before the load finishes is harmless', (tester) async {
     final load = Completer<void>();

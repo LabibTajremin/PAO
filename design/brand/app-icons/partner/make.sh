@@ -4,7 +4,7 @@
 # Writes the SVG sources and the 1024 px PNGs next to this script. Needs rsvg-convert.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-blue='#1E3FAE' cream='#FBF9F5'
+blue='#1E3FAE' cream='#F4F1EA'
 
 wordmark() { # fill
   cat <<SVG

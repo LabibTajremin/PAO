@@ -12,7 +12,7 @@ mkdir -p "$out"
 # tile <icon> <background> <label> <file> — an icon on a home-screen colour.
 tile() {
   convert -size 220x250 "xc:$2" \( "$1" -resize 144x144 \) -gravity north -geometry +0+30 -composite \
-    -fill "$( [[ "$2" == '#FBF9F5' || "$2" == '#E8E1F5' ]] && echo '#1E3FAE' || echo '#FBF9F5')" \
+    -fill "$( [[ "$2" == '#FBF9F5' || "$2" == '#F4F1EA' || "$2" == '#E8E1F5' ]] && echo '#1E3FAE' || echo '#FBF9F5')" \
     -font DejaVu-Sans -pointsize 15 -gravity south -annotate +0+22 "$3" "$4"
 }
 
@@ -39,8 +39,9 @@ for app in customer partner; do
   tile "$tmp/Icon-App-Tinted-1024x1024@1x-round.png" '#14161A' 'iOS tinted' "$tmp/6.png"
   convert "$tmp"/[1-6].png +append "$out/icons-$app.png"
   for mode in light night; do
-    dir="drawable-xxxhdpi" bg='#FBF9F5'
-    [[ "$mode" == night ]] && dir="drawable-night-xxxhdpi" bg='#1E3FAE'
+    dir="drawable-xxxhdpi" bg='#1E3FAE'
+    [[ "$app" == partner ]] && bg='#F4F1EA'
+    [[ "$mode" == night ]] && dir="drawable-night-xxxhdpi"
     convert -size 270x480 "xc:$bg" \( "$res/$dir/splash_tile.png" -resize 120x120 \) \
       -gravity center -composite "$tmp/splash-$mode.png"
   done

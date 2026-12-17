@@ -4,16 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:pao_ui/src/motion/opening_logo.dart';
 import 'package:pao_ui/src/tokens/motion.dart';
 
-/// The cold-start opening (P27): the splash tile, then the letters settle
-/// while [ready] loads, then the logo rises and fades as [child] fades in and
-/// rises 12 dp — about 560 ms when loading is quick. A slow load shows a slim
-/// progress line, never a spinner, and the letters pop again after each
-/// [PaoMotion.openingRest] so the wait reads as alive. [child] is built
-/// only once [ready] is done, so routing starts with the session loaded.
-/// Without [ready] (warm starts, tests) [child] shows at once.
+/// The cold-start opening (P27) from [splash]: the letters settle while
+/// [ready] loads, then the logo rises and fades as [child] fades in, about
+/// 560 ms when loading is quick. A slow load shows a slim progress line and
+/// the letters pop again after each [PaoMotion.openingRest], so the wait
+/// reads as alive. [child] is built once [ready] is done, so routing starts
+/// with the session loaded; without [ready] it shows at once.
 class PaoOpening extends StatefulWidget {
-  /// Opens on [child] once [ready] completes.
-  const PaoOpening({required this.child, this.ready, super.key});
+  /// Opens on [child] once [ready] completes, from [splash].
+  const PaoOpening({
+    required this.child,
+    this.ready,
+    this.splash = PaoSplash.customer,
+    super.key,
+  });
+
+  /// The app's native splash, which the opening starts from.
+  final PaoSplash splash;
 
   /// What has to load before the first screen; errors count as done.
   final Future<void>? ready;
@@ -51,9 +58,7 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
       _popAgain();
     });
     _leave.addStatusListener((s) {
-      if (s == AnimationStatus.completed && mounted) {
-        setState(() => _gone = true);
-      }
+      if (s.isCompleted && mounted) setState(() => _gone = true);
     });
     widget.ready!.whenComplete(() {
       if (!mounted) return;
@@ -100,7 +105,6 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     if (_gone) return widget.child;
     final leave = CurvedAnimation(parent: _leave, curve: PaoMotion.enter);
-    final fade = ReverseAnimation(leave);
     final still = context.lightMotion;
     return Stack(
       fit: StackFit.expand,
@@ -119,10 +123,11 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
         IgnorePointer(
           ignoring: _loaded,
           child: FadeTransition(
-            opacity: fade,
+            opacity: ReverseAnimation(leave),
             child: ColoredBox(
-              color: PaoSplash.background,
+              color: widget.splash.background,
               child: _Logo(
+                splash: widget.splash,
                 settle: _settle,
                 leave: leave,
                 waiting: !_loaded && _settled,
@@ -138,12 +143,14 @@ class _PaoOpeningState extends State<PaoOpening> with TickerProviderStateMixin {
 
 class _Logo extends StatelessWidget {
   const _Logo({
+    required this.splash,
     required this.settle,
     required this.leave,
     required this.waiting,
     required this.still,
   });
 
+  final PaoSplash splash;
   final AnimationController settle;
   final Animation<double> leave;
   final bool waiting;
@@ -166,7 +173,7 @@ class _Logo extends StatelessWidget {
               children: [
                 // Keeps the tile on the screen's centre line, as on the splash.
                 const SizedBox(height: _line + _gap),
-                OpeningLogo(progress: settle),
+                OpeningLogo(progress: settle, splash: splash),
                 const SizedBox(height: _gap),
                 SizedBox(
                   width: PaoSplash.tile * 0.6,
@@ -174,10 +181,8 @@ class _Logo extends StatelessWidget {
                   child: waiting
                       ? LinearProgressIndicator(
                           minHeight: _line,
-                          color: PaoSplash.ink,
-                          backgroundColor: PaoSplash.ink.withValues(
-                            alpha: 0.24,
-                          ),
+                          color: splash.ink,
+                          backgroundColor: splash.ink.withValues(alpha: 0.24),
                         )
                       : null,
                 ),

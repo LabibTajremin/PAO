@@ -45,7 +45,7 @@ Future<void> main() async {
   // The cached look shows at once; the network check must not delay launch.
   unawaited(services.look.start());
   // The opening plays while the session loads; routing starts once it has.
-  await precacheOpening();
+  await precacheOpening(PaoSplash.partner);
   runApp(
     PaoApp(
       services: services,

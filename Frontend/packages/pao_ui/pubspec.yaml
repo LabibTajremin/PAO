@@ -29,6 +29,7 @@ flutter:
     - assets/artwork/
     - assets/brand/
     - assets/brand/opening/
+    - assets/brand/opening/partner/
     - assets/icons/
     - assets/services/
   fonts:
