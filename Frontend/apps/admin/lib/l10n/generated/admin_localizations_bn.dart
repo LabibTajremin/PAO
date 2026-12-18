@@ -2113,6 +2113,30 @@ class AdminL10nBn extends AdminL10n {
   }
 
   @override
+  String verifySectionReviewers(String name, int others) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: ' +$others',
+      zero: '',
+    );
+    return '$name$_temp0';
+  }
+
+  @override
+  String get verifySectionUnassigned => 'কাউকে দেওয়া হয়নি';
+
+  @override
+  String get verifyAudiencePartners => 'পার্টনার';
+
+  @override
+  String get verifyAudienceCustomers => 'কাস্টমার';
+
+  @override
+  String get verifyCustomersNone =>
+      'কাস্টমাররা কোনো ডকুমেন্ট পাঠান না। সাইন ইনের সময় ফোন কোড দিয়েই তাঁদের যাচাই হয়, তাই এখানে দেখার কিছু নেই।';
+
+  @override
   String get verifyClaimNext => 'পরেরটি নিন';
 
   @override

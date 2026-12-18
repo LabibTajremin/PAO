@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:pao_api/src/model/section_reviewer.dart';
 import 'package:pao_api/src/model/item_type.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -27,6 +28,8 @@ class VerificationSection {
     required this.unclaimed,
 
     this.oldestSubmittedAt,
+
+    required this.reviewers,
   });
 
   @JsonKey(name: r'itemType', required: true, includeIfNull: false)
@@ -43,17 +46,22 @@ class VerificationSection {
   @JsonKey(name: r'oldestSubmittedAt', required: false, includeIfNull: false)
   final DateTime? oldestSubmittedAt;
 
+  /// Admins whose roles open this section but not every section, by name; empty means unassigned.
+  @JsonKey(name: r'reviewers', required: true, includeIfNull: false)
+  final List<SectionReviewer> reviewers;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is VerificationSection &&
             runtimeType == other.runtimeType &&
             equals(
-              [itemType, pending, unclaimed, oldestSubmittedAt],
+              [itemType, pending, unclaimed, oldestSubmittedAt, reviewers],
               [
                 other.itemType,
                 other.pending,
                 other.unclaimed,
                 other.oldestSubmittedAt,
+                other.reviewers,
               ],
             );
   }
@@ -61,7 +69,13 @@ class VerificationSection {
   @override
   int get hashCode =>
       runtimeType.hashCode ^
-      mapPropsToHashCode([itemType, pending, unclaimed, oldestSubmittedAt]);
+      mapPropsToHashCode([
+        itemType,
+        pending,
+        unclaimed,
+        oldestSubmittedAt,
+        reviewers,
+      ]);
 
   factory VerificationSection.fromJson(Map<String, dynamic> json) =>
       _$VerificationSectionFromJson(json);

@@ -237,6 +237,7 @@ export 'package:pao_api/src/model/role.dart';
 export 'package:pao_api/src/model/role_definition.dart';
 export 'package:pao_api/src/model/role_list.dart';
 export 'package:pao_api/src/model/role_update.dart';
+export 'package:pao_api/src/model/section_reviewer.dart';
 export 'package:pao_api/src/model/selfie_input.dart';
 export 'package:pao_api/src/model/service.dart';
 export 'package:pao_api/src/model/service_area_check.dart';

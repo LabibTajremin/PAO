@@ -35,11 +35,16 @@ Map<String, Object?> section(
   int pending = 3,
   int free = 2,
   String? oldest = '2026-10-08T10:00:00Z',
+  List<String> reviewers = const [],
 }) => {
   'itemType': type,
   'pending': pending,
   'unclaimed': free,
   'oldestSubmittedAt': ?oldest,
+  'reviewers': [
+    for (final (i, name) in reviewers.indexed)
+      {'id': '00000000-0000-4000-8000-00000000000$i', 'name': name},
+  ],
 };
 
 /// `GET /v1/admin/verifications`.

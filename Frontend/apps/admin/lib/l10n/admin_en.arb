@@ -2876,6 +2876,34 @@
       }
     }
   },
+  "verifySectionReviewers": "{name}{others, plural, =0{} other{ +{others}}}",
+  "@verifySectionReviewers": {
+    "description": "A05 section card: the first admin the section is assigned to and how many more",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "others": {
+        "type": "int"
+      }
+    }
+  },
+  "verifySectionUnassigned": "Unassigned",
+  "@verifySectionUnassigned": {
+    "description": "A05 section card when no admin's role opens just this section"
+  },
+  "verifyAudiencePartners": "Partners",
+  "@verifyAudiencePartners": {
+    "description": "A05 switch: partner document checks"
+  },
+  "verifyAudienceCustomers": "Customers",
+  "@verifyAudienceCustomers": {
+    "description": "A05 switch: customer checks"
+  },
+  "verifyCustomersNone": "Customers do not send documents. They are checked by the phone code when they sign in, so there is nothing to review here.",
+  "@verifyCustomersNone": {
+    "description": "A05 Customers tab: why it is empty"
+  },
   "verifyClaimNext": "Claim next",
   "@verifyClaimNext": {
     "description": "A17 section card action"

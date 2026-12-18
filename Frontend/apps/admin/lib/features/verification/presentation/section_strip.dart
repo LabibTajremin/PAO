@@ -102,6 +102,7 @@ class _SectionCard extends StatelessWidget {
               itemLabel(t, section.itemType),
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            _Assignee(section.reviewers),
             const SizedBox(height: PaoSpace.xs),
             Text(t.verifySectionWaiting(section.pending)),
             Text(t.verifySectionFree(section.unclaimed), style: muted),
@@ -124,6 +125,44 @@ class _SectionCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Who the section is assigned to; "Unassigned" in red so a section no one
+/// covers stands out before its queue grows.
+class _Assignee extends StatelessWidget {
+  const _Assignee(this.reviewers);
+
+  final List<SectionReviewer> reviewers;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final none = reviewers.isEmpty;
+    final color = none ? context.pao.dangerInk : context.pao.inkMuted;
+    return Row(
+      children: [
+        Icon(
+          none ? Icons.person_off_outlined : Icons.person_outline,
+          size: 16,
+          color: color,
+        ),
+        const SizedBox(width: PaoSpace.xs),
+        Expanded(
+          child: Text(
+            none
+                ? t.verifySectionUnassigned
+                : t.verifySectionReviewers(
+                    reviewers.first.name,
+                    reviewers.length - 1,
+                  ),
+            style: TextStyle(color: color, fontWeight: FontWeight.w600),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
     );
   }
 }

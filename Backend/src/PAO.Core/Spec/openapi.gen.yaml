@@ -10597,12 +10597,25 @@ components:
           minLength: 4
           maxLength: 1092268
           description: The file, base64.
+    SectionReviewer:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: The admin's name, or email when unnamed.
     VerificationSection:
       type: object
       required:
         - itemType
         - pending
         - unclaimed
+        - reviewers
       properties:
         itemType:
           $ref: '#/components/schemas/ItemType'
@@ -10615,6 +10628,11 @@ components:
         oldestSubmittedAt:
           type: string
           format: date-time
+        reviewers:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionReviewer'
+          description: Admins whose roles open this section but not every section, by name; empty means unassigned.
     VerificationSections:
       type: object
       required:

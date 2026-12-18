@@ -234,6 +234,7 @@ lib/src/model/role.dart
 lib/src/model/role_definition.dart
 lib/src/model/role_list.dart
 lib/src/model/role_update.dart
+lib/src/model/section_reviewer.dart
 lib/src/model/selfie_input.dart
 lib/src/model/service.dart
 lib/src/model/service_area_check.dart

@@ -171,6 +171,7 @@ import 'package:pao_api/src/model/review_list.dart';
 import 'package:pao_api/src/model/role_definition.dart';
 import 'package:pao_api/src/model/role_list.dart';
 import 'package:pao_api/src/model/role_update.dart';
+import 'package:pao_api/src/model/section_reviewer.dart';
 import 'package:pao_api/src/model/selfie_input.dart';
 import 'package:pao_api/src/model/service.dart';
 import 'package:pao_api/src/model/service_area_check.dart';
@@ -713,6 +714,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return RoleList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'RoleUpdate':
       return RoleUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'SectionReviewer':
+      return SectionReviewer.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'SelfieInput':
       return SelfieInput.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Service':

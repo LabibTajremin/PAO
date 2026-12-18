@@ -3997,6 +3997,36 @@ abstract class AdminL10n {
   /// **'Oldest: {when}'**
   String verifySectionOldest(String when);
 
+  /// A05 section card: the first admin the section is assigned to and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'{name}{others, plural, =0{} other{ +{others}}}'**
+  String verifySectionReviewers(String name, int others);
+
+  /// A05 section card when no admin's role opens just this section
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get verifySectionUnassigned;
+
+  /// A05 switch: partner document checks
+  ///
+  /// In en, this message translates to:
+  /// **'Partners'**
+  String get verifyAudiencePartners;
+
+  /// A05 switch: customer checks
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get verifyAudienceCustomers;
+
+  /// A05 Customers tab: why it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Customers do not send documents. They are checked by the phone code when they sign in, so there is nothing to review here.'**
+  String get verifyCustomersNone;
+
   /// A17 section card action
   ///
   /// In en, this message translates to:

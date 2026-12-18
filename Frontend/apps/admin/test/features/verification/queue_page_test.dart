@@ -64,10 +64,15 @@ void main() {
       ..onGet(
         _sections,
         (s) => s.reply(200, {
-          'items': [section('nid'), section('selfie', free: 0, oldest: null)],
+          'items': [
+            section('nid', reviewers: ['Rumana Haque', 'Sabbir']),
+            section('selfie', free: 0, oldest: null),
+          ],
         }),
       );
     await h.pumpApp(tester, Routes.verification);
+    expect(find.text('Rumana Haque +1'), findsOneWidget);
+    expect(find.text('Unassigned'), findsOneWidget);
     expect(find.text('Oldest: 8 Oct, 4:00 PM'), findsOneWidget);
     expect(find.text('3 waiting'), findsNWidgets(2));
     expect(find.text('2 not claimed'), findsOne);
@@ -89,6 +94,24 @@ void main() {
     expect(_lastQueue(h)['q'], hasLength(80));
     expect(find.text('Nothing matches your search'), findsOneWidget);
     expect(find.text('No providers are waiting for review.'), findsNothing);
+  });
+
+  testWidgets('the customers side explains there is nothing to review', (
+    tester,
+  ) async {
+    desktop(tester);
+    await _open(tester, queue([queueRow()]));
+    Finder side(String label) => find.descendant(
+      of: find.byWidgetPredicate((w) => w is PaoSegmented),
+      matching: find.text(label),
+    );
+    await tester.tap(side('Customers'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('by the phone code'), findsOneWidget);
+    expect(find.text('Rahim Uddin'), findsNothing);
+    await tester.tap(side('Partners'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rahim Uddin'), findsOneWidget);
   });
 
   testWidgets('claim next opens the claimed provider or says none is free', (
