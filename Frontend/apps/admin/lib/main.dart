@@ -26,12 +26,13 @@ Future<void> main() async {
     onRefreshed: () => unawaited(permissions.load()),
   );
   permissions = PermissionService(api);
+  final prefs = await Prefs.open();
   final services = AppServices(
     sessions: sessions,
     permissions: permissions,
-    locale: LocaleController(PaoLocales.english),
+    locale: savedLocale(prefs, fallback: PaoLocales.english),
     api: api,
-    themeMode: ThemeModeController(await Prefs.open()),
+    themeMode: ThemeModeController(prefs),
   );
   await restoreSession(services);
   final reduced = web.window

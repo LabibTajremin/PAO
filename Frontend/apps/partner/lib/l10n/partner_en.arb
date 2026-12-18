@@ -50,7 +50,8 @@
     "description": "Resend countdown.",
     "placeholders": {
       "seconds": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -111,10 +112,12 @@
     "description": "Wizard progress.",
     "placeholders": {
       "current": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "total": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -227,7 +230,8 @@
     "description": "Main button on the services step once some are picked.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -280,7 +284,8 @@
     "description": "M07 radius slider label.",
     "placeholders": {
       "km": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -321,7 +326,8 @@
     "description": "Upload progress.",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -358,7 +364,8 @@
     "description": "M11 photo slot.",
     "placeholders": {
       "number": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -476,7 +483,8 @@
     "description": "M14 verification level.",
     "placeholders": {
       "level": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -872,7 +880,8 @@
     "description": "Number of completed jobs; formatted is the count in local digits.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "formatted": {
         "type": "String"
@@ -912,7 +921,8 @@
     "description": "Number of ratings; formatted is the count in local digits.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "formatted": {
         "type": "String"
@@ -1025,7 +1035,8 @@
     "description": "Years of experience; formatted is the count in local digits.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "formatted": {
         "type": "String"
@@ -2387,6 +2398,11 @@
   "homeTileJobsSub": "{count, plural, =0{No requests nearby} =1{1 request nearby} other{{count} requests nearby}}",
   "@homeTileJobsSub": {
     "description": "M15 home tile line under the title",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

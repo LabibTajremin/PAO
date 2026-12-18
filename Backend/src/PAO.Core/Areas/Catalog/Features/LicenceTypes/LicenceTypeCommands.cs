@@ -29,7 +29,7 @@ public sealed class SaveLicenceTypeValidator : AbstractValidator<SaveLicenceType
         RuleFor(r => r.Input.Name).Must(CatalogRules.ValidName).WithMessage(CatalogReasons.Invalid);
 }
 
-/// <summary>Saves the type; an update needs an existing one.</summary>
+/// <summary>Saves the type; an update needs an existing one, and no two types share a name.</summary>
 public sealed class SaveLicenceTypeHandler(LicenceTypeRepository types, IIdGenerator ids) : IRequestHandler<SaveLicenceType, LicenceTypeView>
 {
     /// <inheritdoc />
@@ -42,7 +42,12 @@ public sealed class SaveLicenceTypeHandler(LicenceTypeRepository types, IIdGener
             Name = new() { En = request.Input.Name.En.Trim(), Bn = request.Input.Name.Bn.Trim() },
             Active = request.Input.Active ?? true,
         };
+        // Partners pick a licence by its name, so two types named alike can't be told apart.
+        var taken = (await types.List(cancellationToken)).Any(t => t.Id != type.Id && (Same(t.Name.En, type.Name.En) || Same(t.Name.Bn, type.Name.Bn)));
+        CatalogChanges.Check(!taken, CatalogReasons.Invalid);
         await types.Save(type, cancellationToken);
         return type;
     }
+
+    private static bool Same(string a, string b) => string.Equals(a.Trim(), b, StringComparison.OrdinalIgnoreCase);
 }

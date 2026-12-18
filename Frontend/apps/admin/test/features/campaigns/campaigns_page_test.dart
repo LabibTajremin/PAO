@@ -193,6 +193,19 @@ void main() {
         createdAt: DateTime.utc(2026, 10),
         sentAt: DateTime.utc(2026, 10),
       ),
+      Campaign(
+        id: 'one',
+        input: CampaignInput(
+          kind: InboxKind.message,
+          title: 'Hello',
+          body: 'b',
+          audience: CampaignInputAudienceEnum.one,
+        ),
+        status: CampaignStatusEnum.sent,
+        recipients: 1,
+        createdAt: DateTime.utc(2026, 10),
+        sentAt: DateTime.utc(2026, 10),
+      ),
     ];
     await _tap(tester, 'Message');
     await _write(tester);
@@ -202,7 +215,8 @@ void main() {
     expect(repo.sent, isEmpty);
     await _tap(tester, 'Send now');
     await _tap(tester, 'Send');
-    expect(find.text('Sent'), findsOneWidget);
+    expect(find.text('Sent'), findsNWidgets(2));
     expect(find.textContaining('503 customers'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'· 1 customer$')), findsOneWidget);
   });
 }

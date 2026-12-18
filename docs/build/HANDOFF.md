@@ -71,8 +71,10 @@ hands the baton back, and you continue.
 
 ## 4. Current state (every session rewrites this section)
 
-Updated 2026-12-15 by session 017puikxgNW46HBxi3ir8f73, handing over to another account.
-Branch `claude/redesign-2026-12`. PRs #13–#16 are merged; PR #17 is open.
+Updated 2026-12-17 by session 01HfuAeaZrB754W4xDetdyWx. Branch `claude/redesign-2026-12`.
+PRs #13–#16 are merged; PR #17 is open with the redesign, QA fixes 1–3, partner icon B and the
+per-app splash. Production (Neon + Supabase) is already seeded from this branch, so a merge needs
+no seed. If the session stops at a usage limit, resume from "QA fixes" item 4 in PROGRESS.md.
 The owner pastes the text below into the next session.
 
 You are continuing work on PAO, a home-services marketplace for Bangladesh.
@@ -136,15 +138,12 @@ Open: PR #17 (README: "Where production runs").
 
 ### Open problems to solve now
 
-1. **Admin Insights and Payments return 500 in production.**
-   - Most likely cause: the migrations were run in Supabase, not in Neon, the real database.
-   - Confirm that the owner ran `schema.sql` in Neon or set `MIGRATE_ON_START=true` on Render.
-   - If it still fails, ask for the Render log lines of the failing request.
-2. **Service illustrations show a wrench icon**: fixed in code (ADR-0056), waiting for deploy.
-   - Cause, confirmed on Neon: the production catalog is the first seed (2026-11-06), with line-icon keys
-     (`wrench`, `bolt`, …), and `migrate seed` never ran, so no painting or artwork reached Supabase.
-   - After the PR is merged: set `SEED_ON_START=true` on Render and redeploy. The log then shows
-     `reference seed at start: loaded`. Check `SELECT icon_url FROM catalog.services` in Neon.
+1. QA batch 4 (design defects), see PROGRESS.md "QA fixes" item 4: the left items need Figma
+   first (empty-state art on dark, DSN-0006) or match existing Figma admin frames
+   (DSN-0020/21/22/24/27/28/30/31).
+2. Owner actions: set Render `S3_PUBLIC_BASE_URL` to the Supabase public bucket URL; APIC-0048
+   needs the Dhaka launch polygon; the Neon branch `seed-rehearsal-2026-12-16` can go when the
+   owner says so.
 
 ## 5. Environment notes for agents
 

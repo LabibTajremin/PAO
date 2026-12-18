@@ -128,7 +128,14 @@ QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait 
   text searches instead of failing. Checked, no change: audit actor ID and both bad date ranges are
   already refused with a message (now under test); WLST-0114 is by design (the list opens on
   "Pending", "Any" shows every status); WADM-0015 was the batch-1 provider crash
-- [ ] 4 Design defects (Figma first where layout changes)
+- [ ] 4 Design defects (Figma first where layout changes). Done: Bangla digits everywhere (every int ARB
+  placeholder formats with the locale, ratings `formatRating`, Bangla AM/PM), "1 customer" plural, admin
+  language saved across reloads (`savedLocale`), earnings job list reloads with the period, duplicate
+  licence type names refused (422), A14 "Pending · n", A02 five KPIs in one row at 1280, code field's
+  screen-reader name. No change: DSN-0008/9/10 are tour fixture numbers, DSN-0013 fixed by the new
+  tile art, DSN-0014 is the owner's tagline, DSN-0016/0017 fixed in batches 1 and 3, icons
+  (DSN-0001/2/3/23) by the production seed. Left: empty-state art on dark (DSN-0011/12/07, Figma
+  first), DSN-0006 Default chip, A03/A10/A15/A16/A20 Figma-matching (DSN-0020/21/22/24/27/28/30/31)
 
 Owner request 2026-12-17:
 - [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)

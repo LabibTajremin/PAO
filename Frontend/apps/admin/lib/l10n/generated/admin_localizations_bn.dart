@@ -59,6 +59,9 @@ class AdminL10nBn extends AdminL10n {
   String get loginCodeBody => 'অথেনটিকেটর অ্যাপের ৬ সংখ্যার কোডটি দিন।';
 
   @override
+  String get loginCodeField => 'অথেনটিকেটর কোড';
+
+  @override
   String get loginBack => 'অন্য অ্যাকাউন্ট ব্যবহার করুন';
 
   @override
@@ -88,7 +91,11 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String reasonTooShort(int count) {
-    return 'অন্তত $countটি অক্ষর লিখুন।';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'অন্তত $countStringটি অক্ষর লিখুন।';
   }
 
   @override
@@ -2074,20 +2081,28 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String verifySectionWaiting(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count জন অপেক্ষায়',
+      other: '$countString জন অপেক্ষায়',
     );
     return '$_temp0';
   }
 
   @override
   String verifySectionFree(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count জন কেউ নেয়নি',
+      other: '$countString জন কেউ নেয়নি',
     );
     return '$_temp0';
   }
@@ -2202,8 +2217,17 @@ class AdminL10nBn extends AdminL10n {
   String get campaignListEmpty => 'এখনো কিছু পাঠানো হয়নি';
 
   @override
-  String campaignRecipients(int count) {
-    return '$count জন কাস্টমার';
+  String campaignRecipients(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown জন কাস্টমার',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2267,15 +2291,24 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String licencePhoto(int n) {
-    return 'ছবি $n';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return 'ছবি $nString';
   }
 
   @override
   String licencePhotos(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countটি ছবি',
+      other: '$countStringটি ছবি',
     );
     return '$_temp0';
   }
@@ -2452,7 +2485,11 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String payToConfirm(int count) {
-    return '$countটি কনফার্ম বাকি';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countStringটি কনফার্ম বাকি';
   }
 
   @override

@@ -81,6 +81,9 @@ public sealed class LicenceApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Put, $"{Types}/{Guid.NewGuid()}", catalog, new { name = new { en = "A", bn = "B" } })).Status);
         var renamed = await api.Call(HttpMethod.Put, $"{Types}/{id}", catalog, new { name = new { en = "Wiring licence", bn = "ওয়্যারিং লাইসেন্স" }, active = false });
         Assert.False(renamed.Body.GetProperty("active").GetBoolean());
+        Assert.Equal(HttpStatusCode.OK, (await api.Call(HttpMethod.Put, $"{Types}/{id}", catalog, new { name = new { en = "Wiring licence", bn = "ওয়্যারিং লাইসেন্স" }, active = false })).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = " wiring LICENCE", bn = "অন্য" } })).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = "Other", bn = "ওয়্যারিং লাইসেন্স" } })).Status);
         var list = await api.Call(HttpMethod.Get, Types, catalog);
         Assert.Equal("Wiring licence", Assert.Single(list.Body.GetProperty("items").EnumerateArray()).GetProperty("name").GetProperty("en").GetString());
         Assert.Equal(HttpStatusCode.Forbidden, (await api.Call(HttpMethod.Get, Types, w.Customer.Token)).Status);

@@ -18,12 +18,20 @@ void main() {
     expect(formatCount(12, locale: 'bn'), '১২');
   });
 
+  test('ratings keep one decimal in the locale digits', () {
+    expect(formatRating(4.84), '4.8');
+    expect(formatRating(5, locale: 'bn'), '৫.০');
+  });
+
   test('times are shown in Asia/Dhaka', () async {
     await initializeDateFormatting('bn');
     final t = DateTime.utc(2026, 10, 9, 18, 30);
     expect(formatDhaka(t), '10 Oct 2026, 12:30 AM');
     expect(formatDhaka(t, pattern: 'HH:mm'), '00:30');
     expect(formatDhaka(t, pattern: 'd', locale: 'bn'), '১০');
+    expect(formatDhaka(t, pattern: 'h:mm a', locale: 'bn'), '১২:৩০ পূর্বাহ্ণ');
+    final evening = DateTime.utc(2026, 10, 9, 12);
+    expect(formatDhaka(evening, pattern: 'h a', locale: 'bn'), '৬ অপরাহ্ণ');
   });
 
   // Every code in the switch, so no API code ships untranslated.

@@ -63,6 +63,11 @@ void main() {
       'password': 'temporary-pass',
     });
     expect(find.text('JBSWY3DPEHPK3PXP'), findsOneWidget);
+    // The field has its own short name; the line above holds the instruction.
+    expect(
+      find.widgetWithText(TextField, 'Authenticator code'),
+      findsOneWidget,
+    );
     h.http.onPost(
       '/v1/auth/admin/totp',
       (s) => s.reply(422, apiError('TOTP_INVALID')),

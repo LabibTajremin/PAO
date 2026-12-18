@@ -61,6 +61,10 @@
     "description": "A01 TOTP enrolment"
   },
   "loginCodeBody": "Enter the 6-digit code from your authenticator app.",
+  "loginCodeField": "Authenticator code",
+  "@loginCodeField": {
+    "description": "Screen-reader name of the code field; the line above it already says what to do"
+  },
   "@loginCodeBody": {
     "description": "A01 code step"
   },
@@ -105,7 +109,8 @@
     "description": "Reason too short",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -2847,7 +2852,8 @@
     "description": "A17 section card: partners waiting",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -2856,7 +2862,8 @@
     "description": "A17 section card: partners nobody holds",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -3006,12 +3013,16 @@
   "@campaignListEmpty": {
     "description": "Offers and messages (A16, item 19)"
   },
-  "campaignRecipients": "{count} customers",
+  "campaignRecipients": "{count, plural, =1{{shown} customer} other{{shown} customers}}",
   "@campaignRecipients": {
-    "description": "Offers and messages (A16, item 19)",
+    "description": "Offers and messages (A16, item 19); shown is the count in the panel's digits",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "shown": {
+        "type": "String"
       }
     }
   },
@@ -3096,7 +3107,8 @@
     "description": "Licence review (A13, ADR-0050)",
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -3105,7 +3117,8 @@
     "description": "Licence review (A13, ADR-0050)",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -3367,7 +3380,8 @@
     "description": "A19 section chip: parts waiting",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },

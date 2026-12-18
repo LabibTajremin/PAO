@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pao_admin/shared/console_formats.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -41,7 +42,10 @@ class CampaignList extends StatelessWidget {
               _audience(context, c.input),
               local.formatShortDate(c.sentAt ?? c.input.sendAt ?? c.createdAt),
               if (c.status == CampaignStatusEnum.sent)
-                context.t.campaignRecipients(c.recipients),
+                context.t.campaignRecipients(
+                  c.recipients,
+                  context.count(c.recipients),
+                ),
             ].join(' · '),
             trailing: PaoBadge(
               label: c.status == CampaignStatusEnum.sent

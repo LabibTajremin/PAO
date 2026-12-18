@@ -60,6 +60,9 @@ class AdminL10nEn extends AdminL10n {
       'Enter the 6-digit code from your authenticator app.';
 
   @override
+  String get loginCodeField => 'Authenticator code';
+
+  @override
   String get loginBack => 'Use another account';
 
   @override
@@ -90,7 +93,11 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String reasonTooShort(int count) {
-    return 'Write at least $count characters.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Write at least $countString characters.';
   }
 
   @override
@@ -2088,10 +2095,14 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String verifySectionWaiting(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count waiting',
+      other: '$countString waiting',
       one: '1 waiting',
     );
     return '$_temp0';
@@ -2099,10 +2110,14 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String verifySectionFree(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count not claimed',
+      other: '$countString not claimed',
       one: '1 not claimed',
     );
     return '$_temp0';
@@ -2219,8 +2234,18 @@ class AdminL10nEn extends AdminL10n {
   String get campaignListEmpty => 'Nothing sent yet';
 
   @override
-  String campaignRecipients(int count) {
-    return '$count customers';
+  String campaignRecipients(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown customers',
+      one: '$shown customer',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2284,15 +2309,24 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String licencePhoto(int n) {
-    return 'Photo $n';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return 'Photo $nString';
   }
 
   @override
   String licencePhotos(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count photos',
+      other: '$countString photos',
       one: '1 photo',
     );
     return '$_temp0';
@@ -2470,7 +2504,11 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String payToConfirm(int count) {
-    return '$count to confirm';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString to confirm';
   }
 
   @override

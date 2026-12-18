@@ -193,6 +193,12 @@ abstract class AdminL10n {
   /// **'Enter the 6-digit code from your authenticator app.'**
   String get loginCodeBody;
 
+  /// Screen-reader name of the code field; the line above it already says what to do
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator code'**
+  String get loginCodeField;
+
   /// A01 back to the password step
   ///
   /// In en, this message translates to:
@@ -4189,11 +4195,11 @@ abstract class AdminL10n {
   /// **'Nothing sent yet'**
   String get campaignListEmpty;
 
-  /// Offers and messages (A16, item 19)
+  /// Offers and messages (A16, item 19); shown is the count in the panel's digits
   ///
   /// In en, this message translates to:
-  /// **'{count} customers'**
-  String campaignRecipients(int count);
+  /// **'{count, plural, =1{{shown} customer} other{{shown} customers}}'**
+  String campaignRecipients(int count, String shown);
 
   /// Offers and messages (A16, item 19)
   ///

@@ -108,10 +108,14 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String itemCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countটি আইটেম',
+      other: '$countStringটি আইটেম',
       zero: 'কোনো আইটেম নেই',
     );
     return '$_temp0';
@@ -119,10 +123,14 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String minutesAway(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count মিনিট দূরে',
+      other: '$countString মিনিট দূরে',
     );
     return '$_temp0';
   }
@@ -454,7 +462,14 @@ class PaoL10nBn extends PaoL10n {
 
   @override
   String callLogDuration(int minutes, int seconds) {
-    return '$minutes মিনিট $seconds সেকেন্ড';
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$minutesString মিনিট $secondsString সেকেন্ড';
   }
 
   @override
