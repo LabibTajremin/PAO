@@ -135,7 +135,22 @@ QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait 
   screen-reader name. No change: DSN-0008/9/10 are tour fixture numbers, DSN-0013 fixed by the new
   tile art, DSN-0014 is the owner's tagline, DSN-0016/0017 fixed in batches 1 and 3, icons
   (DSN-0001/2/3/23) by the production seed. Left: empty-state art on dark (DSN-0011/12/07, Figma
-  first), DSN-0006 Default chip, DSN-0011/12/07 empty-state and offline art cut out to transparent (owner chose "Remove background"; Figma 231:58), seed rows record the real file type; DSN-0021 order rows show the pattern and drop empty parts; DSN-0030 queue time fits one line; still open: A03/A10/A15/A16/A20 Figma-matching (DSN-0020/21/22/24/27/28/30/31)
+  first), DSN-0006 Default chip, DSN-0011/12/07 empty-state and offline art cut out to transparent (owner chose "Remove background"; Figma 231:58), seed rows record the real file type; DSN-0021 order rows show the pattern and drop empty parts; DSN-0030 queue time fits one line; A03/A10/A15/A16/A20 Figma-matching done 2026-12-18 (see below)
+
+Owner request 2026-12-18 (new APIs where the Figma frames needed them, 100% tests, e2e):
+- [x] A03/A12 licence types: issuer, asks number / asks expiry, services that use them, on/off
+  switch in the table (`catalog/0011`, `verification/0005`); partner form hides what a type does not ask
+- [x] A05 section cards name their assigned reviewers; Partners/Customers switch (agent branch, merged)
+- [x] A15 card size per tile (`catalog/0012`), Reset and Publish order under the preview
+- [x] A16 campaigns: up to 5 areas, `{first_name}` `{months_since_last}` `{area}`, live "≈ N match"
+  and "What X sees in Inbox" preview, drafts that reopen, change and delete (`notification/0003`,
+  `POST preview`, `PUT`/`DELETE /v1/admin/campaigns/{id}`); `CampaignJourney` e2e
+- [x] A20 Catalog and Library tabs with a level filter
+- [x] A10 scheduled orders as a table; A01 menu adds Photo review, renames Activities and Inbox & offers
+  (Insights kept so no section is lost)
+- [ ] Production: rehearsed the five migrations on Neon branch `migrate-rehearsal-2026-12-18`;
+  apply to production once CI is green, then the owner deploys Render
+- Not built: configurable licence reminder days and expiry policy stay fixed (30/7/1 days, then weekly)
 
 Owner request 2026-12-17:
 - [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)
