@@ -28,7 +28,8 @@ class CampaignDraft {
     areas = [...?i.areas];
     idle = i.idleDays?.toString() ?? '';
     push = i.push ?? false;
-    sendAt = i.sendAt?.toLocal();
+    // A draft is stamped with when it was saved, not when it should go out.
+    sendAt = c.status == CampaignStatusEnum.draft ? null : i.sendAt?.toLocal();
   }
 
   /// The campaign being changed; null for a new one.

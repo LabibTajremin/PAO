@@ -15,11 +15,16 @@ public sealed class CampaignJourney : Journey
         discountPercent = 20,
         audience = "one",
         customerId,
-        draft = draft ? true : (bool?)null,
+        draft,
     };
 
-    private static async Task<bool> InInbox(Session c, string title) =>
-        List((await Get("/v1/customer/inbox", c)).Expect(200)["items"]).Any(m => Str(m["title"]) == title);
+    // The worker sends due campaigns once a minute, so the inbox is asked every few
+    // seconds rather than at Eventually's pace, which the customer rate limit refuses.
+    private static async Task<bool> InInbox(Session c, string title)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        return List((await Get("/v1/customer/inbox", c)).Expect(200)["items"]).Any(m => Str(m["title"]) == title);
+    }
 
     [Fact]
     public async Task Campaign_a_draft_is_previewed_sent_to_the_inbox_and_then_locked()
@@ -33,7 +38,8 @@ public sealed class CampaignJourney : Journey
 
         var draft = (await Send("POST", "/v1/admin/campaigns", Offer(c.Id!, draft: true), admin)).Expect(201);
         var id = Str(draft["id"]);
-        Has(draft, ("status", "draft"), ("draft", true));
+        Has(draft, ("status", "draft"));
+        Has(Obj(draft["input"]), ("draft", true));
         var gone = (await Send("POST", "/v1/admin/campaigns", Offer(c.Id!, draft: true), admin)).Expect(201);
         Assert.Equal(204, (await Send("DELETE", $"/v1/admin/campaigns/{Str(gone["id"])}", null, admin)).Status);
 

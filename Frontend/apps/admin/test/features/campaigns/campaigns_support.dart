@@ -25,9 +25,15 @@ class FakeCampaigns implements CampaignsRepository {
 
   List<CampaignInput> get sent => [for (final c in items) c.input];
 
+  // Like the server, a draft is stamped with when it was saved.
   Campaign _stored(String id, CampaignInput input) => Campaign(
     id: id,
-    input: input,
+    input: input.draft ?? false
+        ? CampaignInput.fromJson({
+            ...input.toJson(),
+            'sendAt': DateTime.utc(2026, 10, 9).toIso8601String(),
+          })
+        : input,
     status: input.draft ?? false
         ? CampaignStatusEnum.draft
         : CampaignStatusEnum.scheduled,

@@ -75,7 +75,7 @@ void main() {
           push: true,
           sendAt: at,
         ),
-        status: CampaignStatusEnum.draft,
+        status: CampaignStatusEnum.scheduled,
         recipients: 0,
         createdAt: at,
       ),

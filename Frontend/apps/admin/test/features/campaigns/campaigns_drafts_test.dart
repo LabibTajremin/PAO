@@ -98,6 +98,9 @@ void main() {
     expect(_field('{first_name}, 20% off'), findsNothing);
     await tapOn(tester, '{first_name}, 20% off');
     expect(_field('{first_name}, 20% off'), findsOneWidget);
+    await tapOn(tester, 'Save draft');
+    expect(repo.updated['k0']?.sendAt, isNull);
+    await tapOn(tester, '{first_name}, 20% off');
     await typeInto(tester, 'Title', 'Changed');
     await tapOn(tester, 'Send now');
     expect(repo.updated['k0']?.title, 'Changed');
