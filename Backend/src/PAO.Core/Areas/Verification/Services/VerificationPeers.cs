@@ -1,8 +1,10 @@
 using PAO.Core.Areas.Admin.Services.Shared;
 using PAO.Core.Areas.Catalog.Services.Shared;
+using PAO.Core.Areas.Identity.Services.Shared;
 using PAO.Core.Areas.Media.Services.Shared;
 using PAO.Core.Areas.Merchant.Services.Shared;
 using PAO.Lib.Areas.Catalog;
+using PAO.Lib.Areas.Identity;
 using PAO.Lib.Areas.Media;
 using PAO.Lib.Areas.Merchant;
 using PAO.Lib.Areas.Verification;
@@ -28,6 +30,10 @@ public sealed class VerificationPeers(IServiceProvider services)
         services.GetService<IMerchantSharedService>() ?? throw new DomainException(VerificationReasons.NotFound);
 
     private IMediaSharedService Media => services.GetRequiredService<IMediaSharedService>();
+
+    /// <summary>The admins who may sign in, with their roles.</summary>
+    public Task<IReadOnlyList<AdminMember>> Admins(CancellationToken cancellationToken) =>
+        services.GetRequiredService<IIdentitySharedService>().ActiveAdmins(cancellationToken);
 
     /// <summary>The merchant's profile; throws `verification.provider_not_found` for an unknown one.</summary>
     public Task<MerchantProfile> Merchant(Guid id, CancellationToken cancellationToken) =>

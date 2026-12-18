@@ -2113,6 +2113,30 @@ class AdminL10nBn extends AdminL10n {
   }
 
   @override
+  String verifySectionReviewers(String name, int others) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: ' +$others',
+      zero: '',
+    );
+    return '$name$_temp0';
+  }
+
+  @override
+  String get verifySectionUnassigned => 'কাউকে দেওয়া হয়নি';
+
+  @override
+  String get verifyAudiencePartners => 'পার্টনার';
+
+  @override
+  String get verifyAudienceCustomers => 'কাস্টমার';
+
+  @override
+  String get verifyCustomersNone =>
+      'কাস্টমাররা কোনো ডকুমেন্ট পাঠান না। সাইন ইনের সময় ফোন কোড দিয়েই তাঁদের যাচাই হয়, তাই এখানে দেখার কিছু নেই।';
+
+  @override
   String get verifyClaimNext => 'পরেরটি নিন';
 
   @override
@@ -2637,6 +2661,30 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get illustrationsSearch => 'ক্যাটাগরি, সার্ভিস বা সাব-সার্ভিস খুঁজুন';
+
+  @override
+  String illustrationsTabCatalog(int count) {
+    return 'ক্যাটালগ ($count)';
+  }
+
+  @override
+  String illustrationsTabLibrary(int count) {
+    return 'লাইব্রেরি ($count)';
+  }
+
+  @override
+  String get illustrationsAllLevels => 'সব লেভেল';
+
+  @override
+  String illustrationsUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি আইটেমে ব্যবহার হচ্ছে',
+      zero: 'এখনো ব্যবহার হয়নি',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get illustrationsCategory => 'ক্যাটাগরি';

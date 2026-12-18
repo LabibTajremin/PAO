@@ -2129,6 +2129,30 @@ class AdminL10nEn extends AdminL10n {
   }
 
   @override
+  String verifySectionReviewers(String name, int others) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: ' +$others',
+      zero: '',
+    );
+    return '$name$_temp0';
+  }
+
+  @override
+  String get verifySectionUnassigned => 'Unassigned';
+
+  @override
+  String get verifyAudiencePartners => 'Partners';
+
+  @override
+  String get verifyAudienceCustomers => 'Customers';
+
+  @override
+  String get verifyCustomersNone =>
+      'Customers do not send documents. They are checked by the phone code when they sign in, so there is nothing to review here.';
+
+  @override
   String get verifyClaimNext => 'Claim next';
 
   @override
@@ -2659,6 +2683,31 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get illustrationsSearch => 'Search category, service or sub-service';
+
+  @override
+  String illustrationsTabCatalog(int count) {
+    return 'Catalog ($count)';
+  }
+
+  @override
+  String illustrationsTabLibrary(int count) {
+    return 'Library ($count)';
+  }
+
+  @override
+  String get illustrationsAllLevels => 'All levels';
+
+  @override
+  String illustrationsUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used by $count items',
+      one: 'Used by 1 item',
+      zero: 'Not used yet',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get illustrationsCategory => 'Category';

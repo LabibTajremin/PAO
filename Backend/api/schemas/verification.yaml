@@ -52,12 +52,22 @@ VerificationQueue:
     nextCursor: { $ref: "./common.yaml#/PageCursor" }
 VerificationSection:
   type: object
-  required: [itemType, pending, unclaimed]
+  required: [itemType, pending, unclaimed, reviewers]
   properties:
     itemType: { $ref: "#/ItemType" }
     pending: { type: integer, description: Partners waiting for this section. }
     unclaimed: { type: integer, description: "Of those, the ones no other reviewer holds." }
     oldestSubmittedAt: { type: string, format: date-time }
+    reviewers:
+      type: array
+      items: { $ref: "#/SectionReviewer" }
+      description: "Admins whose roles open this section but not every section, by name; empty means unassigned."
+SectionReviewer:
+  type: object
+  required: [id, name]
+  properties:
+    id: { type: string, format: uuid }
+    name: { type: string, description: "The admin's name, or email when unnamed." }
 VerificationSections:
   type: object
   required: [items]

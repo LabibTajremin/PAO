@@ -28,7 +28,12 @@ class QueuePage extends StatefulWidget {
   State<QueuePage> createState() => _QueuePageState();
 }
 
+/// Who the queue is about. Only partners send documents; customers are
+/// checked by phone code, so their side explains that instead of a table.
+enum _Audience { partners, customers }
+
 class _QueuePageState extends State<QueuePage> {
+  _Audience _audience = _Audience.partners;
   ItemType? _item;
   String _text = '';
 
@@ -48,42 +53,66 @@ class _QueuePageState extends State<QueuePage> {
           ),
         ],
       ),
-      SectionStrip(
-        repo: widget.repo,
-        selected: _item,
-        onSelect: (item) => setState(() => _item = item),
-        onClaim: _claim,
-      ),
-      Expanded(
-        child: BlocProvider(
-          key: ValueKey((_item, _text)),
-          create: (_) => PagedCubit<VerificationQueueItem>(
-            (cursor) => widget.repo.queue(
-              itemType: _item,
-              text: _text.isEmpty ? null : _text,
-              cursor: cursor,
-            ),
-          ).loading(),
-          child: PagedTable<VerificationQueueItem>(
-            header: [
-              FilterBar(
-                search: (text) => setState(() => _text = text.trim()),
-                searchHint: context.t.verifySearchHint,
-              ),
-            ],
-            columns: _columns(context),
-            empty: _text.isEmpty
-                ? PaoEmptyState(
-                    icon: Icons.task_alt,
-                    title: context.t.verifyQueueEmpty,
-                  )
-                : const NoMatch(),
-            onOpen: (row) => context.go(Routes.reviewOf(row.providerId)),
-          ),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: PaoSegmented<_Audience>(
+          segments: {
+            _Audience.partners: context.t.verifyAudiencePartners,
+            _Audience.customers: context.t.verifyAudienceCustomers,
+          },
+          selected: _audience,
+          onChanged: (a) => setState(() => _audience = a),
         ),
       ),
+      const SizedBox(height: PaoSpace.lg),
+      if (_audience == _Audience.customers)
+        Expanded(
+          child: PaoEmptyState(
+            icon: Icons.phone_iphone,
+            title: context.t.verifyCustomersNone,
+          ),
+        )
+      else
+        ..._partners(context),
     ],
   );
+
+  List<Widget> _partners(BuildContext context) => [
+    SectionStrip(
+      repo: widget.repo,
+      selected: _item,
+      onSelect: (item) => setState(() => _item = item),
+      onClaim: _claim,
+    ),
+    Expanded(
+      child: BlocProvider(
+        key: ValueKey((_item, _text)),
+        create: (_) => PagedCubit<VerificationQueueItem>(
+          (cursor) => widget.repo.queue(
+            itemType: _item,
+            text: _text.isEmpty ? null : _text,
+            cursor: cursor,
+          ),
+        ).loading(),
+        child: PagedTable<VerificationQueueItem>(
+          header: [
+            FilterBar(
+              search: (text) => setState(() => _text = text.trim()),
+              searchHint: context.t.verifySearchHint,
+            ),
+          ],
+          columns: _columns(context),
+          empty: _text.isEmpty
+              ? PaoEmptyState(
+                  icon: Icons.task_alt,
+                  title: context.t.verifyQueueEmpty,
+                )
+              : const NoMatch(),
+          onOpen: (row) => context.go(Routes.reviewOf(row.providerId)),
+        ),
+      ),
+    ),
+  ];
 
   // "Claim next" opens the claimed provider; an empty section says so.
   Future<void> _claim(ItemType type) async {

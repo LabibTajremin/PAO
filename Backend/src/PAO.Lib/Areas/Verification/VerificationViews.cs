@@ -131,6 +131,20 @@ public sealed record VerificationSectionView
     /// <summary>The oldest waiting submission (ISO 8601), when any wait.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? OldestSubmittedAt { get; init; }
+    /// <summary>
+    /// The admins whose roles open just this section and not every one, by name; empty when
+    /// only super admins could review it, which the console shows as unassigned.
+    /// </summary>
+    public IReadOnlyList<SectionReviewer> Reviewers { get; init; } = [];
+}
+
+/// <summary>An admin a section is assigned to.</summary>
+public sealed record SectionReviewer
+{
+    /// <summary>The admin's account.</summary>
+    public required Guid Id { get; init; }
+    /// <summary>The admin's name, or email when unnamed.</summary>
+    public required string Name { get; init; }
 }
 
 /// <summary>The API shape of `VerificationSections`: the sections the reviewer holds.</summary>

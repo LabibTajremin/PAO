@@ -2876,6 +2876,34 @@
       }
     }
   },
+  "verifySectionReviewers": "{name}{others, plural, =0{} other{ +{others}}}",
+  "@verifySectionReviewers": {
+    "description": "A05 section card: the first admin the section is assigned to and how many more",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "others": {
+        "type": "int"
+      }
+    }
+  },
+  "verifySectionUnassigned": "Unassigned",
+  "@verifySectionUnassigned": {
+    "description": "A05 section card when no admin's role opens just this section"
+  },
+  "verifyAudiencePartners": "Partners",
+  "@verifyAudiencePartners": {
+    "description": "A05 switch: partner document checks"
+  },
+  "verifyAudienceCustomers": "Customers",
+  "@verifyAudienceCustomers": {
+    "description": "A05 switch: customer checks"
+  },
+  "verifyCustomersNone": "Customers do not send documents. They are checked by the phone code when they sign in, so there is nothing to review here.",
+  "@verifyCustomersNone": {
+    "description": "A05 Customers tab: why it is empty"
+  },
   "verifyClaimNext": "Claim next",
   "@verifyClaimNext": {
     "description": "A17 section card action"
@@ -3594,6 +3622,37 @@
   "illustrationsSearch": "Search category, service or sub-service",
   "@illustrationsSearch": {
     "description": "A20 service illustrations"
+  },
+  "illustrationsTabCatalog": "Catalog ({count})",
+  "@illustrationsTabCatalog": {
+    "description": "A20 tab: every category, service and sub-service",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "illustrationsTabLibrary": "Library ({count})",
+  "@illustrationsTabLibrary": {
+    "description": "A20 tab: every illustration the apps ship",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "illustrationsAllLevels": "All levels",
+  "@illustrationsAllLevels": {
+    "description": "A20 level filter: no filter"
+  },
+  "illustrationsUsedBy": "{count, plural, =0{Not used yet} =1{Used by 1 item} other{Used by {count} items}}",
+  "@illustrationsUsedBy": {
+    "description": "A20 library tile: how many catalog items draw this illustration",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "illustrationsCategory": "Category",
   "@illustrationsCategory": {
