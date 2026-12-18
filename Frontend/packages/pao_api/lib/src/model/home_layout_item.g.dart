@@ -17,6 +17,8 @@ abstract class _$HomeLayoutItemCWProxy {
 
   HomeLayoutItem subtitle(LocalizedText? subtitle);
 
+  HomeLayoutItem size(HomeTileSize? size);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `HomeLayoutItem(...).copyWith.fieldName(value)`.
@@ -31,6 +33,7 @@ abstract class _$HomeLayoutItemCWProxy {
     HomeBadge? badge,
     LocalizedText? title,
     LocalizedText? subtitle,
+    HomeTileSize? size,
   });
 }
 
@@ -56,6 +59,9 @@ class _$HomeLayoutItemCWProxyImpl implements _$HomeLayoutItemCWProxy {
   @override
   HomeLayoutItem subtitle(LocalizedText? subtitle) => call(subtitle: subtitle);
 
+  @override
+  HomeLayoutItem size(HomeTileSize? size) => call(size: size);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `HomeLayoutItem(...).copyWith.fieldName(value)`.
@@ -71,6 +77,7 @@ class _$HomeLayoutItemCWProxyImpl implements _$HomeLayoutItemCWProxy {
     Object? badge = const $CopyWithPlaceholder(),
     Object? title = const $CopyWithPlaceholder(),
     Object? subtitle = const $CopyWithPlaceholder(),
+    Object? size = const $CopyWithPlaceholder(),
   }) {
     return HomeLayoutItem(
       key: key == const $CopyWithPlaceholder() || key == null
@@ -93,6 +100,10 @@ class _$HomeLayoutItemCWProxyImpl implements _$HomeLayoutItemCWProxy {
           ? _value.subtitle
           // ignore: cast_nullable_to_non_nullable
           : subtitle as LocalizedText?,
+      size: size == const $CopyWithPlaceholder()
+          ? _value.size
+          // ignore: cast_nullable_to_non_nullable
+          : size as HomeTileSize?,
     );
   }
 }
@@ -129,6 +140,10 @@ HomeLayoutItem _$HomeLayoutItemFromJson(
       (v) =>
           v == null ? null : LocalizedText.fromJson(v as Map<String, dynamic>),
     ),
+    size: $checkedConvert(
+      'size',
+      (v) => $enumDecodeNullable(_$HomeTileSizeEnumMap, v),
+    ),
   );
   return val;
 });
@@ -140,4 +155,11 @@ Map<String, dynamic> _$HomeLayoutItemToJson(HomeLayoutItem instance) =>
       'badge': ?instance.badge?.toJson(),
       'title': ?instance.title?.toJson(),
       'subtitle': ?instance.subtitle?.toJson(),
+      'size': ?_$HomeTileSizeEnumMap[instance.size],
     };
+
+const _$HomeTileSizeEnumMap = {
+  HomeTileSize.large: 'large',
+  HomeTileSize.medium: 'medium',
+  HomeTileSize.small: 'small',
+};

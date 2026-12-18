@@ -26,13 +26,14 @@ public sealed class HomeLayoutRepository(PaoDbContext db, IClock clock)
         var tb = rows.Select(r => r.TitleBn).ToArray();
         var se = rows.Select(r => r.SubtitleEn).ToArray();
         var sb = rows.Select(r => r.SubtitleBn).ToArray();
+        var sizes = rows.Select(r => r.Size).ToArray();
         await db.Database.ExecuteSqlAsync($"""
             INSERT INTO catalog.home_tiles (app, tile_key, ordinal, visible, badge_kind, badge_text_en, badge_text_bn,
-                title_en, title_bn, subtitle_en, subtitle_bn, updated_at)
-            SELECT {app}, k, o, v, b, e, n, te, tb, se, sb, {clock.Now}
+                title_en, title_bn, subtitle_en, subtitle_bn, size, updated_at)
+            SELECT {app}, k, o, v, b, e, n, te, tb, se, sb, z, {clock.Now}
             FROM unnest({keys}::text[], {ordinals}::int[], {visible}::boolean[], {kinds}::text[], {en}::text[], {bn}::text[],
-                {te}::text[], {tb}::text[], {se}::text[], {sb}::text[])
-                AS t(k, o, v, b, e, n, te, tb, se, sb)
+                {te}::text[], {tb}::text[], {se}::text[], {sb}::text[], {sizes}::text[])
+                AS t(k, o, v, b, e, n, te, tb, se, sb, z)
             """, cancellationToken);
     }
 }

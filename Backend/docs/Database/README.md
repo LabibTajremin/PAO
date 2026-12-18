@@ -84,6 +84,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0009_seed_state.sql` | `catalog.seed_state`: the last reference seed's fingerprint and time, so SEED_ON_START seeds only changed files and a reseed keeps admin edits (ADR-0056). |
 | `catalog/0010_home_tile_text.sql` | `catalog.home_tiles` gains the admin's own title and line under it in both languages, so tile text reaches every app without an update; seeds the partner home text of M15. |
 | `catalog/0011_licence_type_details.sql` | `catalog.licence_types` gains who issues it and whether partners type its number and end date (A12). |
+| `catalog/0012_home_tile_size.sql` | `catalog.home_tiles.size`: the card size the admin pinned (A15); null keeps the size the tile's place gives. |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |

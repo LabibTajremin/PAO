@@ -499,6 +499,7 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'HomeTile':
       return HomeTile.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HomeTileSize':
     case 'IconLibrary':
       return IconLibrary.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconLink':

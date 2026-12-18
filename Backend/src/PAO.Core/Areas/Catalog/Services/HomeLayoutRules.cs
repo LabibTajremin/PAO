@@ -25,10 +25,10 @@ public static class HomeLayoutRules
         return [.. stored, .. keys.Where(k => !placed.Contains(k)).Select(k => new HomeLayoutItem { Key = k, Visible = fresh })];
     }
 
-    /// <summary>The first seven visible tiles, sized by place.</summary>
+    /// <summary>The first seven visible tiles, at their pinned size or the one their place gives.</summary>
     public static HomeLayoutView Public(IReadOnlyList<HomeLayoutItem> items) => new()
     {
-        Tiles = [.. items.Where(i => i.Visible).Take(Shown).Select((i, n) => new HomeTileView { Key = i.Key, Size = SizeAt(n), Badge = i.Badge, Title = i.Title, Subtitle = i.Subtitle })],
+        Tiles = [.. items.Where(i => i.Visible).Take(Shown).Select((i, n) => new HomeTileView { Key = i.Key, Size = i.Size ?? SizeAt(n), Badge = i.Badge, Title = i.Title, Subtitle = i.Subtitle })],
     };
 
     /// <summary>`large` for places 1–2, `medium` for 3–4, `small` after.</summary>
@@ -43,7 +43,8 @@ public static class HomeLayoutRules
     public static bool IsValid(HomeLayoutInput input, IReadOnlyList<string> keys)
     {
         var known = keys.ToHashSet();
-        return input.Items.All(i => known.Contains(i.Key) && ValidBadge(i.Badge) && Fits(i.Title, 40) && Fits(i.Subtitle, 60))
+        return input.Items.All(i => known.Contains(i.Key) && ValidBadge(i.Badge) && Fits(i.Title, 40) && Fits(i.Subtitle, 60)
+                && (i.Size is null || HomeTileSizes.All.Contains(i.Size)))
             && input.Items.Select(i => i.Key).Distinct().Count() == input.Items.Count;
     }
 
@@ -62,6 +63,7 @@ public static class HomeLayoutRules
             TitleBn = i.Title?.Bn.Trim(),
             SubtitleEn = i.Subtitle?.En.Trim(),
             SubtitleBn = i.Subtitle?.Bn.Trim(),
+            Size = i.Size,
         })];
 
     private static bool ValidBadge(HomeBadge? badge) => badge is null
@@ -88,5 +90,6 @@ public static class HomeLayoutRules
         },
         Title = Pair(r.TitleEn, r.TitleBn),
         Subtitle = Pair(r.SubtitleEn, r.SubtitleBn),
+        Size = r.Size,
     };
 }

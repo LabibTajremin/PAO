@@ -141,6 +141,7 @@ lib/src/model/home_layout.dart
 lib/src/model/home_layout_input.dart
 lib/src/model/home_layout_item.dart
 lib/src/model/home_tile.dart
+lib/src/model/home_tile_size.dart
 lib/src/model/icon_library.dart
 lib/src/model/icon_link.dart
 lib/src/model/icon_upload.dart

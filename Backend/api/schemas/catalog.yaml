@@ -200,6 +200,10 @@ HomeLayoutItem:
     badge: { $ref: "#/HomeBadge" }
     title: { $ref: "./common.yaml#/LocalizedText", description: "The admin's title, 1–40 characters; absent keeps what the app derives." }
     subtitle: { $ref: "./common.yaml#/LocalizedText", description: "The admin's line under the title, 1–60 characters; absent keeps what the app derives." }
+    size: { $ref: "#/HomeTileSize", description: "The card size the admin pinned; absent sizes the tile by its place." }
+HomeTileSize:
+  type: string
+  enum: [large, medium, small]
 HomeLayoutInput:
   type: object
   required: [items]
@@ -210,7 +214,7 @@ HomeTile:
   required: [key, size]
   properties:
     key: { type: string }
-    size: { type: string, enum: [large, medium, small], description: "Places 1–2 large, 3–4 medium, 5–7 small." }
+    size: { type: string, enum: [large, medium, small], description: "The admin's pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small." }
     badge: { $ref: "#/HomeBadge" }
     title: { $ref: "./common.yaml#/LocalizedText", description: "The admin's title, 1–40 characters; absent keeps what the app derives." }
     subtitle: { $ref: "./common.yaml#/LocalizedText", description: "The admin's line under the title, 1–60 characters; absent keeps what the app derives." }
