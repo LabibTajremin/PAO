@@ -95,31 +95,32 @@ class _LicenceFormState extends State<LicenceForm> {
           const SizedBox(height: PaoSpace.md),
           PaoBanner(icon: Icons.auto_fix_high_outlined, message: t.licReadNote),
         ],
-        const SizedBox(height: PaoSpace.lg),
-        PaoTextField(
-          label: t.licNumber,
-          controller: _number,
-          onChanged: (_) => setState(() {}),
-        ),
-        const SizedBox(height: PaoSpace.md),
-        DateField(
-          label: t.licExpiry,
-          value: s.expiresOn,
-          onChanged: cubit.expiry,
-          first: DateTime(now.year, now.month, now.day),
-          last: DateTime(now.year + 20),
-        ),
+        if (widget.licence.asksNumber) ...[
+          const SizedBox(height: PaoSpace.lg),
+          PaoTextField(
+            label: t.licNumber,
+            controller: _number,
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+        if (widget.licence.asksExpiry) ...[
+          const SizedBox(height: PaoSpace.md),
+          DateField(
+            label: t.licExpiry,
+            value: s.expiresOn,
+            onChanged: cubit.expiry,
+            first: DateTime(now.year, now.month, now.day),
+            last: DateTime(now.year + 20),
+          ),
+        ],
         if (failure != null)
           Text(failure, style: TextStyle(color: context.pao.dangerInk)),
         const SizedBox(height: PaoSpace.xl),
         PaoButton(
           label: t.licSend,
           loading: s.saving,
-          onPressed:
-              s.uploaded &&
-                  _number.text.trim().isNotEmpty &&
-                  s.expiresOn != null
-              ? () => cubit.save(widget.licence.serviceId, _number.text)
+          onPressed: cubit.ready(widget.licence, _number.text)
+              ? () => cubit.save(widget.licence, _number.text)
               : null,
         ),
       ],

@@ -2270,6 +2270,20 @@ class AdminL10nEn extends AdminL10n {
   String get catalogLicenceType => 'Licence type';
 
   @override
+  String catalogLicenceGives(String items) {
+    return 'Partners send: $items';
+  }
+
+  @override
+  String get catalogLicencePhotos => 'photos';
+
+  @override
+  String get catalogLicenceNumberItem => 'licence number';
+
+  @override
+  String get catalogLicenceExpiryItem => 'expiry date';
+
+  @override
   String get licenceTypesOpen => 'Licence types';
 
   @override
@@ -2296,10 +2310,42 @@ class AdminL10nEn extends AdminL10n {
       'Turn off to stop new services using it; partners keep their licences.';
 
   @override
-  String get licenceTypeOn => 'In use';
+  String get licenceTypeIssuedBy => 'Issued by';
 
   @override
-  String get licenceTypeOff => 'Off';
+  String get licenceTypeNumber => 'Number';
+
+  @override
+  String get licenceTypeExpiry => 'Expiry';
+
+  @override
+  String get licenceTypeUsedBy => 'Used by';
+
+  @override
+  String get licenceTypeEnabled => 'Enabled';
+
+  @override
+  String get licenceTypeYes => 'Yes';
+
+  @override
+  String get licenceTypeNo => 'No';
+
+  @override
+  String get licenceTypeUnused => 'Not used yet';
+
+  @override
+  String get licenceTypeAsksNumber => 'Ask for licence number';
+
+  @override
+  String get licenceTypeAsksNumberHint =>
+      'Partners type it; admins check it against the photos.';
+
+  @override
+  String get licenceTypeAsksExpiry => 'Ask for expiry date';
+
+  @override
+  String get licenceTypeAsksExpiryHint =>
+      'Needed for reminders and the “Licence expired” label.';
 
   @override
   String get licenceReviewTitle => 'Licences';

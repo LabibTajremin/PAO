@@ -24,8 +24,18 @@ class CatalogPage extends StatelessWidget {
   final AppServices services;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => CatalogCubit(ApiCatalogRepository(services.api)).loading(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) =>
+            CatalogCubit(ApiCatalogRepository(services.api)).loading(),
+      ),
+      BlocProvider(
+        create: (_) => LoadCubit<List<LicenceType>>(
+          ApiCatalogRepository(services.api).licenceTypes,
+        ).loading(),
+      ),
+    ],
     child: BlocBuilder<CatalogCubit, ViewState<CatalogTree>>(
       builder: (context, state) {
         final cubit = context.read<CatalogCubit>();
@@ -91,6 +101,13 @@ class CatalogPage extends StatelessWidget {
   Widget _tree(BuildContext context, CatalogCubit cubit, CatalogTree tree) {
     final categories = [...tree.categories]
       ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    // The tree still shows while the types load or fail; only names wait.
+    final licences = switch (context
+        .watch<LoadCubit<List<LicenceType>>>()
+        .state) {
+      ViewData(:final data) => {for (final l in data) l.id: l.name},
+      _ => const <String, LocalizedText>{},
+    };
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(
         PaoSpace.xxl,
@@ -103,6 +120,7 @@ class CatalogPage extends StatelessWidget {
       itemBuilder: (context, i) => CategoryTile(
         category: categories[i],
         onEdit: () => _edit(context, cubit, categories[i]),
+        licences: licences,
       ),
     );
   }

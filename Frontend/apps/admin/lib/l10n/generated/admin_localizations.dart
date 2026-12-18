@@ -4243,6 +4243,30 @@ abstract class AdminL10n {
   /// **'Licence type'**
   String get catalogLicenceType;
 
+  /// What partners hand in for the chosen licence type.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners send: {items}'**
+  String catalogLicenceGives(String items);
+
+  /// Item in the catalogLicenceGives list.
+  ///
+  /// In en, this message translates to:
+  /// **'photos'**
+  String get catalogLicencePhotos;
+
+  /// Item in the catalogLicenceGives list.
+  ///
+  /// In en, this message translates to:
+  /// **'licence number'**
+  String get catalogLicenceNumberItem;
+
+  /// Item in the catalogLicenceGives list.
+  ///
+  /// In en, this message translates to:
+  /// **'expiry date'**
+  String get catalogLicenceExpiryItem;
+
   /// Licences per service (P31, ADR-0050)
   ///
   /// In en, this message translates to:
@@ -4291,17 +4315,77 @@ abstract class AdminL10n {
   /// **'Turn off to stop new services using it; partners keep their licences.'**
   String get licenceTypeActiveHint;
 
-  /// Licences per service (P31, ADR-0050)
+  /// Licence type details (A12, DSN-0024)
   ///
   /// In en, this message translates to:
-  /// **'In use'**
-  String get licenceTypeOn;
+  /// **'Issued by'**
+  String get licenceTypeIssuedBy;
 
-  /// Licences per service (P31, ADR-0050)
+  /// Licence type details (A12, DSN-0024)
   ///
   /// In en, this message translates to:
-  /// **'Off'**
-  String get licenceTypeOff;
+  /// **'Number'**
+  String get licenceTypeNumber;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get licenceTypeExpiry;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Used by'**
+  String get licenceTypeUsedBy;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get licenceTypeEnabled;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get licenceTypeYes;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get licenceTypeNo;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet'**
+  String get licenceTypeUnused;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for licence number'**
+  String get licenceTypeAsksNumber;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Partners type it; admins check it against the photos.'**
+  String get licenceTypeAsksNumberHint;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for expiry date'**
+  String get licenceTypeAsksExpiry;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for reminders and the “Licence expired” label.'**
+  String get licenceTypeAsksExpiryHint;
 
   /// Licence review (A13, ADR-0050)
   ///

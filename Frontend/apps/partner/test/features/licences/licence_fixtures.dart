@@ -20,11 +20,15 @@ Map<String, Object?> licenceJson({
   String? number = 'DK0123456L00001',
   String? expiresOn = '2028-01-14',
   String? reason,
+  bool asksNumber = true,
+  bool asksExpiry = true,
 }) => {
   'serviceId': serviceId,
   'serviceName': named(service),
   'requirement': requirement,
   'licenceName': named(name),
+  'asksNumber': asksNumber,
+  'asksExpiry': asksExpiry,
   'status': status,
   'expired': expired,
   'number': ?number,
@@ -39,12 +43,16 @@ Licence licence({
   String? expiresOn = '2028-01-14',
   String status = 'approved',
   String? number = 'DK0123456L00001',
+  bool asksNumber = true,
+  bool asksExpiry = true,
 }) => Licence.fromJson(
   licenceJson(
     expired: expired,
     expiresOn: expiresOn,
     status: status,
     number: number,
+    asksNumber: asksNumber,
+    asksExpiry: asksExpiry,
   ),
 );
 

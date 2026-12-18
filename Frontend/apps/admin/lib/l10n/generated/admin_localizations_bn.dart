@@ -2252,6 +2252,20 @@ class AdminL10nBn extends AdminL10n {
   String get catalogLicenceType => 'লাইসেন্সের ধরন';
 
   @override
+  String catalogLicenceGives(String items) {
+    return 'পার্টনার দেবেন: $items';
+  }
+
+  @override
+  String get catalogLicencePhotos => 'ছবি';
+
+  @override
+  String get catalogLicenceNumberItem => 'লাইসেন্স নম্বর';
+
+  @override
+  String get catalogLicenceExpiryItem => 'মেয়াদ শেষের তারিখ';
+
+  @override
   String get licenceTypesOpen => 'লাইসেন্সের ধরন';
 
   @override
@@ -2278,10 +2292,42 @@ class AdminL10nBn extends AdminL10n {
       'বন্ধ করলে নতুন সেবা এটি ব্যবহার করবে না; পার্টনারদের লাইসেন্স থেকে যাবে।';
 
   @override
-  String get licenceTypeOn => 'চালু';
+  String get licenceTypeIssuedBy => 'ইস্যুকারী';
 
   @override
-  String get licenceTypeOff => 'বন্ধ';
+  String get licenceTypeNumber => 'নম্বর';
+
+  @override
+  String get licenceTypeExpiry => 'মেয়াদ';
+
+  @override
+  String get licenceTypeUsedBy => 'যেখানে লাগে';
+
+  @override
+  String get licenceTypeEnabled => 'চালু';
+
+  @override
+  String get licenceTypeYes => 'হ্যাঁ';
+
+  @override
+  String get licenceTypeNo => 'না';
+
+  @override
+  String get licenceTypeUnused => 'এখনো কোথাও লাগে না';
+
+  @override
+  String get licenceTypeAsksNumber => 'লাইসেন্স নম্বর চাওয়া হবে';
+
+  @override
+  String get licenceTypeAsksNumberHint =>
+      'পার্টনার নম্বর লেখেন; অ্যাডমিন ছবির সাথে মিলিয়ে দেখেন।';
+
+  @override
+  String get licenceTypeAsksExpiry => 'মেয়াদের তারিখ চাওয়া হবে';
+
+  @override
+  String get licenceTypeAsksExpiryHint =>
+      'মনে করিয়ে দেওয়া আর “লাইসেন্সের মেয়াদ শেষ” লেবেলের জন্য লাগে।';
 
   @override
   String get licenceReviewTitle => 'লাইসেন্স';

@@ -20,6 +20,8 @@ Map<String, Object?> licenceJson({
   'serviceName': {'en': 'Electrician $service', 'bn': 'ইলেকট্রিশিয়ান'},
   'requirement': 'required',
   'licenceName': {'en': 'Electrical licence', 'bn': 'বৈদ্যুতিক লাইসেন্স'},
+  'asksNumber': true,
+  'asksExpiry': true,
   'status': status,
   'expired': expired,
   'number': ?number,

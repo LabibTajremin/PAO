@@ -3054,6 +3054,27 @@
   "@catalogLicenceType": {
     "description": "Licences per service (P31, ADR-0050)"
   },
+  "catalogLicenceGives": "Partners send: {items}",
+  "@catalogLicenceGives": {
+    "description": "What partners hand in for the chosen licence type.",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogLicencePhotos": "photos",
+  "@catalogLicencePhotos": {
+    "description": "Item in the catalogLicenceGives list."
+  },
+  "catalogLicenceNumberItem": "licence number",
+  "@catalogLicenceNumberItem": {
+    "description": "Item in the catalogLicenceGives list."
+  },
+  "catalogLicenceExpiryItem": "expiry date",
+  "@catalogLicenceExpiryItem": {
+    "description": "Item in the catalogLicenceGives list."
+  },
   "licenceTypesOpen": "Licence types",
   "@licenceTypesOpen": {
     "description": "Licences per service (P31, ADR-0050)"
@@ -3086,13 +3107,53 @@
   "@licenceTypeActiveHint": {
     "description": "Licences per service (P31, ADR-0050)"
   },
-  "licenceTypeOn": "In use",
-  "@licenceTypeOn": {
-    "description": "Licences per service (P31, ADR-0050)"
+  "licenceTypeIssuedBy": "Issued by",
+  "@licenceTypeIssuedBy": {
+    "description": "Licence type details (A12, DSN-0024)"
   },
-  "licenceTypeOff": "Off",
-  "@licenceTypeOff": {
-    "description": "Licences per service (P31, ADR-0050)"
+  "licenceTypeNumber": "Number",
+  "@licenceTypeNumber": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeExpiry": "Expiry",
+  "@licenceTypeExpiry": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeUsedBy": "Used by",
+  "@licenceTypeUsedBy": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeEnabled": "Enabled",
+  "@licenceTypeEnabled": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeYes": "Yes",
+  "@licenceTypeYes": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeNo": "No",
+  "@licenceTypeNo": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeUnused": "Not used yet",
+  "@licenceTypeUnused": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeAsksNumber": "Ask for licence number",
+  "@licenceTypeAsksNumber": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeAsksNumberHint": "Partners type it; admins check it against the photos.",
+  "@licenceTypeAsksNumberHint": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeAsksExpiry": "Ask for expiry date",
+  "@licenceTypeAsksExpiry": {
+    "description": "Licence type details (A12, DSN-0024)"
+  },
+  "licenceTypeAsksExpiryHint": "Needed for reminders and the “Licence expired” label.",
+  "@licenceTypeAsksExpiryHint": {
+    "description": "Licence type details (A12, DSN-0024)"
   },
   "licenceReviewTitle": "Licences",
   "@licenceReviewTitle": {

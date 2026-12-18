@@ -100,13 +100,14 @@ void main() {
     final reader = FakeLicenceReader()
       ..details = LicenceDetails(number: 'X1', expiresOn: DateTime(2029, 5, 2));
     final cubit = LicenceFormCubit(repo, reader);
+    final open = licence(status: 'missing', number: null);
     await cubit.add(null);
     expect(cubit.state.photos, isEmpty);
     final first = cubit.add(tinyPng);
     await pumpEventQueue();
     expect(cubit.state.read?.number, 'X1');
     expect(cubit.state.expiresOn, DateTime(2029, 5, 2));
-    await cubit.save(licenceServiceId, 'X1');
+    await cubit.save(open, 'X1');
     expect(repo.saved, isEmpty, reason: 'the photo is still uploading');
     repo.uploads.single.complete('m1');
     await first;
@@ -123,12 +124,12 @@ void main() {
     await again;
 
     cubit.expiry(DateTime(2030));
-    await cubit.save(licenceServiceId, '  ');
+    await cubit.save(open, '  ');
     expect(repo.saved, isEmpty);
     repo.saveError = const NetworkFailure();
-    await cubit.save(licenceServiceId, ' X2 ');
+    await cubit.save(open, ' X2 ');
     expect(cubit.state.failure, isA<NetworkFailure>());
-    await cubit.save(licenceServiceId, ' X2 ');
+    await cubit.save(open, ' X2 ');
     final (id, input) = repo.saved.single;
     expect(
       (id, input.number, input.expiresOn),
@@ -136,6 +137,28 @@ void main() {
     );
     expect(input.mediaIds, ['m1', 'm2']);
     expect(cubit.state.done, isTrue);
+    await cubit.close();
+  });
+
+  test('a type that asks only for photos sends no number or date', () async {
+    final repo = FakeLicenceRepository();
+    final cubit = LicenceFormCubit(repo, FakeLicenceReader());
+    final photosOnly = licence(
+      status: 'missing',
+      number: null,
+      expiresOn: null,
+      asksNumber: false,
+      asksExpiry: false,
+    );
+    final adding = cubit.add(tinyPng);
+    await pumpEventQueue();
+    repo.uploads.single.complete('m1');
+    await adding;
+    cubit.expiry(DateTime(2030));
+    expect(cubit.ready(photosOnly, ''), isTrue);
+    await cubit.save(photosOnly, 'ignored');
+    final (_, input) = repo.saved.single;
+    expect((input.number, input.expiresOn), (null, null));
     await cubit.close();
   });
 

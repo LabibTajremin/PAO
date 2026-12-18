@@ -10,7 +10,15 @@ import 'package:pao_ui/pao_ui.dart';
 /// One category of the tree with its services and their sub-services.
 class CategoryTile extends StatelessWidget {
   /// Creates the tile.
-  const CategoryTile({required this.category, required this.onEdit, super.key});
+  const CategoryTile({
+    required this.category,
+    required this.onEdit,
+    this.licences = const {},
+    super.key,
+  });
+
+  /// Licence type names by id, for each service's licence line.
+  final Map<String, LocalizedText> licences;
 
   /// The category.
   final Category category;
@@ -52,7 +60,8 @@ class CategoryTile extends StatelessWidget {
           ],
         ),
         children: [
-          for (final s in category.services) _ServiceRow(service: s),
+          for (final s in category.services)
+            _ServiceRow(service: s, licences: licences),
           _AddService(categoryId: category.id),
         ],
       ),
@@ -81,7 +90,9 @@ class _AddService extends StatelessWidget {
 }
 
 class _ServiceRow extends StatelessWidget {
-  const _ServiceRow({required this.service});
+  const _ServiceRow({required this.service, required this.licences});
+
+  final Map<String, LocalizedText> licences;
 
   final Service service;
 
@@ -100,8 +111,11 @@ class _ServiceRow extends StatelessWidget {
           ),
           title: Text(context.local(service.name)),
           subtitle: Text(
-            '${modelLabel(t, service.serviceModel)} · '
-            '${levelName(t, service.requiredLevel)}',
+            [
+              modelLabel(t, service.serviceModel),
+              levelName(t, service.requiredLevel),
+              ?_licence(context),
+            ].join(' · '),
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
@@ -115,6 +129,20 @@ class _ServiceRow extends StatelessWidget {
         for (final sub in subs) _SubServiceLine(sub: sub),
       ],
     );
+  }
+
+  /// "Licence: Required (Electrical licence)", or null when none is asked.
+  String? _licence(BuildContext context) {
+    final t = context.t;
+    final rule = switch (service.licenceRequirement) {
+      LicenceRequirement.required_ => t.catalogLicenceRequired,
+      LicenceRequirement.optional => t.catalogLicenceOptional,
+      _ => null,
+    };
+    if (rule == null) return null;
+    final name = licences[service.licenceTypeId];
+    final type = name == null ? '' : ' (${context.local(name)})';
+    return '${t.catalogLicence}: $rule$type';
   }
 }
 

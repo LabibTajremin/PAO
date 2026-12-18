@@ -4,6 +4,7 @@ import 'package:pao_admin/app/services.dart';
 import 'package:pao_admin/features/catalog/data/api_catalog_repository.dart';
 import 'package:pao_admin/features/catalog/domain/catalog_repository.dart';
 import 'package:pao_admin/features/licences/licence_type_dialog.dart';
+import 'package:pao_admin/features/licences/licence_type_table.dart';
 import 'package:pao_admin/shared/console_page.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_api/pao_api.dart';
@@ -46,23 +47,10 @@ class LicenceTypesPage extends StatelessWidget {
                   onRetry: context.read<LoadCubit<List<LicenceType>>>().load,
                   isEmpty: (types) => types.isEmpty,
                   empty: PaoEmptyState(title: context.t.licenceTypesEmpty),
-                  builder: (context, types) => Column(
-                    children: [
-                      for (final type in types)
-                        PaoListRow(
-                          title: type.name.en,
-                          subtitle: type.name.bn,
-                          trailing: PaoBadge(
-                            label: type.active
-                                ? context.t.licenceTypeOn
-                                : context.t.licenceTypeOff,
-                            tone: type.active
-                                ? PaoTone.success
-                                : PaoTone.neutral,
-                          ),
-                          onTap: () => _edit(context, repo, type),
-                        ),
-                    ],
+                  builder: (context, types) => LicenceTypeTable(
+                    types: types,
+                    onOpen: (type) => _edit(context, repo, type),
+                    onToggle: (type) => _toggle(context, repo, type),
                   ),
                 ),
               ),
@@ -79,5 +67,24 @@ class LicenceTypesPage extends StatelessWidget {
     final cubit = context.read<LoadCubit<List<LicenceType>>>();
     final saved = await showLicenceTypeDialog(context, repo: repo, type: type);
     if (saved ?? false) await cubit.load();
+  }
+
+  Future<void> _toggle(
+    BuildContext context,
+    CatalogRepository repo,
+    LicenceType type,
+  ) async {
+    final cubit = context.read<LoadCubit<List<LicenceType>>>();
+    await repo.saveLicenceType(
+      type.id,
+      LicenceTypeInput(
+        name: type.name,
+        active: !type.active,
+        issuedBy: type.issuedBy,
+        asksNumber: type.asksNumber,
+        asksExpiry: type.asksExpiry,
+      ),
+    );
+    await cubit.load();
   }
 }
