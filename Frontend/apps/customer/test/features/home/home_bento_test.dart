@@ -3,6 +3,7 @@ import 'package:pao_customer/features/home/presentation/category_grid.dart';
 import 'package:pao_customer/features/home/presentation/service_bento.dart';
 import 'package:pao_customer/features/home/presentation/services_page.dart';
 import 'package:pao_customer/features/service/presentation/service_page.dart';
+import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
 import '../location/fixtures.dart';
@@ -69,5 +70,18 @@ void main() {
   testWidgets('without tiles home keeps the category grid', (tester) async {
     await _start(tester, []);
     expect(find.byType(CategoryGrid), findsOneWidget);
+  });
+  testWidgets('a size the admin pinned draws without an app update', (
+    tester,
+  ) async {
+    await _start(tester, [
+      {'key': salonId, 'size': 'small'},
+      {'key': electricianId, 'size': 'large'},
+    ]);
+    final bento = tester.widget<PaoBento>(find.byType(PaoBento));
+    expect(bento.tiles.map((t) => t.size), [
+      PaoBentoSize.small,
+      PaoBentoSize.large,
+    ]);
   });
 }

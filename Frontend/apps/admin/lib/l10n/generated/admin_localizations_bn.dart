@@ -2053,6 +2053,32 @@ class AdminL10nBn extends AdminL10n {
   String get homeLayoutSaved => 'হোম লেআউট সেভ হয়েছে';
 
   @override
+  String get homeLayoutSize => 'কার্ডের সাইজ';
+
+  @override
+  String homeLayoutSizeAuto(String size) {
+    return 'স্থান অনুযায়ী · $size';
+  }
+
+  @override
+  String get homeLayoutSizeLarge => 'বড়';
+
+  @override
+  String get homeLayoutSizeMedium => 'মাঝারি';
+
+  @override
+  String get homeLayoutSizeSmall => 'ছোট';
+
+  @override
+  String get homeLayoutSizeUnderAll => 'সব-এর ভেতরে';
+
+  @override
+  String get homeLayoutReset => 'রিসেট';
+
+  @override
+  String get homeLayoutPublish => 'ক্রম প্রকাশ করুন';
+
+  @override
   String get homeLayoutTileEarnings => 'আয়';
 
   @override

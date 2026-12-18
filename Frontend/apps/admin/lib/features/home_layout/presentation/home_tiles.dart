@@ -18,6 +18,17 @@ PaoBentoSize? homeTileSize(int place) => switch (place) {
   _ => null,
 };
 
+/// The size [item] is drawn at from [place], as the app will: the admin's
+/// pinned size, else the one its place gives; null when it is hidden or falls
+/// under "All".
+PaoBentoSize? shownSize(HomeLayoutItem item, int? place) {
+  if (place == null || homeTileSize(place) == null) return null;
+  final pinned = item.size;
+  return pinned == null
+      ? homeTileSize(place)
+      : PaoBentoSize.values.byName(pinned.value);
+}
+
 /// Where each tile lands on home: its place among the shown tiles, or null
 /// for a hidden tile.
 List<int?> homePlaces(List<HomeLayoutItem> items) {
