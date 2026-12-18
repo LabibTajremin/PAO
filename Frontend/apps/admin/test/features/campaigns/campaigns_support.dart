@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_admin/features/campaigns/domain/campaigns_repository.dart';
-import 'package:pao_admin/features/campaigns/presentation/campaign_form.dart';
 import 'package:pao_admin/features/campaigns/presentation/campaigns_page.dart';
+import 'package:pao_admin/shared/typing_pause.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -116,7 +116,7 @@ Future<FakeCampaigns> openCampaigns(
 
 /// Lets the preview's typing pause run out and its answer land.
 Future<void> settlePreview(WidgetTester tester) async {
-  await tester.pump(previewPause);
+  await tester.pump(typingPause);
   await tester.pumpAndSettle();
 }
 
@@ -144,7 +144,7 @@ Future<void> tapOn(WidgetTester tester, String text, {Finder? finder}) async {
   final target = (finder ?? find.text(text)).last;
   await tester.ensureVisible(target);
   await tester.tap(target);
-  await tester.pump(previewPause);
+  await tester.pump(typingPause);
   await tester.pumpAndSettle();
 }
 
