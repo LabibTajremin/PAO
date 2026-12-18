@@ -71,6 +71,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `verification/0001_init.sql` | Verification: items, documents, levels, Level 2 sessions and the NID block list. |
 | `verification/0002_closures.sql` | Accounts closed by their owners: their verification records and documents stay for |
 | `verification/0004_licences.sql` | `verification.licences`: a partner's licence per service with its photos, number, expiry and reminder marks (ADR-0050). |
+| `verification/0005_licence_optional_details.sql` | `verification.licences.number` and `expires_on` may be empty when the licence type does not ask for them; such a licence never expires. |
 | `verification/0003_claims.sql` | `verification.claims`: who holds a partner's item in a section after "Claim next" (ADR-0047). |
 | `catalog/0001_init.sql` | Catalog: Category → Service → Sub-service with immutable price versions (PRD §4). |
 | `catalog/0002_banners.sql` | Home banners managed in the admin panel, with one seeded demo banner (ADR-0037 §2). |
@@ -82,6 +83,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0008_sub_service_icons.sql` | A sub-service's own painting (`icon_key`) or uploaded icon (`icon_url`), shown instead of its service's (ADR-0052). |
 | `catalog/0009_seed_state.sql` | `catalog.seed_state`: the last reference seed's fingerprint and time, so SEED_ON_START seeds only changed files and a reseed keeps admin edits (ADR-0056). |
 | `catalog/0010_home_tile_text.sql` | `catalog.home_tiles` gains the admin's own title and line under it in both languages, so tile text reaches every app without an update; seeds the partner home text of M15. |
+| `catalog/0011_licence_type_details.sql` | `catalog.licence_types` gains who issues it and whether partners type its number and end date (A12). |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |
