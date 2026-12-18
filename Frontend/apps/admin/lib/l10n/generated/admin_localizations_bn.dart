@@ -2422,6 +2422,48 @@ class AdminL10nBn extends AdminL10n {
   String get licenceTypesEmpty => 'এখনো কোনো লাইসেন্সের ধরন নেই';
 
   @override
+  String get licenceRemindersTitle => 'নবায়নের রিমাইন্ডার';
+
+  @override
+  String get licenceRemindersBody =>
+      'লাইসেন্সের মেয়াদ শেষ হওয়ার যতদিন আগে বাছবেন, পার্টনার ততদিন আগে নোটিফিকেশন পাবেন। যতগুলো খুশি দিন বাছতে পারেন।';
+
+  @override
+  String licenceReminderDay(int count) {
+    return '$count দিন';
+  }
+
+  @override
+  String get licenceReminderOther => 'অন্য দিন';
+
+  @override
+  String get licenceReminderOtherHint => 'মেয়াদ শেষের কতদিন আগে, ১ থেকে ৩৬৫';
+
+  @override
+  String get licenceReminderAdd => 'যোগ করুন';
+
+  @override
+  String get licenceRepeatBefore => 'মেয়াদ শেষ হলে প্রতি';
+
+  @override
+  String get licenceRepeatAfter =>
+      'দিন পরপর মনে করিয়ে দিন, নবায়ন না হওয়া পর্যন্ত।';
+
+  @override
+  String licenceRemindersSummary(String days, String repeat) {
+    return 'পার্টনার মেয়াদ শেষের $days দিন আগে জানবেন, তারপর প্রতি $repeat দিন পরপর।';
+  }
+
+  @override
+  String get licenceRemindersNone => 'অন্তত একটা দিন বাছুন।';
+
+  @override
+  String get licenceRemindersTooMany => 'সর্বোচ্চ ৮টা দিন বাছুন।';
+
+  @override
+  String get licenceRepeatInvalid => '১ থেকে ৯০ দিনের মধ্যে দিন।';
+
+  @override
   String get licenceTypeNew => 'নতুন লাইসেন্সের ধরন';
 
   @override

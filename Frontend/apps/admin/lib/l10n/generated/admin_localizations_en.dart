@@ -2443,6 +2443,53 @@ class AdminL10nEn extends AdminL10n {
   String get licenceTypesEmpty => 'No licence types yet';
 
   @override
+  String get licenceRemindersTitle => 'Renewal reminders';
+
+  @override
+  String get licenceRemindersBody =>
+      'Partners get a notice this many days before a licence ends. Pick as many days as you like.';
+
+  @override
+  String licenceReminderDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get licenceReminderOther => 'Other day';
+
+  @override
+  String get licenceReminderOtherHint => 'Days before the end, 1 to 365';
+
+  @override
+  String get licenceReminderAdd => 'Add';
+
+  @override
+  String get licenceRepeatBefore => 'After a licence ends, remind every';
+
+  @override
+  String get licenceRepeatAfter => 'days until it is renewed.';
+
+  @override
+  String licenceRemindersSummary(String days, String repeat) {
+    return 'Partners hear $days days before the end, then every $repeat days after.';
+  }
+
+  @override
+  String get licenceRemindersNone => 'Pick at least one day.';
+
+  @override
+  String get licenceRemindersTooMany => 'Pick at most 8 days.';
+
+  @override
+  String get licenceRepeatInvalid => 'Use 1 to 90 days.';
+
+  @override
   String get licenceTypeNew => 'New licence type';
 
   @override

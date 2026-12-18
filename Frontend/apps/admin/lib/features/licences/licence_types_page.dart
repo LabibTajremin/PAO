@@ -5,6 +5,8 @@ import 'package:pao_admin/features/catalog/data/api_catalog_repository.dart';
 import 'package:pao_admin/features/catalog/domain/catalog_repository.dart';
 import 'package:pao_admin/features/licences/licence_type_dialog.dart';
 import 'package:pao_admin/features/licences/licence_type_table.dart';
+import 'package:pao_admin/features/licences/reminder_section.dart';
+import 'package:pao_admin/features/settings/data/api_settings_repository.dart';
 import 'package:pao_admin/shared/console_page.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_api/pao_api.dart';
@@ -37,7 +39,8 @@ class LicenceTypesPage extends StatelessWidget {
               onPressed: () => _edit(context, repo, null),
             ),
           ],
-          child:
+          child: ListView(
+            children: [
               BlocBuilder<
                 LoadCubit<List<LicenceType>>,
                 ViewState<List<LicenceType>>
@@ -54,6 +57,15 @@ class LicenceTypesPage extends StatelessWidget {
                   ),
                 ),
               ),
+              if (services.permissions.can('settings:read')) ...[
+                const SizedBox(height: PaoSpace.xl),
+                ReminderSection(
+                  repository: ApiSettingsRepository(services.api),
+                  canEdit: services.permissions.can('settings:manage'),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

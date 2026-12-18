@@ -3287,6 +3287,67 @@
   "@licenceTypesEmpty": {
     "description": "Licences per service (P31, ADR-0050)"
   },
+  "licenceRemindersTitle": "Renewal reminders",
+  "@licenceRemindersTitle": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceRemindersBody": "Partners get a notice this many days before a licence ends. Pick as many days as you like.",
+  "@licenceRemindersBody": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceReminderDay": "{count, plural, =1{1 day} other{{count} days}}",
+  "@licenceReminderDay": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "licenceReminderOther": "Other day",
+  "@licenceReminderOther": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceReminderOtherHint": "Days before the end, 1 to 365",
+  "@licenceReminderOtherHint": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceReminderAdd": "Add",
+  "@licenceReminderAdd": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceRepeatBefore": "After a licence ends, remind every",
+  "@licenceRepeatBefore": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceRepeatAfter": "days until it is renewed.",
+  "@licenceRepeatAfter": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceRemindersSummary": "Partners hear {days} days before the end, then every {repeat} days after.",
+  "@licenceRemindersSummary": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "repeat": {
+        "type": "String"
+      }
+    }
+  },
+  "licenceRemindersNone": "Pick at least one day.",
+  "@licenceRemindersNone": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceRemindersTooMany": "Pick at most 8 days.",
+  "@licenceRemindersTooMany": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
+  "licenceRepeatInvalid": "Use 1 to 90 days.",
+  "@licenceRepeatInvalid": {
+    "description": "Licence reminder days (ADR-0050, amended 2026-12-19)"
+  },
   "licenceTypeNew": "New licence type",
   "@licenceTypeNew": {
     "description": "Licences per service (P31, ADR-0050)"

@@ -4513,6 +4513,78 @@ abstract class AdminL10n {
   /// **'No licence types yet'**
   String get licenceTypesEmpty;
 
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal reminders'**
+  String get licenceRemindersTitle;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Partners get a notice this many days before a licence ends. Pick as many days as you like.'**
+  String get licenceRemindersBody;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String licenceReminderDay(int count);
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get licenceReminderOther;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Days before the end, 1 to 365'**
+  String get licenceReminderOtherHint;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get licenceReminderAdd;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'After a licence ends, remind every'**
+  String get licenceRepeatBefore;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'days until it is renewed.'**
+  String get licenceRepeatAfter;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Partners hear {days} days before the end, then every {repeat} days after.'**
+  String licenceRemindersSummary(String days, String repeat);
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one day.'**
+  String get licenceRemindersNone;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at most 8 days.'**
+  String get licenceRemindersTooMany;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1 to 90 days.'**
+  String get licenceRepeatInvalid;
+
   /// Licences per service (P31, ADR-0050)
   ///
   /// In en, this message translates to:
