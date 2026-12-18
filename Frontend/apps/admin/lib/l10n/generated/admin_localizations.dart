@@ -4711,6 +4711,30 @@ abstract class AdminL10n {
   /// **'Search category, service or sub-service'**
   String get illustrationsSearch;
 
+  /// A20 tab: every category, service and sub-service
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog ({count})'**
+  String illustrationsTabCatalog(int count);
+
+  /// A20 tab: every illustration the apps ship
+  ///
+  /// In en, this message translates to:
+  /// **'Library ({count})'**
+  String illustrationsTabLibrary(int count);
+
+  /// A20 level filter: no filter
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get illustrationsAllLevels;
+
+  /// A20 library tile: how many catalog items draw this illustration
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not used yet} =1{Used by 1 item} other{Used by {count} items}}'**
+  String illustrationsUsedBy(int count);
+
   /// A20 service illustrations
   ///
   /// In en, this message translates to:

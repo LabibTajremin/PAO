@@ -2545,6 +2545,30 @@ class AdminL10nBn extends AdminL10n {
   String get illustrationsSearch => 'ক্যাটাগরি, সার্ভিস বা সাব-সার্ভিস খুঁজুন';
 
   @override
+  String illustrationsTabCatalog(int count) {
+    return 'ক্যাটালগ ($count)';
+  }
+
+  @override
+  String illustrationsTabLibrary(int count) {
+    return 'লাইব্রেরি ($count)';
+  }
+
+  @override
+  String get illustrationsAllLevels => 'সব লেভেল';
+
+  @override
+  String illustrationsUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি আইটেমে ব্যবহার হচ্ছে',
+      zero: 'এখনো ব্যবহার হয়নি',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get illustrationsCategory => 'ক্যাটাগরি';
 
   @override

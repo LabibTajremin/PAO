@@ -2564,6 +2564,31 @@ class AdminL10nEn extends AdminL10n {
   String get illustrationsSearch => 'Search category, service or sub-service';
 
   @override
+  String illustrationsTabCatalog(int count) {
+    return 'Catalog ($count)';
+  }
+
+  @override
+  String illustrationsTabLibrary(int count) {
+    return 'Library ($count)';
+  }
+
+  @override
+  String get illustrationsAllLevels => 'All levels';
+
+  @override
+  String illustrationsUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used by $count items',
+      one: 'Used by 1 item',
+      zero: 'Not used yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get illustrationsCategory => 'Category';
 
   @override

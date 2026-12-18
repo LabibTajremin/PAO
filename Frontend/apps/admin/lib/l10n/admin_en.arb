@@ -3459,6 +3459,37 @@
   "@illustrationsSearch": {
     "description": "A20 service illustrations"
   },
+  "illustrationsTabCatalog": "Catalog ({count})",
+  "@illustrationsTabCatalog": {
+    "description": "A20 tab: every category, service and sub-service",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "illustrationsTabLibrary": "Library ({count})",
+  "@illustrationsTabLibrary": {
+    "description": "A20 tab: every illustration the apps ship",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "illustrationsAllLevels": "All levels",
+  "@illustrationsAllLevels": {
+    "description": "A20 level filter: no filter"
+  },
+  "illustrationsUsedBy": "{count, plural, =0{Not used yet} =1{Used by 1 item} other{Used by {count} items}}",
+  "@illustrationsUsedBy": {
+    "description": "A20 library tile: how many catalog items draw this illustration",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "illustrationsCategory": "Category",
   "@illustrationsCategory": {
     "description": "A20 service illustrations"
