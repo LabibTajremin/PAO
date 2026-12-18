@@ -71,10 +71,15 @@ hands the baton back, and you continue.
 
 ## 4. Current state (every session rewrites this section)
 
-Updated 2026-12-17 by session 01HfuAeaZrB754W4xDetdyWx. Branch `claude/redesign-2026-12`.
-PRs #13–#16 are merged; PR #17 is open with the redesign, QA fixes 1–3, partner icon B and the
-per-app splash. Production (Neon + Supabase) is already seeded from this branch, so a merge needs
-no seed. If the session stops at a usage limit, resume from "QA fixes" item 4 in PROGRESS.md.
+Updated 2026-12-19 by session 01HfuAeaZrB754W4xDetdyWx. Branch `claude/redesign-2026-12`.
+PRs #13–#16 are merged; PR #17 is open with the redesign, QA fixes 1–3, partner icon B, the
+per-app splash, the 2026-12-18 Figma-matching round (A03/A05/A10/A15/A16/A20), DSN-0006 and the
+admin-chosen licence reminder days. Six migrations are not on production yet (verification 5,
+catalog 10–12, notification 3, admin 7); they were rehearsed on Neon branch
+`migrate-rehearsal-2026-12-18`. The owner's order: finish the code, get CI green, then apply them
+to production from the session (Neon MCP `run_sql`, blocks from the bundle in order), then the
+owner deploys Render. Until that deploy, the deployed API's campaign endpoints fail (they read the
+old `area` column). No seed or Supabase upload is needed this round.
 The owner pastes the text below into the next session.
 
 You are continuing work on PAO, a home-services marketplace for Bangladesh.

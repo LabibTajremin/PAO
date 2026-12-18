@@ -148,9 +148,13 @@ Owner request 2026-12-18 (new APIs where the Figma frames needed them, 100% test
 - [x] A20 Catalog and Library tabs with a level filter
 - [x] A10 scheduled orders as a table; A01 menu adds Photo review, renames Activities and Inbox & offers
   (Insights kept so no section is lost)
-- [ ] Production: rehearsed the five migrations on Neon branch `migrate-rehearsal-2026-12-18`;
-  apply to production once CI is green, then the owner deploys Render
-- Not built: configurable licence reminder days and expiry policy stay fixed (30/7/1 days, then weekly)
+- [x] DSN-0006: the Default chip sits beside the address label (C24 as in Figma)
+- [x] Licence reminder days chosen by the admin (owner 2026-12-19): A12 "Renewal reminders" card
+  (Figma 232:913), settings `verification.licence_reminder_days` / `..._expired_repeat_days`
+  (`admin/0007`), ADR-0050 amended
+- [ ] Production: rehearsed the six migrations (verification 5, catalog 10-12, notification 3,
+  admin 7) on Neon branch `migrate-rehearsal-2026-12-18` (owner: delete it 2026-12-19 10:45 Dhaka);
+  apply to production once all code is done and CI is green, then the owner deploys Render
 
 Owner request 2026-12-17:
 - [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)
