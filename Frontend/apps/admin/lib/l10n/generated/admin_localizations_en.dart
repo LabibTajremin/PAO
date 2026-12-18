@@ -2067,6 +2067,32 @@ class AdminL10nEn extends AdminL10n {
   String get homeLayoutSaved => 'Home layout saved';
 
   @override
+  String get homeLayoutSize => 'Card size';
+
+  @override
+  String homeLayoutSizeAuto(String size) {
+    return 'By place · $size';
+  }
+
+  @override
+  String get homeLayoutSizeLarge => 'Large';
+
+  @override
+  String get homeLayoutSizeMedium => 'Medium';
+
+  @override
+  String get homeLayoutSizeSmall => 'Small';
+
+  @override
+  String get homeLayoutSizeUnderAll => 'Under All';
+
+  @override
+  String get homeLayoutReset => 'Reset';
+
+  @override
+  String get homeLayoutPublish => 'Publish order';
+
+  @override
   String get homeLayoutTileEarnings => 'Earnings';
 
   @override

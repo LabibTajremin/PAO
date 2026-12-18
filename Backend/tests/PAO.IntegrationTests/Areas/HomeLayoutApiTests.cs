@@ -75,10 +75,14 @@ public sealed class HomeLayoutApiTests(MigratedDatabase database) : IClassFixtur
         Assert.Equal("Licences", partner.Body.GetProperty("tiles")[2].GetProperty("title").GetProperty("en").GetString());
         Assert.Equal("কাজের সময় ঠিক করুন", partner.Body.GetProperty("tiles")[3].GetProperty("subtitle").GetProperty("bn").GetString());
         var saved = await api.Call(HttpMethod.Put, "/v1/admin/home/layout/partner", admin,
-            new { items = new object[] { new { key = "help", visible = true, badge = new { kind = "new" } }, new { key = "jobs", visible = false } } });
+            new { items = new object[] { new { key = "help", visible = true, badge = new { kind = "new" }, size = "small" }, new { key = "jobs", visible = false } } });
         Assert.Equal(HttpStatusCode.OK, saved.Status);
+        Assert.Equal("small", saved.Body.GetProperty("items")[0].GetProperty("size").GetString());
+        Assert.False(saved.Body.GetProperty("items")[1].TryGetProperty("size", out _));
         var home = (await api.Call(HttpMethod.Get, "/v1/provider/home/layout", provider)).Body;
         Assert.Equal(["help", "earnings", "documents", "schedule", "ratings", "training"], Keys(home, "tiles"));
+        // A pinned size wins over the place; the others keep the size their place gives.
+        Assert.Equal(["small", "large", "medium", "medium", "small", "small"], Sizes(home));
     }
 
     [Fact]
@@ -94,6 +98,7 @@ public sealed class HomeLayoutApiTests(MigratedDatabase database) : IClassFixtur
             ("partner", new { items = new object[] { new { key = "help", visible = true, badge = new { kind = "custom", text = new { en = new string('a', 25), bn = "b" } } } } }, HttpStatusCode.UnprocessableEntity),
             ("partner", new { items = new object[] { new { key = "help", visible = true, title = new { en = new string('a', 41), bn = "b" } } } }, HttpStatusCode.UnprocessableEntity),
             ("partner", new { items = new object[] { new { key = "help", visible = true, subtitle = new { en = "a", bn = " " } } } }, HttpStatusCode.UnprocessableEntity),
+            ("partner", new { items = new object[] { new { key = "help", visible = true, size = "huge" } } }, HttpStatusCode.UnprocessableEntity),
             ("customer", new { items = new object[] { new { key = Guid.NewGuid().ToString(), visible = true } } }, HttpStatusCode.UnprocessableEntity),
             ("shop", new { items = Array.Empty<object>() }, HttpStatusCode.UnprocessableEntity),
         };

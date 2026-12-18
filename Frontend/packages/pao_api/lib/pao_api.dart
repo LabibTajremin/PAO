@@ -146,6 +146,7 @@ export 'package:pao_api/src/model/home_layout.dart';
 export 'package:pao_api/src/model/home_layout_input.dart';
 export 'package:pao_api/src/model/home_layout_item.dart';
 export 'package:pao_api/src/model/home_tile.dart';
+export 'package:pao_api/src/model/home_tile_size.dart';
 export 'package:pao_api/src/model/icon_library.dart';
 export 'package:pao_api/src/model/icon_link.dart';
 export 'package:pao_api/src/model/icon_upload.dart';

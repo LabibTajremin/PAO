@@ -35,7 +35,7 @@ class HomeTile {
   @JsonKey(name: r'key', required: true, includeIfNull: false)
   final String key;
 
-  /// Places 1–2 large, 3–4 medium, 5–7 small.
+  /// The admin's pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.
   @JsonKey(name: r'size', required: true, includeIfNull: false)
   final HomeTileSizeEnum size;
 
@@ -76,17 +76,17 @@ class HomeTile {
   }
 }
 
-/// Places 1–2 large, 3–4 medium, 5–7 small.
+/// The admin's pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.
 enum HomeTileSizeEnum {
-  /// Places 1–2 large, 3–4 medium, 5–7 small.
+  /// The admin's pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.
   @JsonValue(r'large')
   large(r'large'),
 
-  /// Places 1–2 large, 3–4 medium, 5–7 small.
+  /// The admin's pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.
   @JsonValue(r'medium')
   medium(r'medium'),
 
-  /// Places 1–2 large, 3–4 medium, 5–7 small.
+  /// The admin's pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.
   @JsonValue(r'small')
   small(r'small');
 

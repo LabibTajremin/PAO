@@ -2811,6 +2811,43 @@
   "@homeLayoutSaved": {
     "description": "A15/A15b home layout (P32)"
   },
+  "homeLayoutSize": "Card size",
+  "@homeLayoutSize": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
+  "homeLayoutSizeAuto": "By place · {size}",
+  "@homeLayoutSizeAuto": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLayoutSizeLarge": "Large",
+  "@homeLayoutSizeLarge": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
+  "homeLayoutSizeMedium": "Medium",
+  "@homeLayoutSizeMedium": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
+  "homeLayoutSizeSmall": "Small",
+  "@homeLayoutSizeSmall": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
+  "homeLayoutSizeUnderAll": "Under All",
+  "@homeLayoutSizeUnderAll": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
+  "homeLayoutReset": "Reset",
+  "@homeLayoutReset": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
+  "homeLayoutPublish": "Publish order",
+  "@homeLayoutPublish": {
+    "description": "A15/A15b home layout card size, reset and publish (DSN-0027)"
+  },
   "homeLayoutTileEarnings": "Earnings",
   "@homeLayoutTileEarnings": {
     "description": "A15/A15b home layout (P32)"

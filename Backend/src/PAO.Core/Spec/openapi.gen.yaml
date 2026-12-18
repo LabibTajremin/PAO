@@ -9428,7 +9428,7 @@ components:
             - large
             - medium
             - small
-          description: Places 1–2 large, 3–4 medium, 5–7 small.
+          description: 'The admin''s pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.'
         badge:
           $ref: '#/components/schemas/HomeBadge'
         title:
@@ -10585,6 +10585,12 @@ components:
       enum:
         - customer
         - partner
+    HomeTileSize:
+      type: string
+      enum:
+        - large
+        - medium
+        - small
     HomeLayoutItem:
       type: object
       required:
@@ -10606,6 +10612,9 @@ components:
         subtitle:
           $ref: '#/components/schemas/LocalizedText'
           description: The admin's line under the title, 1–60 characters; absent keeps what the app derives.
+        size:
+          $ref: '#/components/schemas/HomeTileSize'
+          description: The card size the admin pinned; absent sizes the tile by its place.
     HomeLayoutInput:
       type: object
       required:

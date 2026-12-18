@@ -28,6 +28,8 @@ public sealed class HomeTileRecord
     public string? SubtitleEn { get; set; }
     /// <summary>The admin's Bangla line under the title.</summary>
     public string? SubtitleBn { get; set; }
+    /// <summary>The card size the admin pinned; null keeps the size its place gives.</summary>
+    public string? Size { get; set; }
 }
 
 /// <summary>Maps <see cref="HomeTileRecord"/> to `catalog.home_tiles`.</summary>

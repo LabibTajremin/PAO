@@ -90,6 +90,7 @@ class HomeLayoutCubit extends Cubit<HomeLayoutState> {
         badge: badge,
         title: items[index].title,
         subtitle: items[index].subtitle,
+        size: items[index].size,
       ),
   );
 
@@ -102,6 +103,20 @@ class HomeLayoutCubit extends Cubit<HomeLayoutState> {
         badge: items[index].badge,
         title: text.title,
         subtitle: text.subtitle,
+        size: items[index].size,
+      ),
+  );
+
+  /// Pins the card size of the tile at [index]; null sizes it by place again.
+  void size(int index, HomeTileSize? size) => _edit(
+    (items) => items
+      ..[index] = HomeLayoutItem(
+        key: items[index].key,
+        visible: items[index].visible,
+        badge: items[index].badge,
+        title: items[index].title,
+        subtitle: items[index].subtitle,
+        size: size,
       ),
   );
 

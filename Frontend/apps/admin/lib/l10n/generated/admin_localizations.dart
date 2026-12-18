@@ -3925,6 +3925,54 @@ abstract class AdminL10n {
   /// **'Home layout saved'**
   String get homeLayoutSaved;
 
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Card size'**
+  String get homeLayoutSize;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'By place · {size}'**
+  String homeLayoutSizeAuto(String size);
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get homeLayoutSizeLarge;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get homeLayoutSizeMedium;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get homeLayoutSizeSmall;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Under All'**
+  String get homeLayoutSizeUnderAll;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get homeLayoutReset;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Publish order'**
+  String get homeLayoutPublish;
+
   /// A15/A15b home layout (P32)
   ///
   /// In en, this message translates to:
