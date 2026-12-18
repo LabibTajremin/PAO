@@ -62,6 +62,11 @@ void main() {
     expect(find.text('House a1, Banani'), findsOneWidget);
     expect(find.text('House a2'), findsOneWidget);
     expect(find.text('Default'), findsOneWidget);
+    // DSN-0006: the chip sits beside the label, not beside the address.
+    expect(
+      tester.getCenter(find.text('Default')).dy,
+      tester.getCenter(find.text('Home')).dy,
+    );
     await tester.tap(find.byTooltip('Address actions').first);
     await h.settle(tester);
     expect(find.text('Make default'), findsNothing);

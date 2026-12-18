@@ -38,17 +38,13 @@ class AddressCard extends StatelessWidget {
           leading: Icon(icon),
           title: label,
           subtitle: [a.line1, ?a.line2, ?a.area].join(', '),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (isDefault)
-                PaoBadge(label: t.accountAddressDefault, tone: PaoTone.accent),
-              _menu(
-                t,
-                isDefault: isDefault,
-                onSelected: (action) => _run(context, action),
-              ),
-            ],
+          badge: isDefault
+              ? PaoBadge(label: t.accountAddressDefault, tone: PaoTone.accent)
+              : null,
+          trailing: _menu(
+            t,
+            isDefault: isDefault,
+            onSelected: (action) => _run(context, action),
           ),
         ),
       ),
