@@ -8,6 +8,7 @@ import 'package:pao_admin/features/campaigns/presentation/campaign_preview.dart'
 import 'package:pao_admin/features/campaigns/presentation/campaign_time.dart';
 import 'package:pao_admin/shared/console_formats.dart';
 import 'package:pao_admin/shared/l10n.dart';
+import 'package:pao_admin/shared/typing_pause.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -18,9 +19,6 @@ typedef SaveCampaign = Future<void> Function(
   CampaignDraft draft, {
   required bool keep,
 });
-
-/// How long typing must pause before the preview is asked for again.
-const previewPause = Duration(milliseconds: 400);
 
 /// The A16 composer: the fields on the left, and on the right what the
 /// first matching customer will read, with Save draft, Schedule and Send now.
@@ -77,7 +75,7 @@ class _CampaignFormState extends State<CampaignForm> {
     setState(() {});
     _pause?.cancel();
     if (!_draft.isValid) return setState(() => _preview = null);
-    _pause = Timer(previewPause, () async {
+    _pause = Timer(typingPause, () async {
       // Only the newest question's answer is shown.
       final asked = ++_asked;
       final preview = await widget.onPreview(_draft);
