@@ -30,15 +30,21 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
     /// <summary>Saves the partner's licence for a service that asks for one; it waits for review.</summary>
     public async Task<LicenceListView> Save(Guid providerId, Guid serviceId, LicenceInput input, CancellationToken cancellationToken)
     {
-        var number = input.Number.Trim();
-        var expired = input.ExpiresOn < Today;
-        if (number.Length is 0 or > 40 || expired || input.MediaIds.Count is 0 or > 5 || input.MediaIds.Distinct().Count() != input.MediaIds.Count)
+        if (input.MediaIds.Count is 0 or > 5 || input.MediaIds.Distinct().Count() != input.MediaIds.Count)
         {
             throw new DomainException(VerificationReasons.Invalid);
         }
         var merchant = await peers.Merchant(providerId, cancellationToken);
         var service = (await peers.Service(serviceId, cancellationToken)).Service;
         if (!merchant.ServiceIds.Contains(serviceId) || service.LicenceRequirement == LicenceRequirements.Off || service.LicenceTypeId is not { } type)
+        {
+            throw new DomainException(VerificationReasons.Invalid);
+        }
+        var asks = (await peers.LicenceTypes(cancellationToken))[type];
+        var number = asks.AsksNumber ? input.Number?.Trim() : null;
+        var expiresOn = asks.AsksExpiry ? input.ExpiresOn : null;
+        // A detail the type does not ask for is dropped, one it asks for must be valid.
+        if ((asks.AsksNumber && number is not { Length: > 0 and <= 40 }) || (asks.AsksExpiry && (expiresOn is null || expiresOn < Today)))
         {
             throw new DomainException(VerificationReasons.Invalid);
         }
@@ -52,7 +58,7 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
             ServiceId = serviceId,
             LicenceTypeId = type,
             Number = number,
-            ExpiresOn = input.ExpiresOn,
+            ExpiresOn = expiresOn,
             MediaIds = [.. input.MediaIds],
             Status = LicenceStatus.Pending,
         }, cancellationToken);
@@ -95,6 +101,8 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
         ServiceName = s.Name,
         Requirement = s.LicenceRequirement,
         LicenceName = type.Name,
+        AsksNumber = type.AsksNumber,
+        AsksExpiry = type.AsksExpiry,
         Status = l?.Status ?? LicenceStatus.Missing,
         Expired = l is null ? s.LicenceRequirement == LicenceRequirements.Required : l.ExpiresOn < Today,
         Number = l?.Number,

@@ -176,6 +176,7 @@ export 'package:pao_api/src/model/licence_status.dart';
 export 'package:pao_api/src/model/licence_type.dart';
 export 'package:pao_api/src/model/licence_type_input.dart';
 export 'package:pao_api/src/model/licence_type_list.dart';
+export 'package:pao_api/src/model/licence_type_use.dart';
 export 'package:pao_api/src/model/localized_text.dart';
 export 'package:pao_api/src/model/logout_request.dart';
 export 'package:pao_api/src/model/map_place.dart';

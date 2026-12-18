@@ -30,6 +30,10 @@ class Licence {
 
     required this.licenceName,
 
+    required this.asksNumber,
+
+    required this.asksExpiry,
+
     required this.status,
 
     required this.expired,
@@ -54,6 +58,14 @@ class Licence {
 
   @JsonKey(name: r'licenceName', required: true, includeIfNull: false)
   final LocalizedText licenceName;
+
+  /// Whether the partner types the number.
+  @JsonKey(name: r'asksNumber', required: true, includeIfNull: false)
+  final bool asksNumber;
+
+  /// Whether the partner types the last valid day; without one the licence never expires.
+  @JsonKey(name: r'asksExpiry', required: true, includeIfNull: false)
+  final bool asksExpiry;
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
   final LicenceStatus status;
@@ -85,6 +97,8 @@ class Licence {
                 serviceName,
                 requirement,
                 licenceName,
+                asksNumber,
+                asksExpiry,
                 status,
                 expired,
                 number,
@@ -97,6 +111,8 @@ class Licence {
                 other.serviceName,
                 other.requirement,
                 other.licenceName,
+                other.asksNumber,
+                other.asksExpiry,
                 other.status,
                 other.expired,
                 other.number,
@@ -115,6 +131,8 @@ class Licence {
         serviceName,
         requirement,
         licenceName,
+        asksNumber,
+        asksExpiry,
         status,
         expired,
         number,

@@ -13,9 +13,9 @@ public sealed class LicenceRecord
     /// <summary>The licence type the service asked for when it was saved.</summary>
     public Guid LicenceTypeId { get; set; }
     /// <summary>The number as the partner typed it.</summary>
-    public required string Number { get; set; }
+    public string? Number { get; set; }
     /// <summary>The last day it is valid.</summary>
-    public DateOnly ExpiresOn { get; set; }
+    public DateOnly? ExpiresOn { get; set; }
     /// <summary>The photos, in the order taken.</summary>
     public required Guid[] MediaIds { get; set; }
     /// <summary>`pending`, `approved` or `rejected`.</summary>

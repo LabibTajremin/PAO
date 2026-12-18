@@ -19,7 +19,17 @@ part 'licence_type_input.g.dart';
 )
 class LicenceTypeInput {
   /// Returns a new [LicenceTypeInput] instance.
-  LicenceTypeInput({required this.name, this.active});
+  LicenceTypeInput({
+    required this.name,
+
+    this.active,
+
+    this.issuedBy,
+
+    this.asksNumber,
+
+    this.asksExpiry,
+  });
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final LocalizedText name;
@@ -28,15 +38,38 @@ class LicenceTypeInput {
   @JsonKey(name: r'active', required: false, includeIfNull: false)
   final bool? active;
 
+  /// Who issues it, e.g. BRTA; 1-80 characters in each language.
+  @JsonKey(name: r'issuedBy', required: false, includeIfNull: false)
+  final LocalizedText? issuedBy;
+
+  /// Whether partners type its number; true when absent.
+  @JsonKey(name: r'asksNumber', required: false, includeIfNull: false)
+  final bool? asksNumber;
+
+  /// Whether partners type its last valid day; true when absent.
+  @JsonKey(name: r'asksExpiry', required: false, includeIfNull: false)
+  final bool? asksExpiry;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is LicenceTypeInput &&
             runtimeType == other.runtimeType &&
-            equals([name, active], [other.name, other.active]);
+            equals(
+              [name, active, issuedBy, asksNumber, asksExpiry],
+              [
+                other.name,
+                other.active,
+                other.issuedBy,
+                other.asksNumber,
+                other.asksExpiry,
+              ],
+            );
   }
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([name, active]);
+  int get hashCode =>
+      runtimeType.hashCode ^
+      mapPropsToHashCode([name, active, issuedBy, asksNumber, asksExpiry]);
 
   factory LicenceTypeInput.fromJson(Map<String, dynamic> json) =>
       _$LicenceTypeInputFromJson(json);

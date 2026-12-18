@@ -119,6 +119,7 @@ import 'package:pao_api/src/model/licence_list.dart';
 import 'package:pao_api/src/model/licence_type.dart';
 import 'package:pao_api/src/model/licence_type_input.dart';
 import 'package:pao_api/src/model/licence_type_list.dart';
+import 'package:pao_api/src/model/licence_type_use.dart';
 import 'package:pao_api/src/model/localized_text.dart';
 import 'package:pao_api/src/model/logout_request.dart';
 import 'package:pao_api/src/model/map_place.dart';
@@ -569,6 +570,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'LicenceTypeList':
       return LicenceTypeList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'LicenceTypeUse':
+      return LicenceTypeUse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'LocalizedText':
       return LocalizedText.fromJson(value as Map<String, dynamic>)

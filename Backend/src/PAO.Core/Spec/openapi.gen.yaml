@@ -9846,6 +9846,8 @@ components:
         - serviceName
         - requirement
         - licenceName
+        - asksNumber
+        - asksExpiry
         - status
         - expired
         - mediaIds
@@ -9859,6 +9861,12 @@ components:
           $ref: '#/components/schemas/LicenceRequirement'
         licenceName:
           $ref: '#/components/schemas/LocalizedText'
+        asksNumber:
+          type: boolean
+          description: Whether the partner types the number.
+        asksExpiry:
+          type: boolean
+          description: Whether the partner types the last valid day; without one the licence never expires.
         status:
           $ref: '#/components/schemas/LicenceStatus'
         expired:
@@ -9889,8 +9897,6 @@ components:
     LicenceInput:
       type: object
       required:
-        - number
-        - expiresOn
         - mediaIds
       properties:
         number:
@@ -9898,10 +9904,11 @@ components:
           minLength: 1
           maxLength: 40
           example: DK0123456L00001
+          description: Needed when the licence type asks for it; ignored otherwise.
         expiresOn:
           type: string
           format: date
-          description: The last day the licence is valid.
+          description: The last day the licence is valid; needed when the type asks for it, ignored otherwise.
         mediaIds:
           type: array
           minItems: 1
@@ -10236,12 +10243,30 @@ components:
         generatedAt:
           type: string
           format: date-time
+    LicenceTypeUse:
+      type: object
+      description: A service that asks for the licence type.
+      required:
+        - serviceId
+        - name
+        - requirement
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        requirement:
+          $ref: '#/components/schemas/LicenceRequirement'
     LicenceType:
       type: object
       required:
         - id
         - name
         - active
+        - asksNumber
+        - asksExpiry
+        - usedBy
       properties:
         id:
           type: string
@@ -10250,6 +10275,18 @@ components:
           $ref: '#/components/schemas/LocalizedText'
         active:
           type: boolean
+        issuedBy:
+          $ref: '#/components/schemas/LocalizedText'
+          description: Absent when unknown.
+        asksNumber:
+          type: boolean
+        asksExpiry:
+          type: boolean
+        usedBy:
+          type: array
+          items:
+            $ref: '#/components/schemas/LicenceTypeUse'
+          description: Services that ask for it, by English name.
     LicenceTypeList:
       type: object
       required:
@@ -10269,6 +10306,15 @@ components:
         active:
           type: boolean
           description: Whether services may ask for it; true when absent.
+        issuedBy:
+          $ref: '#/components/schemas/LocalizedText'
+          description: Who issues it, e.g. BRTA; 1-80 characters in each language.
+        asksNumber:
+          type: boolean
+          description: Whether partners type its number; true when absent.
+        asksExpiry:
+          type: boolean
+          description: Whether partners type its last valid day; true when absent.
     AdminMenuPhoto:
       type: object
       required:

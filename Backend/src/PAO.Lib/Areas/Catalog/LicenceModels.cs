@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using PAO.EF.Catalog;
 using PAO.Lib.Common;
 using PAO.Lib.Mapping;
@@ -54,6 +55,7 @@ public sealed record LicenceTypeView
     /// <summary>Whether services may ask for it.</summary>
     public required bool Active { get; init; }
     /// <summary>Who issues it; null when unknown.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Text? IssuedBy { get; init; }
     /// <summary>Whether partners type its number.</summary>
     public required bool AsksNumber { get; init; }

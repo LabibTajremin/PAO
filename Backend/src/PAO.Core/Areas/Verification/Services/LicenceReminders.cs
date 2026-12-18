@@ -27,7 +27,7 @@ public sealed class LicenceReminders(LicenceRepository repository, Licences lice
         foreach (var l in due.Where(l => names.ContainsKey(l.ServiceId)))
         {
             var name = names[l.ServiceId];
-            var left = l.ExpiresOn.DayNumber - today.DayNumber;
+            var left = l.ExpiresOn!.Value.DayNumber - today.DayNumber;
             if (left < 0)
             {
                 // 0 marks the first expiry notice; after it the notice repeats every week.
