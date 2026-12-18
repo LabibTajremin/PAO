@@ -23,6 +23,20 @@ class ApiCampaignsRepository implements CampaignsRepository {
       (await _campaigns.createCampaign(campaignInput: input)).data!;
 
   @override
+  Future<Campaign> update(String id, CampaignInput input) async =>
+      (await _campaigns.updateCampaign(
+        campaignId: id,
+        campaignInput: input,
+      )).data!;
+
+  @override
+  Future<void> delete(String id) => _campaigns.deleteCampaign(campaignId: id);
+
+  @override
+  Future<CampaignPreview> preview(CampaignInput input) async =>
+      (await _campaigns.previewCampaign(campaignInput: input)).data!;
+
+  @override
   Future<List<Service>> services() async => [
     for (final c in (await _catalog.getAdminCatalog()).data!.categories)
       ...c.services,

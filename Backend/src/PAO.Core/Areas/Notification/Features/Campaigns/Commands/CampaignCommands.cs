@@ -2,7 +2,6 @@ using PAO.Core.Areas.Notification.Repositories;
 using PAO.Core.Areas.Notification.Services;
 using PAO.Infrastructure.Data;
 using PAO.Lib.Areas.Notification;
-using PAO.Lib.Errors;
 using PAO.Lib.Mediator;
 
 namespace PAO.Core.Areas.Notification.Features.Campaigns.Commands;
@@ -16,15 +15,46 @@ public sealed class CreateCampaignHandler(InboxRepository repository, IClock clo
     /// <inheritdoc />
     public async Task<CampaignView> Handle(CreateCampaign request, CancellationToken cancellationToken)
     {
-        // A minute's grace keeps a "send now" from a browser with a slightly fast clock valid.
-        var past = request.Input.SendAt is { } at && at < clock.Now.AddMinutes(-1);
-        if (!CampaignRules.IsValid(request.Input) || past)
-        {
-            throw new DomainException(NotificationReasons.Invalid);
-        }
+        CampaignGuards.Check(request.Input, clock.Now);
         var record = CampaignRules.Record(request.Input, ids.NewId(), request.Admin, clock.Now);
         await repository.AddCampaign(record, cancellationToken);
         return CampaignRules.View(record);
+    }
+}
+
+/// <summary>
+/// Rewrites a draft or scheduled campaign (A16); `notification.not_found` when there is none and
+/// `notification.campaign_sent` once it has gone out or its time has come.
+/// </summary>
+public sealed record UpdateCampaign(Guid Id, CampaignInput Input) : ICommand<CampaignView>;
+
+/// <summary>Answers <see cref="UpdateCampaign"/>, keeping who made it and when.</summary>
+public sealed class UpdateCampaignHandler(InboxRepository repository, IClock clock) : IRequestHandler<UpdateCampaign, CampaignView>
+{
+    /// <inheritdoc />
+    public async Task<CampaignView> Handle(UpdateCampaign request, CancellationToken cancellationToken)
+    {
+        var stored = await CampaignGuards.Unsent(repository, request.Id, clock.Now, cancellationToken);
+        CampaignGuards.Check(request.Input, clock.Now);
+        var record = CampaignRules.Record(request.Input, stored.Id, stored.CreatedBy, clock.Now);
+        record.CreatedAt = stored.CreatedAt;
+        await repository.ReplaceCampaign(record, cancellationToken);
+        return CampaignRules.View(record);
+    }
+}
+
+/// <summary>Deletes a draft or scheduled campaign (A16), with the same refusals as <see cref="UpdateCampaign"/>.</summary>
+public sealed record DeleteCampaign(Guid Id) : ICommand<bool>;
+
+/// <summary>Answers <see cref="DeleteCampaign"/>.</summary>
+public sealed class DeleteCampaignHandler(InboxRepository repository, IClock clock) : IRequestHandler<DeleteCampaign, bool>
+{
+    /// <inheritdoc />
+    public async Task<bool> Handle(DeleteCampaign request, CancellationToken cancellationToken)
+    {
+        await CampaignGuards.Unsent(repository, request.Id, clock.Now, cancellationToken);
+        await repository.RemoveCampaign(request.Id, cancellationToken);
+        return true;
     }
 }
 

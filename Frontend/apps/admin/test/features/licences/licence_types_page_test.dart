@@ -22,7 +22,7 @@ Future<Harness> _open(
   return h;
 }
 
-final _switch = find.descendant(
+final Finder _switch = find.descendant(
   of: find.byType(LicenceTypeTable),
   matching: find.byType(Switch),
 );

@@ -37,17 +37,22 @@ CampaignInput:
     audience: { type: string, enum: [one, segment, all] }
     customerId: { type: string, format: uuid, description: "The customer, for `one`." }
     serviceId: { type: string, format: uuid, description: "Segment: booked this service." }
-    area: { type: string, maxLength: 80, description: "Segment: booked in an area containing this text." }
+    areas:
+      type: array
+      maxItems: 5
+      items: { type: string, minLength: 1, maxLength: 80 }
+      description: "Segment: booked in an area containing any of these texts."
     idleDays: { type: integer, minimum: 1, maximum: 3650, description: "Segment: last booking at least this many days ago." }
     push: { type: boolean, default: false }
     sendAt: { type: string, format: date-time, description: Absent sends at once. }
+    draft: { type: boolean, default: false, description: Keep it unsent until saved without this. }
 Campaign:
   type: object
   required: [id, input, status, recipients, createdAt]
   properties:
     id: { type: string, format: uuid }
     input: { $ref: "#/CampaignInput" }
-    status: { type: string, enum: [scheduled, sent] }
+    status: { type: string, enum: [draft, scheduled, sent] }
     recipients: { type: integer }
     createdAt: { type: string, format: date-time }
     sentAt: { type: string, format: date-time }
@@ -56,3 +61,18 @@ CampaignList:
   required: [items]
   properties:
     items: { type: array, items: { $ref: "#/Campaign" } }
+CampaignPreview:
+  type: object
+  required: [matches]
+  properties:
+    matches: { type: integer, description: Customers the audience selects now. }
+    sample: { $ref: "#/CampaignSample" }
+CampaignSample:
+  type: object
+  required: [name, title, body]
+  properties:
+    name: { type: string }
+    title: { type: string }
+    body: { type: string }
+    code: { type: string, description: A code like the customer's own; offers only. }
+    expiresAt: { type: string, format: date-time }

@@ -320,6 +320,10 @@ paths:
     $ref: ./paths/bazar-catering.yaml#/adminMenuPhotoReject
   /v1/admin/campaigns:
     $ref: ./paths/inbox.yaml#/adminCampaigns
+  /v1/admin/campaigns/preview:
+    $ref: ./paths/inbox.yaml#/adminCampaignPreview
+  /v1/admin/campaigns/{campaignId}:
+    $ref: ./paths/inbox.yaml#/adminCampaign
   /v1/admin/home/layout/{app}:
     $ref: ./paths/home-layout.yaml#/admin
   /v1/admin/catalog/categories:

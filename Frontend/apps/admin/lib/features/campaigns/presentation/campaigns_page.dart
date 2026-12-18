@@ -9,11 +9,9 @@ import 'package:pao_admin/features/campaigns/presentation/campaign_list.dart';
 import 'package:pao_admin/features/campaigns/presentation/campaigns_cubit.dart';
 import 'package:pao_admin/shared/console_page.dart';
 import 'package:pao_admin/shared/l10n.dart';
+import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
 import 'package:pao_ui/pao_ui.dart';
-
-/// Width of the composer beside the list.
-const _formWidth = 460.0;
 
 /// A16: write an offer or message, choose who gets it and when, and see
 /// what went out (ADR-0049).
@@ -44,8 +42,10 @@ class _CampaignsPageState extends State<CampaignsPage> {
     widget.repo ?? ApiCampaignsRepository(widget.services.api),
   ).loading();
 
-  // A new key empties the composer after a send.
+  // A new key empties the composer after a save, or fills it from a
+  // reopened campaign.
   int _round = 0;
+  CampaignDraft? _editing;
 
   @override
   void dispose() {
@@ -53,21 +53,33 @@ class _CampaignsPageState extends State<CampaignsPage> {
     super.dispose();
   }
 
-  Future<void> _send(CampaignDraft draft) async {
-    final outcome = await _cubit.send(draft);
+  void _say(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+
+  void _start([CampaignDraft? draft]) => setState(() {
+    _editing = draft;
+    _round++;
+  });
+
+  Future<void> _send(CampaignDraft draft, {required bool keep}) async {
+    final outcome = await _cubit.send(draft, keep: keep);
     if (!mounted) return;
-    if (outcome == SendOutcome.scheduled) setState(() => _round++);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(switch (outcome) {
-            SendOutcome.scheduled => context.t.campaignScheduled,
-            SendOutcome.noCustomer => context.t.campaignNoCustomer,
-            SendOutcome.failed => context.t.campaignFailed,
-          }),
-        ),
-      );
+    final t = context.t;
+    if (outcome case SendOutcome.scheduled || SendOutcome.drafted) _start();
+    _say(switch (outcome) {
+      SendOutcome.scheduled => t.campaignScheduled,
+      SendOutcome.drafted => t.campaignDrafted,
+      SendOutcome.noCustomer => t.campaignNoCustomer,
+      SendOutcome.failed => t.campaignFailed,
+    });
+  }
+
+  Future<void> _delete(Campaign c) async {
+    final done = await _cubit.delete(c.id);
+    if (!mounted) return;
+    if (done && _editing?.editing == c.id) _start();
+    _say(done ? context.t.campaignDeleted : context.t.campaignDeleteFailed);
   }
 
   @override
@@ -79,24 +91,25 @@ class _CampaignsPageState extends State<CampaignsPage> {
       builder: (context, state) => ViewStateView<CampaignsData>(
         state: state,
         onRetry: _cubit.load,
-        builder: (context, data) => Padding(
+        builder: (context, data) => SingleChildScrollView(
           padding: const EdgeInsets.all(PaoSpace.xxl),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: PaoSpace.xxl,
             children: [
-              SizedBox(
-                width: _formWidth,
-                child: SingleChildScrollView(
-                  child: CampaignForm(
-                    key: ValueKey(_round),
-                    services: data.services,
-                    onSend: _send,
-                    pickTime: widget.pickTime ?? pickSendTime,
-                  ),
-                ),
+              CampaignForm(
+                key: ValueKey(_round),
+                services: data.services,
+                initial: _editing,
+                onSend: _send,
+                onPreview: _cubit.preview,
+                pickTime: widget.pickTime ?? pickSendTime,
               ),
-              const SizedBox(width: PaoSpace.xxl),
-              Expanded(child: CampaignList(campaigns: data.campaigns)),
+              CampaignHistory(
+                campaigns: data.campaigns,
+                onOpen: (c) => _start(CampaignDraft.from(c)),
+                onDelete: _delete,
+              ),
             ],
           ),
         ),

@@ -2161,11 +2161,6 @@ class AdminL10nEn extends AdminL10n {
   String get campaignBodyField => 'Text';
 
   @override
-  String campaignNameHint(String token) {
-    return '$token becomes each customer\'s first name';
-  }
-
-  @override
   String get campaignPercent => 'Discount %';
 
   @override
@@ -2214,12 +2209,6 @@ class AdminL10nEn extends AdminL10n {
   String get campaignLater => 'Schedule';
 
   @override
-  String get campaignPickTime => 'Pick a time';
-
-  @override
-  String get campaignSend => 'Send';
-
-  @override
   String get campaignScheduled =>
       'Scheduled. It goes out within a minute of its time.';
 
@@ -2253,6 +2242,92 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get campaignStatusSent => 'Sent';
+
+  @override
+  String get campaignType => 'Type';
+
+  @override
+  String campaignTokensHint(String first, String months, String area) {
+    return '$first = first name, $months = months since last booking, $area = their area';
+  }
+
+  @override
+  String get campaignCustomerKept =>
+      'The customer chosen before stays unless you type a new one';
+
+  @override
+  String campaignAreaChip(String area) {
+    return 'Area: $area';
+  }
+
+  @override
+  String get campaignAddArea => 'Add area';
+
+  @override
+  String campaignMatches(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '≈ $shown customers match',
+      one: '≈ $shown customer matches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get campaignPreviewTitle => 'What customers see in Inbox';
+
+  @override
+  String campaignPreviewFor(String name) {
+    return 'What $name sees in Inbox';
+  }
+
+  @override
+  String get campaignPreviewWaiting =>
+      'Fill in the title, text and who gets it to see the preview';
+
+  @override
+  String get campaignNoMatch => 'No customer matches these rules yet';
+
+  @override
+  String campaignForYou(String name) {
+    return 'Just for you, $name';
+  }
+
+  @override
+  String get campaignFromPao => 'From PAO';
+
+  @override
+  String get campaignCode => 'Code';
+
+  @override
+  String campaignEnds(String date) {
+    return 'Ends $date · one use';
+  }
+
+  @override
+  String get campaignSaveDraft => 'Save draft';
+
+  @override
+  String get campaignDrafted =>
+      'Saved as a draft. Nobody gets it until you send it.';
+
+  @override
+  String get campaignStatusDraft => 'Draft';
+
+  @override
+  String get campaignDelete => 'Delete';
+
+  @override
+  String get campaignDeleted => 'Deleted';
+
+  @override
+  String get campaignDeleteFailed =>
+      'Could not delete. It may have gone out already.';
 
   @override
   String get catalogLicence => 'Licence';

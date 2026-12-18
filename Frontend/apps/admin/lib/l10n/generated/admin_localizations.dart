@@ -4060,12 +4060,6 @@ abstract class AdminL10n {
   /// Offers and messages (A16, item 19)
   ///
   /// In en, this message translates to:
-  /// **'{token} becomes each customer\'s first name'**
-  String campaignNameHint(String token);
-
-  /// Offers and messages (A16, item 19)
-  ///
-  /// In en, this message translates to:
   /// **'Discount %'**
   String get campaignPercent;
 
@@ -4162,18 +4156,6 @@ abstract class AdminL10n {
   /// Offers and messages (A16, item 19)
   ///
   /// In en, this message translates to:
-  /// **'Pick a time'**
-  String get campaignPickTime;
-
-  /// Offers and messages (A16, item 19)
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get campaignSend;
-
-  /// Offers and messages (A16, item 19)
-  ///
-  /// In en, this message translates to:
   /// **'Scheduled. It goes out within a minute of its time.'**
   String get campaignScheduled;
 
@@ -4212,6 +4194,126 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Sent'**
   String get campaignStatusSent;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get campaignType;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'{first} = first name, {months} = months since last booking, {area} = their area'**
+  String campaignTokensHint(String first, String months, String area);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'The customer chosen before stays unless you type a new one'**
+  String get campaignCustomerKept;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Area: {area}'**
+  String campaignAreaChip(String area);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Add area'**
+  String get campaignAddArea;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{≈ {shown} customer matches} other{≈ {shown} customers match}}'**
+  String campaignMatches(int count, String shown);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'What customers see in Inbox'**
+  String get campaignPreviewTitle;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} sees in Inbox'**
+  String campaignPreviewFor(String name);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the title, text and who gets it to see the preview'**
+  String get campaignPreviewWaiting;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'No customer matches these rules yet'**
+  String get campaignNoMatch;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you, {name}'**
+  String campaignForYou(String name);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'From PAO'**
+  String get campaignFromPao;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get campaignCode;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date} · one use'**
+  String campaignEnds(String date);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get campaignSaveDraft;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a draft. Nobody gets it until you send it.'**
+  String get campaignDrafted;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get campaignStatusDraft;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get campaignDelete;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get campaignDeleted;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. It may have gone out already.'**
+  String get campaignDeleteFailed;
 
   /// Licences per service (P31, ADR-0050)
   ///

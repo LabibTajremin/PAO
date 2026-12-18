@@ -2145,11 +2145,6 @@ class AdminL10nBn extends AdminL10n {
   String get campaignBodyField => 'লেখা';
 
   @override
-  String campaignNameHint(String token) {
-    return '$token এর জায়গায় প্রত্যেক কাস্টমারের নাম বসবে';
-  }
-
-  @override
   String get campaignPercent => 'ছাড় %';
 
   @override
@@ -2198,12 +2193,6 @@ class AdminL10nBn extends AdminL10n {
   String get campaignLater => 'পরে পাঠান';
 
   @override
-  String get campaignPickTime => 'সময় বাছুন';
-
-  @override
-  String get campaignSend => 'পাঠান';
-
-  @override
   String get campaignScheduled =>
       'শিডিউল হয়েছে। সময় হলে এক মিনিটের মধ্যে যাবে।';
 
@@ -2235,6 +2224,89 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get campaignStatusSent => 'পাঠানো হয়েছে';
+
+  @override
+  String get campaignType => 'ধরন';
+
+  @override
+  String campaignTokensHint(String first, String months, String area) {
+    return '$first = নামের প্রথম অংশ, $months = শেষ বুকিংয়ের পর কত মাস, $area = তাঁর এলাকা';
+  }
+
+  @override
+  String get campaignCustomerKept =>
+      'আগে বাছাই করা গ্রাহকই থাকবেন, নতুন কাউকে না লিখলে';
+
+  @override
+  String campaignAreaChip(String area) {
+    return 'এলাকা: $area';
+  }
+
+  @override
+  String get campaignAddArea => 'এলাকা যোগ করুন';
+
+  @override
+  String campaignMatches(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '≈ $shown জন গ্রাহক মিলছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get campaignPreviewTitle => 'গ্রাহকরা ইনবক্সে যা দেখবেন';
+
+  @override
+  String campaignPreviewFor(String name) {
+    return '$name ইনবক্সে যা দেখবেন';
+  }
+
+  @override
+  String get campaignPreviewWaiting =>
+      'প্রিভিউ দেখতে শিরোনাম, লেখা আর কারা পাবেন তা দিন';
+
+  @override
+  String get campaignNoMatch => 'এই নিয়মে এখনো কোনো গ্রাহক মিলছে না';
+
+  @override
+  String campaignForYou(String name) {
+    return 'শুধু আপনার জন্য, $name';
+  }
+
+  @override
+  String get campaignFromPao => 'PAO থেকে';
+
+  @override
+  String get campaignCode => 'কোড';
+
+  @override
+  String campaignEnds(String date) {
+    return 'শেষ $date · একবার ব্যবহার';
+  }
+
+  @override
+  String get campaignSaveDraft => 'খসড়া রাখুন';
+
+  @override
+  String get campaignDrafted => 'খসড়া রাখা হলো। পাঠানোর আগে কেউ পাবেন না।';
+
+  @override
+  String get campaignStatusDraft => 'খসড়া';
+
+  @override
+  String get campaignDelete => 'মুছুন';
+
+  @override
+  String get campaignDeleted => 'মুছে ফেলা হলো';
+
+  @override
+  String get campaignDeleteFailed => 'মোছা গেল না। হয়তো এটি আগেই চলে গেছে।';
 
   @override
   String get catalogLicence => 'লাইসেন্স';

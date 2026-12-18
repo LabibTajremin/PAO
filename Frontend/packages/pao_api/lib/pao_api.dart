@@ -84,6 +84,8 @@ export 'package:pao_api/src/model/call_session.dart';
 export 'package:pao_api/src/model/campaign.dart';
 export 'package:pao_api/src/model/campaign_input.dart';
 export 'package:pao_api/src/model/campaign_list.dart';
+export 'package:pao_api/src/model/campaign_preview.dart';
+export 'package:pao_api/src/model/campaign_sample.dart';
 export 'package:pao_api/src/model/catalog_icon.dart';
 export 'package:pao_api/src/model/catalog_search_results.dart';
 export 'package:pao_api/src/model/catalog_tree.dart';

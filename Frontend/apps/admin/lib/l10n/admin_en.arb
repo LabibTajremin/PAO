@@ -2916,15 +2916,6 @@
   "@campaignBodyField": {
     "description": "Offers and messages (A16, item 19)"
   },
-  "campaignNameHint": "{token} becomes each customer's first name",
-  "@campaignNameHint": {
-    "description": "Offers and messages (A16, item 19)",
-    "placeholders": {
-      "token": {
-        "type": "String"
-      }
-    }
-  },
   "campaignPercent": "Discount %",
   "@campaignPercent": {
     "description": "Offers and messages (A16, item 19)"
@@ -2989,14 +2980,6 @@
   "@campaignLater": {
     "description": "Offers and messages (A16, item 19)"
   },
-  "campaignPickTime": "Pick a time",
-  "@campaignPickTime": {
-    "description": "Offers and messages (A16, item 19)"
-  },
-  "campaignSend": "Send",
-  "@campaignSend": {
-    "description": "Offers and messages (A16, item 19)"
-  },
   "campaignScheduled": "Scheduled. It goes out within a minute of its time.",
   "@campaignScheduled": {
     "description": "Offers and messages (A16, item 19)"
@@ -3033,6 +3016,126 @@
   "campaignStatusSent": "Sent",
   "@campaignStatusSent": {
     "description": "Offers and messages (A16, item 19)"
+  },
+  "campaignType": "Type",
+  "@campaignType": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignTokensHint": "{first} = first name, {months} = months since last booking, {area} = their area",
+  "@campaignTokensHint": {
+    "description": "Offers and messages (A16)",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignCustomerKept": "The customer chosen before stays unless you type a new one",
+  "@campaignCustomerKept": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignAreaChip": "Area: {area}",
+  "@campaignAreaChip": {
+    "description": "Offers and messages (A16)",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignAddArea": "Add area",
+  "@campaignAddArea": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignMatches": "{count, plural, =1{≈ {shown} customer matches} other{≈ {shown} customers match}}",
+  "@campaignMatches": {
+    "description": "Offers and messages (A16)",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignPreviewTitle": "What customers see in Inbox",
+  "@campaignPreviewTitle": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignPreviewFor": "What {name} sees in Inbox",
+  "@campaignPreviewFor": {
+    "description": "Offers and messages (A16)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignPreviewWaiting": "Fill in the title, text and who gets it to see the preview",
+  "@campaignPreviewWaiting": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignNoMatch": "No customer matches these rules yet",
+  "@campaignNoMatch": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignForYou": "Just for you, {name}",
+  "@campaignForYou": {
+    "description": "Offers and messages (A16)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignFromPao": "From PAO",
+  "@campaignFromPao": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignCode": "Code",
+  "@campaignCode": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignEnds": "Ends {date} · one use",
+  "@campaignEnds": {
+    "description": "Offers and messages (A16)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSaveDraft": "Save draft",
+  "@campaignSaveDraft": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignDrafted": "Saved as a draft. Nobody gets it until you send it.",
+  "@campaignDrafted": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignStatusDraft": "Draft",
+  "@campaignStatusDraft": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignDelete": "Delete",
+  "@campaignDelete": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignDeleted": "Deleted",
+  "@campaignDeleted": {
+    "description": "Offers and messages (A16)"
+  },
+  "campaignDeleteFailed": "Could not delete. It may have gone out already.",
+  "@campaignDeleteFailed": {
+    "description": "Offers and messages (A16)"
   },
   "catalogLicence": "Licence",
   "@catalogLicence": {

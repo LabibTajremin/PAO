@@ -111,20 +111,32 @@ public sealed class BookingQueries(PaoDbContext db, IMapper mapper)
     }
 
     /// <summary>
-    /// Customers with a booking matching the service and area, whose latest such booking is
-    /// no newer than `idleSince`, named as on that booking (A16 segments).
+    /// Customers with a booking matching the service and any of the areas, whose latest such
+    /// booking is no newer than `idleSince`, named as on that booking (A16 segments).
     /// </summary>
     public async Task<IReadOnlyList<BookingCustomer>> Customers(BookingSegment s, DateTimeOffset? idleSince, CancellationToken cancellationToken)
     {
-        var area = SqlLike.Contains(s.Area ?? string.Empty);
+        var areas = s.Areas.Select(SqlLike.Contains).Where(a => a.Length > 0).ToArray();
         var rows = await db.Database.SqlQuery<CustomerRow>($"""
-            SELECT DISTINCT ON (customer_id) customer_id AS "Id", customer_name AS "Name", created_at AS "Last"
+            SELECT DISTINCT ON (customer_id) customer_id AS "Id", customer_name AS "Name", created_at AS "Last", address_area AS "Area"
             FROM booking.bookings
             WHERE ({s.ServiceId}::uuid IS NULL OR service_id = {s.ServiceId}::uuid)
-              AND ({area} = '' OR lower(address_area) LIKE {area})
+              AND (cardinality({areas}::text[]) = 0 OR lower(address_area) LIKE ANY ({areas}::text[]))
             ORDER BY customer_id, created_at DESC
             """).ToListAsync(cancellationToken);
-        return [.. rows.Where(r => idleSince is null || r.Last <= idleSince).Select(r => new BookingCustomer(r.Id, r.Name))];
+        return [.. rows.Where(r => idleSince is null || r.Last <= idleSince).Select(r => r.Customer())];
+    }
+
+    /// <summary>Each of `customers`' latest booking, for those who have one.</summary>
+    public async Task<IReadOnlyList<BookingCustomer>> Latest(IReadOnlyCollection<Guid> customers, CancellationToken cancellationToken)
+    {
+        var ids = customers.ToArray();
+        var rows = await db.Database.SqlQuery<CustomerRow>($"""
+            SELECT DISTINCT ON (customer_id) customer_id AS "Id", customer_name AS "Name", created_at AS "Last", address_area AS "Area"
+            FROM booking.bookings WHERE customer_id = ANY ({ids}::uuid[])
+            ORDER BY customer_id, created_at DESC
+            """).ToListAsync(cancellationToken);
+        return [.. rows.Select(r => r.Customer())];
     }
 
     private sealed class CustomerRow
@@ -132,6 +144,9 @@ public sealed class BookingQueries(PaoDbContext db, IMapper mapper)
         public Guid Id { get; init; }
         public string Name { get; init; } = string.Empty;
         public DateTimeOffset Last { get; init; }
+        public string? Area { get; init; }
+
+        public BookingCustomer Customer() => new(Id, Name, Last, Area);
     }
 
     private sealed class DayRow

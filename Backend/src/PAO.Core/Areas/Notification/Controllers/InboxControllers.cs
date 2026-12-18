@@ -45,8 +45,26 @@ public sealed class AdminCampaignsController(IMediator mediator) : ControllerBas
     [HttpGet]
     public Task<CampaignListView> List() => mediator.Send(new ListCampaigns(), HttpContext.RequestAborted);
 
-    /// <summary>Schedule a campaign; it goes out within a minute of its time.</summary>
+    /// <summary>Schedule a campaign, or keep it as a draft; it goes out within a minute of its time.</summary>
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CampaignInput body) =>
         StatusCode(201, await mediator.Send(new CreateCampaign(HttpContext.Caller().AccountId, body), HttpContext.RequestAborted));
+
+    /// <summary>How many customers it would reach and what the first would read; nothing is saved.</summary>
+    [HttpPost("preview")]
+    public Task<CampaignPreviewView> Preview([FromBody] CampaignInput body) =>
+        mediator.Send(new PreviewCampaign(HttpContext.Caller().AccountId, body), HttpContext.RequestAborted);
+
+    /// <summary>Rewrite a draft or a campaign still waiting for its time.</summary>
+    [HttpPut("{campaignId:guid}")]
+    public Task<CampaignView> Update(Guid campaignId, [FromBody] CampaignInput body) =>
+        mediator.Send(new UpdateCampaign(campaignId, body), HttpContext.RequestAborted);
+
+    /// <summary>Delete a draft or a campaign still waiting for its time.</summary>
+    [HttpDelete("{campaignId:guid}")]
+    public async Task<IActionResult> Delete(Guid campaignId)
+    {
+        await mediator.Send(new DeleteCampaign(campaignId), HttpContext.RequestAborted);
+        return NoContent();
+    }
 }

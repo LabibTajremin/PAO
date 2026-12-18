@@ -40,13 +40,15 @@ class CampaignInput {
 
     this.serviceId,
 
-    this.area,
+    this.areas,
 
     this.idleDays,
 
     this.push = false,
 
     this.sendAt,
+
+    this.draft = false,
   });
 
   @JsonKey(name: r'kind', required: true, includeIfNull: false)
@@ -89,9 +91,9 @@ class CampaignInput {
   @JsonKey(name: r'serviceId', required: false, includeIfNull: false)
   final String? serviceId;
 
-  /// Segment: booked in an area containing this text.
-  @JsonKey(name: r'area', required: false, includeIfNull: false)
-  final String? area;
+  /// Segment: booked in an area containing any of these texts.
+  @JsonKey(name: r'areas', required: false, includeIfNull: false)
+  final List<String>? areas;
 
   /// Segment: last booking at least this many days ago.
   // minimum: 1
@@ -111,6 +113,15 @@ class CampaignInput {
   @JsonKey(name: r'sendAt', required: false, includeIfNull: false)
   final DateTime? sendAt;
 
+  /// Keep it unsent until saved without this.
+  @JsonKey(
+    defaultValue: false,
+    name: r'draft',
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? draft;
+
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is CampaignInput &&
@@ -127,10 +138,11 @@ class CampaignInput {
                 audience,
                 customerId,
                 serviceId,
-                area,
+                areas,
                 idleDays,
                 push,
                 sendAt,
+                draft,
               ],
               [
                 other.kind,
@@ -143,10 +155,11 @@ class CampaignInput {
                 other.audience,
                 other.customerId,
                 other.serviceId,
-                other.area,
+                other.areas,
                 other.idleDays,
                 other.push,
                 other.sendAt,
+                other.draft,
               ],
             );
   }
@@ -165,10 +178,11 @@ class CampaignInput {
         audience,
         customerId,
         serviceId,
-        area,
+        areas,
         idleDays,
         push,
         sendAt,
+        draft,
       ]);
 
   factory CampaignInput.fromJson(Map<String, dynamic> json) =>

@@ -116,5 +116,7 @@ public sealed class FakeBookings(NotificationWorld world) : IBookingSharedServic
 
     public Task<IReadOnlyList<BookingCustomer>> FindCustomers(BookingSegment segment, CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<IReadOnlyList<BookingCustomer>> LatestBookings(IReadOnlyCollection<Guid> customers, CancellationToken cancellationToken) => throw new NotSupportedException();
+
     public Task<BookingInsights> Insights(DateTimeOffset dayStart, DateTimeOffset dayEnd, DateTimeOffset weekStart, CancellationToken cancellationToken) => throw new NotSupportedException();
 }

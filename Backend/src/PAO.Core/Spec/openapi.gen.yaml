@@ -3628,7 +3628,7 @@ paths:
       operationId: listCampaigns
       tags:
         - Admin campaigns
-      summary: The newest 50 campaigns, scheduled and sent
+      summary: The newest 50 campaigns, drafts, scheduled and sent
       x-permission: campaign:manage
       responses:
         '200':
@@ -3646,7 +3646,7 @@ paths:
       tags:
         - Admin campaigns
       summary: Schedule an offer or message to one customer, a segment or everyone
-      description: '`{first_name}` in the title or body becomes each customer''s first name. Each offer gets its own single-use code. The worker sends it within a minute of `sendAt`.'
+      description: '`{first_name}`, `{months_since_last}` and `{area}` in the title or body become each customer''s own, from their latest booking. Each offer gets its own single-use code. The worker sends it within a minute of `sendAt`; with `draft` it waits until saved without it.'
       x-permission: campaign:manage
       requestBody:
         required: true
@@ -3667,6 +3667,85 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/campaigns/preview:
+    post:
+      operationId: previewCampaign
+      tags:
+        - Admin campaigns
+      summary: How many customers a campaign would reach, and the first one's copy
+      description: Uses the same audience and placeholders as sending. Nothing is saved.
+      x-permission: campaign:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignPreview'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/campaigns/{campaignId}:
+    put:
+      operationId: updateCampaign
+      tags:
+        - Admin campaigns
+      summary: Rewrite a draft, or a campaign still waiting for its time
+      description: CAMPAIGN_SENT once it has gone out or its send time has come.
+      x-permission: campaign:manage
+      parameters:
+        - $ref: '#/components/parameters/CampaignId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+    delete:
+      operationId: deleteCampaign
+      tags:
+        - Admin campaigns
+      summary: Delete a draft, or a campaign still waiting for its time
+      x-permission: campaign:manage
+      parameters:
+        - $ref: '#/components/parameters/CampaignId'
+      responses:
+        '204':
+          description: Deleted
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /v1/admin/home/layout/{app}:
     parameters:
       - name: app
@@ -5752,6 +5831,13 @@ components:
         format: date
     LicenceTypeId:
       name: licenceTypeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    CampaignId:
+      name: campaignId
       in: path
       required: true
       schema:
@@ -10404,10 +10490,14 @@ components:
           type: string
           format: uuid
           description: 'Segment: booked this service.'
-        area:
-          type: string
-          maxLength: 80
-          description: 'Segment: booked in an area containing this text.'
+        areas:
+          type: array
+          maxItems: 5
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+          description: 'Segment: booked in an area containing any of these texts.'
         idleDays:
           type: integer
           minimum: 1
@@ -10420,6 +10510,10 @@ components:
           type: string
           format: date-time
           description: Absent sends at once.
+        draft:
+          type: boolean
+          default: false
+          description: Keep it unsent until saved without this.
     Campaign:
       type: object
       required:
@@ -10437,6 +10531,7 @@ components:
         status:
           type: string
           enum:
+            - draft
             - scheduled
             - sent
         recipients:
@@ -10456,6 +10551,35 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Campaign'
+    CampaignSample:
+      type: object
+      required:
+        - name
+        - title
+        - body
+      properties:
+        name:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+        code:
+          type: string
+          description: A code like the customer's own; offers only.
+        expiresAt:
+          type: string
+          format: date-time
+    CampaignPreview:
+      type: object
+      required:
+        - matches
+      properties:
+        matches:
+          type: integer
+          description: Customers the audience selects now.
+        sample:
+          $ref: '#/components/schemas/CampaignSample'
     HomeApp:
       type: string
       enum:

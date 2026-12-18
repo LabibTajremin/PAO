@@ -81,6 +81,8 @@ lib/src/model/call_session.dart
 lib/src/model/campaign.dart
 lib/src/model/campaign_input.dart
 lib/src/model/campaign_list.dart
+lib/src/model/campaign_preview.dart
+lib/src/model/campaign_sample.dart
 lib/src/model/catalog_icon.dart
 lib/src/model/catalog_search_results.dart
 lib/src/model/catalog_tree.dart

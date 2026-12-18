@@ -93,6 +93,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `rating/0001_init.sql` | Rating: two-way reviews and incrementally updated aggregates (C-11, P-09). |
 | `notification/0001_init.sql` | Notification: in-app inbox and device tokens (C-13, P-12). |
 | `notification/0002_inbox.sql` | Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049). |
+| `notification/0003_campaign_segments.sql` | A16 segments name up to five areas; campaigns can be saved as drafts. |
 | `media/0002_licence_purpose.sql` | The `licence` upload purpose (ADR-0050). |
 | `media/0003_bazar_and_menu_purposes.sql` | The `bazar_list`, `receipt` and `menu_photo` upload purposes (ADR-0051). |
 | `media/0001_init.sql` | Media: metadata for objects uploaded directly to private storage (PRD §6.6). |

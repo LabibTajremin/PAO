@@ -157,6 +157,7 @@ Map<String, dynamic> _$CampaignToJson(Campaign instance) => <String, dynamic>{
 };
 
 const _$CampaignStatusEnumEnumMap = {
+  CampaignStatusEnum.draft: 'draft',
   CampaignStatusEnum.scheduled: 'scheduled',
   CampaignStatusEnum.sent: 'sent',
 };

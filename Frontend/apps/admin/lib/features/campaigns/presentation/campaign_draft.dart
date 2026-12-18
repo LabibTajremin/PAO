@@ -2,9 +2,38 @@ import 'package:pao_api/pao_api.dart';
 
 final _prefix = RegExp(r'^[A-Z0-9]{2,8}$');
 
+/// Most areas one segment can name, as the server allows.
+const maxAreas = 5;
+
 /// What the admin is writing on A16, checked by the server's rules
 /// (ADR-0049) before anything is sent.
 class CampaignDraft {
+  /// An empty draft.
+  CampaignDraft() : editing = null;
+
+  /// A stored draft or waiting campaign, reopened to change it.
+  CampaignDraft.from(Campaign c) : editing = c.id {
+    final i = c.input;
+    final cap = i.discountCapPaisa;
+    kind = i.kind;
+    audience = i.audience;
+    title = i.title;
+    body = i.body;
+    percent = i.discountPercent?.toString() ?? '';
+    this.cap = cap == null ? '' : (cap ~/ 100).toString();
+    prefix = i.codePrefix ?? '';
+    days = i.offerDays?.toString() ?? '';
+    customerId = i.customerId;
+    serviceId = i.serviceId;
+    areas = [...?i.areas];
+    idle = i.idleDays?.toString() ?? '';
+    push = i.push ?? false;
+    sendAt = i.sendAt?.toLocal();
+  }
+
+  /// The campaign being changed; null for a new one.
+  final String? editing;
+
   /// An offer or a message.
   InboxKind kind = InboxKind.offer;
 
@@ -32,11 +61,14 @@ class CampaignDraft {
   /// The one customer's phone or name.
   String customer = '';
 
+  /// The one customer, once known; typing a phone or name clears it.
+  String? customerId;
+
   /// Segment: booked this service.
   String? serviceId;
 
-  /// Segment: booked in an area containing this text.
-  String area = '';
+  /// Segment: booked in an area containing any of these texts.
+  List<String> areas = [];
 
   /// Segment: last booking at least this many days ago, as typed.
   String idle = '';
@@ -65,9 +97,10 @@ class CampaignDraft {
   }
 
   bool get _audienceIsValid => switch (audience) {
-    CampaignInputAudienceEnum.one => customer.trim().isNotEmpty,
+    CampaignInputAudienceEnum.one =>
+      customerId != null || customer.trim().isNotEmpty,
     CampaignInputAudienceEnum.segment =>
-      (serviceId != null || area.trim().isNotEmpty || idle.trim().isNotEmpty) &&
+      (serviceId != null || areas.isNotEmpty || idle.trim().isNotEmpty) &&
           (idle.trim().isEmpty ||
               (_number(idle) != null && _within(_number(idle), 1, 3650))),
     CampaignInputAudienceEnum.all => true,
@@ -82,8 +115,9 @@ class CampaignDraft {
       (kind == InboxKind.message || _offerIsValid) &&
       _audienceIsValid;
 
-  /// The request, with [customerId] for one customer.
-  CampaignInput input({String? customerId}) {
+  /// The request, with [customerId] for one customer; [keep] saves it as a
+  /// draft.
+  CampaignInput input({String? customerId, bool keep = false}) {
     final offer = kind == InboxKind.offer;
     final segment = audience == CampaignInputAudienceEnum.segment;
     final capTaka = _number(cap);
@@ -97,12 +131,15 @@ class CampaignDraft {
       codePrefix: offer && code.isNotEmpty ? code : null,
       offerDays: offer ? _number(days) : null,
       audience: audience,
-      customerId: customerId,
+      customerId: audience == CampaignInputAudienceEnum.one
+          ? customerId ?? this.customerId
+          : null,
       serviceId: segment ? serviceId : null,
-      area: segment && area.trim().isNotEmpty ? area.trim() : null,
+      areas: segment && areas.isNotEmpty ? areas : null,
       idleDays: segment ? _number(idle) : null,
       push: push,
       sendAt: sendAt?.toUtc(),
+      draft: keep ? true : null,
     );
   }
 }

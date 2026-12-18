@@ -45,6 +45,8 @@ import 'package:pao_api/src/model/call_session.dart';
 import 'package:pao_api/src/model/campaign.dart';
 import 'package:pao_api/src/model/campaign_input.dart';
 import 'package:pao_api/src/model/campaign_list.dart';
+import 'package:pao_api/src/model/campaign_preview.dart';
+import 'package:pao_api/src/model/campaign_sample.dart';
 import 'package:pao_api/src/model/catalog_icon.dart';
 import 'package:pao_api/src/model/catalog_search_results.dart';
 import 'package:pao_api/src/model/catalog_tree.dart';
@@ -358,6 +360,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CampaignList':
       return CampaignList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CampaignPreview':
+      return CampaignPreview.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CampaignSample':
+      return CampaignSample.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'CatalogIcon':
       return CatalogIcon.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CatalogSearchResults':

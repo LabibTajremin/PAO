@@ -1,34 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:pao_admin/features/campaigns/presentation/campaign_areas.dart';
 import 'package:pao_admin/features/campaigns/presentation/campaign_draft.dart';
+import 'package:pao_admin/features/campaigns/presentation/campaign_field.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-final List<TextInputFormatter> _digits = [
-  FilteringTextInputFormatter.digitsOnly,
-];
-
-/// A labelled field writing into the draft as the admin types.
-Widget _field(
-  String label,
-  ValueChanged<String> onChanged, {
-  bool number = false,
-  String? hint,
-  int maxLines = 1,
-}) => Padding(
-  padding: const EdgeInsets.only(bottom: PaoSpace.md),
-  child: PaoTextField(
-    label: label,
-    hint: hint,
-    maxLines: maxLines,
-    onChanged: onChanged,
-    keyboardType: number ? TextInputType.number : null,
-    inputFormatters: number ? _digits : null,
-  ),
-);
-
-/// Title and text, with the `{first_name}` hint.
+/// Title and text, with the placeholders hint.
 class CampaignTextFields extends StatelessWidget {
   /// Creates the fields over [draft]; [changed] rebuilds the form.
   const CampaignTextFields({
@@ -46,18 +24,24 @@ class CampaignTextFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      _field(
-        context.t.campaignTitleField,
-        hint: context.t.campaignNameHint('{first_name}'),
+      CampaignField(context.t.campaignTitleField, initial: draft.title, (v) {
+        draft.title = v;
+        changed();
+      }),
+      CampaignField(
+        context.t.campaignBodyField,
+        initial: draft.body,
+        hint: context.t.campaignTokensHint(
+          '{first_name}',
+          '{months_since_last}',
+          '{area}',
+        ),
+        maxLines: 3,
         (v) {
-          draft.title = v;
+          draft.body = v;
           changed();
         },
       ),
-      _field(context.t.campaignBodyField, maxLines: 3, (v) {
-        draft.body = v;
-        changed();
-      }),
     ],
   );
 }
@@ -81,15 +65,30 @@ class CampaignOfferFields extends StatelessWidget {
   Widget build(BuildContext context) => Wrap(
     spacing: PaoSpace.md,
     children: [
-      for (final (label, set, number) in [
-        (context.t.campaignPercent, (String v) => draft.percent = v, true),
-        (context.t.campaignCap, (String v) => draft.cap = v, true),
-        (context.t.campaignPrefix, (String v) => draft.prefix = v, false),
-        (context.t.campaignDays, (String v) => draft.days = v, true),
+      for (final (label, initial, set, number) in [
+        (
+          context.t.campaignPercent,
+          draft.percent,
+          (String v) => draft.percent = v,
+          true,
+        ),
+        (context.t.campaignCap, draft.cap, (String v) => draft.cap = v, true),
+        (
+          context.t.campaignPrefix,
+          draft.prefix,
+          (String v) => draft.prefix = v,
+          false,
+        ),
+        (
+          context.t.campaignDays,
+          draft.days,
+          (String v) => draft.days = v,
+          true,
+        ),
       ])
         SizedBox(
           width: 220,
-          child: _field(label, number: number, (v) {
+          child: CampaignField(label, initial: initial, number: number, (v) {
             set(v);
             changed();
           }),
@@ -119,10 +118,16 @@ class CampaignAudienceFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (draft.audience) {
-    CampaignInputAudienceEnum.one => _field(context.t.campaignCustomer, (v) {
-      draft.customer = v;
-      changed();
-    }),
+    CampaignInputAudienceEnum.one => CampaignField(
+      context.t.campaignCustomer,
+      hint: draft.customerId == null ? null : context.t.campaignCustomerKept,
+      (v) {
+        draft
+          ..customer = v
+          ..customerId = null;
+        changed();
+      },
+    ),
     CampaignInputAudienceEnum.segment => Column(
       children: [
         Padding(
@@ -141,14 +146,16 @@ class CampaignAudienceFields extends StatelessWidget {
             },
           ),
         ),
-        _field(context.t.campaignArea, (v) {
-          draft.area = v;
-          changed();
-        }),
-        _field(context.t.campaignIdle, number: true, (v) {
-          draft.idle = v;
-          changed();
-        }),
+        CampaignAreas(draft: draft, changed: changed),
+        CampaignField(
+          context.t.campaignIdle,
+          initial: draft.idle,
+          number: true,
+          (v) {
+            draft.idle = v;
+            changed();
+          },
+        ),
       ],
     ),
     CampaignInputAudienceEnum.all => const SizedBox.shrink(),
