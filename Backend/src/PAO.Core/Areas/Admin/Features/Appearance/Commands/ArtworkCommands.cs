@@ -61,7 +61,7 @@ public sealed class ResetArtworkHandler(ArtworkRepository repository, IClock clo
         {
             Key = slot.Key,
             Url = seed,
-            ContentType = seed is null ? null : ArtworkFiles.Svg,
+            ContentType = seed is null ? null : ArtworkFiles.TypeOf(seed),
             SeedUrl = seed,
             Version = (current?.Version ?? 0) + 1,
             Replaced = false,

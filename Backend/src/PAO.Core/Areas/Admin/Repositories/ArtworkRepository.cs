@@ -36,7 +36,7 @@ public sealed class ArtworkRepository(PaoDbContext db, OutboxWriter outbox, IClo
     /// </summary>
     public Task Seed(string key, string url, CancellationToken cancellationToken) => db.Database.ExecuteSqlAsync($"""
         INSERT INTO admin.artwork_slots (key, url, content_type, seed_url, version, replaced, updated_at)
-        VALUES ({key}, {url}, {ArtworkFiles.Svg}, {url}, 1, false, {clock.Now})
+        VALUES ({key}, {url}, {ArtworkFiles.TypeOf(url)}, {url}, 1, false, {clock.Now})
         ON CONFLICT (key) DO UPDATE SET seed_url = excluded.seed_url,
             url = CASE WHEN artwork_slots.replaced THEN artwork_slots.url ELSE excluded.url END,
             content_type = CASE WHEN artwork_slots.replaced THEN artwork_slots.content_type ELSE excluded.content_type END,
