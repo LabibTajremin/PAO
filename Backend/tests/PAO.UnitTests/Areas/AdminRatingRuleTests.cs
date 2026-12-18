@@ -21,6 +21,8 @@ public sealed class AdminRuleTests
     [InlineData("string", "anything")]
     [InlineData("geojson", "")]
     [InlineData("geojson", """{"type":"Polygon","coordinates":[[[90,23],[91,23],[91,24],[90,23]]]}""")]
+    [InlineData("days", "30,7,1")]
+    [InlineData("days", " 365 , 1")]
     public void Accepts_values_of_the_setting_type(string type, string value) => Assert.True(AdminRules.FitsType(type, value));
 
     [Theory]
@@ -32,6 +34,12 @@ public sealed class AdminRuleTests
     [InlineData("number", "1e999")]
     [InlineData("number", "x")]
     [InlineData("boolean", "yes")]
+    [InlineData("days", "")]
+    [InlineData("days", "0")]
+    [InlineData("days", "366")]
+    [InlineData("days", "7,7")]
+    [InlineData("days", "-1")]
+    [InlineData("days", "1,2,3,4,5,6,7,8,9")]
     [InlineData("geojson", """{"type":"Point","coordinates":[90,23]}""")]
     [InlineData("geojson", """{"type":"Polygon"}""")]
     [InlineData("geojson", """{"type":"Polygon","coordinates":[]}""")]
@@ -51,6 +59,22 @@ public sealed class AdminRuleTests
     [InlineData("billing.due_block_amount", "-1", false)]
     public void Bounds_the_billing_settings(string key, string value, bool fits) =>
         Assert.Equal(fits, AdminRules.Fits(key, "integer", value));
+
+    [Theory]
+    [InlineData("0", false)]
+    [InlineData("1", true)]
+    [InlineData("90", true)]
+    [InlineData("91", false)]
+    public void Bounds_the_gap_between_expiry_notices(string value, bool fits) =>
+        Assert.Equal(fits, AdminRules.Fits(ReminderDays.RepeatKey, "integer", value));
+
+    [Fact]
+    public void Reads_reminder_days_largest_first_or_the_seed()
+    {
+        Assert.Equal([60, 15, 3], ReminderDays.Read(new Dictionary<string, string> { [ReminderDays.Key] = "3,60,15" }));
+        Assert.Equal(ReminderDays.Default, ReminderDays.Read(new Dictionary<string, string> { [ReminderDays.Key] = "soon" }));
+        Assert.Equal(ReminderDays.Default, ReminderDays.Read(new Dictionary<string, string>()));
+    }
 
     [Fact]
     public void Checks_reports_resolutions_and_tickets()

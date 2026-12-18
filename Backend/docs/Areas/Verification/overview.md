@@ -20,7 +20,7 @@ Code: `src/PAO.Core/Areas/Verification/`; contracts: `src/PAO.Lib/Areas/Verifica
 | `Level2Sessions` | Scheduling and recording Level 2 sessions. |
 | `DocumentLifecycle` | Expiry, reminders, blocking, closures and the retention purge. |
 | `Licences` | Partners' licences per service: the list per service that asks for one, saving, the review decision and who has no valid licence for a service (ADR-0050). |
-| `LicenceReminders` | Licence reminders 30, 7 and 1 days before the end, then weekly once expired (ADR-0050). |
+| `LicenceReminders` | Licence reminders on the days before the end the admin picks (30, 7 and 1 at first), then every few days once expired (7 at first) (ADR-0050). |
 | `VerificationEventSubscriptions` | Subscribes to `provider.EnrolmentStepSaved`, `identity.AccountStatusChanged`, `identity.AccountDeleted`; also holds `DocumentExpiryHook`, the `/__test/verification/expire` hook. |
 
 ## Dhaka dates

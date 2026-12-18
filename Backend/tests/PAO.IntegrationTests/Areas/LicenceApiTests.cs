@@ -157,6 +157,32 @@ public sealed class LicenceApiTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task The_admin_picks_the_reminder_days_and_the_gap_after_expiry()
+    {
+        var admin = api.Api.Token("super_admin");
+        Task<(HttpStatusCode Status, JsonElement Body)> Set(string key, string value) =>
+            api.Call(HttpMethod.Put, $"/v1/admin/settings/{key}", admin, new { value });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Set("verification.licence_reminder_days", "7,7")).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Set("verification.licence_expired_repeat_days", "0")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Set("verification.licence_reminder_days", "3,60")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Set("verification.licence_expired_repeat_days", "2")).Status);
+        var type = (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = "Gas licence", bn = "গ্যাস লাইসেন্স" } })).Body.GetProperty("id").GetGuid();
+        await Rule("optional", type);
+        var photo = await api.Avatar(w.Provider.Token, "provider", "licence");
+        await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", new { number = "G-1", expiresOn = Today(70), mediaIds = new[] { photo } });
+
+        // Reminders at 60 and 3 days left, the day after the end, then again two days later.
+        Assert.Equal(0, await Remind());
+        int[] expected = [1, 0, 1, 1, 0, 1];
+        int[] advance = [10, 10, 47, 4, 1, 1];
+        for (var i = 0; i < expected.Length; i++)
+        {
+            api.Clock.Advance(TimeSpan.FromDays(advance[i]));
+            Assert.True(expected[i] == await Remind(), $"step {i}");
+        }
+    }
+
+    [Fact]
     public async Task A_type_names_its_issuer_lists_its_services_and_may_skip_number_and_expiry()
     {
         object Type(object? issuedBy, bool? number = null, bool? expiry = null)

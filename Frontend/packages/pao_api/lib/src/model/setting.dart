@@ -96,7 +96,9 @@ enum SettingTypeEnum {
   @JsonValue(r'geojson')
   geojson(r'geojson'),
   @JsonValue(r'tagline')
-  tagline(r'tagline');
+  tagline(r'tagline'),
+  @JsonValue(r'days')
+  days(r'days');
 
   const SettingTypeEnum(this.value);
 

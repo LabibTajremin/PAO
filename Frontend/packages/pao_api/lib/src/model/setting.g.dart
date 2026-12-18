@@ -159,4 +159,5 @@ const _$SettingTypeEnumEnumMap = {
   SettingTypeEnum.string: 'string',
   SettingTypeEnum.geojson: 'geojson',
   SettingTypeEnum.tagline: 'tagline',
+  SettingTypeEnum.days: 'days',
 };

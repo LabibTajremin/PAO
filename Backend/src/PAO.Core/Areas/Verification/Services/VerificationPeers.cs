@@ -16,7 +16,7 @@ namespace PAO.Core.Areas.Verification.Services;
 public sealed record ServiceLevel(CatalogService Service, int MinLevel);
 
 /// <summary>The admin-editable verification settings.</summary>
-public sealed record VerificationSettings(TimeSpan PoliceClearanceValidity, TimeSpan Level2CoolingOff, TimeSpan DocumentRetention);
+public sealed record VerificationSettings(TimeSpan PoliceClearanceValidity, TimeSpan Level2CoolingOff, TimeSpan DocumentRetention, IReadOnlyList<int> LicenceReminderDays, int LicenceRepeatDays);
 
 /// <summary>
 /// Reaches Merchant, Media, Catalog and Admin through their shared services, resolved on first
@@ -116,7 +116,8 @@ public sealed class VerificationPeers(IServiceProvider services)
     {
         var s = await services.GetRequiredService<IAdminSharedService>().GetSettings(cancellationToken);
         return new VerificationSettings(
-            TimeSpan.FromMilliseconds(s.PoliceClearanceValidityMs), TimeSpan.FromMilliseconds(s.Level2CoolingOffMs), TimeSpan.FromMilliseconds(s.DocumentRetentionMs));
+            TimeSpan.FromMilliseconds(s.PoliceClearanceValidityMs), TimeSpan.FromMilliseconds(s.Level2CoolingOffMs), TimeSpan.FromMilliseconds(s.DocumentRetentionMs),
+            s.LicenceReminderDays, s.LicenceRepeatDays);
     }
 
     private static async Task<T> Translated<T>(Func<Task<T>> call, string from, string to)

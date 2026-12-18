@@ -104,6 +104,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `admin/0004_artwork_and_tagline.sql` | `admin.artwork_slots` for admin-managed illustrations and the `brand.tagline` setting (ADR-0040). |
 | `admin/0005_delivery_holidays.sql` | The `booking.delivery_holidays` setting: dates without scheduled deliveries. |
 | `admin/0006_bangla_tagline.sql` | The seed tagline becomes "যাহা চাও, তাহা পাও" in both languages, unless the admin changed it. |
+| `admin/0007_licence_reminders.sql` | Setting type `days`; settings `verification.licence_reminder_days` = `30,7,1` and `verification.licence_expired_repeat_days` = 7 (ADR-0050). |
 | `audit/0001_init.sql` | Audit: the append-only trail of decisions and status changes (PRD §6.4, A-08). |
 | `billing/0001_init.sql` | Billing: the merchant ledger, payment submissions, outbox (ADR-0035). |
 | `billing/0002_payment_parts.sql` | `billing.payment_parts` and `ledger_entries.service_id`: payments split by service, confirmed per section (ADR-0055). |
