@@ -9,8 +9,12 @@
     "description": "Menu: A02"
   },
   "navVerification": "Verification",
+  "navPhotoReview": "Photo review",
   "@navVerification": {
     "description": "Menu: A05"
+  },
+  "@navPhotoReview": {
+    "description": "Menu entry for caterers' menu photo review (A14)"
   },
   "navLevel2": "Level 2 sessions",
   "@navLevel2": {
@@ -28,7 +32,7 @@
   "@navCustomers": {
     "description": "Menu: A09"
   },
-  "navBookings": "Bookings",
+  "navBookings": "Activities",
   "@navBookings": {
     "description": "Menu: A10"
   },
@@ -2674,6 +2678,30 @@
   "@ordersAll": {
     "description": "P25 scheduled delivery"
   },
+  "ordersOrder": "Order",
+  "@ordersOrder": {
+    "description": "A10 scheduled orders table column"
+  },
+  "ordersService": "Service",
+  "@ordersService": {
+    "description": "A10 scheduled orders table column"
+  },
+  "ordersCustomer": "Customer",
+  "@ordersCustomer": {
+    "description": "A10 scheduled orders table column"
+  },
+  "ordersMerchant": "Merchant",
+  "@ordersMerchant": {
+    "description": "A10 scheduled orders table column"
+  },
+  "ordersPattern": "Pattern",
+  "@ordersPattern": {
+    "description": "A10 scheduled orders table column"
+  },
+  "ordersStatus": "Status",
+  "@ordersStatus": {
+    "description": "A10 scheduled orders table column"
+  },
   "ordersUpcoming": "Next deliveries",
   "@ordersUpcoming": {
     "description": "P25 scheduled delivery"
@@ -2953,7 +2981,7 @@
   "@verifySectionsNone": {
     "description": "A17 when the reviewer holds no section"
   },
-  "navCampaigns": "Offers",
+  "navCampaigns": "Inbox & offers",
   "@navCampaigns": {
     "description": "Offers and messages (A16, item 19)"
   },

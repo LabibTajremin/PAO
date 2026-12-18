@@ -19,6 +19,9 @@ class AdminL10nEn extends AdminL10n {
   String get navVerification => 'Verification';
 
   @override
+  String get navPhotoReview => 'Photo review';
+
+  @override
   String get navLevel2 => 'Level 2 sessions';
 
   @override
@@ -31,7 +34,7 @@ class AdminL10nEn extends AdminL10n {
   String get navCustomers => 'Customers';
 
   @override
-  String get navBookings => 'Bookings';
+  String get navBookings => 'Activities';
 
   @override
   String get navComplaints => 'Complaints';
@@ -1965,6 +1968,24 @@ class AdminL10nEn extends AdminL10n {
   String get ordersAll => 'All';
 
   @override
+  String get ordersOrder => 'Order';
+
+  @override
+  String get ordersService => 'Service';
+
+  @override
+  String get ordersCustomer => 'Customer';
+
+  @override
+  String get ordersMerchant => 'Merchant';
+
+  @override
+  String get ordersPattern => 'Pattern';
+
+  @override
+  String get ordersStatus => 'Status';
+
+  @override
   String get ordersUpcoming => 'Next deliveries';
 
   @override
@@ -2189,7 +2210,7 @@ class AdminL10nEn extends AdminL10n {
       'You have no verification sections yet. Ask a super admin to give your role one.';
 
   @override
-  String get navCampaigns => 'Offers';
+  String get navCampaigns => 'Inbox & offers';
 
   @override
   String get campaignsTitle => 'Offers and messages';

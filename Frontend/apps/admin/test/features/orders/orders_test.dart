@@ -16,21 +16,21 @@ const _list = '/v1/admin/subscriptions';
 
 Map<String, Object?> _order({
   String status = 'active',
-  String area = 'Banani',
+  String customer = 'Nusrat',
 }) => {
   'id': '44444444-4444-4444-8444-444444444444',
   'number': 'PAO-S-500001',
   'status': status,
   'serviceId': 's1',
   'serviceName': {'en': 'Office lunch', 'bn': 'অফিস লাঞ্চ'},
-  'customer': {'id': 'c1', 'name': 'Nusrat', 'phone': '+8801812345602'},
+  'customer': {'id': 'c1', 'name': customer, 'phone': '+8801812345602'},
   'provider': {'id': 'p1', 'name': 'Ayesha'},
   'items': <Object>[],
   'total': 36000,
   'pattern': 'weekdays',
   'window': {'start': '12:00', 'end': '13:00'},
   'startDate': '2026-10-11',
-  'address': {'area': area, 'line1': 'House 12'},
+  'address': {'area': 'Banani', 'line1': 'House 12'},
   'createdAt': '2026-10-09T04:00:00Z',
   'upcoming': [
     {
@@ -65,7 +65,7 @@ void main() {
           (o) => {
             'items': '${o.queryParameters['status']}' == 'paused'
                 ? <Object>[]
-                : [_order(), _order(area: '')],
+                : [_order(), _order(customer: ' ')],
           },
         ),
       )
@@ -78,15 +78,21 @@ void main() {
     await tester.tap(find.text('Scheduled orders'));
     await h.settle(tester);
     expect(find.byType(OrdersPage), findsOneWidget);
-    expect(find.text('PAO-S-500001 · Office lunch'), findsNWidgets(2));
-    expect(find.text('Nusrat · Ayesha · Chosen days · Banani'), findsOneWidget);
-    expect(find.text('Nusrat · Ayesha · Chosen days'), findsOneWidget);
+    for (final header in ['Order', 'Merchant', 'Pattern', 'Status']) {
+      expect(find.text(header), findsOneWidget);
+    }
+    expect(find.text('PAO-S-500001'), findsNWidgets(2));
+    expect(find.text('Ayesha'), findsNWidgets(2));
+    expect(find.text('Chosen days'), findsNWidgets(2));
+    // A blank customer name shows a dash, not an empty cell.
+    expect(find.text('Nusrat'), findsOneWidget);
+    expect(find.text('—'), findsOneWidget);
     await tester.tap(find.text('Paused').first);
     await h.settle(tester);
     expect(find.text('No scheduled orders'), findsOneWidget);
     await tester.tap(find.text('All'));
     await h.settle(tester);
-    await tester.tap(find.text('PAO-S-500001 · Office lunch').first);
+    await tester.tap(find.text('PAO-S-500001').first);
     await h.settle(tester);
     expect(find.byType(OrderDetailPage), findsOneWidget);
     expect(find.text('Nusrat · +8801812345602'), findsOneWidget);

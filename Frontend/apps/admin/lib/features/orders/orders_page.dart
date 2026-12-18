@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:pao_admin/app/routes.dart';
 import 'package:pao_admin/app/services.dart';
-import 'package:pao_admin/features/catalog/presentation/catalog_labels.dart';
 import 'package:pao_admin/features/orders/order_labels.dart';
+import 'package:pao_admin/features/orders/order_table.dart';
 import 'package:pao_admin/shared/l10n.dart';
-import 'package:pao_admin/shared/ops/formats.dart';
 import 'package:pao_admin/shared/ops/layout.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_core/pao_core.dart';
@@ -70,35 +67,11 @@ class _OrdersPageState extends State<OrdersPage> {
               onRetry: context.read<LoadCubit<List<Subscription>>>().load,
               isEmpty: (list) => list.isEmpty,
               empty: PaoEmptyState(title: t.ordersEmpty),
-              builder: (context, list) =>
-                  Column(children: [for (final o in list) _Row(o)]),
+              builder: (context, list) => OrderTable(orders: list),
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row(this.o);
-
-  final Subscription o;
-
-  @override
-  Widget build(BuildContext context) {
-    final (status, tone) = subscriptionStatus(context.t, o.status);
-    return PaoListRow(
-      title: '${o.number} · ${context.local(o.serviceName)}',
-      // Blank names or areas would leave a dangling separator (DSN-0021).
-      subtitle: [
-        o.customer?.name,
-        o.provider?.name,
-        patternLabel(context.t, o.pattern),
-        o.address.area,
-      ].whereType<String>().where((s) => s.trim().isNotEmpty).join(' · '),
-      trailing: PaoBadge(label: status, tone: tone),
-      onTap: () => context.go(Routes.detail(Routes.orders, o.id)),
     );
   }
 }

@@ -115,6 +115,12 @@ abstract class AdminL10n {
   /// **'Verification'**
   String get navVerification;
 
+  /// Menu entry for caterers' menu photo review (A14)
+  ///
+  /// In en, this message translates to:
+  /// **'Photo review'**
+  String get navPhotoReview;
+
   /// Menu: A07
   ///
   /// In en, this message translates to:
@@ -142,7 +148,7 @@ abstract class AdminL10n {
   /// Menu: A10
   ///
   /// In en, this message translates to:
-  /// **'Bookings'**
+  /// **'Activities'**
   String get navBookings;
 
   /// Menu: A11
@@ -3727,6 +3733,42 @@ abstract class AdminL10n {
   /// **'All'**
   String get ordersAll;
 
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get ordersOrder;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get ordersService;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get ordersCustomer;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant'**
+  String get ordersMerchant;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get ordersPattern;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ordersStatus;
+
   /// P25 scheduled delivery
   ///
   /// In en, this message translates to:
@@ -4096,7 +4138,7 @@ abstract class AdminL10n {
   /// Offers and messages (A16, item 19)
   ///
   /// In en, this message translates to:
-  /// **'Offers'**
+  /// **'Inbox & offers'**
   String get navCampaigns;
 
   /// Offers and messages (A16, item 19)

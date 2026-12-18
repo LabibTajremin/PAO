@@ -19,6 +19,9 @@ class AdminL10nBn extends AdminL10n {
   String get navVerification => 'যাচাই';
 
   @override
+  String get navPhotoReview => 'ছবি যাচাই';
+
+  @override
   String get navLevel2 => 'লেভেল ২ সেশন';
 
   @override
@@ -31,7 +34,7 @@ class AdminL10nBn extends AdminL10n {
   String get navCustomers => 'গ্রাহক';
 
   @override
-  String get navBookings => 'বুকিং';
+  String get navBookings => 'কার্যক্রম';
 
   @override
   String get navComplaints => 'অভিযোগ';
@@ -1951,6 +1954,24 @@ class AdminL10nBn extends AdminL10n {
   String get ordersAll => 'সব';
 
   @override
+  String get ordersOrder => 'অর্ডার';
+
+  @override
+  String get ordersService => 'সেবা';
+
+  @override
+  String get ordersCustomer => 'গ্রাহক';
+
+  @override
+  String get ordersMerchant => 'মার্চেন্ট';
+
+  @override
+  String get ordersPattern => 'ধরন';
+
+  @override
+  String get ordersStatus => 'অবস্থা';
+
+  @override
   String get ordersUpcoming => 'আসন্ন ডেলিভারি';
 
   @override
@@ -2173,7 +2194,7 @@ class AdminL10nBn extends AdminL10n {
       'আপনার এখনো কোনো যাচাই সেকশন নেই। আপনার রোলে সেকশন দিতে সুপার অ্যাডমিনকে বলুন।';
 
   @override
-  String get navCampaigns => 'অফার';
+  String get navCampaigns => 'ইনবক্স ও অফার';
 
   @override
   String get campaignsTitle => 'অফার ও মেসেজ';

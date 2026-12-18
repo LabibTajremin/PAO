@@ -39,16 +39,20 @@ void main() {
     await h.pumpApp(tester);
     expect(_screen('A02'), findsOneWidget);
     for (final (menu, screen) in [
+      ('Insights', 'A18'),
       ('Verification', 'Verification queue'),
       ('Level 2 sessions', 'Schedule session'),
       ('Catalog', 'A03'),
       ('Providers', 'Search providers by name or phone'),
       ('Customers', 'Search customers by name or phone'),
-      ('Bookings', 'Refreshes every 30 seconds'),
+      ('Activities', 'Refreshes every 30 seconds'),
+      (
+        'Photo review',
+        "Customers see a caterer's photo only after it is approved",
+      ),
       ('Complaints', 'Assigned to me'),
       ('Settings', 'A12'),
-      ('Offers', 'Offers and messages'),
-      ('Insights', 'A18'),
+      ('Inbox & offers', 'Offers and messages'),
     ]) {
       // The menu scrolls; with CI's fonts the last entries sit below the fold.
       await tester.ensureVisible(find.text(menu));
