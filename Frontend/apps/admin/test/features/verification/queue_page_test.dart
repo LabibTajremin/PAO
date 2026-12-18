@@ -68,6 +68,7 @@ void main() {
         }),
       );
     await h.pumpApp(tester, Routes.verification);
+    expect(find.text('Oldest: 8 Oct, 4:00 PM'), findsOneWidget);
     expect(find.text('3 waiting'), findsNWidgets(2));
     expect(find.text('2 not claimed'), findsOne);
     expect(find.text('+8801711000000'), findsOne);

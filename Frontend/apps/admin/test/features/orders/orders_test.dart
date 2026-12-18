@@ -14,7 +14,10 @@ import '../providers/fixtures.dart';
 
 const _list = '/v1/admin/subscriptions';
 
-Map<String, Object?> _order({String status = 'active'}) => {
+Map<String, Object?> _order({
+  String status = 'active',
+  String area = 'Banani',
+}) => {
   'id': '44444444-4444-4444-8444-444444444444',
   'number': 'PAO-S-500001',
   'status': status,
@@ -27,7 +30,7 @@ Map<String, Object?> _order({String status = 'active'}) => {
   'pattern': 'weekdays',
   'window': {'start': '12:00', 'end': '13:00'},
   'startDate': '2026-10-11',
-  'address': {'area': 'Banani', 'line1': 'House 12'},
+  'address': {'area': area, 'line1': 'House 12'},
   'createdAt': '2026-10-09T04:00:00Z',
   'upcoming': [
     {
@@ -62,7 +65,7 @@ void main() {
           (o) => {
             'items': '${o.queryParameters['status']}' == 'paused'
                 ? <Object>[]
-                : [_order()],
+                : [_order(), _order(area: '')],
           },
         ),
       )
@@ -75,13 +78,15 @@ void main() {
     await tester.tap(find.text('Scheduled orders'));
     await h.settle(tester);
     expect(find.byType(OrdersPage), findsOneWidget);
-    expect(find.text('PAO-S-500001 · Office lunch'), findsOneWidget);
+    expect(find.text('PAO-S-500001 · Office lunch'), findsNWidgets(2));
+    expect(find.text('Nusrat · Ayesha · Chosen days · Banani'), findsOneWidget);
+    expect(find.text('Nusrat · Ayesha · Chosen days'), findsOneWidget);
     await tester.tap(find.text('Paused').first);
     await h.settle(tester);
     expect(find.text('No scheduled orders'), findsOneWidget);
     await tester.tap(find.text('All'));
     await h.settle(tester);
-    await tester.tap(find.text('PAO-S-500001 · Office lunch'));
+    await tester.tap(find.text('PAO-S-500001 · Office lunch').first);
     await h.settle(tester);
     expect(find.byType(OrderDetailPage), findsOneWidget);
     expect(find.text('Nusrat · +8801812345602'), findsOneWidget);

@@ -106,7 +106,14 @@ class _SectionCard extends StatelessWidget {
             Text(t.verifySectionWaiting(section.pending)),
             Text(t.verifySectionFree(section.unclaimed), style: muted),
             if (oldest != null)
-              Text(t.verifySectionOldest(context.when(oldest)), style: muted),
+              // The year is noise in a waiting queue and pushed the time
+              // onto a second line in the 230 px card (DSN-0030).
+              Text(
+                t.verifySectionOldest(context.when(oldest, 'd MMM, h:mm a')),
+                style: muted,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             const SizedBox(height: PaoSpace.md),
             PaoButton(
               label: t.verifyClaimNext,
