@@ -152,6 +152,7 @@ Owner request 2026-12-18 (new APIs where the Figma frames needed them, 100% test
 - [x] Licence reminder days chosen by the admin (owner 2026-12-19): A12 "Renewal reminders" card
   (Figma 232:913), settings `verification.licence_reminder_days` / `..._expired_repeat_days`
   (`admin/0007`), ADR-0050 amended
+- [x] CI: the settings test counts the two licence reminder settings from `admin/0007` (18, was 16)
 - [ ] Production: rehearsed the six migrations (verification 5, catalog 10-12, notification 3,
   admin 7) on Neon branch `migrate-rehearsal-2026-12-18` (owner: delete it 2026-12-19 10:45 Dhaka);
   apply to production once all code is done and CI is green, then the owner deploys Render
