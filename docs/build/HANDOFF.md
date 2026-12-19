@@ -117,7 +117,7 @@ Work on branch `claude/redesign-2026-12` (create it from main if missing).
 - OTP is the fixed code `123456` for now (`SMS_VERIFICATION_ENABLED=false`, `SMS_ADAPTER=console`). It must keep working.
 - Migrations, either way:
   - Set `MIGRATE_ON_START=true` on Render and redeploy.
-  - Or run `Backend/database/changes/bundle/schema.sql` in Neon's SQL editor (database `neondb`). It is idempotent.
+  - Or run `Backend/database/changes/bundle/schema.sql` in Neon's SQL editor (database `pao`). It is idempotent.
 - Reference data (catalog, service paintings, artwork): set `SEED_ON_START=true` on Render (ADR-0056).
   The API seeds at start only when `Backend/database/seed/` changed, and keeps admin edits.
   `bundle/seed.sql` writes icon keys only, no paintings.
