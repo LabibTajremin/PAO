@@ -15,6 +15,10 @@ abstract class _$LicenceCWProxy {
 
   Licence licenceName(LocalizedText licenceName);
 
+  Licence asksNumber(bool asksNumber);
+
+  Licence asksExpiry(bool asksExpiry);
+
   Licence status(LicenceStatus status);
 
   Licence expired(bool expired);
@@ -40,6 +44,8 @@ abstract class _$LicenceCWProxy {
     LocalizedText serviceName,
     LicenceRequirement requirement,
     LocalizedText licenceName,
+    bool asksNumber,
+    bool asksExpiry,
     LicenceStatus status,
     bool expired,
     String? number,
@@ -70,6 +76,12 @@ class _$LicenceCWProxyImpl implements _$LicenceCWProxy {
   @override
   Licence licenceName(LocalizedText licenceName) =>
       call(licenceName: licenceName);
+
+  @override
+  Licence asksNumber(bool asksNumber) => call(asksNumber: asksNumber);
+
+  @override
+  Licence asksExpiry(bool asksExpiry) => call(asksExpiry: asksExpiry);
 
   @override
   Licence status(LicenceStatus status) => call(status: status);
@@ -104,6 +116,8 @@ class _$LicenceCWProxyImpl implements _$LicenceCWProxy {
     Object? serviceName = const $CopyWithPlaceholder(),
     Object? requirement = const $CopyWithPlaceholder(),
     Object? licenceName = const $CopyWithPlaceholder(),
+    Object? asksNumber = const $CopyWithPlaceholder(),
+    Object? asksExpiry = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? expired = const $CopyWithPlaceholder(),
     Object? number = const $CopyWithPlaceholder(),
@@ -131,6 +145,16 @@ class _$LicenceCWProxyImpl implements _$LicenceCWProxy {
           ? _value.licenceName
           // ignore: cast_nullable_to_non_nullable
           : licenceName as LocalizedText,
+      asksNumber:
+          asksNumber == const $CopyWithPlaceholder() || asksNumber == null
+          ? _value.asksNumber
+          // ignore: cast_nullable_to_non_nullable
+          : asksNumber as bool,
+      asksExpiry:
+          asksExpiry == const $CopyWithPlaceholder() || asksExpiry == null
+          ? _value.asksExpiry
+          // ignore: cast_nullable_to_non_nullable
+          : asksExpiry as bool,
       status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
@@ -181,6 +205,8 @@ Licence _$LicenceFromJson(Map<String, dynamic> json) => $checkedCreate(
         'serviceName',
         'requirement',
         'licenceName',
+        'asksNumber',
+        'asksExpiry',
         'status',
         'expired',
         'mediaIds',
@@ -200,6 +226,8 @@ Licence _$LicenceFromJson(Map<String, dynamic> json) => $checkedCreate(
         'licenceName',
         (v) => LocalizedText.fromJson(v as Map<String, dynamic>),
       ),
+      asksNumber: $checkedConvert('asksNumber', (v) => v as bool),
+      asksExpiry: $checkedConvert('asksExpiry', (v) => v as bool),
       status: $checkedConvert(
         'status',
         (v) => $enumDecode(_$LicenceStatusEnumMap, v),
@@ -222,6 +250,8 @@ Map<String, dynamic> _$LicenceToJson(Licence instance) => <String, dynamic>{
   'serviceName': instance.serviceName.toJson(),
   'requirement': _$LicenceRequirementEnumMap[instance.requirement]!,
   'licenceName': instance.licenceName.toJson(),
+  'asksNumber': instance.asksNumber,
+  'asksExpiry': instance.asksExpiry,
   'status': _$LicenceStatusEnumMap[instance.status]!,
   'expired': instance.expired,
   'number': ?instance.number,

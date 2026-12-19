@@ -30,6 +30,9 @@ abstract final class Routes {
   /// Both apps' home tiles (A15, A15b), under the catalog's screen (A03).
   static const homeLayout = '/catalog/home-layout';
 
+  /// Every catalog item's illustration (A20), under the catalog's screen (A03).
+  static const illustrations = '/catalog/illustrations';
+
   /// Licence types (ADR-0050), under the catalog's screen (A03).
   static const licenceTypes = '/catalog/licence-types';
 
@@ -99,6 +102,7 @@ abstract final class Routes {
     service: 'A04',
     banners: 'A03',
     homeLayout: 'A03',
+    illustrations: 'A03',
     licenceTypes: 'A03',
     appearance: 'A12',
     verification: 'A05',

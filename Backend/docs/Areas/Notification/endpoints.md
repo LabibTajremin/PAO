@@ -18,7 +18,7 @@ Errors: `NotificationErrorMap` maps `notification.not_found` to 404. [API index]
 
 ## InboxControllers
 
-`CustomerInboxController` (`/v1/customer/inbox`, C75) and `AdminCampaignsController` (`/v1/admin/campaigns`, A16, ADR-0049). `notification.invalid` maps to 422.
+`CustomerInboxController` (`/v1/customer/inbox`, C75) and `AdminCampaignsController` (`/v1/admin/campaigns`, A16, ADR-0049). `notification.invalid` maps to 422, `notification.campaign_sent` to 409 `CAMPAIGN_SENT`.
 
 | Operation | Route | Attribute |
 |---|---|---|
@@ -26,3 +26,6 @@ Errors: `NotificationErrorMap` maps `notification.not_found` to 404. [API index]
 | markCustomerInboxRead | `POST /v1/customer/inbox/{messageId}/read` (204) | `[AllUserType(Permission = "notification:read:own")]` |
 | listCampaigns | `GET /v1/admin/campaigns` | `[Admin(Permission = "campaign:manage")]` |
 | createCampaign | `POST /v1/admin/campaigns` (201) | `[Admin(Permission = "campaign:manage")]` |
+| previewCampaign | `POST /v1/admin/campaigns/preview` | `[Admin(Permission = "campaign:manage")]` |
+| updateCampaign | `PUT /v1/admin/campaigns/{campaignId}` | `[Admin(Permission = "campaign:manage")]` |
+| deleteCampaign | `DELETE /v1/admin/campaigns/{campaignId}` (204) | `[Admin(Permission = "campaign:manage")]` |

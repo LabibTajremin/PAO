@@ -99,6 +99,7 @@ public sealed class ReviewItems(VerificationStates states, VerificationPeers pee
         {
             throw new DomainException(VerificationReasons.Invalid);
         }
+        await peers.Merchant(providerId, cancellationToken);
         var now = states.Now;
         await states.Change(providerId, "review", st =>
         {

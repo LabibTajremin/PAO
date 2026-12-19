@@ -17,6 +17,7 @@ public sealed class NotificationErrorMap : IErrorMap
     {
         [NotificationReasons.NotFound] = ApiErrors.NotFound,
         [NotificationReasons.Invalid] = ApiErrors.ValidationFailed,
+        [NotificationReasons.CampaignSent] = new(409, "CAMPAIGN_SENT", "This campaign has already gone out."),
     };
 }
 

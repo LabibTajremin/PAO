@@ -43,7 +43,11 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String authResendIn(int seconds) {
-    return '$seconds সেকেন্ড পর আবার কোড পাঠান';
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString সেকেন্ড পর আবার কোড পাঠান';
   }
 
   @override
@@ -1336,6 +1340,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String svcHours(int count, String n) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -1346,6 +1354,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String svcDays(int count, String n) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -1405,6 +1417,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String provJobs(int count, String n) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -1448,6 +1464,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String provExperience(int count, String n) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -1469,6 +1489,10 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String provRatingCount(int count, String n) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -1692,7 +1716,11 @@ class CustomerL10nBn extends CustomerL10n {
 
   @override
   String inboxOff(int percent) {
-    return '$percent% ছাড়';
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return '$percentString% ছাড়';
   }
 
   @override

@@ -11,6 +11,12 @@ abstract class _$LicenceTypeInputCWProxy {
 
   LicenceTypeInput active(bool? active);
 
+  LicenceTypeInput issuedBy(LocalizedText? issuedBy);
+
+  LicenceTypeInput asksNumber(bool? asksNumber);
+
+  LicenceTypeInput asksExpiry(bool? asksExpiry);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `LicenceTypeInput(...).copyWith.fieldName(value)`.
@@ -19,7 +25,13 @@ abstract class _$LicenceTypeInputCWProxy {
   /// ```dart
   /// LicenceTypeInput(...).copyWith(id: 12, name: "My name")
   /// ```
-  LicenceTypeInput call({LocalizedText name, bool? active});
+  LicenceTypeInput call({
+    LocalizedText name,
+    bool? active,
+    LocalizedText? issuedBy,
+    bool? asksNumber,
+    bool? asksExpiry,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -35,6 +47,16 @@ class _$LicenceTypeInputCWProxyImpl implements _$LicenceTypeInputCWProxy {
   @override
   LicenceTypeInput active(bool? active) => call(active: active);
 
+  @override
+  LicenceTypeInput issuedBy(LocalizedText? issuedBy) =>
+      call(issuedBy: issuedBy);
+
+  @override
+  LicenceTypeInput asksNumber(bool? asksNumber) => call(asksNumber: asksNumber);
+
+  @override
+  LicenceTypeInput asksExpiry(bool? asksExpiry) => call(asksExpiry: asksExpiry);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `LicenceTypeInput(...).copyWith.fieldName(value)`.
@@ -47,6 +69,9 @@ class _$LicenceTypeInputCWProxyImpl implements _$LicenceTypeInputCWProxy {
   LicenceTypeInput call({
     Object? name = const $CopyWithPlaceholder(),
     Object? active = const $CopyWithPlaceholder(),
+    Object? issuedBy = const $CopyWithPlaceholder(),
+    Object? asksNumber = const $CopyWithPlaceholder(),
+    Object? asksExpiry = const $CopyWithPlaceholder(),
   }) {
     return LicenceTypeInput(
       name: name == const $CopyWithPlaceholder() || name == null
@@ -57,6 +82,18 @@ class _$LicenceTypeInputCWProxyImpl implements _$LicenceTypeInputCWProxy {
           ? _value.active
           // ignore: cast_nullable_to_non_nullable
           : active as bool?,
+      issuedBy: issuedBy == const $CopyWithPlaceholder()
+          ? _value.issuedBy
+          // ignore: cast_nullable_to_non_nullable
+          : issuedBy as LocalizedText?,
+      asksNumber: asksNumber == const $CopyWithPlaceholder()
+          ? _value.asksNumber
+          // ignore: cast_nullable_to_non_nullable
+          : asksNumber as bool?,
+      asksExpiry: asksExpiry == const $CopyWithPlaceholder()
+          ? _value.asksExpiry
+          // ignore: cast_nullable_to_non_nullable
+          : asksExpiry as bool?,
     );
   }
 }
@@ -81,6 +118,14 @@ LicenceTypeInput _$LicenceTypeInputFromJson(Map<String, dynamic> json) =>
           (v) => LocalizedText.fromJson(v as Map<String, dynamic>),
         ),
         active: $checkedConvert('active', (v) => v as bool?),
+        issuedBy: $checkedConvert(
+          'issuedBy',
+          (v) => v == null
+              ? null
+              : LocalizedText.fromJson(v as Map<String, dynamic>),
+        ),
+        asksNumber: $checkedConvert('asksNumber', (v) => v as bool?),
+        asksExpiry: $checkedConvert('asksExpiry', (v) => v as bool?),
       );
       return val;
     });
@@ -89,4 +134,7 @@ Map<String, dynamic> _$LicenceTypeInputToJson(LicenceTypeInput instance) =>
     <String, dynamic>{
       'name': instance.name.toJson(),
       'active': ?instance.active,
+      'issuedBy': ?instance.issuedBy?.toJson(),
+      'asksNumber': ?instance.asksNumber,
+      'asksExpiry': ?instance.asksExpiry,
     };

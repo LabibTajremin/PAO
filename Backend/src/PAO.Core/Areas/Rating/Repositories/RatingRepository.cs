@@ -21,12 +21,11 @@ public sealed class RatingRepository(PaoDbContext db, OutboxWriter outbox, IMapp
         ON CONFLICT DO NOTHING
         """, cancellationToken);
 
-    /// <summary>The completed booking; `rating.not_allowed` when there is none.</summary>
-    public async Task<Reviewable> Reviewable(Guid bookingId, CancellationToken cancellationToken)
+    /// <summary>The completed booking once its completion event has arrived, else null.</summary>
+    public async Task<Reviewable?> Reviewable(Guid bookingId, CancellationToken cancellationToken)
     {
-        var r = await db.Set<ReviewableBookingRecord>().AsNoTracking().FirstOrDefaultAsync(x => x.BookingId == bookingId, cancellationToken)
-            ?? throw new DomainException(RatingReasons.NotAllowed);
-        return new Reviewable(r.BookingId, r.CustomerId, r.ProviderId, r.CustomerName, r.ProviderName, new Text { En = r.ServiceNameEn, Bn = r.ServiceNameBn }, r.CompletedAt);
+        var r = await db.Set<ReviewableBookingRecord>().AsNoTracking().FirstOrDefaultAsync(x => x.BookingId == bookingId, cancellationToken);
+        return r is null ? null : new Reviewable(r.BookingId, r.CustomerId, r.ProviderId, r.CustomerName, r.ProviderName, new Text { En = r.ServiceNameEn, Bn = r.ServiceNameBn }, r.CompletedAt);
     }
 
     /// <summary>

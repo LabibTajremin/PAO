@@ -666,7 +666,7 @@ Created in `verification/0001_init.sql`.
 Keys: PK `PRIMARY KEY (provider_id, item_type, expires_at, days_before)`.
 
 ## `catalog`
-Tables: [`banners`](#catalogbanners), [`catalog_version`](#catalogcatalog_version), [`categories`](#catalogcategories), [`outbox`](#catalogoutbox), [`price_versions`](#catalogprice_versions), [`processed_events`](#catalogprocessed_events), [`services`](#catalogservices), [`sub_services`](#catalogsub_services).
+Tables: [`banners`](#catalogbanners), [`catalog_version`](#catalogcatalog_version), [`categories`](#catalogcategories), [`outbox`](#catalogoutbox), [`price_versions`](#catalogprice_versions), [`processed_events`](#catalogprocessed_events), [`seed_state`](#catalogseed_state), [`services`](#catalogservices), [`sub_services`](#catalogsub_services).
 
 ### catalog.licence_types
 Licence types services can ask for (ADR-0050). Created in `catalog/0006_licences.sql`.
@@ -801,6 +801,17 @@ Handlers record events they have applied so redelivery is harmless. Created in `
 | `processed_at` | timestamp with time zone | no | `now()` |
 
 Keys: PK `PRIMARY KEY (handler, event_id)`.
+
+### catalog.seed_state
+Created in `catalog/0009_seed_state.sql`. The last reference seed; one row at most (ADR-0056).
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | smallint | no | `1` |
+| `fingerprint` | text | no | — |
+| `seeded_at` | timestamp with time zone | no | — |
+
+Keys: PK `PRIMARY KEY (id)`; CHECK `id = 1`.
 
 ### catalog.services
 Created in `catalog/0001_init.sql`.

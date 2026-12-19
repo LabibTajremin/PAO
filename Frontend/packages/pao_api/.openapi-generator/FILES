@@ -81,6 +81,8 @@ lib/src/model/call_session.dart
 lib/src/model/campaign.dart
 lib/src/model/campaign_input.dart
 lib/src/model/campaign_list.dart
+lib/src/model/campaign_preview.dart
+lib/src/model/campaign_sample.dart
 lib/src/model/catalog_icon.dart
 lib/src/model/catalog_search_results.dart
 lib/src/model/catalog_tree.dart
@@ -141,6 +143,7 @@ lib/src/model/home_layout.dart
 lib/src/model/home_layout_input.dart
 lib/src/model/home_layout_item.dart
 lib/src/model/home_tile.dart
+lib/src/model/home_tile_size.dart
 lib/src/model/icon_library.dart
 lib/src/model/icon_link.dart
 lib/src/model/icon_upload.dart
@@ -173,6 +176,7 @@ lib/src/model/licence_status.dart
 lib/src/model/licence_type.dart
 lib/src/model/licence_type_input.dart
 lib/src/model/licence_type_list.dart
+lib/src/model/licence_type_use.dart
 lib/src/model/localized_text.dart
 lib/src/model/logout_request.dart
 lib/src/model/map_place.dart
@@ -234,6 +238,7 @@ lib/src/model/role.dart
 lib/src/model/role_definition.dart
 lib/src/model/role_list.dart
 lib/src/model/role_update.dart
+lib/src/model/section_reviewer.dart
 lib/src/model/selfie_input.dart
 lib/src/model/service.dart
 lib/src/model/service_area_check.dart

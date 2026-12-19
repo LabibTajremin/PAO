@@ -9,8 +9,13 @@ class KpiTile extends StatelessWidget {
     required this.label,
     required this.value,
     this.onTap,
+    this.width = 220,
     super.key,
   });
+
+  /// The tile's width; below 200 the icon sits above the number so the
+  /// label keeps a line of its own.
+  final double width;
 
   /// Icon beside the number.
   final IconData icon;
@@ -27,30 +32,39 @@ class KpiTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final figures = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(value, style: text.headlineSmall),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: text.bodySmall!.copyWith(color: context.pao.inkMuted),
+        ),
+      ],
+    );
+    final icon = PaoIconTile(icon: this.icon, size: 40);
     return SizedBox(
-      width: 220,
+      width: width,
       child: PaoCard(
         onTap: onTap,
-        child: Row(
-          children: [
-            PaoIconTile(icon: icon, size: 40),
-            const SizedBox(width: PaoSpace.md),
-            Expanded(
-              child: Column(
+        child: width < 200
+            ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(value, style: text.headlineSmall),
-                  Text(
-                    label,
-                    style: text.bodySmall!.copyWith(
-                      color: context.pao.inkMuted,
-                    ),
-                  ),
+                  icon,
+                  const SizedBox(height: PaoSpace.md),
+                  figures,
+                ],
+              )
+            : Row(
+                children: [
+                  icon,
+                  const SizedBox(width: PaoSpace.md),
+                  Expanded(child: figures),
                 ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }

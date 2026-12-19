@@ -9,13 +9,28 @@ LicenceTypeInput:
   properties:
     name: { $ref: "./common.yaml#/LocalizedText" }
     active: { type: boolean, description: "Whether services may ask for it; true when absent." }
+    issuedBy: { $ref: "./common.yaml#/LocalizedText", description: "Who issues it, e.g. BRTA; 1-80 characters in each language." }
+    asksNumber: { type: boolean, description: "Whether partners type its number; true when absent." }
+    asksExpiry: { type: boolean, description: "Whether partners type its last valid day; true when absent." }
+LicenceTypeUse:
+  type: object
+  description: A service that asks for the licence type.
+  required: [serviceId, name, requirement]
+  properties:
+    serviceId: { type: string, format: uuid }
+    name: { $ref: "./common.yaml#/LocalizedText" }
+    requirement: { $ref: "#/LicenceRequirement" }
 LicenceType:
   type: object
-  required: [id, name, active]
+  required: [id, name, active, asksNumber, asksExpiry, usedBy]
   properties:
     id: { type: string, format: uuid }
     name: { $ref: "./common.yaml#/LocalizedText" }
     active: { type: boolean }
+    issuedBy: { $ref: "./common.yaml#/LocalizedText", description: "Absent when unknown." }
+    asksNumber: { type: boolean }
+    asksExpiry: { type: boolean }
+    usedBy: { type: array, items: { $ref: "#/LicenceTypeUse" }, description: "Services that ask for it, by English name." }
 LicenceTypeList:
   type: object
   required: [items]
@@ -26,20 +41,22 @@ LicenceStatus:
   enum: [missing, pending, approved, rejected]
 LicenceInput:
   type: object
-  required: [number, expiresOn, mediaIds]
+  required: [mediaIds]
   properties:
-    number: { type: string, minLength: 1, maxLength: 40, example: "DK0123456L00001" }
-    expiresOn: { type: string, format: date, description: The last day the licence is valid. }
+    number: { type: string, minLength: 1, maxLength: 40, example: "DK0123456L00001", description: "Needed when the licence type asks for it; ignored otherwise." }
+    expiresOn: { type: string, format: date, description: "The last day the licence is valid; needed when the type asks for it, ignored otherwise." }
     mediaIds: { type: array, minItems: 1, maxItems: 5, items: { type: string, format: uuid }, description: "Uploaded `licence` photos." }
 Licence:
   type: object
   description: One service of the partner that asks for a licence, and the licence if any.
-  required: [serviceId, serviceName, requirement, licenceName, status, expired, mediaIds]
+  required: [serviceId, serviceName, requirement, licenceName, asksNumber, asksExpiry, status, expired, mediaIds]
   properties:
     serviceId: { type: string, format: uuid }
     serviceName: { $ref: "./common.yaml#/LocalizedText" }
     requirement: { $ref: "#/LicenceRequirement" }
     licenceName: { $ref: "./common.yaml#/LocalizedText" }
+    asksNumber: { type: boolean, description: "Whether the partner types the number." }
+    asksExpiry: { type: boolean, description: "Whether the partner types the last valid day; without one the licence never expires." }
     status: { $ref: "#/LicenceStatus" }
     expired: { type: boolean, description: "The date passed, or a required licence is missing." }
     number: { type: string }

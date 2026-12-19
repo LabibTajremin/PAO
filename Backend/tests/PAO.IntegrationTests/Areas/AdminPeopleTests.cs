@@ -38,6 +38,8 @@ public sealed class AdminPeopleTests : IAsyncLifetime
         Assert.Equal(2, await Count("/v1/admin/providers", support));
         Assert.Equal(1, await Count("/v1/admin/providers?status=pending", support));
         Assert.Equal(1, await Count("/v1/admin/providers?status=active&level=1&flagged=false", support));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Get, "/v1/admin/providers?level=3", support)).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Get, "/v1/admin/providers?level=-1", support)).Status);
         Assert.Equal(1, await Count("/v1/admin/providers?q=12345681", support));
         var first = (await api.Call(HttpMethod.Get, "/v1/admin/providers?limit=1", support)).Body;
         Assert.Equal(1, await Count($"/v1/admin/providers?limit=1&cursor={first.GetProperty("nextCursor").GetString()}", support));

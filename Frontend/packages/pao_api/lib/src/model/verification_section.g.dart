@@ -15,6 +15,8 @@ abstract class _$VerificationSectionCWProxy {
 
   VerificationSection oldestSubmittedAt(DateTime? oldestSubmittedAt);
 
+  VerificationSection reviewers(List<SectionReviewer> reviewers);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `VerificationSection(...).copyWith.fieldName(value)`.
@@ -28,6 +30,7 @@ abstract class _$VerificationSectionCWProxy {
     int pending,
     int unclaimed,
     DateTime? oldestSubmittedAt,
+    List<SectionReviewer> reviewers,
   });
 }
 
@@ -51,6 +54,10 @@ class _$VerificationSectionCWProxyImpl implements _$VerificationSectionCWProxy {
   VerificationSection oldestSubmittedAt(DateTime? oldestSubmittedAt) =>
       call(oldestSubmittedAt: oldestSubmittedAt);
 
+  @override
+  VerificationSection reviewers(List<SectionReviewer> reviewers) =>
+      call(reviewers: reviewers);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `VerificationSection(...).copyWith.fieldName(value)`.
@@ -65,6 +72,7 @@ class _$VerificationSectionCWProxyImpl implements _$VerificationSectionCWProxy {
     Object? pending = const $CopyWithPlaceholder(),
     Object? unclaimed = const $CopyWithPlaceholder(),
     Object? oldestSubmittedAt = const $CopyWithPlaceholder(),
+    Object? reviewers = const $CopyWithPlaceholder(),
   }) {
     return VerificationSection(
       itemType: itemType == const $CopyWithPlaceholder() || itemType == null
@@ -83,6 +91,10 @@ class _$VerificationSectionCWProxyImpl implements _$VerificationSectionCWProxy {
           ? _value.oldestSubmittedAt
           // ignore: cast_nullable_to_non_nullable
           : oldestSubmittedAt as DateTime?,
+      reviewers: reviewers == const $CopyWithPlaceholder() || reviewers == null
+          ? _value.reviewers
+          // ignore: cast_nullable_to_non_nullable
+          : reviewers as List<SectionReviewer>,
     );
   }
 }
@@ -103,7 +115,7 @@ VerificationSection _$VerificationSectionFromJson(Map<String, dynamic> json) =>
     $checkedCreate('VerificationSection', json, ($checkedConvert) {
       $checkKeys(
         json,
-        requiredKeys: const ['itemType', 'pending', 'unclaimed'],
+        requiredKeys: const ['itemType', 'pending', 'unclaimed', 'reviewers'],
       );
       final val = VerificationSection(
         itemType: $checkedConvert(
@@ -116,6 +128,12 @@ VerificationSection _$VerificationSectionFromJson(Map<String, dynamic> json) =>
           'oldestSubmittedAt',
           (v) => v == null ? null : DateTime.parse(v as String),
         ),
+        reviewers: $checkedConvert(
+          'reviewers',
+          (v) => (v as List<dynamic>)
+              .map((e) => SectionReviewer.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
       );
       return val;
     });
@@ -127,6 +145,7 @@ Map<String, dynamic> _$VerificationSectionToJson(
   'pending': instance.pending,
   'unclaimed': instance.unclaimed,
   'oldestSubmittedAt': ?instance.oldestSubmittedAt?.toIso8601String(),
+  'reviewers': instance.reviewers.map((e) => e.toJson()).toList(),
 };
 
 const _$ItemTypeEnumMap = {

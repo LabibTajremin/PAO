@@ -31,7 +31,7 @@ class NavEntry {
   final String Function(AdminL10n t) label;
 }
 
-/// Console sections in menu order (PRD §8.3).
+/// Console sections in menu order (PRD §8.3, Figma A01).
 final List<NavEntry> navEntries = [
   NavEntry(
     'A02',
@@ -50,6 +50,12 @@ final List<NavEntry> navEntries = [
     Routes.verification,
     Icons.fact_check_outlined,
     (t) => t.navVerification,
+  ),
+  NavEntry(
+    'A05',
+    Routes.menuPhotos,
+    Icons.photo_library_outlined,
+    (t) => t.navPhotoReview,
   ),
   NavEntry(
     'A07',
@@ -71,6 +77,12 @@ final List<NavEntry> navEntries = [
     (t) => t.navCustomers,
   ),
   NavEntry(
+    'A16',
+    Routes.campaigns,
+    Icons.campaign_outlined,
+    (t) => t.navCampaigns,
+  ),
+  NavEntry(
     'A10',
     Routes.bookings,
     Icons.receipt_long_outlined,
@@ -81,12 +93,6 @@ final List<NavEntry> navEntries = [
     Routes.complaints,
     Icons.report_outlined,
     (t) => t.navComplaints,
-  ),
-  NavEntry(
-    'A16',
-    Routes.campaigns,
-    Icons.campaign_outlined,
-    (t) => t.navCampaigns,
   ),
   // Billing came after the screen catalogue (ADR-0035), so its permission
   // shows it.

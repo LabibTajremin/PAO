@@ -81,6 +81,9 @@ public sealed class LicenceApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Put, $"{Types}/{Guid.NewGuid()}", catalog, new { name = new { en = "A", bn = "B" } })).Status);
         var renamed = await api.Call(HttpMethod.Put, $"{Types}/{id}", catalog, new { name = new { en = "Wiring licence", bn = "ওয়্যারিং লাইসেন্স" }, active = false });
         Assert.False(renamed.Body.GetProperty("active").GetBoolean());
+        Assert.Equal(HttpStatusCode.OK, (await api.Call(HttpMethod.Put, $"{Types}/{id}", catalog, new { name = new { en = "Wiring licence", bn = "ওয়্যারিং লাইসেন্স" }, active = false })).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = " wiring LICENCE", bn = "অন্য" } })).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = "Other", bn = "ওয়্যারিং লাইসেন্স" } })).Status);
         var list = await api.Call(HttpMethod.Get, Types, catalog);
         Assert.Equal("Wiring licence", Assert.Single(list.Body.GetProperty("items").EnumerateArray()).GetProperty("name").GetProperty("en").GetString());
         Assert.Equal(HttpStatusCode.Forbidden, (await api.Call(HttpMethod.Get, Types, w.Customer.Token)).Status);
@@ -107,6 +110,8 @@ public sealed class LicenceApiTests : IAsyncLifetime
         object Body(params Guid[] media) => new { number = " DK-0123 ", expiresOn = Today(10), mediaIds = media };
         Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body())));
         Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body(front, front))));
+        var lapsed = new { number = "DK-0123", expiresOn = Today(-1), mediaIds = new[] { front } };
+        Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", lapsed)));
         Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{MerchantSteps.HomeSalon}", Body(front))));
         Assert.Equal("UPLOAD_INVALID", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body(avatar))));
         var saved = Assert.Single((await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", Body(front, back))).Body.GetProperty("items").EnumerateArray());
@@ -148,6 +153,73 @@ public sealed class LicenceApiTests : IAsyncLifetime
         var job = new LicenceRemindersJob(api.Services.GetRequiredService<IServiceScopeFactory>());
         Assert.Equal("verification.licence_reminders", job.Name);
         await job.Run(CancellationToken.None);
+        Assert.Equal(0, await Remind());
+    }
+
+    [Fact]
+    public async Task The_admin_picks_the_reminder_days_and_the_gap_after_expiry()
+    {
+        var admin = api.Api.Token("super_admin");
+        Task<(HttpStatusCode Status, JsonElement Body)> Set(string key, string value) =>
+            api.Call(HttpMethod.Put, $"/v1/admin/settings/{key}", admin, new { value });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Set("verification.licence_reminder_days", "7,7")).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Set("verification.licence_expired_repeat_days", "0")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Set("verification.licence_reminder_days", "3,60")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Set("verification.licence_expired_repeat_days", "2")).Status);
+        var type = (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = "Gas licence", bn = "গ্যাস লাইসেন্স" } })).Body.GetProperty("id").GetGuid();
+        await Rule("optional", type);
+        var photo = await api.Avatar(w.Provider.Token, "provider", "licence");
+        await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", new { number = "G-1", expiresOn = Today(70), mediaIds = new[] { photo } });
+
+        // Reminders at 60 and 3 days left, the day after the end, then again two days later.
+        Assert.Equal(0, await Remind());
+        int[] expected = [1, 0, 1, 1, 0, 1];
+        int[] advance = [10, 10, 47, 4, 1, 1];
+        for (var i = 0; i < expected.Length; i++)
+        {
+            api.Clock.Advance(TimeSpan.FromDays(advance[i]));
+            Assert.True(expected[i] == await Remind(), $"step {i}");
+        }
+    }
+
+    [Fact]
+    public async Task A_type_names_its_issuer_lists_its_services_and_may_skip_number_and_expiry()
+    {
+        object Type(object? issuedBy, bool? number = null, bool? expiry = null)
+        {
+            var body = new Dictionary<string, object?>
+            {
+                ["name"] = new { en = "Bar Council enrolment", bn = "বার কাউন্সিল নিবন্ধন" },
+                ["issuedBy"] = issuedBy,
+                ["asksNumber"] = number,
+                ["asksExpiry"] = expiry,
+            };
+            return body.Where(p => p.Value is not null).ToDictionary();
+        }
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, Types, catalog, Type(new { en = "Bar Council", bn = " " }))).Status);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, Types, catalog, Type(new { en = new string('x', 81), bn = "বার" }))).Status);
+        var made = await api.Call(HttpMethod.Post, Types, catalog, Type(new { en = " Bangladesh Bar Council ", bn = "বাংলাদেশ বার কাউন্সিল" }, expiry: false));
+        var id = made.Body.GetProperty("id").GetGuid();
+        Assert.Equal(("Bangladesh Bar Council", true, false, 0), (made.Body.GetProperty("issuedBy").GetProperty("en").GetString(),
+            made.Body.GetProperty("asksNumber").GetBoolean(), made.Body.GetProperty("asksExpiry").GetBoolean(), made.Body.GetProperty("usedBy").GetArrayLength()));
+        Assert.False((await api.Call(HttpMethod.Put, $"{Types}/{id}", catalog, Type(null, expiry: false))).Body.TryGetProperty("issuedBy", out _));
+        await Rule("required", id);
+        var used = Assert.Single((await api.Call(HttpMethod.Get, Types, catalog)).Body.GetProperty("items").EnumerateArray()).GetProperty("usedBy");
+        Assert.Equal(("Electrician", "required"), (used[0].GetProperty("name").GetProperty("en").GetString(), used[0].GetProperty("requirement").GetString()));
+
+        var asked = Assert.Single((await w.AsProvider(HttpMethod.Get, Mine)).Body.GetProperty("items").EnumerateArray());
+        Assert.Equal((true, false), (asked.GetProperty("asksNumber").GetBoolean(), asked.GetProperty("asksExpiry").GetBoolean()));
+        var photo = await api.Avatar(w.Provider.Token, "provider", "licence");
+        Assert.Equal("VALIDATION_FAILED", Code(await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", new { mediaIds = new[] { photo } })));
+        // An end date the type does not ask for is dropped, so the licence never lapses.
+        var saved = (await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", new { number = "BC-77", expiresOn = Today(-3), mediaIds = new[] { photo } })).Body.GetProperty("items")[0];
+        Assert.Equal(("BC-77", false, false), (saved.GetProperty("number").GetString(), saved.TryGetProperty("expiresOn", out _), saved.GetProperty("expired").GetBoolean()));
+        Assert.False(await CardSaysExpired());
+
+        await api.Call(HttpMethod.Put, $"{Types}/{id}", catalog, Type(null, number: false, expiry: false));
+        var plain = (await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", new { number = "ignored", mediaIds = new[] { photo } })).Body.GetProperty("items")[0];
+        Assert.Equal((false, "pending"), (plain.TryGetProperty("number", out _), plain.GetProperty("status").GetString()));
+        api.Clock.Advance(TimeSpan.FromDays(400));
         Assert.Equal(0, await Remind());
     }
 }

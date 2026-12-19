@@ -14,13 +14,16 @@ import '../providers/fixtures.dart';
 
 const _list = '/v1/admin/subscriptions';
 
-Map<String, Object?> _order({String status = 'active'}) => {
-  'id': 'o1',
+Map<String, Object?> _order({
+  String status = 'active',
+  String customer = 'Nusrat',
+}) => {
+  'id': '44444444-4444-4444-8444-444444444444',
   'number': 'PAO-S-500001',
   'status': status,
   'serviceId': 's1',
   'serviceName': {'en': 'Office lunch', 'bn': 'অফিস লাঞ্চ'},
-  'customer': {'id': 'c1', 'name': 'Nusrat', 'phone': '+8801812345602'},
+  'customer': {'id': 'c1', 'name': customer, 'phone': '+8801812345602'},
   'provider': {'id': 'p1', 'name': 'Ayesha'},
   'items': <Object>[],
   'total': 36000,
@@ -62,23 +65,34 @@ void main() {
           (o) => {
             'items': '${o.queryParameters['status']}' == 'paused'
                 ? <Object>[]
-                : [_order()],
+                : [_order(), _order(customer: ' ')],
           },
         ),
       )
-      ..onGet('$_list/o1', (s) => s.reply(200, _order()))
+      ..onGet(
+        '$_list/44444444-4444-4444-8444-444444444444',
+        (s) => s.reply(200, _order()),
+      )
       ..onGet('/v1/admin/bookings/$bookingId', (s) => s.reply(200, booking()));
     await h.pumpApp(tester, Routes.bookings);
     await tester.tap(find.text('Scheduled orders'));
     await h.settle(tester);
     expect(find.byType(OrdersPage), findsOneWidget);
-    expect(find.text('PAO-S-500001 · Office lunch'), findsOneWidget);
+    for (final header in ['Order', 'Merchant', 'Pattern', 'Status']) {
+      expect(find.text(header), findsOneWidget);
+    }
+    expect(find.text('PAO-S-500001'), findsNWidgets(2));
+    expect(find.text('Ayesha'), findsNWidgets(2));
+    expect(find.text('Chosen days'), findsNWidgets(2));
+    // A blank customer name shows a dash, not an empty cell.
+    expect(find.text('Nusrat'), findsOneWidget);
+    expect(find.text('—'), findsOneWidget);
     await tester.tap(find.text('Paused').first);
     await h.settle(tester);
     expect(find.text('No scheduled orders'), findsOneWidget);
     await tester.tap(find.text('All'));
     await h.settle(tester);
-    await tester.tap(find.text('PAO-S-500001 · Office lunch'));
+    await tester.tap(find.text('PAO-S-500001').first);
     await h.settle(tester);
     expect(find.byType(OrderDetailPage), findsOneWidget);
     expect(find.text('Nusrat · +8801812345602'), findsOneWidget);

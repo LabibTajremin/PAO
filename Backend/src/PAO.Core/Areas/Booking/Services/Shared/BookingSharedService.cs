@@ -37,6 +37,10 @@ public sealed class BookingSharedService(BookingQueries queries, BookingInsightQ
         queries.Customers(segment, segment.IdleDays is { } days ? clock.Now - TimeSpan.FromDays(days) : null, cancellationToken);
 
     /// <inheritdoc />
+    public Task<IReadOnlyList<BookingCustomer>> LatestBookings(IReadOnlyCollection<Guid> customers, CancellationToken cancellationToken) =>
+        queries.Latest(customers, cancellationToken);
+
+    /// <inheritdoc />
     public Task<BookingInsights> Insights(DateTimeOffset dayStart, DateTimeOffset dayEnd, DateTimeOffset weekStart, CancellationToken cancellationToken) =>
         insights.Read(dayStart, dayEnd, weekStart, cancellationToken);
 }

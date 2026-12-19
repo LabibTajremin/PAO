@@ -4,6 +4,7 @@ import 'package:pao_core/pao_core.dart';
 import 'package:pao_customer/features/bookings/domain/bookings_repository.dart';
 import 'package:pao_customer/features/bookings/presentation/status_labels.dart';
 import 'package:pao_customer/l10n/generated/customer_localizations.dart';
+import 'package:pao_customer/shared/formats.dart';
 import 'package:pao_customer/shared/l10n.dart';
 import 'package:pao_customer/shared/photos.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -36,8 +37,8 @@ class BookingProviderCard extends StatelessWidget {
             subtitle: rating == null
                 ? null
                 : context.t.bookingsRatingSummary(
-                    rating.toStringAsFixed(1),
-                    '${provider.ratingCount ?? 0}',
+                    context.rating(rating),
+                    context.count(provider.ratingCount ?? 0),
                   ),
           ),
           if (call != null)

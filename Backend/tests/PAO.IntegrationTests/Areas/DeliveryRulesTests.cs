@@ -32,6 +32,8 @@ public sealed class DeliveryRulesTests : IAsyncLifetime
         var cases = new (string Key, Dictionary<string, object?> Extra, string Code)[]
         {
             ("window", new() { ["window"] = new { start = "09:00", end = "10:00" } }, "VALIDATION_FAILED"),
+            ("no-such-time", new() { ["window"] = new { start = "25:00", end = "26:00" } }, "VALIDATION_FAILED"),
+            ("backwards", new() { ["window"] = new { start = "13:00", end = "12:00" } }, "VALIDATION_FAILED"),
             ("pattern", new() { ["pattern"] = "monthly", ["weekdays"] = null, ["dayOfMonth"] = 6 }, "VALIDATION_FAILED"),
             ("too-many", new() { ["items"] = new[] { new { subServiceId = Box, quantity = 51 } } }, "VALIDATION_FAILED"),
             ("lead", new() { ["startDate"] = "2026-12-03", ["pattern"] = "once", ["weekdays"] = null, ["endDate"] = null }, "VALIDATION_FAILED"),

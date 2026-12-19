@@ -28,6 +28,16 @@ public sealed class SessionsTests
     }
 
     [Fact]
+    public async Task Of_two_refreshes_racing_on_one_token_only_the_first_rotates_and_its_session_survives()
+    {
+        var h = new IdentityHarness();
+        var s = await h.Login("customer");
+        h.Families.AfterGet = id => h.Families.Families[id] = h.Families.Families[id] with { CurrentHash = "rotated-by-the-other-request" };
+        Assert.Equal(IdentityReasons.RefreshReused, await Outcome(() => h.Sessions.Refresh(s.RefreshToken!, CancellationToken.None)));
+        Assert.Equal("rotated-by-the-other-request", Assert.Single(h.Families.Families).Value.CurrentHash);
+    }
+
+    [Fact]
     public async Task Refuses_garbage_lookup_failures_and_suspended_accounts()
     {
         var h = new IdentityHarness();

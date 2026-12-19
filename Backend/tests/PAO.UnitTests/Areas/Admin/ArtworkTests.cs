@@ -120,4 +120,11 @@ public sealed class ArtworkTests
         }
         Assert.Equal(".svg", Path.GetExtension(seeds.Single(s => s.Contains("admin.login.hero", StringComparison.Ordinal))));
     }
+
+    [Theory]
+    [InlineData("https://cdn.example/artwork/offline/seed-1.webp", "image/webp")]
+    [InlineData("https://cdn.example/artwork/admin.login.hero/seed-2.SVG", "image/svg+xml")]
+    [InlineData("https://cdn.example/artwork/empty.jobs/a.png?v=3", "image/png")]
+    public void A_stored_file_s_type_comes_from_its_extension(string url, string type) =>
+        Assert.Equal(type, ArtworkFiles.TypeOf(url));
 }

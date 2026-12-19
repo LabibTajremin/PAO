@@ -15,12 +15,17 @@ Code: `src/PAO.Core/Areas/Notification/`; contracts: `src/PAO.Lib/Areas/Notifica
 | `NotificationEventNotes`, `BookingNotes`, `BillingNotes`, `SubscriptionNotes` | Who hears about each booking, subscription (ADR-0041), verification, billing and complaint event, with dedupe keys `<event id>[:<template>]`; events for an unknown booking are logged and dropped. |
 | `NotificationEventSubscriptions` | Subscribes the notes and erasure (`identity.AccountDeleted`) to the bus. |
 
-- `CampaignRules`: validates a campaign (kind, lengths, offer fields, audience rules), fills
-  `{first_name}`, makes each customer's code (`PREFIX-` + 8 letters without 0/O/1/I) and the
+- `CampaignRules`: validates a campaign (kind, lengths, offer fields, audience rules, up to five
+  segment areas), fills `{first_name}`, `{months_since_last}` and `{area}` from the customer's
+  latest booking, makes each customer's code (`PREFIX-` + 8 letters without 0/O/1/I) and the
   14-day default expiry (A16, ADR-0049).
+- `CampaignGuards`: the refusals the commands share: invalid input or a past send time
+  (`notification.invalid`), and a campaign that is no longer a draft or waiting
+  (`notification.campaign_sent`).
 - `CampaignSender`: sends due campaigns: the audience comes from Booking (`FindCustomers`, a
-  segment) or Customer (`SearchCustomers`, one or all active customers, 500 a page); one copy per
-  customer (a retried send skips who has it) and an optional push.
+  segment matching any of its areas) or Customer (`SearchCustomers`, one or all active
+  customers, 500 a page, with `LatestBookings` for the placeholders); one copy per customer (a
+  retried send skips who has it) and an optional push. The preview uses the same audience.
 
 Mapping: `NotificationMappingProfile`.
 

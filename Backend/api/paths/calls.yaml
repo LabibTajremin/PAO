@@ -23,6 +23,8 @@ customerCalls:
         $ref: ../components/responses.yaml#/NotFound
       '409':
         $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
   get:
     operationId: listBookingCalls
     tags:
@@ -44,6 +46,8 @@ customerCalls:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 customerCallAnswer:
   post:
     operationId: answerCustomerCall
@@ -68,6 +72,8 @@ customerCallAnswer:
         $ref: ../components/responses.yaml#/NotFound
       '409':
         $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 customerCallEnd:
   post:
     operationId: endCustomerCall
@@ -90,6 +96,8 @@ customerCallEnd:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 providerCalls:
   post:
     operationId: startJobCall
@@ -114,6 +122,8 @@ providerCalls:
         $ref: ../components/responses.yaml#/NotFound
       '409':
         $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
   get:
     operationId: listJobCalls
     tags:
@@ -135,6 +145,8 @@ providerCalls:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 providerCallAnswer:
   post:
     operationId: answerProviderCall
@@ -159,6 +171,8 @@ providerCallAnswer:
         $ref: ../components/responses.yaml#/NotFound
       '409':
         $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 providerCallEnd:
   post:
     operationId: endProviderCall
@@ -181,3 +195,5 @@ providerCallEnd:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed

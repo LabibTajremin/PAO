@@ -5,6 +5,7 @@ import 'package:pao_admin/features/menu_photos/menu_photo_card.dart';
 import 'package:pao_admin/features/menu_photos/menu_photo_repository.dart';
 import 'package:pao_admin/features/verification/domain/verification_repository.dart';
 import 'package:pao_admin/features/verification/presentation/document_viewer.dart';
+import 'package:pao_admin/shared/console_formats.dart';
 import 'package:pao_admin/shared/console_page.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_admin/shared/ops/layout.dart';
@@ -38,6 +39,18 @@ class MenuPhotosPage extends StatefulWidget {
 
 class _MenuPhotosPageState extends State<MenuPhotosPage> {
   MenuPhotoStatus _status = MenuPhotoStatus.pending;
+  int? _pending;
+
+  @override
+  void initState() {
+    super.initState();
+    _count();
+  }
+
+  // The Pending tab shows how many wait; a decision or a tab switch recounts.
+  void _count() => widget.repo.list(MenuPhotoStatus.pending).then((list) {
+    if (mounted) setState(() => _pending = list.length);
+  }).ignore();
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +67,17 @@ class _MenuPhotosPageState extends State<MenuPhotosPage> {
             child: PaoSegmented<MenuPhotoStatus>(
               segments: {
                 for (final s in MenuPhotoStatus.values)
-                  s: menuPhotoStatusLabel(t, s),
+                  s: switch ((s, _pending)) {
+                    (MenuPhotoStatus.pending, final int n) =>
+                      '${menuPhotoStatusLabel(t, s)} · ${context.count(n)}',
+                    _ => menuPhotoStatusLabel(t, s),
+                  },
               },
               selected: _status,
-              onChanged: (s) => setState(() => _status = s),
+              onChanged: (s) {
+                setState(() => _status = s);
+                _count();
+              },
             ),
           ),
           Expanded(
@@ -66,7 +86,7 @@ class _MenuPhotosPageState extends State<MenuPhotosPage> {
               create: (_) => LoadCubit<List<AdminMenuPhoto>>(
                 () => widget.repo.list(_status),
               ).loading(),
-              child: _Grid(page: widget),
+              child: _Grid(page: widget, onDecided: _count),
             ),
           ),
         ],
@@ -76,9 +96,10 @@ class _MenuPhotosPageState extends State<MenuPhotosPage> {
 }
 
 class _Grid extends StatelessWidget {
-  const _Grid({required this.page});
+  const _Grid({required this.page, required this.onDecided});
 
   final MenuPhotosPage page;
+  final VoidCallback onDecided;
 
   @override
   Widget build(BuildContext context) =>
@@ -105,6 +126,7 @@ class _Grid extends StatelessWidget {
                 MenuPhotoCard(
                   photo: p,
                   repo: page.repo,
+                  onDecided: onDecided,
                   image: page.image,
                   canDecide: page.permissions.can(reviewPermission),
                 ),

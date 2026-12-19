@@ -35,4 +35,27 @@ public sealed class VerificationSectionTests(MigratedDatabase database) : Verifi
         Assert.Empty((await Api.Call(HttpMethod.Get, $"{Root}?q=nobody-by-this-name", address)).Body.GetProperty("items").EnumerateArray());
         Assert.Empty((await Api.Call(HttpMethod.Get, $"{Root}/sections", Api.Token(await SectionRole("no_sections")))).Body.GetProperty("items").EnumerateArray());
     }
+
+    [Fact]
+    public async Task Each_section_names_the_admins_whose_roles_open_just_it()
+    {
+        var nid = await SectionRole("nid_reviewer", "nid");
+        await Admin("Rumana Haque", "rumana@pao.test", nid, active: true);
+        await Admin("", "blank@pao.test", nid, active: true);
+        await Admin("Gone Admin", "gone@pao.test", nid, active: false);
+        await Admin("Every Section", "all@pao.test", await SectionRole("all_reviewer", "all"), active: true);
+        var sections = (await Api.Call(HttpMethod.Get, $"{Root}/sections", Verifier)).Body.GetProperty("items").EnumerateArray().ToList();
+        string[] Names(string type) =>
+            [.. sections.Single(s => s.GetProperty("itemType").GetString() == type).GetProperty("reviewers").EnumerateArray().Select(r => r.GetProperty("name").GetString()!)];
+        Assert.Equal(["blank@pao.test", "Rumana Haque"], Names("nid"));
+        Assert.Empty(Names("selfie"));
+    }
+
+    private async Task Admin(string name, string email, string role, bool active)
+    {
+        var id = Guid.NewGuid();
+        await Sql(db => db.Database.ExecuteSqlAsync($"INSERT INTO identity.accounts (id, email, name) VALUES ({id}, {email}, {name})"));
+        await Sql(db => db.Database.ExecuteSqlAsync($"INSERT INTO identity.account_roles (account_id, role) VALUES ({id}, {role})"));
+        await Sql(db => db.Database.ExecuteSqlAsync($"INSERT INTO identity.admin_credentials (account_id, password_hash, active) VALUES ({id}, 'x', {active})"));
+    }
 }

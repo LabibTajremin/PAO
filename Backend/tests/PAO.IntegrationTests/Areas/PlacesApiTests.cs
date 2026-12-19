@@ -62,6 +62,7 @@ public sealed class PlacesApiTests : IAsyncLifetime
         Assert.Equal("Square Hospital", Title(near.Body));
         Assert.Equal("স্কয়ার হাসপাতাল", Title((await api.Call(HttpMethod.Get, "/v1/places/reverse?lat=23.7531&lng=90.3817&lang=bn", token)).Body));
         Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Get, "/v1/places/reverse?lat=23.82&lng=90.43", token)).Status);
+        Assert.Equal("Banani", Title((await api.Call(HttpMethod.Get, "/v1/places/reverse?lat=23.7937&lng=90.4066", token)).Body));
         await api.SetSetting("service_area.geojson", """{"type":"Polygon","coordinates":[[[90.3,23.7],[90.5,23.7],[90.5,23.9],[90.3,23.9],[90.3,23.7]]]}""");
         var outside = await api.Call(HttpMethod.Get, "/v1/places/reverse?lat=22.33&lng=91.81", token);
         Assert.Equal("OUTSIDE_SERVICE_AREA", PeopleApi.Code(outside.Body));

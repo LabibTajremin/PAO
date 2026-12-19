@@ -99,6 +99,7 @@ public sealed class BillingApiTests : IAsyncLifetime
         var older = await api.Call(HttpMethod.Get,
             $"/v1/admin/billing/merchants/{w.Provider.Id}/ledger?cursor={view.GetProperty("entries").GetProperty("nextCursor").GetString()}", admin);
         Assert.Equal("commission", older.Body.GetProperty("entries").GetProperty("items")[0].GetProperty("kind").GetString());
+        Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Get, $"/v1/admin/billing/merchants/{Guid.NewGuid()}/ledger", admin)).Status);
         Assert.Equal(HttpStatusCode.Forbidden, (await api.Call(HttpMethod.Get, "/v1/admin/billing/payments", w.Provider.Token)).Status);
         Assert.Equal(HttpStatusCode.OK, (await api.Call(HttpMethod.Get, "/v1/admin/billing/payments", api.Api.Token("support_agent"))).Status);
         await w.Relay();

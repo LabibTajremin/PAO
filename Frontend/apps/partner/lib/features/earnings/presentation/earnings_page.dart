@@ -33,7 +33,10 @@ class _EarningsPageState extends State<EarningsPage> {
   Widget build(BuildContext context) {
     final period = _period;
     final t = context.t;
+    // Both cubits are keyed by the period so a switch reloads the jobs with the
+    // totals, rather than keeping the first period's list under new totals.
     return BlocProvider(
+      key: ValueKey(('jobs', period)),
       create: (_) => PagedCubit<EarningsJob>(
         (cursor) => _repo.jobs(period, cursor: cursor),
       ).loading(),

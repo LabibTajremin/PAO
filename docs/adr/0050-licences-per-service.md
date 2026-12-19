@@ -30,6 +30,11 @@ booking, and the partner is reminded to renew.
    `LicenceExpiring` at 30, 7 and 1 days left, each once, then `LicenceExpired` on the first
    day after the end and every 7 days while it stays expired. Notification turns them into
    inbox entries and account pushes.
+   Amended 2026-12-19 (owner): the admin picks the days on A12, stored as
+   `verification.licence_reminder_days` (1–8 days from 1 to 365, seed `30,7,1`) and
+   `verification.licence_expired_repeat_days` (1–90, seed 7). A changed list applies from the
+   next run; a licence already reminded at a day that is no longer listed is reminded at the
+   next listed day below it.
 5. The licence number and expiry are read from the photo on the device (item 31), the same way
    as the NID (ADR-0048); the server stores what the partner confirmed.
 

@@ -115,6 +115,12 @@ abstract class AdminL10n {
   /// **'Verification'**
   String get navVerification;
 
+  /// Menu entry for caterers' menu photo review (A14)
+  ///
+  /// In en, this message translates to:
+  /// **'Photo review'**
+  String get navPhotoReview;
+
   /// Menu: A07
   ///
   /// In en, this message translates to:
@@ -142,7 +148,7 @@ abstract class AdminL10n {
   /// Menu: A10
   ///
   /// In en, this message translates to:
-  /// **'Bookings'**
+  /// **'Activities'**
   String get navBookings;
 
   /// Menu: A11
@@ -192,6 +198,12 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Enter the 6-digit code from your authenticator app.'**
   String get loginCodeBody;
+
+  /// Screen-reader name of the code field; the line above it already says what to do
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator code'**
+  String get loginCodeField;
 
   /// A01 back to the password step
   ///
@@ -1338,6 +1350,18 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'No providers are waiting for review.'**
   String get verifyQueueEmpty;
+
+  /// Empty state when a search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search'**
+  String get searchNoMatch;
+
+  /// Hint under searchNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or clear the search.'**
+  String get searchNoMatchBody;
 
   /// A05 column
   ///
@@ -3709,6 +3733,42 @@ abstract class AdminL10n {
   /// **'All'**
   String get ordersAll;
 
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get ordersOrder;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get ordersService;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get ordersCustomer;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant'**
+  String get ordersMerchant;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get ordersPattern;
+
+  /// A10 scheduled orders table column
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ordersStatus;
+
   /// P25 scheduled delivery
   ///
   /// In en, this message translates to:
@@ -3907,6 +3967,54 @@ abstract class AdminL10n {
   /// **'Home layout saved'**
   String get homeLayoutSaved;
 
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Card size'**
+  String get homeLayoutSize;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'By place · {size}'**
+  String homeLayoutSizeAuto(String size);
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get homeLayoutSizeLarge;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get homeLayoutSizeMedium;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get homeLayoutSizeSmall;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Under All'**
+  String get homeLayoutSizeUnderAll;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get homeLayoutReset;
+
+  /// A15/A15b home layout card size, reset and publish (DSN-0027)
+  ///
+  /// In en, this message translates to:
+  /// **'Publish order'**
+  String get homeLayoutPublish;
+
   /// A15/A15b home layout (P32)
   ///
   /// In en, this message translates to:
@@ -3979,6 +4087,36 @@ abstract class AdminL10n {
   /// **'Oldest: {when}'**
   String verifySectionOldest(String when);
 
+  /// A05 section card: the first admin the section is assigned to and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'{name}{others, plural, =0{} other{ +{others}}}'**
+  String verifySectionReviewers(String name, int others);
+
+  /// A05 section card when no admin's role opens just this section
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get verifySectionUnassigned;
+
+  /// A05 switch: partner document checks
+  ///
+  /// In en, this message translates to:
+  /// **'Partners'**
+  String get verifyAudiencePartners;
+
+  /// A05 switch: customer checks
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get verifyAudienceCustomers;
+
+  /// A05 Customers tab: why it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Customers do not send documents. They are checked by the phone code when they sign in, so there is nothing to review here.'**
+  String get verifyCustomersNone;
+
   /// A17 section card action
   ///
   /// In en, this message translates to:
@@ -4000,7 +4138,7 @@ abstract class AdminL10n {
   /// Offers and messages (A16, item 19)
   ///
   /// In en, this message translates to:
-  /// **'Offers'**
+  /// **'Inbox & offers'**
   String get navCampaigns;
 
   /// Offers and messages (A16, item 19)
@@ -4038,12 +4176,6 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Text'**
   String get campaignBodyField;
-
-  /// Offers and messages (A16, item 19)
-  ///
-  /// In en, this message translates to:
-  /// **'{token} becomes each customer\'s first name'**
-  String campaignNameHint(String token);
 
   /// Offers and messages (A16, item 19)
   ///
@@ -4144,18 +4276,6 @@ abstract class AdminL10n {
   /// Offers and messages (A16, item 19)
   ///
   /// In en, this message translates to:
-  /// **'Pick a time'**
-  String get campaignPickTime;
-
-  /// Offers and messages (A16, item 19)
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get campaignSend;
-
-  /// Offers and messages (A16, item 19)
-  ///
-  /// In en, this message translates to:
   /// **'Scheduled. It goes out within a minute of its time.'**
   String get campaignScheduled;
 
@@ -4177,11 +4297,11 @@ abstract class AdminL10n {
   /// **'Nothing sent yet'**
   String get campaignListEmpty;
 
-  /// Offers and messages (A16, item 19)
+  /// Offers and messages (A16, item 19); shown is the count in the panel's digits
   ///
   /// In en, this message translates to:
-  /// **'{count} customers'**
-  String campaignRecipients(int count);
+  /// **'{count, plural, =1{{shown} customer} other{{shown} customers}}'**
+  String campaignRecipients(int count, String shown);
 
   /// Offers and messages (A16, item 19)
   ///
@@ -4194,6 +4314,126 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'Sent'**
   String get campaignStatusSent;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get campaignType;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'{first} = first name, {months} = months since last booking, {area} = their area'**
+  String campaignTokensHint(String first, String months, String area);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'The customer chosen before stays unless you type a new one'**
+  String get campaignCustomerKept;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Area: {area}'**
+  String campaignAreaChip(String area);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Add area'**
+  String get campaignAddArea;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{≈ {shown} customer matches} other{≈ {shown} customers match}}'**
+  String campaignMatches(int count, String shown);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'What customers see in Inbox'**
+  String get campaignPreviewTitle;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} sees in Inbox'**
+  String campaignPreviewFor(String name);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the title, text and who gets it to see the preview'**
+  String get campaignPreviewWaiting;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'No customer matches these rules yet'**
+  String get campaignNoMatch;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you, {name}'**
+  String campaignForYou(String name);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'From PAO'**
+  String get campaignFromPao;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get campaignCode;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date} · one use'**
+  String campaignEnds(String date);
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get campaignSaveDraft;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a draft. Nobody gets it until you send it.'**
+  String get campaignDrafted;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get campaignStatusDraft;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get campaignDelete;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get campaignDeleted;
+
+  /// Offers and messages (A16)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. It may have gone out already.'**
+  String get campaignDeleteFailed;
 
   /// Licences per service (P31, ADR-0050)
   ///
@@ -4225,6 +4465,30 @@ abstract class AdminL10n {
   /// **'Licence type'**
   String get catalogLicenceType;
 
+  /// What partners hand in for the chosen licence type.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners send: {items}'**
+  String catalogLicenceGives(String items);
+
+  /// Item in the catalogLicenceGives list.
+  ///
+  /// In en, this message translates to:
+  /// **'photos'**
+  String get catalogLicencePhotos;
+
+  /// Item in the catalogLicenceGives list.
+  ///
+  /// In en, this message translates to:
+  /// **'licence number'**
+  String get catalogLicenceNumberItem;
+
+  /// Item in the catalogLicenceGives list.
+  ///
+  /// In en, this message translates to:
+  /// **'expiry date'**
+  String get catalogLicenceExpiryItem;
+
   /// Licences per service (P31, ADR-0050)
   ///
   /// In en, this message translates to:
@@ -4248,6 +4512,78 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'No licence types yet'**
   String get licenceTypesEmpty;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal reminders'**
+  String get licenceRemindersTitle;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Partners get a notice this many days before a licence ends. Pick as many days as you like.'**
+  String get licenceRemindersBody;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String licenceReminderDay(int count);
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get licenceReminderOther;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Days before the end, 1 to 365'**
+  String get licenceReminderOtherHint;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get licenceReminderAdd;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'After a licence ends, remind every'**
+  String get licenceRepeatBefore;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'days until it is renewed.'**
+  String get licenceRepeatAfter;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Partners hear {days} days before the end, then every {repeat} days after.'**
+  String licenceRemindersSummary(String days, String repeat);
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one day.'**
+  String get licenceRemindersNone;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at most 8 days.'**
+  String get licenceRemindersTooMany;
+
+  /// Licence reminder days (ADR-0050, amended 2026-12-19)
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1 to 90 days.'**
+  String get licenceRepeatInvalid;
 
   /// Licences per service (P31, ADR-0050)
   ///
@@ -4273,17 +4609,77 @@ abstract class AdminL10n {
   /// **'Turn off to stop new services using it; partners keep their licences.'**
   String get licenceTypeActiveHint;
 
-  /// Licences per service (P31, ADR-0050)
+  /// Licence type details (A12, DSN-0024)
   ///
   /// In en, this message translates to:
-  /// **'In use'**
-  String get licenceTypeOn;
+  /// **'Issued by'**
+  String get licenceTypeIssuedBy;
 
-  /// Licences per service (P31, ADR-0050)
+  /// Licence type details (A12, DSN-0024)
   ///
   /// In en, this message translates to:
-  /// **'Off'**
-  String get licenceTypeOff;
+  /// **'Number'**
+  String get licenceTypeNumber;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get licenceTypeExpiry;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Used by'**
+  String get licenceTypeUsedBy;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get licenceTypeEnabled;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get licenceTypeYes;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get licenceTypeNo;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet'**
+  String get licenceTypeUnused;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for licence number'**
+  String get licenceTypeAsksNumber;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Partners type it; admins check it against the photos.'**
+  String get licenceTypeAsksNumberHint;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for expiry date'**
+  String get licenceTypeAsksExpiry;
+
+  /// Licence type details (A12, DSN-0024)
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for reminders and the “Licence expired” label.'**
+  String get licenceTypeAsksExpiryHint;
 
   /// Licence review (A13, ADR-0050)
   ///
@@ -4638,6 +5034,156 @@ abstract class AdminL10n {
   /// In en, this message translates to:
   /// **'{section} part confirmed.'**
   String payPartConfirmed(String section);
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrations'**
+  String get illustrationsOpen;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrations'**
+  String get illustrationsTitle;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Each category, service and sub-service has its own illustration'**
+  String get illustrationsSubtitle;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Search category, service or sub-service'**
+  String get illustrationsSearch;
+
+  /// A20 tab: every category, service and sub-service
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog ({count})'**
+  String illustrationsTabCatalog(int count);
+
+  /// A20 tab: every illustration the apps ship
+  ///
+  /// In en, this message translates to:
+  /// **'Library ({count})'**
+  String illustrationsTabLibrary(int count);
+
+  /// A20 level filter: no filter
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get illustrationsAllLevels;
+
+  /// A20 library tile: how many catalog items draw this illustration
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not used yet} =1{Used by 1 item} other{Used by {count} items}}'**
+  String illustrationsUsedBy(int count);
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get illustrationsCategory;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get illustrationsService;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-service'**
+  String get illustrationsSubService;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get illustrationsChange;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Editing'**
+  String get illustrationsEditing;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a row to see its illustration and change it.'**
+  String get illustrationsPickRow;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Current (live)'**
+  String get illustrationsCurrent;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'New (preview)'**
+  String get illustrationsNew;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Choose illustration'**
+  String get illustrationsChoose;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Customer app preview'**
+  String get illustrationsPreview;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Preview · not live yet'**
+  String get illustrationsNotLive;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Save & publish'**
+  String get illustrationsPublish;
+
+  /// A20 service illustrations
+  ///
+  /// In en, this message translates to:
+  /// **'Illustration published'**
+  String get illustrationsSaved;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Tile text'**
+  String get homeLayoutText;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get homeLayoutTextTitle;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Line under the title'**
+  String get homeLayoutTextSubtitle;
+
+  /// A15/A15b home tile text
+  ///
+  /// In en, this message translates to:
+  /// **'Every app shows this at once, without an update. Leave both languages blank to keep the app\'s own text.'**
+  String get homeLayoutTextHint;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

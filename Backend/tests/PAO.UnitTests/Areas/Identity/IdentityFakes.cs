@@ -250,17 +250,26 @@ public sealed class FakeSessions : Faulty, ISessionStore
 {
     public Dictionary<Guid, Family> Families { get; } = [];
 
-    public Task Save(Family family, TimeSpan ttl)
+    public Task<bool> Save(Family family, TimeSpan ttl, string? replacing = null)
     {
         Step(nameof(Save));
+        if (replacing is not null && Families.GetValueOrDefault(family.Id)?.CurrentHash != replacing)
+        {
+            return Task.FromResult(false);
+        }
         Families[family.Id] = family;
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
+
+    // Runs after a read, standing in for a second request that rotates the family in between.
+    public Action<Guid>? AfterGet { get; set; }
 
     public Task<Family> Get(Guid familyId)
     {
         Step(nameof(Get));
-        return Task.FromResult(Families.GetValueOrDefault(familyId) ?? throw new DomainException(IdentityReasons.RefreshInvalid));
+        var family = Families.GetValueOrDefault(familyId) ?? throw new DomainException(IdentityReasons.RefreshInvalid);
+        AfterGet?.Invoke(familyId);
+        return Task.FromResult(family);
     }
 
     public Task Delete(Family family)

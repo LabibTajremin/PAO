@@ -184,6 +184,10 @@ void main() {
   ) async {
     await _open(tester, permissions: const ['settings:read']);
     expect(find.byType(PaoAccessDeniedView), findsOneWidget);
+    expect(find.text('No access'), findsOneWidget);
     expect(find.text('Payments'), findsNothing);
+    await tester.tap(find.text('Back to home'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PaoAccessDeniedView), findsNothing);
   });
 }

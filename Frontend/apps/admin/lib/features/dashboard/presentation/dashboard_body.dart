@@ -50,38 +50,51 @@ class DashboardBody extends StatelessWidget {
   Widget _kpis(BuildContext context) {
     final t = context.t;
     final bookings = data.bookingsPerDay.fold(0, (sum, d) => sum + d.total);
-    return Wrap(
-      spacing: PaoSpace.lg,
-      runSpacing: PaoSpace.lg,
-      children: [
-        KpiTile(
-          icon: Icons.fact_check_outlined,
-          label: t.dashPendingVerifications,
-          value: context.count(data.pendingVerifications),
-          onTap: _open(context, 'A05', Routes.verification),
-        ),
-        KpiTile(
-          icon: Icons.report_outlined,
-          label: t.dashOpenComplaints,
-          value: context.count(data.openComplaints),
-          onTap: _open(context, 'A11', Routes.complaints),
-        ),
-        KpiTile(
-          icon: Icons.task_alt,
-          label: t.dashCompletionRate,
-          value: context.percent(data.completionRate),
-        ),
-        KpiTile(
-          icon: Icons.receipt_long_outlined,
-          label: t.dashBookings,
-          value: context.count(bookings),
-        ),
-        KpiTile(
-          icon: Icons.engineering_outlined,
-          label: t.dashActiveProviders,
-          value: context.count(data.providersByStatus['active'] ?? 0),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Five across whenever each keeps 150 dp, as in Figma A02; narrower
+        // windows wrap fixed tiles.
+        final across = (box.maxWidth - PaoSpace.lg * 4) / 5;
+        final width = across >= 150 ? across.clamp(150, 260).toDouble() : 220.0;
+        return Wrap(
+          spacing: PaoSpace.lg,
+          runSpacing: PaoSpace.lg,
+          children: [
+            KpiTile(
+              width: width,
+              icon: Icons.fact_check_outlined,
+              label: t.dashPendingVerifications,
+              value: context.count(data.pendingVerifications),
+              onTap: _open(context, 'A05', Routes.verification),
+            ),
+            KpiTile(
+              width: width,
+              icon: Icons.report_outlined,
+              label: t.dashOpenComplaints,
+              value: context.count(data.openComplaints),
+              onTap: _open(context, 'A11', Routes.complaints),
+            ),
+            KpiTile(
+              width: width,
+              icon: Icons.task_alt,
+              label: t.dashCompletionRate,
+              value: context.percent(data.completionRate),
+            ),
+            KpiTile(
+              width: width,
+              icon: Icons.receipt_long_outlined,
+              label: t.dashBookings,
+              value: context.count(bookings),
+            ),
+            KpiTile(
+              width: width,
+              icon: Icons.engineering_outlined,
+              label: t.dashActiveProviders,
+              value: context.count(data.providersByStatus['active'] ?? 0),
+            ),
+          ],
+        );
+      },
     );
   }
 

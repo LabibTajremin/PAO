@@ -35,6 +35,8 @@ const _partnerKeys = [
 
 Future<Harness> _open(WidgetTester tester, {int status = 200}) async {
   desktop(tester);
+  // Tall enough that all nine rows are built without scrolling the list.
+  tester.view.physicalSize = const Size(1280, 1800);
   final h = Harness.create();
   await h.signIn(tester);
   h.http
@@ -56,10 +58,13 @@ Future<void> _badge(
   String pick,
 ) async {
   await tester.tap(
-    find.descendant(
-      of: _rowOf(row),
-      matching: find.byWidgetPredicate((w) => w is DropdownButton),
-    ),
+    find
+        .descendant(
+          of: _rowOf(row),
+          // The badge picker comes before the card size picker in a row.
+          matching: find.byWidgetPredicate((w) => w is DropdownButton),
+        )
+        .first,
   );
   await h.settle(tester);
   await tester.tap(find.text(pick).last);
@@ -86,7 +91,7 @@ void main() {
     tester,
   ) async {
     final h = await _open(tester);
-    final save = find.widgetWithText(PaoButton, 'Save');
+    final save = find.widgetWithText(PaoButton, 'Publish order');
     expect(tester.widget<PaoButton>(save).onPressed, isNull);
     tester
         .widget<ReorderableListView>(find.byType(ReorderableListView))
@@ -129,6 +134,129 @@ void main() {
     await h.settle(tester);
     expect(find.text('Home layout saved'), findsOneWidget);
     expect(tester.widget<PaoButton>(save).onPressed, isNull);
+  });
+
+  testWidgets('admins write a tile title and line every app shows', (
+    tester,
+  ) async {
+    final h = await _open(tester);
+    Future<void> edit() async {
+      await tester.tap(
+        find.descendant(
+          of: _rowOf('Electrician'),
+          matching: find.byIcon(Icons.edit_note),
+        ),
+      );
+      await h.settle(tester);
+    }
+
+    Future<void> save() async {
+      await tester.tap(find.text('Save').last);
+      await h.settle(tester);
+    }
+
+    Finder field(int i) => find.byType(TextField).at(i);
+    await edit();
+    expect(find.text('Tile text'), findsOneWidget);
+    await tester.enterText(field(0), 'Wiring pro');
+    await tester.enterText(field(2), 'x' * 61);
+    await tester.enterText(field(3), 'ফ্যান');
+    await save();
+    expect(find.text('Fill this in.'), findsOneWidget);
+    expect(find.text('Keep it to 60 characters or fewer.'), findsOneWidget);
+    await tester.enterText(field(1), 'ওয়্যারিং প্রো');
+    await tester.enterText(field(2), 'Fans and lights');
+    await save();
+    expect(find.text('Wiring pro'), findsWidgets);
+    expect(find.text('Fans and lights'), findsOneWidget);
+    await _badge(tester, h, 'Wiring pro', 'NEW');
+    h.http.onPut(_customer, (s) => s.reply(200, {'items': _customerItems}));
+    await tester.tap(find.widgetWithText(PaoButton, 'Publish order'));
+    await h.settle(tester);
+    final sent = h.bodyOf(_customer)! as Map;
+    final first = (sent['items'] as List).first as Map;
+    expect(first['title'], {'en': 'Wiring pro', 'bn': 'ওয়্যারিং প্রো'});
+    expect(first['subtitle'], {'en': 'Fans and lights', 'bn': 'ফ্যান'});
+    expect(first['badge'], {'kind': 'new'});
+    await edit();
+    for (var i = 0; i < 4; i++) {
+      await tester.enterText(field(i), '');
+    }
+    await save();
+    expect(find.text('Wiring pro'), findsNothing);
+    expect(find.text('Electrician'), findsWidgets);
+  });
+
+  testWidgets('admins pin a card size, reset and publish the order', (
+    tester,
+  ) async {
+    final h = await _open(tester);
+    Finder sizeOf(String row) => find
+        .descendant(
+          of: _rowOf(row),
+          matching: find.byWidgetPredicate((w) => w is DropdownButton),
+        )
+        .last;
+    final publish = find.widgetWithText(PaoButton, 'Publish order');
+    final reset = find.widgetWithText(PaoButton, 'Reset');
+    expect(find.text('By place · Large'), findsNWidgets(2));
+    expect(find.text('By place · Medium'), findsNWidgets(2));
+    expect(find.text('Under All'), findsNWidgets(2));
+    expect(tester.widget<PaoButton>(reset).onPressed, isNull);
+    await tester.tap(sizeOf('k3'));
+    await h.settle(tester);
+    await tester.tap(find.text('Small').last);
+    await h.settle(tester);
+    expect(find.text('By place · Medium'), findsOneWidget);
+    await tester.tap(reset);
+    await h.settle(tester);
+    expect(find.text('By place · Medium'), findsNWidgets(2));
+    expect(tester.widget<PaoButton>(publish).onPressed, isNull);
+    await tester.tap(sizeOf('k4'));
+    await h.settle(tester);
+    await tester.tap(find.text('Large').last);
+    await h.settle(tester);
+    await _badge(tester, h, 'k4', 'NEW');
+    h.http.onPut(_customer, (s) => s.reply(200, {'items': _customerItems}));
+    await tester.tap(publish);
+    await h.settle(tester);
+    final sent = h.bodyOf(_customer)! as Map;
+    final items = (sent['items'] as List).cast<Map<String, Object?>>();
+    expect(items[3]['size'], 'large');
+    expect(items[3]['badge'], {'kind': 'new'});
+    expect(items[2].containsKey('size'), isFalse);
+    expect(find.text('Home layout saved'), findsOneWidget);
+  });
+
+  testWidgets('a saved size and text come back as the admin left them', (
+    tester,
+  ) async {
+    final h = await _open(tester);
+    h.http.onGet(
+      _partner,
+      (s) => s.reply(200, {
+        'items': [
+          {..._item('earnings'), 'size': 'small'},
+          _item('jobs'),
+        ],
+      }),
+    );
+    await tester.tap(find.text('Partner app'));
+    await h.settle(tester);
+    expect(find.text('Small'), findsOneWidget);
+    expect(find.text('By place · Large'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: _rowOf('Job requests'),
+        matching: find.byIcon(Icons.edit_note),
+      ),
+    );
+    await h.settle(tester);
+    await tester.enterText(find.byType(TextField).at(0), 'Jobs');
+    await tester.enterText(find.byType(TextField).at(1), 'কাজ');
+    await tester.tap(find.text('Save').last);
+    await h.settle(tester);
+    expect(find.text('Small'), findsOneWidget);
   });
 
   testWidgets('the partner app shows its own tiles', (tester) async {

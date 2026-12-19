@@ -35,7 +35,7 @@ class TotpStep extends StatelessWidget {
         PaoOtpInput(
           onCompleted: cubit.verify,
           hasError: wrong,
-          semanticLabel: context.t.loginCodeBody,
+          semanticLabel: context.t.loginCodeField,
         ),
         if (state.failure != null) ...[
           const SizedBox(height: PaoSpace.md),

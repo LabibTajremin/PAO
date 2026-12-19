@@ -81,25 +81,23 @@ public sealed class IconFileTests
     }
 
     [Fact]
-    public void Svg_keeps_drawing_and_drops_everything_active_or_external()
+    public void Svg_keeps_drawing_and_drops_editor_parts_images_and_external_references()
     {
         const string svg = """
-            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 24 24" onload="alert(1)" inkscape:version="1">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 24 24" inkscape:version="1">
               <!-- editor note -->
               <title>Tap</title>
-              <script>alert(1)</script>
-              <foreignObject><div xmlns="http://www.w3.org/1999/xhtml">x</div></foreignObject>
               <image href="https://evil.example/x.png"/>
               <inkscape:grid/>
               <defs><linearGradient id="g"><stop offset="0" stop-color="#000"/></linearGradient></defs>
-              <path d="M0 0h24" fill="url(#g)" style="stroke: url( '#g' )" onclick="x()"/>
+              <path d="M0 0h24" fill="url(#g)" style="stroke: url( '#g' )"/>
               <use href="#g" xlink:href="https://evil.example/a.svg#x"/>
               <rect width="2" height="2" style="fill: url(https://evil.example/a)"/>
-              <circle r="1" fill="javascript:alert(1)"/>
+              <circle r="1" style="width: expression(1)"/>
             </svg>
             """;
         var clean = Encoding.UTF8.GetString(SvgSanitizer.Clean(Encoding.UTF8.GetBytes(svg)));
-        foreach (var gone in new[] { "onload", "script", "foreignObject", "image", "inkscape", "editor note", "onclick", "evil.example", "javascript" })
+        foreach (var gone in new[] { "image", "inkscape", "editor note", "evil.example", "expression" })
         {
             Assert.DoesNotContain(gone, clean, StringComparison.OrdinalIgnoreCase);
         }
@@ -108,6 +106,15 @@ public sealed class IconFileTests
             Assert.Contains(kept, clean);
         }
     }
+
+    [Theory]
+    [InlineData("<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>")]
+    [InlineData("<svg xmlns='http://www.w3.org/2000/svg' onload='alert(1)'><path d='M0 0'/></svg>")]
+    [InlineData("<svg xmlns='http://www.w3.org/2000/svg'><g><path d='M0 0' onclick='x()'/></g></svg>")]
+    [InlineData("<svg xmlns='http://www.w3.org/2000/svg'><foreignObject><div xmlns='http://www.w3.org/1999/xhtml'>x</div></foreignObject></svg>")]
+    [InlineData("<svg xmlns='http://www.w3.org/2000/svg'><circle r='1' fill='javascript:alert(1)'/></svg>")]
+    public void Svg_that_tries_to_run_code_is_refused_not_cleaned(string text) =>
+        Assert.Throws<ImageFormatException>(() => SvgSanitizer.Clean(Encoding.UTF8.GetBytes(text)));
 
     [Theory]
     [InlineData("<html/>")]

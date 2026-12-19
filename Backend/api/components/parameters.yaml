@@ -28,6 +28,7 @@ BookingId: { name: bookingId, in: path, required: true, schema: { type: string, 
 CallId: { name: callId, in: path, required: true, schema: { type: string, format: uuid } }
 NotificationId: { name: notificationId, in: path, required: true, schema: { type: string, format: uuid } }
 MessageId: { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
+CampaignId: { name: campaignId, in: path, required: true, schema: { type: string, format: uuid } }
 MediaId: { name: mediaId, in: path, required: true, schema: { type: string, format: uuid } }
 SessionId: { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
 ComplaintId: { name: complaintId, in: path, required: true, schema: { type: string, format: uuid } }

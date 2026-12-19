@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using PAO.Infrastructure.Configuration;
@@ -46,6 +47,8 @@ public static class HttpEdge
                 options.Filters.AddService<ApiExceptionFilter>();
                 options.ModelBinderProviders.Insert(0, new EdgeBodyBinderProvider());
             })
+            // The contract declares no nullable field: an absent value is an omitted key, never null.
+            .AddJsonOptions(options => options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)
             .ConfigureApiBehaviorOptions(options => options.SuppressModelStateInvalidFilter = true);
     }
 

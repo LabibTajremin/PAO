@@ -56,6 +56,7 @@ void main() {
     await h.settle(tester);
     expect(find.text('Ruma Kitchen'), findsOneWidget);
     expect(find.text('Uploaded 1 Dec 2026'), findsOneWidget);
+    expect(find.text('Pending · 1'), findsOneWidget);
     expect(h.sent.last.queryParameters['status'].toString(), 'pending');
     await tester.tap(find.text('Verification queue'));
     await h.settle(tester);
@@ -74,6 +75,7 @@ void main() {
     await h.settle(tester);
     expect(h.sent.any((o) => o.path.endsWith('/approve')), isTrue);
     expect(find.text('No menu photos here'), findsOneWidget);
+    expect(find.text('Pending · 0'), findsOneWidget);
   });
 
   testWidgets('rejecting asks for a reason; a conflict says so', (

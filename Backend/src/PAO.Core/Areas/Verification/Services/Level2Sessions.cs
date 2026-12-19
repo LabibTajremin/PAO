@@ -53,6 +53,10 @@ public sealed class Level2Sessions(VerificationStates states, VerificationPeers 
     public async Task<Level2SessionState> Record(Guid sessionId, Guid actor, Level2Outcome outcome, CancellationToken cancellationToken)
     {
         var loaded = await repository.Session(sessionId, cancellationToken);
+        if (outcome.Result == "pass" && outcome.Checklist.Count == 0)
+        {
+            throw new DomainException(VerificationReasons.Invalid);
+        }
         foreach (var photo in outcome.Photos)
         {
             await peers.Attach(loaded.ProviderId, photo, [MediaPurpose.Level2Photo], cancellationToken);

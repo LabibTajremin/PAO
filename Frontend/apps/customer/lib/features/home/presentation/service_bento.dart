@@ -35,7 +35,7 @@ class ServiceBento extends StatelessWidget {
       all: PaoBentoTile(
         size: PaoBentoSize.small,
         title: PaoL10n.of(context).homeAll,
-        art: Icon(Icons.apps_rounded, color: context.pao.action),
+        art: const Icon(Icons.apps_rounded),
         onTap: () => context.push(Routes.services),
       ),
     );
@@ -46,7 +46,11 @@ class ServiceBento extends StatelessWidget {
     final text = badge?.text;
     return PaoBentoTile(
       size: PaoBentoSize.values.byName(t.size.value),
-      title: context.local(s.name),
+      title: context.local(t.title ?? s.name),
+      subtitle: switch (t.subtitle) {
+        final text? => context.local(text),
+        null => _subtitle(context, s),
+      },
       badge: badge == null
           ? null
           : paoBadgeLabel(
@@ -60,5 +64,12 @@ class ServiceBento extends StatelessWidget {
       ),
       onTap: () => context.push(Routes.serviceOf(s.id)),
     );
+  }
+
+  // The first few sub-services say what the service covers, as drawn in C07.
+  String? _subtitle(BuildContext context, Service s) {
+    final subs = s.subServices ?? const <SubService>[];
+    if (subs.isEmpty) return null;
+    return subs.take(3).map((x) => context.local(x.name)).join(', ');
   }
 }

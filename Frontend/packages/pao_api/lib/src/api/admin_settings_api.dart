@@ -606,7 +606,7 @@ class AdminSettingsApi {
     );
   }
 
-  /// Change roles or deactivate (revokes sessions)
+  /// Change roles or deactivate (revokes sessions); an admin cannot deactivate themself and the last active super admin stays (409)
   ///
   ///
   /// Parameters:
@@ -705,7 +705,7 @@ class AdminSettingsApi {
     );
   }
 
-  /// Replace a role&#39;s permissions and screens (bumps rbac:version)
+  /// Replace a role&#39;s permissions and screens (bumps rbac:version); super_admin is fixed (409)
   ///
   ///
   /// Parameters:

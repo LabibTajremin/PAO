@@ -4,13 +4,18 @@ import 'package:pao_ui/pao_ui.dart';
 
 import 'support/harness.dart';
 
-PaoBentoTile _tile(String title, PaoBentoSize size, {String? badge}) =>
-    PaoBentoTile(
-      size: size,
-      title: title,
-      badge: badge,
-      art: const Icon(Icons.bolt),
-    );
+PaoBentoTile _tile(
+  String title,
+  PaoBentoSize size, {
+  String? badge,
+  String? subtitle,
+}) => PaoBentoTile(
+  size: size,
+  title: title,
+  subtitle: subtitle,
+  badge: badge,
+  art: const Icon(Icons.bolt),
+);
 
 void main() {
   for (final dark in [false, true]) {
@@ -23,9 +28,14 @@ void main() {
           child: SingleChildScrollView(
             child: PaoBento(
               tiles: [
-                _tile('Electrician', PaoBentoSize.large, badge: 'Promo'),
+                _tile(
+                  'Electrician',
+                  PaoBentoSize.large,
+                  badge: 'Promo',
+                  subtitle: 'Wiring, fans',
+                ),
                 _tile('Plumber', PaoBentoSize.large),
-                _tile('Cleaning', PaoBentoSize.medium),
+                _tile('Cleaning', PaoBentoSize.medium, subtitle: ''),
                 _tile('AC', PaoBentoSize.medium),
                 for (final s in ['Paint', 'Pest', 'Shift'])
                   _tile(s, PaoBentoSize.small),
@@ -41,6 +51,7 @@ void main() {
         ),
       );
       expect(find.text('Promo'), findsOneWidget);
+      expect(find.text('Wiring, fans'), findsOneWidget);
       final y = tester.getTopLeft(find.text('Shift')).dy;
       expect(tester.getTopLeft(find.text('All')).dy, closeTo(y, 1));
       expect(

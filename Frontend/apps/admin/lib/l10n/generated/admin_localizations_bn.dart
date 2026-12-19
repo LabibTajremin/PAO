@@ -19,6 +19,9 @@ class AdminL10nBn extends AdminL10n {
   String get navVerification => 'যাচাই';
 
   @override
+  String get navPhotoReview => 'ছবি যাচাই';
+
+  @override
   String get navLevel2 => 'লেভেল ২ সেশন';
 
   @override
@@ -31,7 +34,7 @@ class AdminL10nBn extends AdminL10n {
   String get navCustomers => 'গ্রাহক';
 
   @override
-  String get navBookings => 'বুকিং';
+  String get navBookings => 'কার্যক্রম';
 
   @override
   String get navComplaints => 'অভিযোগ';
@@ -57,6 +60,9 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get loginCodeBody => 'অথেনটিকেটর অ্যাপের ৬ সংখ্যার কোডটি দিন।';
+
+  @override
+  String get loginCodeField => 'অথেনটিকেটর কোড';
 
   @override
   String get loginBack => 'অন্য অ্যাকাউন্ট ব্যবহার করুন';
@@ -88,7 +94,11 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String reasonTooShort(int count) {
-    return 'অন্তত $countটি অক্ষর লিখুন।';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'অন্তত $countStringটি অক্ষর লিখুন।';
   }
 
   @override
@@ -663,6 +673,12 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get verifyQueueEmpty => 'পর্যালোচনার অপেক্ষায় কোনো প্রোভাইডার নেই।';
+
+  @override
+  String get searchNoMatch => 'আপনার খোঁজের সাথে কিছু মেলেনি';
+
+  @override
+  String get searchNoMatchBody => 'অন্য শব্দ দিয়ে খুঁজুন, অথবা খোঁজ মুছে দিন।';
 
   @override
   String get verifyColProvider => 'প্রোভাইডার';
@@ -1938,6 +1954,24 @@ class AdminL10nBn extends AdminL10n {
   String get ordersAll => 'সব';
 
   @override
+  String get ordersOrder => 'অর্ডার';
+
+  @override
+  String get ordersService => 'সেবা';
+
+  @override
+  String get ordersCustomer => 'গ্রাহক';
+
+  @override
+  String get ordersMerchant => 'মার্চেন্ট';
+
+  @override
+  String get ordersPattern => 'ধরন';
+
+  @override
+  String get ordersStatus => 'অবস্থা';
+
+  @override
   String get ordersUpcoming => 'আসন্ন ডেলিভারি';
 
   @override
@@ -2040,6 +2074,32 @@ class AdminL10nBn extends AdminL10n {
   String get homeLayoutSaved => 'হোম লেআউট সেভ হয়েছে';
 
   @override
+  String get homeLayoutSize => 'কার্ডের সাইজ';
+
+  @override
+  String homeLayoutSizeAuto(String size) {
+    return 'স্থান অনুযায়ী · $size';
+  }
+
+  @override
+  String get homeLayoutSizeLarge => 'বড়';
+
+  @override
+  String get homeLayoutSizeMedium => 'মাঝারি';
+
+  @override
+  String get homeLayoutSizeSmall => 'ছোট';
+
+  @override
+  String get homeLayoutSizeUnderAll => 'সব-এর ভেতরে';
+
+  @override
+  String get homeLayoutReset => 'রিসেট';
+
+  @override
+  String get homeLayoutPublish => 'ক্রম প্রকাশ করুন';
+
+  @override
   String get homeLayoutTileEarnings => 'আয়';
 
   @override
@@ -2068,20 +2128,28 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String verifySectionWaiting(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count জন অপেক্ষায়',
+      other: '$countString জন অপেক্ষায়',
     );
     return '$_temp0';
   }
 
   @override
   String verifySectionFree(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count জন কেউ নেয়নি',
+      other: '$countString জন কেউ নেয়নি',
     );
     return '$_temp0';
   }
@@ -2090,6 +2158,30 @@ class AdminL10nBn extends AdminL10n {
   String verifySectionOldest(String when) {
     return 'সবচেয়ে পুরোনো: $when';
   }
+
+  @override
+  String verifySectionReviewers(String name, int others) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: ' +$others',
+      zero: '',
+    );
+    return '$name$_temp0';
+  }
+
+  @override
+  String get verifySectionUnassigned => 'কাউকে দেওয়া হয়নি';
+
+  @override
+  String get verifyAudiencePartners => 'পার্টনার';
+
+  @override
+  String get verifyAudienceCustomers => 'কাস্টমার';
+
+  @override
+  String get verifyCustomersNone =>
+      'কাস্টমাররা কোনো ডকুমেন্ট পাঠান না। সাইন ইনের সময় ফোন কোড দিয়েই তাঁদের যাচাই হয়, তাই এখানে দেখার কিছু নেই।';
 
   @override
   String get verifyClaimNext => 'পরেরটি নিন';
@@ -2102,7 +2194,7 @@ class AdminL10nBn extends AdminL10n {
       'আপনার এখনো কোনো যাচাই সেকশন নেই। আপনার রোলে সেকশন দিতে সুপার অ্যাডমিনকে বলুন।';
 
   @override
-  String get navCampaigns => 'অফার';
+  String get navCampaigns => 'ইনবক্স ও অফার';
 
   @override
   String get campaignsTitle => 'অফার ও মেসেজ';
@@ -2122,11 +2214,6 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get campaignBodyField => 'লেখা';
-
-  @override
-  String campaignNameHint(String token) {
-    return '$token এর জায়গায় প্রত্যেক কাস্টমারের নাম বসবে';
-  }
 
   @override
   String get campaignPercent => 'ছাড় %';
@@ -2177,12 +2264,6 @@ class AdminL10nBn extends AdminL10n {
   String get campaignLater => 'পরে পাঠান';
 
   @override
-  String get campaignPickTime => 'সময় বাছুন';
-
-  @override
-  String get campaignSend => 'পাঠান';
-
-  @override
   String get campaignScheduled =>
       'শিডিউল হয়েছে। সময় হলে এক মিনিটের মধ্যে যাবে।';
 
@@ -2196,8 +2277,17 @@ class AdminL10nBn extends AdminL10n {
   String get campaignListEmpty => 'এখনো কিছু পাঠানো হয়নি';
 
   @override
-  String campaignRecipients(int count) {
-    return '$count জন কাস্টমার';
+  String campaignRecipients(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown জন কাস্টমার',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2205,6 +2295,89 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get campaignStatusSent => 'পাঠানো হয়েছে';
+
+  @override
+  String get campaignType => 'ধরন';
+
+  @override
+  String campaignTokensHint(String first, String months, String area) {
+    return '$first = নামের প্রথম অংশ, $months = শেষ বুকিংয়ের পর কত মাস, $area = তাঁর এলাকা';
+  }
+
+  @override
+  String get campaignCustomerKept =>
+      'আগে বাছাই করা গ্রাহকই থাকবেন, নতুন কাউকে না লিখলে';
+
+  @override
+  String campaignAreaChip(String area) {
+    return 'এলাকা: $area';
+  }
+
+  @override
+  String get campaignAddArea => 'এলাকা যোগ করুন';
+
+  @override
+  String campaignMatches(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '≈ $shown জন গ্রাহক মিলছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get campaignPreviewTitle => 'গ্রাহকরা ইনবক্সে যা দেখবেন';
+
+  @override
+  String campaignPreviewFor(String name) {
+    return '$name ইনবক্সে যা দেখবেন';
+  }
+
+  @override
+  String get campaignPreviewWaiting =>
+      'প্রিভিউ দেখতে শিরোনাম, লেখা আর কারা পাবেন তা দিন';
+
+  @override
+  String get campaignNoMatch => 'এই নিয়মে এখনো কোনো গ্রাহক মিলছে না';
+
+  @override
+  String campaignForYou(String name) {
+    return 'শুধু আপনার জন্য, $name';
+  }
+
+  @override
+  String get campaignFromPao => 'PAO থেকে';
+
+  @override
+  String get campaignCode => 'কোড';
+
+  @override
+  String campaignEnds(String date) {
+    return 'শেষ $date · একবার ব্যবহার';
+  }
+
+  @override
+  String get campaignSaveDraft => 'খসড়া রাখুন';
+
+  @override
+  String get campaignDrafted => 'খসড়া রাখা হলো। পাঠানোর আগে কেউ পাবেন না।';
+
+  @override
+  String get campaignStatusDraft => 'খসড়া';
+
+  @override
+  String get campaignDelete => 'মুছুন';
+
+  @override
+  String get campaignDeleted => 'মুছে ফেলা হলো';
+
+  @override
+  String get campaignDeleteFailed => 'মোছা গেল না। হয়তো এটি আগেই চলে গেছে।';
 
   @override
   String get catalogLicence => 'লাইসেন্স';
@@ -2222,6 +2395,20 @@ class AdminL10nBn extends AdminL10n {
   String get catalogLicenceType => 'লাইসেন্সের ধরন';
 
   @override
+  String catalogLicenceGives(String items) {
+    return 'পার্টনার দেবেন: $items';
+  }
+
+  @override
+  String get catalogLicencePhotos => 'ছবি';
+
+  @override
+  String get catalogLicenceNumberItem => 'লাইসেন্স নম্বর';
+
+  @override
+  String get catalogLicenceExpiryItem => 'মেয়াদ শেষের তারিখ';
+
+  @override
   String get licenceTypesOpen => 'লাইসেন্সের ধরন';
 
   @override
@@ -2233,6 +2420,48 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String get licenceTypesEmpty => 'এখনো কোনো লাইসেন্সের ধরন নেই';
+
+  @override
+  String get licenceRemindersTitle => 'নবায়নের রিমাইন্ডার';
+
+  @override
+  String get licenceRemindersBody =>
+      'লাইসেন্সের মেয়াদ শেষ হওয়ার যতদিন আগে বাছবেন, পার্টনার ততদিন আগে নোটিফিকেশন পাবেন। যতগুলো খুশি দিন বাছতে পারেন।';
+
+  @override
+  String licenceReminderDay(int count) {
+    return '$count দিন';
+  }
+
+  @override
+  String get licenceReminderOther => 'অন্য দিন';
+
+  @override
+  String get licenceReminderOtherHint => 'মেয়াদ শেষের কতদিন আগে, ১ থেকে ৩৬৫';
+
+  @override
+  String get licenceReminderAdd => 'যোগ করুন';
+
+  @override
+  String get licenceRepeatBefore => 'মেয়াদ শেষ হলে প্রতি';
+
+  @override
+  String get licenceRepeatAfter =>
+      'দিন পরপর মনে করিয়ে দিন, নবায়ন না হওয়া পর্যন্ত।';
+
+  @override
+  String licenceRemindersSummary(String days, String repeat) {
+    return 'পার্টনার মেয়াদ শেষের $days দিন আগে জানবেন, তারপর প্রতি $repeat দিন পরপর।';
+  }
+
+  @override
+  String get licenceRemindersNone => 'অন্তত একটা দিন বাছুন।';
+
+  @override
+  String get licenceRemindersTooMany => 'সর্বোচ্চ ৮টা দিন বাছুন।';
+
+  @override
+  String get licenceRepeatInvalid => '১ থেকে ৯০ দিনের মধ্যে দিন।';
 
   @override
   String get licenceTypeNew => 'নতুন লাইসেন্সের ধরন';
@@ -2248,10 +2477,42 @@ class AdminL10nBn extends AdminL10n {
       'বন্ধ করলে নতুন সেবা এটি ব্যবহার করবে না; পার্টনারদের লাইসেন্স থেকে যাবে।';
 
   @override
-  String get licenceTypeOn => 'চালু';
+  String get licenceTypeIssuedBy => 'ইস্যুকারী';
 
   @override
-  String get licenceTypeOff => 'বন্ধ';
+  String get licenceTypeNumber => 'নম্বর';
+
+  @override
+  String get licenceTypeExpiry => 'মেয়াদ';
+
+  @override
+  String get licenceTypeUsedBy => 'যেখানে লাগে';
+
+  @override
+  String get licenceTypeEnabled => 'চালু';
+
+  @override
+  String get licenceTypeYes => 'হ্যাঁ';
+
+  @override
+  String get licenceTypeNo => 'না';
+
+  @override
+  String get licenceTypeUnused => 'এখনো কোথাও লাগে না';
+
+  @override
+  String get licenceTypeAsksNumber => 'লাইসেন্স নম্বর চাওয়া হবে';
+
+  @override
+  String get licenceTypeAsksNumberHint =>
+      'পার্টনার নম্বর লেখেন; অ্যাডমিন ছবির সাথে মিলিয়ে দেখেন।';
+
+  @override
+  String get licenceTypeAsksExpiry => 'মেয়াদের তারিখ চাওয়া হবে';
+
+  @override
+  String get licenceTypeAsksExpiryHint =>
+      'মনে করিয়ে দেওয়া আর “লাইসেন্সের মেয়াদ শেষ” লেবেলের জন্য লাগে।';
 
   @override
   String get licenceReviewTitle => 'লাইসেন্স';
@@ -2261,15 +2522,24 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String licencePhoto(int n) {
-    return 'ছবি $n';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return 'ছবি $nString';
   }
 
   @override
   String licencePhotos(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countটি ছবি',
+      other: '$countStringটি ছবি',
     );
     return '$_temp0';
   }
@@ -2446,7 +2716,11 @@ class AdminL10nBn extends AdminL10n {
 
   @override
   String payToConfirm(int count) {
-    return '$countটি কনফার্ম বাকি';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countStringটি কনফার্ম বাকি';
   }
 
   @override
@@ -2463,4 +2737,94 @@ class AdminL10nBn extends AdminL10n {
   String payPartConfirmed(String section) {
     return '$section অংশ কনফার্ম হয়েছে।';
   }
+
+  @override
+  String get illustrationsOpen => 'ইলাস্ট্রেশন';
+
+  @override
+  String get illustrationsTitle => 'ইলাস্ট্রেশন';
+
+  @override
+  String get illustrationsSubtitle =>
+      'প্রতিটি ক্যাটাগরি, সার্ভিস ও সাব-সার্ভিসের নিজের ইলাস্ট্রেশন';
+
+  @override
+  String get illustrationsSearch => 'ক্যাটাগরি, সার্ভিস বা সাব-সার্ভিস খুঁজুন';
+
+  @override
+  String illustrationsTabCatalog(int count) {
+    return 'ক্যাটালগ ($count)';
+  }
+
+  @override
+  String illustrationsTabLibrary(int count) {
+    return 'লাইব্রেরি ($count)';
+  }
+
+  @override
+  String get illustrationsAllLevels => 'সব লেভেল';
+
+  @override
+  String illustrationsUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি আইটেমে ব্যবহার হচ্ছে',
+      zero: 'এখনো ব্যবহার হয়নি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get illustrationsCategory => 'ক্যাটাগরি';
+
+  @override
+  String get illustrationsService => 'সার্ভিস';
+
+  @override
+  String get illustrationsSubService => 'সাব-সার্ভিস';
+
+  @override
+  String get illustrationsChange => 'বদলান';
+
+  @override
+  String get illustrationsEditing => 'বদলানো হচ্ছে';
+
+  @override
+  String get illustrationsPickRow =>
+      'কোনো সারি বেছে নিন, তার ইলাস্ট্রেশন দেখে বদলাতে পারবেন।';
+
+  @override
+  String get illustrationsCurrent => 'এখনকার (লাইভ)';
+
+  @override
+  String get illustrationsNew => 'নতুন (প্রিভিউ)';
+
+  @override
+  String get illustrationsChoose => 'ইলাস্ট্রেশন বাছুন';
+
+  @override
+  String get illustrationsPreview => 'কাস্টমার অ্যাপ প্রিভিউ';
+
+  @override
+  String get illustrationsNotLive => 'প্রিভিউ · এখনো লাইভ নয়';
+
+  @override
+  String get illustrationsPublish => 'সেভ ও প্রকাশ';
+
+  @override
+  String get illustrationsSaved => 'ইলাস্ট্রেশন প্রকাশিত হয়েছে';
+
+  @override
+  String get homeLayoutText => 'টাইলের লেখা';
+
+  @override
+  String get homeLayoutTextTitle => 'শিরোনাম';
+
+  @override
+  String get homeLayoutTextSubtitle => 'শিরোনামের নিচের লাইন';
+
+  @override
+  String get homeLayoutTextHint =>
+      'আপডেট ছাড়াই সব অ্যাপে সাথে সাথে দেখাবে। অ্যাপের নিজের লেখা রাখতে দুই ভাষাই ফাঁকা রাখুন।';
 }

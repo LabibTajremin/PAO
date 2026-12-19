@@ -15,6 +15,13 @@ public static class HomeApps
         ["earnings", "jobs", "documents", "schedule", "ratings", "training", "help"];
 }
 
+/// <summary>The card sizes of a home tile.</summary>
+public static class HomeTileSizes
+{
+    /// <summary>Every size, largest first.</summary>
+    public static readonly IReadOnlyList<string> All = ["large", "medium", "small"];
+}
+
 /// <summary>Badge kinds on a home tile; `custom` carries its own text.</summary>
 public static class BadgeKinds
 {
@@ -44,6 +51,15 @@ public sealed record HomeLayoutItem
     /// <summary>The badge; absent for none.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public HomeBadge? Badge { get; init; }
+    /// <summary>The title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Title { get; init; }
+    /// <summary>The line under the title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Subtitle { get; init; }
+    /// <summary>`large`, `medium` or `small` as the admin pinned it; absent sizes it by place.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Size { get; init; }
 }
 
 /// <summary>The body of saveHomeLayout and the shape of getAdminHomeLayout.</summary>
@@ -58,11 +74,17 @@ public sealed record HomeTileView
 {
     /// <summary>The service id (customer) or screen key (partner).</summary>
     public required string Key { get; init; }
-    /// <summary>`large`, `medium` or `small`, from the tile's place.</summary>
+    /// <summary>`large`, `medium` or `small`: the admin's pinned size, else the tile's place.</summary>
     public required string Size { get; init; }
     /// <summary>The badge; absent for none.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public HomeBadge? Badge { get; init; }
+    /// <summary>The title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Title { get; init; }
+    /// <summary>The line under the title; absent keeps what the app derives.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Text? Subtitle { get; init; }
 }
 
 /// <summary>The home of one app: at most seven tiles; "All" follows them in the app.</summary>

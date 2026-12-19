@@ -24,10 +24,18 @@ final Map<String, (String, String Function(PartnerL10n))> partnerTiles = {
 /// The partner home bento (M15): the admin's tiles, then "All".
 class PartnerBento extends StatelessWidget {
   /// Creates the bento of [tiles]; empty shows the seeded order.
-  const PartnerBento({required this.tiles, super.key});
+  const PartnerBento({
+    required this.tiles,
+    this.subtitles = const {},
+    super.key,
+  });
 
   /// The admin's tiles, largest first.
   final List<HomeTile> tiles;
+
+  /// The live line under a tile's title, by tile key, shown when the admin
+  /// wrote none.
+  final Map<String, String> subtitles;
 
   @override
   Widget build(BuildContext context) => PaoBento(
@@ -36,7 +44,10 @@ class PartnerBento extends StatelessWidget {
         if (partnerTiles[t.key] case (final route, final title))
           PaoBentoTile(
             size: PaoBentoSize.values.byName(t.size.value),
-            title: title(context.t),
+            title: t.title == null ? title(context.t) : context.local(t.title!),
+            subtitle: t.subtitle == null
+                ? subtitles[t.key]
+                : context.local(t.subtitle!),
             badge: switch (t.badge) {
               final b? => paoBadgeLabel(
                 context,
@@ -52,7 +63,7 @@ class PartnerBento extends StatelessWidget {
     all: PaoBentoTile(
       size: PaoBentoSize.small,
       title: PaoL10n.of(context).homeAll,
-      art: Icon(Icons.apps_rounded, color: context.pao.action),
+      art: const Icon(Icons.apps_rounded),
       onTap: () => context.push(Routes.profile),
     ),
   );

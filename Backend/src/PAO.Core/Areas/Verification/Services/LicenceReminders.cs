@@ -4,20 +4,19 @@ using PAO.Lib.Events;
 
 namespace PAO.Core.Areas.Verification.Services;
 
-/// <summary>Reminds partners 30, 7 and 1 days before a licence ends, then weekly once it has (ADR-0050).</summary>
+/// <summary>
+/// Reminds partners on the days before a licence ends that the admin picked (30, 7 and 1 at
+/// first), then every few days once it has (weekly at first) (ADR-0050).
+/// </summary>
 public sealed class LicenceReminders(LicenceRepository repository, Licences licences, VerificationPeers peers, VerificationStateRepository events)
 {
-    /// <summary>Days before the end when a reminder goes out, largest first.</summary>
-    public static readonly IReadOnlyList<int> Thresholds = [30, 7, 1];
-
-    /// <summary>How often an expired licence is mentioned again.</summary>
-    public const int RepeatDays = 7;
-
     /// <summary>Sends the reminders that are due; returns how many.</summary>
     public async Task<int> Remind(CancellationToken cancellationToken)
     {
         var today = licences.Today;
-        var due = await repository.EndingBy(today.AddDays(Thresholds[0]), cancellationToken);
+        var rules = await peers.Settings(cancellationToken);
+        var thresholds = rules.LicenceReminderDays;
+        var due = await repository.EndingBy(today.AddDays(thresholds[0]), cancellationToken);
         if (due.Count == 0)
         {
             return 0;
@@ -27,11 +26,11 @@ public sealed class LicenceReminders(LicenceRepository repository, Licences lice
         foreach (var l in due.Where(l => names.ContainsKey(l.ServiceId)))
         {
             var name = names[l.ServiceId];
-            var left = l.ExpiresOn.DayNumber - today.DayNumber;
+            var left = l.ExpiresOn!.Value.DayNumber - today.DayNumber;
             if (left < 0)
             {
-                // 0 marks the first expiry notice; after it the notice repeats every week.
-                if (l.RemindedDays == 0 && l.RemindedOn > today.AddDays(-RepeatDays))
+                // 0 marks the first expiry notice; after it the notice repeats every few days.
+                if (l.RemindedDays == 0 && l.RemindedOn > today.AddDays(-rules.LicenceRepeatDays))
                 {
                     continue;
                 }
@@ -39,7 +38,7 @@ public sealed class LicenceReminders(LicenceRepository repository, Licences lice
                 await repository.MarkReminded(l, 0, today, cancellationToken);
                 continue;
             }
-            var threshold = Thresholds.Last(t => t >= left);
+            var threshold = thresholds.Last(t => t >= left);
             if (l.RemindedDays is { } last && last <= threshold)
             {
                 continue;

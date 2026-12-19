@@ -30,7 +30,7 @@ class CatererCardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final from = fromPaisa;
-    final rating = card.rating.toStringAsFixed(1);
+    final rating = context.rating(card.rating);
     return Padding(
       padding: const EdgeInsets.only(bottom: PaoSpace.md),
       child: PaoCard(

@@ -180,6 +180,9 @@ public sealed record AdminUserView
 /// <summary>The spec's AdminUserList.</summary>
 public sealed record AdminUserListView(IReadOnlyList<AdminUserView> Items);
 
+/// <summary>An admin who may sign in, as other areas see them: who they are and their roles.</summary>
+public sealed record AdminMember(Guid Id, string Name, IReadOnlyList<string> Roles);
+
 /// <summary>The spec's AdminUserInvited.</summary>
 public sealed record AdminUserInvitedView(AdminUserView User, string TemporaryPassword);
 

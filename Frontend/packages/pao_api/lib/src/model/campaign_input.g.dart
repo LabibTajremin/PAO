@@ -27,13 +27,15 @@ abstract class _$CampaignInputCWProxy {
 
   CampaignInput serviceId(String? serviceId);
 
-  CampaignInput area(String? area);
+  CampaignInput areas(List<String>? areas);
 
   CampaignInput idleDays(int? idleDays);
 
   CampaignInput push(bool? push);
 
   CampaignInput sendAt(DateTime? sendAt);
+
+  CampaignInput draft(bool? draft);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -54,10 +56,11 @@ abstract class _$CampaignInputCWProxy {
     CampaignInputAudienceEnum audience,
     String? customerId,
     String? serviceId,
-    String? area,
+    List<String>? areas,
     int? idleDays,
     bool? push,
     DateTime? sendAt,
+    bool? draft,
   });
 }
 
@@ -102,7 +105,7 @@ class _$CampaignInputCWProxyImpl implements _$CampaignInputCWProxy {
   CampaignInput serviceId(String? serviceId) => call(serviceId: serviceId);
 
   @override
-  CampaignInput area(String? area) => call(area: area);
+  CampaignInput areas(List<String>? areas) => call(areas: areas);
 
   @override
   CampaignInput idleDays(int? idleDays) => call(idleDays: idleDays);
@@ -112,6 +115,9 @@ class _$CampaignInputCWProxyImpl implements _$CampaignInputCWProxy {
 
   @override
   CampaignInput sendAt(DateTime? sendAt) => call(sendAt: sendAt);
+
+  @override
+  CampaignInput draft(bool? draft) => call(draft: draft);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -133,10 +139,11 @@ class _$CampaignInputCWProxyImpl implements _$CampaignInputCWProxy {
     Object? audience = const $CopyWithPlaceholder(),
     Object? customerId = const $CopyWithPlaceholder(),
     Object? serviceId = const $CopyWithPlaceholder(),
-    Object? area = const $CopyWithPlaceholder(),
+    Object? areas = const $CopyWithPlaceholder(),
     Object? idleDays = const $CopyWithPlaceholder(),
     Object? push = const $CopyWithPlaceholder(),
     Object? sendAt = const $CopyWithPlaceholder(),
+    Object? draft = const $CopyWithPlaceholder(),
   }) {
     return CampaignInput(
       kind: kind == const $CopyWithPlaceholder() || kind == null
@@ -179,10 +186,10 @@ class _$CampaignInputCWProxyImpl implements _$CampaignInputCWProxy {
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String?,
-      area: area == const $CopyWithPlaceholder()
-          ? _value.area
+      areas: areas == const $CopyWithPlaceholder()
+          ? _value.areas
           // ignore: cast_nullable_to_non_nullable
-          : area as String?,
+          : areas as List<String>?,
       idleDays: idleDays == const $CopyWithPlaceholder()
           ? _value.idleDays
           // ignore: cast_nullable_to_non_nullable
@@ -195,6 +202,10 @@ class _$CampaignInputCWProxyImpl implements _$CampaignInputCWProxy {
           ? _value.sendAt
           // ignore: cast_nullable_to_non_nullable
           : sendAt as DateTime?,
+      draft: draft == const $CopyWithPlaceholder()
+          ? _value.draft
+          // ignore: cast_nullable_to_non_nullable
+          : draft as bool?,
     );
   }
 }
@@ -234,13 +245,17 @@ CampaignInput _$CampaignInputFromJson(
     ),
     customerId: $checkedConvert('customerId', (v) => v as String?),
     serviceId: $checkedConvert('serviceId', (v) => v as String?),
-    area: $checkedConvert('area', (v) => v as String?),
+    areas: $checkedConvert(
+      'areas',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
     idleDays: $checkedConvert('idleDays', (v) => (v as num?)?.toInt()),
     push: $checkedConvert('push', (v) => v as bool? ?? false),
     sendAt: $checkedConvert(
       'sendAt',
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
+    draft: $checkedConvert('draft', (v) => v as bool? ?? false),
   );
   return val;
 });
@@ -257,10 +272,11 @@ Map<String, dynamic> _$CampaignInputToJson(CampaignInput instance) =>
       'audience': _$CampaignInputAudienceEnumEnumMap[instance.audience]!,
       'customerId': ?instance.customerId,
       'serviceId': ?instance.serviceId,
-      'area': ?instance.area,
+      'areas': ?instance.areas,
       'idleDays': ?instance.idleDays,
       'push': ?instance.push,
       'sendAt': ?instance.sendAt?.toIso8601String(),
+      'draft': ?instance.draft,
     };
 
 const _$InboxKindEnumMap = {

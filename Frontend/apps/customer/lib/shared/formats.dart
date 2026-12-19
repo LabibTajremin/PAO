@@ -23,4 +23,7 @@ extension ApiFormats on BuildContext {
 
   /// A count in the current language's digits.
   String count(int value) => formatCount(value, locale: lang);
+
+  /// An average rating with one decimal in the language's digits.
+  String rating(double value) => formatRating(value, locale: lang);
 }

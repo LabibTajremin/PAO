@@ -14,6 +14,7 @@ class PaoCard extends StatelessWidget {
     this.onTap,
     this.highlighted = false,
     this.padding = const EdgeInsets.all(PaoSpace.xl),
+    this.color,
     super.key,
   });
 
@@ -29,6 +30,9 @@ class PaoCard extends StatelessWidget {
   /// Inner spacing.
   final EdgeInsetsGeometry padding;
 
+  /// A fill that overrides the card and tint colours, e.g. a call to action.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final c = context.pao;
@@ -42,7 +46,7 @@ class PaoCard extends StatelessWidget {
           boxShadow: lifted ? PaoColors.cardShadow : null,
         ),
         child: Material(
-          color: highlighted ? c.tintFill : c.card,
+          color: color ?? (highlighted ? c.tintFill : c.card),
           shape: RoundedRectangleBorder(
             borderRadius: PaoShape.leaf,
             side: lifted ? BorderSide.none : BorderSide(color: edge),

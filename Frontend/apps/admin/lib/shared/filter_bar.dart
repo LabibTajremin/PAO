@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pao_ui/pao_ui.dart';
 
 /// A row of filters above a table that wraps on narrow screens; [search]
@@ -9,6 +10,7 @@ class FilterBar extends StatelessWidget {
     this.search,
     this.searchHint,
     this.filters = const [],
+    this.maxLength = 80,
     super.key,
   });
 
@@ -20,6 +22,10 @@ class FilterBar extends StatelessWidget {
 
   /// Dropdowns or chips that narrow the list.
   final List<Widget> filters;
+
+  /// The longest text the search's API takes; longer text is cut as typed,
+  /// so a pasted paragraph searches instead of failing validation.
+  final int maxLength;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -37,6 +43,7 @@ class FilterBar extends StatelessWidget {
                 prefixIcon: const Icon(Icons.search),
                 hintText: searchHint,
               ),
+              inputFormatters: [LengthLimitingTextInputFormatter(maxLength)],
               textInputAction: TextInputAction.search,
               onSubmitted: search,
             ),

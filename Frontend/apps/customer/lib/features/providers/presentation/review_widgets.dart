@@ -68,7 +68,7 @@ class RatingSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final average = rating.average.toStringAsFixed(1);
+    final average = context.rating(rating.average);
     return PaoCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

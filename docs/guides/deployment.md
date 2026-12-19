@@ -304,6 +304,7 @@ line (`invalid configuration: …`). Give API, worker and migrate the same envir
 | `SEED_ADMIN_PASSWORD` | no | empty in prod | dev/staging only: password for the demo admins `seed` creates; ignored when `APP_ENV=prod` |
 | `ADMIN_PASSWORD` | only for `migrate create-admin` | — | the first super admin's password (§3.5); set it for that one run, never on the API or worker |
 | `MIGRATE_ON_START` | no (default `false`) | `true` on Render free | `true` makes the API run `migrate up` before it serves, for a host with no pre-deploy command (§3.4.1); a release step running `/app/migrate up` makes it unnecessary |
+| `SEED_ON_START` | no (default `false`) | `true` on Render free | `true` makes the API load the reference seed (catalog, service paintings, artwork; ADR-0056) at start whenever `database/seed/` changed since the last seed, after the migrations; rows and prices an admin changed are kept. A release step running `/app/migrate seed` makes it unnecessary |
 | `JOBS_IN_API` | no (default `false`) | `true` on Render free, `false` with a worker | `true` makes the API also run the outbox relay and the scheduled jobs, for a deployment with no worker service (§3.4.1) |
 
 #### 3.2.1 MVP without an SMS provider

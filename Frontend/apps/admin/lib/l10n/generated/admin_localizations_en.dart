@@ -19,6 +19,9 @@ class AdminL10nEn extends AdminL10n {
   String get navVerification => 'Verification';
 
   @override
+  String get navPhotoReview => 'Photo review';
+
+  @override
   String get navLevel2 => 'Level 2 sessions';
 
   @override
@@ -31,7 +34,7 @@ class AdminL10nEn extends AdminL10n {
   String get navCustomers => 'Customers';
 
   @override
-  String get navBookings => 'Bookings';
+  String get navBookings => 'Activities';
 
   @override
   String get navComplaints => 'Complaints';
@@ -58,6 +61,9 @@ class AdminL10nEn extends AdminL10n {
   @override
   String get loginCodeBody =>
       'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get loginCodeField => 'Authenticator code';
 
   @override
   String get loginBack => 'Use another account';
@@ -90,7 +96,11 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String reasonTooShort(int count) {
-    return 'Write at least $count characters.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Write at least $countString characters.';
   }
 
   @override
@@ -665,6 +675,12 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get verifyQueueEmpty => 'No providers are waiting for review.';
+
+  @override
+  String get searchNoMatch => 'Nothing matches your search';
+
+  @override
+  String get searchNoMatchBody => 'Try other words, or clear the search.';
 
   @override
   String get verifyColProvider => 'Provider';
@@ -1952,6 +1968,24 @@ class AdminL10nEn extends AdminL10n {
   String get ordersAll => 'All';
 
   @override
+  String get ordersOrder => 'Order';
+
+  @override
+  String get ordersService => 'Service';
+
+  @override
+  String get ordersCustomer => 'Customer';
+
+  @override
+  String get ordersMerchant => 'Merchant';
+
+  @override
+  String get ordersPattern => 'Pattern';
+
+  @override
+  String get ordersStatus => 'Status';
+
+  @override
   String get ordersUpcoming => 'Next deliveries';
 
   @override
@@ -2054,6 +2088,32 @@ class AdminL10nEn extends AdminL10n {
   String get homeLayoutSaved => 'Home layout saved';
 
   @override
+  String get homeLayoutSize => 'Card size';
+
+  @override
+  String homeLayoutSizeAuto(String size) {
+    return 'By place · $size';
+  }
+
+  @override
+  String get homeLayoutSizeLarge => 'Large';
+
+  @override
+  String get homeLayoutSizeMedium => 'Medium';
+
+  @override
+  String get homeLayoutSizeSmall => 'Small';
+
+  @override
+  String get homeLayoutSizeUnderAll => 'Under All';
+
+  @override
+  String get homeLayoutReset => 'Reset';
+
+  @override
+  String get homeLayoutPublish => 'Publish order';
+
+  @override
   String get homeLayoutTileEarnings => 'Earnings';
 
   @override
@@ -2082,10 +2142,14 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String verifySectionWaiting(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count waiting',
+      other: '$countString waiting',
       one: '1 waiting',
     );
     return '$_temp0';
@@ -2093,10 +2157,14 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String verifySectionFree(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count not claimed',
+      other: '$countString not claimed',
       one: '1 not claimed',
     );
     return '$_temp0';
@@ -2106,6 +2174,30 @@ class AdminL10nEn extends AdminL10n {
   String verifySectionOldest(String when) {
     return 'Oldest: $when';
   }
+
+  @override
+  String verifySectionReviewers(String name, int others) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: ' +$others',
+      zero: '',
+    );
+    return '$name$_temp0';
+  }
+
+  @override
+  String get verifySectionUnassigned => 'Unassigned';
+
+  @override
+  String get verifyAudiencePartners => 'Partners';
+
+  @override
+  String get verifyAudienceCustomers => 'Customers';
+
+  @override
+  String get verifyCustomersNone =>
+      'Customers do not send documents. They are checked by the phone code when they sign in, so there is nothing to review here.';
 
   @override
   String get verifyClaimNext => 'Claim next';
@@ -2118,7 +2210,7 @@ class AdminL10nEn extends AdminL10n {
       'You have no verification sections yet. Ask a super admin to give your role one.';
 
   @override
-  String get navCampaigns => 'Offers';
+  String get navCampaigns => 'Inbox & offers';
 
   @override
   String get campaignsTitle => 'Offers and messages';
@@ -2138,11 +2230,6 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get campaignBodyField => 'Text';
-
-  @override
-  String campaignNameHint(String token) {
-    return '$token becomes each customer\'s first name';
-  }
 
   @override
   String get campaignPercent => 'Discount %';
@@ -2193,12 +2280,6 @@ class AdminL10nEn extends AdminL10n {
   String get campaignLater => 'Schedule';
 
   @override
-  String get campaignPickTime => 'Pick a time';
-
-  @override
-  String get campaignSend => 'Send';
-
-  @override
   String get campaignScheduled =>
       'Scheduled. It goes out within a minute of its time.';
 
@@ -2213,8 +2294,18 @@ class AdminL10nEn extends AdminL10n {
   String get campaignListEmpty => 'Nothing sent yet';
 
   @override
-  String campaignRecipients(int count) {
-    return '$count customers';
+  String campaignRecipients(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown customers',
+      one: '$shown customer',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2222,6 +2313,92 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get campaignStatusSent => 'Sent';
+
+  @override
+  String get campaignType => 'Type';
+
+  @override
+  String campaignTokensHint(String first, String months, String area) {
+    return '$first = first name, $months = months since last booking, $area = their area';
+  }
+
+  @override
+  String get campaignCustomerKept =>
+      'The customer chosen before stays unless you type a new one';
+
+  @override
+  String campaignAreaChip(String area) {
+    return 'Area: $area';
+  }
+
+  @override
+  String get campaignAddArea => 'Add area';
+
+  @override
+  String campaignMatches(int count, String shown) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '≈ $shown customers match',
+      one: '≈ $shown customer matches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get campaignPreviewTitle => 'What customers see in Inbox';
+
+  @override
+  String campaignPreviewFor(String name) {
+    return 'What $name sees in Inbox';
+  }
+
+  @override
+  String get campaignPreviewWaiting =>
+      'Fill in the title, text and who gets it to see the preview';
+
+  @override
+  String get campaignNoMatch => 'No customer matches these rules yet';
+
+  @override
+  String campaignForYou(String name) {
+    return 'Just for you, $name';
+  }
+
+  @override
+  String get campaignFromPao => 'From PAO';
+
+  @override
+  String get campaignCode => 'Code';
+
+  @override
+  String campaignEnds(String date) {
+    return 'Ends $date · one use';
+  }
+
+  @override
+  String get campaignSaveDraft => 'Save draft';
+
+  @override
+  String get campaignDrafted =>
+      'Saved as a draft. Nobody gets it until you send it.';
+
+  @override
+  String get campaignStatusDraft => 'Draft';
+
+  @override
+  String get campaignDelete => 'Delete';
+
+  @override
+  String get campaignDeleted => 'Deleted';
+
+  @override
+  String get campaignDeleteFailed =>
+      'Could not delete. It may have gone out already.';
 
   @override
   String get catalogLicence => 'Licence';
@@ -2239,6 +2416,20 @@ class AdminL10nEn extends AdminL10n {
   String get catalogLicenceType => 'Licence type';
 
   @override
+  String catalogLicenceGives(String items) {
+    return 'Partners send: $items';
+  }
+
+  @override
+  String get catalogLicencePhotos => 'photos';
+
+  @override
+  String get catalogLicenceNumberItem => 'licence number';
+
+  @override
+  String get catalogLicenceExpiryItem => 'expiry date';
+
+  @override
   String get licenceTypesOpen => 'Licence types';
 
   @override
@@ -2250,6 +2441,53 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get licenceTypesEmpty => 'No licence types yet';
+
+  @override
+  String get licenceRemindersTitle => 'Renewal reminders';
+
+  @override
+  String get licenceRemindersBody =>
+      'Partners get a notice this many days before a licence ends. Pick as many days as you like.';
+
+  @override
+  String licenceReminderDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get licenceReminderOther => 'Other day';
+
+  @override
+  String get licenceReminderOtherHint => 'Days before the end, 1 to 365';
+
+  @override
+  String get licenceReminderAdd => 'Add';
+
+  @override
+  String get licenceRepeatBefore => 'After a licence ends, remind every';
+
+  @override
+  String get licenceRepeatAfter => 'days until it is renewed.';
+
+  @override
+  String licenceRemindersSummary(String days, String repeat) {
+    return 'Partners hear $days days before the end, then every $repeat days after.';
+  }
+
+  @override
+  String get licenceRemindersNone => 'Pick at least one day.';
+
+  @override
+  String get licenceRemindersTooMany => 'Pick at most 8 days.';
+
+  @override
+  String get licenceRepeatInvalid => 'Use 1 to 90 days.';
 
   @override
   String get licenceTypeNew => 'New licence type';
@@ -2265,10 +2503,42 @@ class AdminL10nEn extends AdminL10n {
       'Turn off to stop new services using it; partners keep their licences.';
 
   @override
-  String get licenceTypeOn => 'In use';
+  String get licenceTypeIssuedBy => 'Issued by';
 
   @override
-  String get licenceTypeOff => 'Off';
+  String get licenceTypeNumber => 'Number';
+
+  @override
+  String get licenceTypeExpiry => 'Expiry';
+
+  @override
+  String get licenceTypeUsedBy => 'Used by';
+
+  @override
+  String get licenceTypeEnabled => 'Enabled';
+
+  @override
+  String get licenceTypeYes => 'Yes';
+
+  @override
+  String get licenceTypeNo => 'No';
+
+  @override
+  String get licenceTypeUnused => 'Not used yet';
+
+  @override
+  String get licenceTypeAsksNumber => 'Ask for licence number';
+
+  @override
+  String get licenceTypeAsksNumberHint =>
+      'Partners type it; admins check it against the photos.';
+
+  @override
+  String get licenceTypeAsksExpiry => 'Ask for expiry date';
+
+  @override
+  String get licenceTypeAsksExpiryHint =>
+      'Needed for reminders and the “Licence expired” label.';
 
   @override
   String get licenceReviewTitle => 'Licences';
@@ -2278,15 +2548,24 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String licencePhoto(int n) {
-    return 'Photo $n';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return 'Photo $nString';
   }
 
   @override
   String licencePhotos(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count photos',
+      other: '$countString photos',
       one: '1 photo',
     );
     return '$_temp0';
@@ -2464,7 +2743,11 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String payToConfirm(int count) {
-    return '$count to confirm';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString to confirm';
   }
 
   @override
@@ -2481,4 +2764,95 @@ class AdminL10nEn extends AdminL10n {
   String payPartConfirmed(String section) {
     return '$section part confirmed.';
   }
+
+  @override
+  String get illustrationsOpen => 'Illustrations';
+
+  @override
+  String get illustrationsTitle => 'Illustrations';
+
+  @override
+  String get illustrationsSubtitle =>
+      'Each category, service and sub-service has its own illustration';
+
+  @override
+  String get illustrationsSearch => 'Search category, service or sub-service';
+
+  @override
+  String illustrationsTabCatalog(int count) {
+    return 'Catalog ($count)';
+  }
+
+  @override
+  String illustrationsTabLibrary(int count) {
+    return 'Library ($count)';
+  }
+
+  @override
+  String get illustrationsAllLevels => 'All levels';
+
+  @override
+  String illustrationsUsedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used by $count items',
+      one: 'Used by 1 item',
+      zero: 'Not used yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get illustrationsCategory => 'Category';
+
+  @override
+  String get illustrationsService => 'Service';
+
+  @override
+  String get illustrationsSubService => 'Sub-service';
+
+  @override
+  String get illustrationsChange => 'Change';
+
+  @override
+  String get illustrationsEditing => 'Editing';
+
+  @override
+  String get illustrationsPickRow =>
+      'Pick a row to see its illustration and change it.';
+
+  @override
+  String get illustrationsCurrent => 'Current (live)';
+
+  @override
+  String get illustrationsNew => 'New (preview)';
+
+  @override
+  String get illustrationsChoose => 'Choose illustration';
+
+  @override
+  String get illustrationsPreview => 'Customer app preview';
+
+  @override
+  String get illustrationsNotLive => 'Preview · not live yet';
+
+  @override
+  String get illustrationsPublish => 'Save & publish';
+
+  @override
+  String get illustrationsSaved => 'Illustration published';
+
+  @override
+  String get homeLayoutText => 'Tile text';
+
+  @override
+  String get homeLayoutTextTitle => 'Title';
+
+  @override
+  String get homeLayoutTextSubtitle => 'Line under the title';
+
+  @override
+  String get homeLayoutTextHint =>
+      'Every app shows this at once, without an update. Leave both languages blank to keep the app\'s own text.';
 }

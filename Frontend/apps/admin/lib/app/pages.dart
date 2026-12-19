@@ -21,6 +21,7 @@ import 'package:pao_admin/features/customers/presentation/customer_detail_page.d
 import 'package:pao_admin/features/customers/presentation/customers_page.dart';
 import 'package:pao_admin/features/dashboard/presentation/dashboard_page.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_layout_page.dart';
+import 'package:pao_admin/features/illustrations/presentation/illustrations_page.dart';
 import 'package:pao_admin/features/insights/presentation/insights_page.dart';
 import 'package:pao_admin/features/level2/data/api_level2_repository.dart';
 import 'package:pao_admin/features/level2/presentation/level2_page.dart';
@@ -36,9 +37,12 @@ import 'package:pao_admin/features/settings/presentation/settings_page.dart';
 import 'package:pao_admin/features/verification/data/api_verification_repository.dart';
 import 'package:pao_admin/features/verification/presentation/queue_page.dart';
 import 'package:pao_admin/features/verification/presentation/review_page.dart';
+import 'package:pao_admin/shared/dead_ends.dart';
 import 'package:pao_ui/pao_ui.dart';
 
-String _id(GoRouterState state) => state.pathParameters['id']!;
+/// The record route [path] (`.../:id`) builds [build] for a well-formed ID.
+GoRoute _detail(String path, Widget Function(String id) build) =>
+    _page(path, (state) => byId(state.pathParameters['id']!, build));
 
 GoRoute _page(String path, Widget Function(GoRouterState state) build) =>
     GoRoute(path: path, builder: (_, state) => build(state));
@@ -53,7 +57,7 @@ List<RouteBase> entryRoutes(AppServices s) => [
       body: PaoSessionExpiredView(onSignIn: () => context.go(Routes.login)),
     ),
   ),
-  _page(Routes.denied, (_) => const Scaffold(body: PaoAccessDeniedView())),
+  _page(Routes.denied, (_) => const Scaffold(body: DeniedView())),
 ];
 
 /// Screens shown inside the console shell.
@@ -63,6 +67,7 @@ List<RouteBase> consoleRoutes(AppServices s) => [
   _page(Routes.catalog, (_) => CatalogPage(services: s)),
   _page(Routes.banners, (_) => BannersPage(services: s)),
   _page(Routes.homeLayout, (_) => HomeLayoutPage(services: s)),
+  _page(Routes.illustrations, (_) => IllustrationsPage(services: s)),
   _page(Routes.licenceTypes, (_) => LicenceTypesPage(services: s)),
   _page(Routes.campaigns, (_) => CampaignsPage(services: s)),
   _page(Routes.appearance, (_) => ArtworkPage(services: s)),
@@ -85,16 +90,19 @@ List<RouteBase> consoleRoutes(AppServices s) => [
       permissions: s.permissions,
     ),
   ),
-  _page(Routes.review, (state) {
-    final id = state.pathParameters['providerId']!;
-    return ReviewPage(
-      key: ValueKey(id),
-      repo: ApiVerificationRepository(s.api),
-      licences: ApiLicenceReviewRepository(s.api),
-      providerId: id,
-      permissions: s.permissions,
-    );
-  }),
+  _page(
+    Routes.review,
+    (state) => byId(
+      state.pathParameters['providerId']!,
+      (id) => ReviewPage(
+        key: ValueKey(id),
+        repo: ApiVerificationRepository(s.api),
+        licences: ApiLicenceReviewRepository(s.api),
+        providerId: id,
+        permissions: s.permissions,
+      ),
+    ),
+  ),
   _page(
     Routes.level2,
     (_) => Level2Page(
@@ -115,18 +123,15 @@ List<RouteBase> consoleRoutes(AppServices s) => [
 /// Providers, customers, bookings and complaints, each a list and a detail.
 List<RouteBase> peopleRoutes(AppServices s) => [
   _page(Routes.providers, (_) => ProvidersPage(services: s)),
-  _page('/providers/:id', (st) => ProviderDetailPage(services: s, id: _id(st))),
+  _detail('/providers/:id', (id) => ProviderDetailPage(services: s, id: id)),
   _page(Routes.customers, (_) => CustomersPage(services: s)),
-  _page('/customers/:id', (st) => CustomerDetailPage(services: s, id: _id(st))),
+  _detail('/customers/:id', (id) => CustomerDetailPage(services: s, id: id)),
   _page(Routes.bookings, (_) => BookingsPage(services: s)),
-  _page('/bookings/:id', (st) => BookingDetailPage(services: s, id: _id(st))),
+  _detail('/bookings/:id', (id) => BookingDetailPage(services: s, id: id)),
   _page(Routes.orders, (_) => OrdersPage(services: s)),
-  _page('/orders/:id', (st) => OrderDetailPage(services: s, id: _id(st))),
+  _detail('/orders/:id', (id) => OrderDetailPage(services: s, id: id)),
   _page(Routes.complaints, (_) => ComplaintsPage(services: s)),
-  _page(
-    '/complaints/:id',
-    (st) => ComplaintDetailPage(services: s, id: _id(st)),
-  ),
+  _detail('/complaints/:id', (id) => ComplaintDetailPage(services: s, id: id)),
 ];
 
 /// The payments queue and merchant ledgers, for admins with
@@ -134,7 +139,7 @@ List<RouteBase> peopleRoutes(AppServices s) => [
 /// them here.
 List<RouteBase> billingRoutes(AppServices s) {
   Widget gated(Widget page) =>
-      s.permissions.can(billingPermission) ? page : const PaoAccessDeniedView();
+      s.permissions.can(billingPermission) ? page : const DeniedView();
   return [
     _page(
       Routes.payments,
@@ -143,9 +148,9 @@ List<RouteBase> billingRoutes(AppServices s) {
     _page(
       Routes.ledger,
       (st) => gated(
-        LedgerPage(
-          repo: ApiBillingRepository(s.api),
-          providerId: st.pathParameters['providerId']!,
+        byId(
+          st.pathParameters['providerId']!,
+          (id) => LedgerPage(repo: ApiBillingRepository(s.api), providerId: id),
         ),
       ),
     ),

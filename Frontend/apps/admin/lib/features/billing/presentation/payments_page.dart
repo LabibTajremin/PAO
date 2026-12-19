@@ -149,6 +149,7 @@ class _PaymentsPageState extends State<PaymentsPage> {
         FilterBar(
           searchHint: t.payPhoneHint,
           search: _search,
+          maxLength: 20,
           filters: [
             FilterMenu<int>(
               label: t.payYear,

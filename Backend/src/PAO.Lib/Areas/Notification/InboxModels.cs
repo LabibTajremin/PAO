@@ -67,7 +67,10 @@ public sealed record InboxListView
     public string? NextCursor { get; init; }
 }
 
-/// <summary>What an admin sends (A16); `{first_name}` in the title or body becomes each customer's first name.</summary>
+/// <summary>
+/// What an admin sends (A16); `{first_name}`, `{months_since_last}` and `{area}` in the title
+/// or body become each customer's own, from their latest booking.
+/// </summary>
 public sealed record CampaignInput
 {
     /// <summary>`offer` or `message`.</summary>
@@ -90,14 +93,16 @@ public sealed record CampaignInput
     public Guid? CustomerId { get; init; }
     /// <summary>Segment: booked this service.</summary>
     public Guid? ServiceId { get; init; }
-    /// <summary>Segment: booked in this area.</summary>
-    public string? Area { get; init; }
+    /// <summary>Segment: booked in any of these areas (up to five).</summary>
+    public IReadOnlyList<string>? Areas { get; init; }
     /// <summary>Segment: last booking at least this many days ago.</summary>
     public int? IdleDays { get; init; }
     /// <summary>Whether to push it too.</summary>
     public bool Push { get; init; }
     /// <summary>When to send; absent sends at once.</summary>
     public DateTimeOffset? SendAt { get; init; }
+    /// <summary>Keep it as a draft: nothing is sent until it is saved without this.</summary>
+    public bool Draft { get; init; }
 }
 
 /// <summary>A campaign as the admin console lists it.</summary>
@@ -107,7 +112,7 @@ public sealed record CampaignView
     public required Guid Id { get; init; }
     /// <summary>What was asked for.</summary>
     public required CampaignInput Input { get; init; }
-    /// <summary>`scheduled` or `sent`.</summary>
+    /// <summary>`draft`, `scheduled` or `sent`.</summary>
     public required string Status { get; init; }
     /// <summary>How many customers got it.</summary>
     public required int Recipients { get; init; }
@@ -123,6 +128,33 @@ public sealed record CampaignListView
 {
     /// <summary>The campaigns, newest first.</summary>
     public required IReadOnlyList<CampaignView> Items { get; init; }
+}
+
+/// <summary>How many customers a campaign would reach, and what one of them would read.</summary>
+public sealed record CampaignPreviewView
+{
+    /// <summary>The customers the audience selects now.</summary>
+    public required int Matches { get; init; }
+    /// <summary>The first of them, as their inbox would show it; absent when none match.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CampaignSampleView? Sample { get; init; }
+}
+
+/// <summary>One customer's copy of a campaign before it is sent.</summary>
+public sealed record CampaignSampleView
+{
+    /// <summary>The customer's name.</summary>
+    public required string Name { get; init; }
+    /// <summary>The title with placeholders filled in.</summary>
+    public required string Title { get; init; }
+    /// <summary>The body with placeholders filled in.</summary>
+    public required string Body { get; init; }
+    /// <summary>A code like theirs would be; offers only.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Code { get; init; }
+    /// <summary>When their offer would end.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? ExpiresAt { get; init; }
 }
 
 /// <summary>Sends the campaigns whose time has come (the worker's `notification.send_campaigns`); answers how many.</summary>

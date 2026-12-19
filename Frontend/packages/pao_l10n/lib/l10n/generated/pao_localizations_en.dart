@@ -65,6 +65,19 @@ class PaoL10nEn extends PaoL10n {
   String get accessDenied => 'You do not have access to this screen.';
 
   @override
+  String get accessDeniedTitle => 'No access';
+
+  @override
+  String get notFoundTitle => 'Not found';
+
+  @override
+  String get notFoundBody =>
+      'This record does not exist, or the link is wrong.';
+
+  @override
+  String get actionBackHome => 'Back to home';
+
+  @override
   String get sessionExpiredTitle => 'Welcome back';
 
   @override
@@ -96,10 +109,14 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String itemCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$countString items',
       one: '1 item',
       zero: 'No items',
     );
@@ -108,10 +125,14 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String minutesAway(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count min away',
+      other: '$countString min away',
       one: '1 min away',
     );
     return '$_temp0';
@@ -448,7 +469,14 @@ class PaoL10nEn extends PaoL10n {
 
   @override
   String callLogDuration(int minutes, int seconds) {
-    return '$minutes min $seconds s';
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$minutesString min $secondsString s';
   }
 
   @override

@@ -85,6 +85,8 @@ class Campaign {
 }
 
 enum CampaignStatusEnum {
+  @JsonValue(r'draft')
+  draft(r'draft'),
   @JsonValue(r'scheduled')
   scheduled(r'scheduled'),
   @JsonValue(r'sent')

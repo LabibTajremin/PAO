@@ -84,10 +84,22 @@ void main() {
     expect(find.text('9 Oct 2026'), findsOneWidget);
     expect(find.text('0 jobs'), findsOneWidget);
     expect(find.text('Thu, 8 Oct'), findsNothing);
-    expect(h.sent.last.queryParameters['period'], 'day');
+    expect(
+      h.sent
+          .where((o) => o.path == '/v1/provider/earnings/jobs')
+          .last
+          .queryParameters,
+      containsPair('from', '2026-10-09'),
+    );
     await tester.tap(find.text('This month'));
     await h.settle(tester);
-    expect(h.sent.last.queryParameters['period'], 'month');
+    expect(
+      h.sent
+          .where((o) => o.path == '/v1/provider/earnings/summary')
+          .last
+          .queryParameters['period'],
+      'month',
+    );
     await tester.tap(find.textContaining('PAO-1'));
     await h.settle(tester);
     expect(find.byType(JobDetailPage), findsOneWidget);

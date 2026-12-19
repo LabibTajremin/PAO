@@ -48,6 +48,22 @@ public sealed class InboxRepository(PaoDbContext db)
         db.Entry(c).State = EntityState.Detached;
     }
 
+    /// <summary>One campaign, or null.</summary>
+    public Task<CampaignRecord?> Campaign(Guid id, CancellationToken cancellationToken) =>
+        db.Set<CampaignRecord>().AsNoTracking().FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
+
+    /// <summary>Writes an edited campaign over the stored one.</summary>
+    public async Task ReplaceCampaign(CampaignRecord c, CancellationToken cancellationToken)
+    {
+        db.Update(c);
+        await db.SaveChangesAsync(cancellationToken);
+        db.Entry(c).State = EntityState.Detached;
+    }
+
+    /// <summary>Deletes a campaign.</summary>
+    public Task RemoveCampaign(Guid id, CancellationToken cancellationToken) =>
+        db.Set<CampaignRecord>().Where(c => c.Id == id).ExecuteDeleteAsync(cancellationToken);
+
     /// <summary>The newest campaigns.</summary>
     public async Task<IReadOnlyList<CampaignRecord>> Campaigns(int limit, CancellationToken cancellationToken) =>
         await db.Set<CampaignRecord>().AsNoTracking().OrderByDescending(c => c.CreatedAt).ThenByDescending(c => c.Id).Take(limit).ToListAsync(cancellationToken);

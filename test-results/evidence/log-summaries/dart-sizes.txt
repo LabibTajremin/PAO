@@ -1,0 +1,3 @@
+# dart-sizes.log: 2 matching lines; last 25 and every failure line (max 40)
+[1;32m✔[0m file sizes within limits
+[1;32m✔[0m motion timing on PaoMotion tokens

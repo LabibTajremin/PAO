@@ -32,6 +32,7 @@ export 'src/device/prefs.dart';
 export 'src/device/push.dart';
 export 'src/device/push_off_notice.dart';
 export 'src/device/push_reason.dart';
+export 'src/device/saved_locale.dart';
 export 'src/device/secure_screen.dart';
 export 'src/device/theme_mode.dart';
 export 'src/env.dart';

@@ -29,6 +29,7 @@ public sealed class SettingValues(SettingsRepository repository, JsonCache cache
         ["documents.retention_days"] = "365",
         ["billing.commission_rate_bp"] = "1000",
         ["billing.due_block_amount"] = "50000",
+        [ReminderDays.RepeatKey] = "7",
     };
 
     private string Key => keys.Key("cache", "settings");
@@ -95,6 +96,8 @@ public sealed class SettingValues(SettingsRepository repository, JsonCache cache
             CommissionRateBp = (int)Math.Clamp(Int(v, "billing.commission_rate_bp"), 0, 10_000),
             DueBlockAmountPaisa = Math.Max(0, Int(v, "billing.due_block_amount")),
             DeliveryHolidays = v.GetValueOrDefault("booking.delivery_holidays", string.Empty),
+            LicenceReminderDays = ReminderDays.Read(v),
+            LicenceRepeatDays = (int)Math.Clamp(Int(v, ReminderDays.RepeatKey), 1, ReminderDays.MaxRepeat),
         };
     }
 

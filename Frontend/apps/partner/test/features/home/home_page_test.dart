@@ -79,7 +79,7 @@ void main() {
       ],
     );
     expect(find.text('৳1,500'), findsOneWidget);
-    expect(find.text('2 jobs today'), findsOneWidget);
+    expect(find.text('2 jobs today'), findsNWidgets(2));
     expect(find.text('Job started · Nusrat'), findsOneWidget);
     expect(find.text('Waiting for your answer · Nusrat'), findsOneWidget);
     h.http.onGet(
@@ -186,7 +186,7 @@ void main() {
     h.http.onGet(_earnings, (s) => s.reply(200, _today(total: 0, jobs: 1)));
     await tester.tap(find.text('Try again'));
     await h.settle(tester);
-    expect(find.text('1 job today'), findsOneWidget);
+    expect(find.text('1 job today'), findsNWidgets(2));
   });
 
   testWidgets('an expired document pauses requests (M15b)', (tester) async {

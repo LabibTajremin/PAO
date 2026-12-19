@@ -36,3 +36,6 @@ Backend/appsettings.Local.json
 # Backend logs are written at run time, never committed.
 Backend/Logs/
 **/test/failures/
+
+# Local Redis snapshots
+dump.rdb
