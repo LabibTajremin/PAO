@@ -5,6 +5,9 @@ import 'package:pao_core/pao_core.dart';
 
 /// The lists of M23.
 enum JobsTab {
+  /// Requests still waiting for the provider's answer.
+  requests,
+
   /// Accepted jobs that have not finished.
   upcoming,
 

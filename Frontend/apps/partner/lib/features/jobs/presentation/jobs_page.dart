@@ -26,7 +26,9 @@ class JobsPage extends StatefulWidget {
 
 class _JobsPageState extends State<JobsPage> {
   late final ApiJobsRepository _repo = ApiJobsRepository(widget.services.api);
-  JobsTab _tab = JobsTab.upcoming;
+  // Requests come first: an unanswered request expires, so it is what the
+  // provider most needs to find here.
+  JobsTab _tab = JobsTab.requests;
 
   Widget _list(BuildContext context, JobsTab tab) => BlocProvider(
     key: ValueKey(tab),
@@ -37,10 +39,14 @@ class _JobsPageState extends State<JobsPage> {
       itemBuilder: (_, job) => JobRow(job: job),
       empty: PaoEmptyState(
         illustration: LookArtwork(widget.services.look.look, 'empty.jobs'),
-        title: tab == JobsTab.upcoming
-            ? context.t.jobsEmptyUpcoming
-            : context.t.jobsEmptyPast,
-        message: context.t.jobsEmptyBody,
+        title: switch (tab) {
+          JobsTab.requests => context.t.homeNoRequests,
+          JobsTab.upcoming => context.t.jobsEmptyUpcoming,
+          JobsTab.past => context.t.jobsEmptyPast,
+        },
+        message: tab == JobsTab.requests
+            ? context.t.homeNoRequestsBody
+            : context.t.jobsEmptyBody,
       ),
     ),
   );
@@ -68,6 +74,7 @@ class _JobsPageState extends State<JobsPage> {
           ),
           child: PaoSegmented<JobsTab>(
             segments: {
+              JobsTab.requests: context.t.homeRequests,
               JobsTab.upcoming: context.t.jobsUpcoming,
               JobsTab.past: context.t.jobsPast,
             },
@@ -107,7 +114,19 @@ class JobRow extends StatelessWidget {
           ),
         ],
       ),
-      onTap: () => context.push(Routes.job(job.id)),
+      onTap: () => _open(context),
     );
+  }
+
+  // A request is answered on its own page; afterwards it has left the
+  // requests list, so the list is read again.
+  Future<void> _open(BuildContext context) async {
+    if (job.status != BookingStatus.requested) {
+      await context.push(Routes.job(job.id));
+      return;
+    }
+    final list = context.read<PagedCubit<BookingSummary>>();
+    await context.push(Routes.requestOf(job.id));
+    await list.load();
   }
 }

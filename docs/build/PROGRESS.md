@@ -152,6 +152,9 @@ Owner request 2026-12-18 (new APIs where the Figma frames needed them, 100% test
 - [x] Licence reminder days chosen by the admin (owner 2026-12-19): A12 "Renewal reminders" card
   (Figma 232:913), settings `verification.licence_reminder_days` / `..._expired_repeat_days`
   (`admin/0007`), ADR-0050 amended
+- [x] Partner Jobs screen (M23) shows new requests (owner report 2026-12-21): a "New requests" tab
+  comes first and opens by default, a request opens its accept/reject page and the list reloads on
+  return; before, requests showed only under Home
 - [ ] Production: rehearsed the six migrations (verification 5, catalog 10-12, notification 3,
   admin 7) on Neon branch `migrate-rehearsal-2026-12-18` (owner: delete it 2026-12-19 10:45 Dhaka);
   apply to production once all code is done and CI is green, then the owner deploys Render
@@ -251,6 +254,8 @@ None.
 
 ## Log
 
+- 2026-12-21 Fix: partner Jobs screen lists new requests (`JobsTab.requests`, `tab=requests` on
+  `GET /v1/provider/jobs`, which the API already served for Home).
 - 2026-12-15 Fix: service pictures in production (ADR-0056). Production showed line icons and
   the wrench because the API only migrated: nothing seeded the paintings or artwork. The seed now
   stores its paintings in the public bucket as catalog icons, and the API seeds at start when

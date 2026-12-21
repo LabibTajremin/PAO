@@ -4,6 +4,7 @@ import 'package:pao_partner/app/routes.dart';
 import 'package:pao_partner/features/job/presentation/live_job_page.dart';
 import 'package:pao_partner/features/jobs/presentation/job_detail_page.dart';
 import 'package:pao_partner/features/jobs/presentation/report_page.dart';
+import 'package:pao_partner/features/requests/presentation/request_page.dart';
 
 import '../../support/harness.dart';
 import 'fixtures.dart';
@@ -37,6 +38,8 @@ void main() {
       }),
     );
     await h.pumpApp(tester, Routes.jobs);
+    await tester.tap(find.text('Upcoming'));
+    await h.settle(tester);
     expect(find.text('Fan repair'), findsOneWidget);
     expect(find.textContaining('Nusrat · 9 Oct'), findsOneWidget);
     expect(find.text('Accepted'), findsOneWidget);
@@ -52,6 +55,40 @@ void main() {
     await tester.tap(find.text('Fan repair').first);
     await h.settle(tester);
     expect(find.byType(JobDetailPage), findsOneWidget);
+  });
+
+  testWidgets('new requests come first and open the request page', (
+    tester,
+  ) async {
+    final h = await start(tester);
+    var requests = [summary(status: 'requested')];
+    h.http
+      ..onGet(
+        '/v1/provider/jobs',
+        (s) => s.replyCallback(
+          200,
+          (o) => {
+            'items': o.queryParameters['tab'] == 'requests'
+                ? requests
+                : <Object?>[],
+          },
+        ),
+      )
+      ..onGet(
+        '/v1/provider/jobs/$bookingId',
+        (s) => s.reply(200, booking(status: 'requested')),
+      );
+    await h.pumpApp(tester, Routes.jobs);
+    expect(find.text('New requests'), findsOneWidget);
+    expect(find.text('Requested'), findsOneWidget);
+    requests = [];
+    await tester.tap(find.text('Fan repair'));
+    await h.settle(tester);
+    expect(find.byType(RequestPage), findsOneWidget);
+    await tester.pageBack();
+    await h.settle(tester);
+    expect(find.text('No requests right now'), findsOneWidget);
+    expect(find.text('Stay online to receive requests nearby.'), findsOne);
   });
 
   testWidgets('jobs show a retryable error, also when more fails', (
