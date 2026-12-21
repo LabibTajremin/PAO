@@ -14,5 +14,6 @@ public static class RatingAreaRegistration
     /// </summary>
     public static IServiceCollection AddRatingArea(this IServiceCollection services) => services
         .AddSingleton<IEventSubscriptions, RatingSubscriptions>()
+        .AddScoped<ReviewableBookings>()
         .AddScoped<IRatingSharedService, RatingSharedService>();
 }

@@ -53,6 +53,8 @@ customerShoppingList:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 providerShoppingList:
   get:
     operationId: getJobShoppingList
@@ -75,6 +77,8 @@ providerShoppingList:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 providerShoppingReceipt:
   put:
     operationId: saveShoppingReceipt
@@ -215,6 +219,8 @@ providerMenuPhoto:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 adminMenuPhotos:
   get:
     operationId: listMenuPhotos
@@ -239,6 +245,8 @@ adminMenuPhotos:
         $ref: ../components/responses.yaml#/Unauthenticated
       '403':
         $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 adminMenuPhotoApprove:
   post:
     operationId: approveMenuPhoto
@@ -263,6 +271,8 @@ adminMenuPhotoApprove:
         $ref: ../components/responses.yaml#/NotFound
       '409':
         $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 adminMenuPhotoReject:
   post:
     operationId: rejectMenuPhoto

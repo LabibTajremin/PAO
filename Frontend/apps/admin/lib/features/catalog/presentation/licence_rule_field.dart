@@ -65,7 +65,26 @@ class LicenceRuleField extends StatelessWidget {
               onChanged();
             },
           ),
+        if (_chosen(offered) case final type?)
+          Text(
+            t.catalogLicenceGives(
+              [
+                t.catalogLicencePhotos,
+                if (type.asksNumber) t.catalogLicenceNumberItem,
+                if (type.asksExpiry) t.catalogLicenceExpiryItem,
+              ].join(', '),
+            ),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
       ],
     );
+  }
+
+  LicenceType? _chosen(List<LicenceType> offered) {
+    if (draft.licence == LicenceRequirement.off) return null;
+    for (final type in offered) {
+      if (type.id == draft.licenceTypeId) return type;
+    }
+    return null;
   }
 }

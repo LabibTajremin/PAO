@@ -13,6 +13,10 @@ abstract class _$HomeTileCWProxy {
 
   HomeTile badge(HomeBadge? badge);
 
+  HomeTile title(LocalizedText? title);
+
+  HomeTile subtitle(LocalizedText? subtitle);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `HomeTile(...).copyWith.fieldName(value)`.
@@ -21,7 +25,13 @@ abstract class _$HomeTileCWProxy {
   /// ```dart
   /// HomeTile(...).copyWith(id: 12, name: "My name")
   /// ```
-  HomeTile call({String key, HomeTileSizeEnum size, HomeBadge? badge});
+  HomeTile call({
+    String key,
+    HomeTileSizeEnum size,
+    HomeBadge? badge,
+    LocalizedText? title,
+    LocalizedText? subtitle,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +50,12 @@ class _$HomeTileCWProxyImpl implements _$HomeTileCWProxy {
   @override
   HomeTile badge(HomeBadge? badge) => call(badge: badge);
 
+  @override
+  HomeTile title(LocalizedText? title) => call(title: title);
+
+  @override
+  HomeTile subtitle(LocalizedText? subtitle) => call(subtitle: subtitle);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `HomeTile(...).copyWith.fieldName(value)`.
@@ -53,6 +69,8 @@ class _$HomeTileCWProxyImpl implements _$HomeTileCWProxy {
     Object? key = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),
     Object? badge = const $CopyWithPlaceholder(),
+    Object? title = const $CopyWithPlaceholder(),
+    Object? subtitle = const $CopyWithPlaceholder(),
   }) {
     return HomeTile(
       key: key == const $CopyWithPlaceholder() || key == null
@@ -67,6 +85,14 @@ class _$HomeTileCWProxyImpl implements _$HomeTileCWProxy {
           ? _value.badge
           // ignore: cast_nullable_to_non_nullable
           : badge as HomeBadge?,
+      title: title == const $CopyWithPlaceholder()
+          ? _value.title
+          // ignore: cast_nullable_to_non_nullable
+          : title as LocalizedText?,
+      subtitle: subtitle == const $CopyWithPlaceholder()
+          ? _value.subtitle
+          // ignore: cast_nullable_to_non_nullable
+          : subtitle as LocalizedText?,
     );
   }
 }
@@ -82,28 +108,40 @@ extension $HomeTileCopyWith on HomeTile {
 // JsonSerializableGenerator
 // **************************************************************************
 
-HomeTile _$HomeTileFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('HomeTile', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['key', 'size']);
-      final val = HomeTile(
-        key: $checkedConvert('key', (v) => v as String),
-        size: $checkedConvert(
-          'size',
-          (v) => $enumDecode(_$HomeTileSizeEnumEnumMap, v),
-        ),
-        badge: $checkedConvert(
-          'badge',
-          (v) =>
-              v == null ? null : HomeBadge.fromJson(v as Map<String, dynamic>),
-        ),
-      );
-      return val;
-    });
+HomeTile _$HomeTileFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('HomeTile', json, ($checkedConvert) {
+  $checkKeys(json, requiredKeys: const ['key', 'size']);
+  final val = HomeTile(
+    key: $checkedConvert('key', (v) => v as String),
+    size: $checkedConvert(
+      'size',
+      (v) => $enumDecode(_$HomeTileSizeEnumEnumMap, v),
+    ),
+    badge: $checkedConvert(
+      'badge',
+      (v) => v == null ? null : HomeBadge.fromJson(v as Map<String, dynamic>),
+    ),
+    title: $checkedConvert(
+      'title',
+      (v) =>
+          v == null ? null : LocalizedText.fromJson(v as Map<String, dynamic>),
+    ),
+    subtitle: $checkedConvert(
+      'subtitle',
+      (v) =>
+          v == null ? null : LocalizedText.fromJson(v as Map<String, dynamic>),
+    ),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$HomeTileToJson(HomeTile instance) => <String, dynamic>{
   'key': instance.key,
   'size': _$HomeTileSizeEnumEnumMap[instance.size]!,
   'badge': ?instance.badge?.toJson(),
+  'title': ?instance.title?.toJson(),
+  'subtitle': ?instance.subtitle?.toJson(),
 };
 
 const _$HomeTileSizeEnumEnumMap = {

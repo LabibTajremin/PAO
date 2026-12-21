@@ -43,7 +43,11 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String authResendIn(int seconds) {
-    return '$seconds সেকেন্ড পর আবার কোড পাঠান';
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString সেকেন্ড পর আবার কোড পাঠান';
   }
 
   @override
@@ -88,7 +92,14 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String enrolStepOf(int current, int total) {
-    return 'ধাপ $current/$total';
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'ধাপ $currentString/$totalString';
   }
 
   @override
@@ -173,7 +184,11 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String enrolServicesContinue(int count) {
-    return 'Continue · $count selected';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Continue · $countString selected';
   }
 
   @override
@@ -209,7 +224,12 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String enrolAreaRadius(int km) {
-    return 'কাজের পরিধি: $km কিমি';
+    final intl.NumberFormat kmNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kmString = kmNumberFormat.format(km);
+
+    return 'কাজের পরিধি: $kmString কিমি';
   }
 
   @override
@@ -238,7 +258,11 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String enrolUploading(int percent) {
-    return 'আপলোড হচ্ছে $percent%';
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return 'আপলোড হচ্ছে $percentString%';
   }
 
   @override
@@ -267,7 +291,11 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String enrolSkillPhoto(int number) {
-    return 'ছবি $number';
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'ছবি $numberString';
   }
 
   @override
@@ -356,7 +384,11 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String verifLevel(int level) {
-    return 'লেভেল $level';
+    final intl.NumberFormat levelNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String levelString = levelNumberFormat.format(level);
+
+    return 'লেভেল $levelString';
   }
 
   @override
@@ -635,6 +667,10 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String earnJobs(int count, String formatted) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -662,6 +698,10 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String profRatingCount(int count, String formatted) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -749,6 +789,10 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String profExperience(int count, String formatted) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -1746,4 +1790,19 @@ class PartnerL10nBn extends PartnerL10n {
 
   @override
   String get bazSave => 'রসিদ সেভ করুন';
+
+  @override
+  String homeTileJobsSub(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'কাছে $countStringটি অনুরোধ',
+      zero: 'কাছে কোনো অনুরোধ নেই',
+    );
+    return '$_temp0';
+  }
 }

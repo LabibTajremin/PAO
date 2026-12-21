@@ -1,0 +1,66 @@
+# backend-integration.log: 614 matching lines; last 25 and every failure line (max 40)
+failed PAO.IntegrationTests.Areas.MediaApiTests.Each_app_keeps_its_upload_rules (290ms)
+/home/user/PAO/Backend/tests/PAO.IntegrationTests/bin/Debug/net10.0/PAO.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 19s 533ms)
+  Standard output: {"time":"2026-12-16T19:15:32.933Z","level":"WARN","msg":"\"VerifyOtpCommand\" failed after 706.9256 ms: \"identity.code_expired\"","Request":"VerifyOtpCommand","Ms":706.9256,"Error":"identity.code_expi
+  {"time":"2026-12-16T19:15:33.579Z","level":"WARN","msg":"\"VerifyOtpCommand\" failed after 64.6162 ms: \"identity.code_invalid\"","Request":"VerifyOtpCommand","Ms":64.6162,"Error":"identity.code_invalid","SourceContext
+  {"time":"2026-12-16T19:15:33.898Z","level":"WARN","msg":"\"RequestOtpCommand\" failed after 3.8322 ms: \"Too many requests. Try again later.\"","Request":"RequestOtpCommand","Ms":3.8322,"Error":"Too many requests. Try 
+  {"time":"2026-12-16T19:15:36.225Z","level":"WARN","msg":"\"ListVerificationQueue\" failed after 1.8596 ms: \"verification.out_of_section\"","Request":"ListVerificationQueue","Ms":1.8596,"Error":"verification.out_of_sec
+  {"time":"2026-12-16T19:15:36.299Z","level":"WARN","msg":"\"DecideVerificationItem\" failed after 4.1899 ms: \"verification.out_of_section\"","Request":"DecideVerificationItem","Ms":4.1899,"Error":"verification.out_of_s
+  {"time":"2026-12-16T19:15:36.656Z","level":"WARN","msg":"\"ListProviderDeliveries\" failed after 2.0552 ms: \"booking.invalid\"","Request":"ListProviderDeliveries","Ms":2.0552,"Error":"booking.invalid","SourceContext":
+  {"time":"2026-12-16T19:15:36.660Z","level":"WARN","msg":"\"ListProviderDeliveries\" failed after 0.1788 ms: \"booking.invalid\"","Request":"ListProviderDeliveries","Ms":0.1788,"Error":"booking.invalid","SourceContext":
+  {"time":"2026-12-16T19:15:38.156Z","level":"WARN","msg":"\"VerifyEmergencyContact\" failed after 50.263 ms: \"provider.code_rejected\"","Request":"VerifyEmergencyContact","Ms":50.263,"Error":"provider.code_rejected","S
+  {"time":"2026-12-16T19:15:38.962Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 60.1468 ms: \"booking.invalid\"","Request":"ChangeDelivery","Ms":60.1468,"Error":"booking.invalid","SourceContext":"PAO.Infrastru
+  {"time":"2026-12-16T19:15:38.979Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 7.7815 ms: \"booking.not_found\"","Request":"ChangeDelivery","Ms":7.7815,"Error":"booking.not_found","SourceContext":"PAO.Infrast
+  {"time":"2026-12-16T19:15:38.999Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 6.3741 ms: \"booking.invalid\"","Request":"ChangeDelivery","Ms":6.3741,"Error":"booking.invalid","SourceContext":"PAO.Infrastruct
+  {"time":"2026-12-16T19:15:39.011Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 6.0101 ms: \"booking.invalid\"","Request":"ChangeDelivery","Ms":6.0101,"Error":"booking.invalid","SourceContext":"PAO.Infrastruct
+  {"time":"2026-12-16T19:15:39.133Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 4.7182 ms: \"booking.invalid_transition\"","Request":"ChangeDelivery","Ms":4.7182,"Error":"booking.invalid_transition","SourceCon
+  {"time":"2026-12-16T19:15:39.338Z","level":"WARN","msg":"\"GetSubscription\" failed after 4.3932 ms: \"booking.not_found\"","Request":"GetSubscription","Ms":4.3932,"Error":"booking.not_found","SourceContext":"PAO.Infra
+  {"time":"2026-12-16T19:15:39.878Z","level":"WARN","msg":"\"AcceptSubscription\" failed after 8.3994 ms: \"booking.invalid_transition\"","Request":"AcceptSubscription","Ms":8.3994,"Error":"booking.invalid_transition","S
+  {"time":"2026-12-16T19:15:40.154Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 5.449 ms: \"booking.cutoff_passed\"","Request":"ChangeDelivery","Ms":5.449,"Error":"booking.cutoff_passed","SourceContext":"PAO.I
+  {"time":"2026-12-16T19:15:40.901Z","level":"WARN","msg":"\"SavePersonalStep\" failed after 3.3368 ms: \"provider.too_young\"","Request":"SavePersonalStep","Ms":3.3368,"Error":"provider.too_young","SourceContext":"PAO.I
+  {"time":"2026-12-16T19:15:40.913Z","level":"WARN","msg":"\"SavePersonalStep\" failed after 0.8949 ms: \"provider.invalid\"","Request":"SavePersonalStep","Ms":0.8949,"Error":"provider.invalid","SourceContext":"PAO.Infra
+  {"time":"2026-12-16T19:15:40.941Z","level":"WARN","msg":"\"SaveServicesStep\" failed after 9.2382 ms: \"provider.unknown_service\"","Request":"SaveServicesStep","Ms":9.2382,"Error":"provider.unknown_service","SourceCon
+  {"time":"2026-12-16T19:15:41.054Z","level":"WARN","msg":"\"SaveAreaStep\" failed after 0.8007 ms: \"provider.invalid\"","Request":"SaveAreaStep","Ms":0.8007,"Error":"provider.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:15:41.089Z","level":"WARN","msg":"\"SaveEmergencyContactStep\" failed after 15.2383 ms: \"provider.invalid\"","Request":"SaveEmergencyContactStep","Ms":15.2383,"Error":"provider.invalid","SourceC
+  {"time":"2026-12-16T19:15:41.114Z","level":"WARN","msg":"\"SaveCodeOfConductStep\" failed after 1.0951 ms: \"provider.invalid\"","Request":"SaveCodeOfConductStep","Ms":1.0951,"Error":"provider.invalid","SourceContext":
+  {"time":"2026-12-16T19:15:41.137Z","level":"WARN","msg":"\"VerifyEmergencyContact\" failed after 7.8081 ms: \"provider.contact_unproven\"","Request":"VerifyEmergencyContact","Ms":7.8081,"Error":"provider.contact_unprov
+  {"time":"2026-12-16T19:15:41.213Z","level":"WARN","msg":"\"SaveEmergencyContactStep\" failed after 9.1442 ms: \"provider.code_rate_limited\"","Request":"SaveEmergencyContactStep","Ms":9.1442,"Error":"provider.code_rate
+  {"time":"2026-12-16T19:15:41.511Z","level":"WARN","msg":"\"ChangeDelivery\" failed after 4.4589 ms: \"booking.invalid_transition\"","Request":"ChangeDelivery","Ms":4.4589,"Error":"booking.invalid_transition","SourceCon
+  {"time":"2026-12-16T19:15:41.640Z","level":"WARN","msg":"\"SetSubscriptionStatus\" failed after 10.5533 ms: \"booking.invalid_transition\"","Request":"SetSubscriptionStatus","Ms":10.5533,"Error":"booking.invalid_transi
+  {"time":"2026-12-16T19:15:42.380Z","level":"WARN","msg":"\"UpdateMerchantProfile\" failed after 8.6307 ms: \"provider.invalid_photo\"","Request":"UpdateMerchantProfile","Ms":8.6307,"Error":"provider.invalid_photo","Sou
+  {"time":"2026-12-16T19:15:42.959Z","level":"WARN","msg":"\"ConfirmUpload\" failed after 5.9448 ms: \"media.not_uploaded\"","Request":"ConfirmUpload","Ms":5.9448,"Error":"media.not_uploaded","SourceContext":"PAO.Infrast
+  {"time":"2026-12-16T19:15:42.994Z","level":"WARN","msg":"\"ConfirmUpload\" failed after 3.4283 ms: \"media.not_found\"","Request":"ConfirmUpload","Ms":3.4283,"Error":"media.not_found","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:15:43.038Z","level":"WARN","msg":"\"GetDocumentViewUrl\" failed after 1.4701 ms: \"media.not_found\"","Request":"GetDocumentViewUrl","Ms":1.4701,"Error":"media.not_found","SourceContext":"PAO.Inf
+  {"time":"2026-12-16T19:15:44.606Z","level":"WARN","msg":"\"GetPublishedCatalog\" failed after 6.6966 ms: \"An exception has been raised that is likely due to a transient failure.\"","Request":"GetPublishedCatalog","Ms"
+  {"time":"2026-12-16T19:15:44.607Z","level":"ERROR","msg":"unhandled error \"/v1/customer/catalog\"","Path":"/v1/customer/catalog","SourceContext":"PAO.Infrastructure.Http.Errors.ApiExceptionFilter","ActionId":"194a0c3d
+  {"time":"2026-12-16T19:15:44.651Z","level":"WARN","msg":"\"GetPublishedCatalog\" failed after 9.6502 ms: \"3D000: database \\\"pao_net_test_38ea03669ac6\\\" does not exist\"","Request":"GetPublishedCatalog","Ms":9.6502
+  {"time":"2026-12-16T19:15:44.651Z","level":"ERROR","msg":"unhandled error \"/v1/provider/catalog\"","Path":"/v1/provider/catalog","SourceContext":"PAO.Infrastructure.Http.Errors.ApiExceptionFilter","ActionId":"a78f28ae
+  {"time":"2026-12-16T19:15:44.676Z","level":"ERROR","msg":"unhandled error \"/v1/admin/catalog\"","Path":"/v1/admin/catalog","SourceContext":"PAO.Infrastructure.Http.Errors.ApiExceptionFilter","ActionId":"4cf98929-d739-
+  {"time":"2026-12-16T19:15:44.707Z","level":"ERROR","msg":"unhandled error \"/v1/customer/catalog/search\"","Path":"/v1/customer/catalog/search","SourceContext":"PAO.Infrastructure.Http.Errors.ApiExceptionFilter","Actio
+  {"time":"2026-12-16T19:15:44.742Z","level":"ERROR","msg":"unhandled error \"/v1/customer/services/6e2242ac-31d3-4e91-b3f3-e95b9a2e7ba1\"","Path":"/v1/customer/services/6e2242ac-31d3-4e91-b3f3-e95b9a2e7ba1","SourceConte
+  {"time":"2026-12-16T19:15:44.780Z","level":"ERROR","msg":"An error occurred using the connection to database '\"pao_net_test_38ea03669ac6\"' on server '\"tcp://localhost:5432\"'.","database":"pao_net_test_38ea03669ac6"
+  {"time":"2026-12-16T19:16:45.817Z","level":"WARN","msg":"\"UploadIcon\" failed after 0.8685 ms: \"catalog.icon_too_large\"","Request":"UploadIcon","Ms":0.8685,"Error":"catalog.icon_too_large","SourceContext":"PAO.Infra
+  {"time":"2026-12-16T19:16:45.865Z","level":"WARN","msg":"\"StartJob\" failed after 13.5005 ms: \"booking.invalid_transition\"","Request":"StartJob","Ms":13.5005,"Error":"booking.invalid_transition","SourceContext":"PAO
+  {"time":"2026-12-16T19:16:45.927Z","level":"WARN","msg":"\"StartJob\" failed after 9.5279 ms: \"booking.code_wrong\"","Request":"StartJob","Ms":9.5279,"Error":"booking.code_wrong","SourceContext":"PAO.Infrastructure.Me
+  {"time":"2026-12-16T19:16:45.960Z","level":"WARN","msg":"\"StartJob\" failed after 11.868 ms: \"booking.code_wrong\"","Request":"StartJob","Ms":11.868,"Error":"booking.code_wrong","SourceContext":"PAO.Infrastructure.Me
+  {"time":"2026-12-16T19:16:45.974Z","level":"WARN","msg":"\"StartJob\" failed after 8.4399 ms: \"booking.code_wrong\"","Request":"StartJob","Ms":8.4399,"Error":"booking.code_wrong","SourceContext":"PAO.Infrastructure.Me
+  {"time":"2026-12-16T19:16:45.986Z","level":"WARN","msg":"\"StartJob\" failed after 9.5059 ms: \"booking.code_wrong\"","Request":"StartJob","Ms":9.5059,"Error":"booking.code_wrong","SourceContext":"PAO.Infrastructure.Me
+  {"time":"2026-12-16T19:16:46.006Z","level":"WARN","msg":"\"StartJob\" failed after 16.626 ms: \"booking.code_wrong\"","Request":"StartJob","Ms":16.626,"Error":"booking.code_wrong","SourceContext":"PAO.Infrastructure.Me
+  {"time":"2026-12-16T19:16:46.020Z","level":"WARN","msg":"\"StartJob\" failed after 9.46 ms: \"booking.code_locked\"","Request":"StartJob","Ms":9.46,"Error":"booking.code_locked","SourceContext":"PAO.Infrastructure.Medi
+  {"time":"2026-12-16T19:16:46.306Z","level":"WARN","msg":"\"CreateBooking\" failed after 16.0632 ms: \"booking.not_bookable\"","Request":"CreateBooking","Ms":16.0632,"Error":"booking.not_bookable","SourceContext":"PAO.I
+  {"time":"2026-12-16T19:16:46.746Z","level":"WARN","msg":"\"AddIconFromLink\" failed after 15.4566 ms: \"catalog.icon_link_failed\"","Request":"AddIconFromLink","Ms":15.4566,"Error":"catalog.icon_link_failed","SourceCon
+  {"time":"2026-12-16T19:16:48.071Z","level":"WARN","msg":"\"CreateBooking\" failed after 0.1174 ms: \"booking.invalid\"","Request":"CreateBooking","Ms":0.1174,"Error":"booking.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:16:48.076Z","level":"WARN","msg":"\"CreateBooking\" failed after 0.0923 ms: \"booking.invalid\"","Request":"CreateBooking","Ms":0.0923,"Error":"booking.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:16:48.099Z","level":"WARN","msg":"\"CreateBooking\" failed after 8.0441 ms: \"booking.invalid\"","Request":"CreateBooking","Ms":8.0441,"Error":"booking.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:16:48.111Z","level":"WARN","msg":"\"CreateBooking\" failed after 7.3097 ms: \"booking.invalid\"","Request":"CreateBooking","Ms":7.3097,"Error":"booking.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:16:48.119Z","level":"WARN","msg":"\"CreateBooking\" failed after 4.1076 ms: \"booking.invalid\"","Request":"CreateBooking","Ms":4.1076,"Error":"booking.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:16:48.124Z","level":"WARN","msg":"\"CreateBooking\" failed after 1.0262 ms: \"booking.not_found\"","Request":"CreateBooking","Ms":1.0262,"Error":"booking.not_found","SourceContext":"PAO.Infrastru
+  {"time":"2026-12-16T19:16:48.135Z","level":"WARN","msg":"\"CreateBooking\" failed after 8.6593 ms: \"booking.invalid\"","Request":"CreateBooking","Ms":8.6593,"Error":"booking.invalid","SourceContext":"PAO.Infrastructur
+  {"time":"2026-12-16T19:16:48.153Z","level":"WARN","msg":"\"CreateBooking\" failed after 14.4518 ms: \"booking.not_bookable\"","Request":"CreateBooking","Ms":14.4518,"Error":"booking.not_bookable","SourceContext":"PAO.I
+  {"time":"2026-12-16T19:16:48.164Z","level":"WARN","msg":"\"CreateBooking\" failed after 4.7933 ms: \"booking.profile_required\"","Request":"CreateBooking","Ms":4.7933,"Error":"booking.profile_required","SourceContext":
+    - <redacted>.cobertura.xml
+Test run summary: Failed!
+  total: 174
+  failed: 1
+  succeeded: 173
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

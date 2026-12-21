@@ -28,8 +28,8 @@ public sealed class CampaignRecord
     public Guid? CustomerId { get; set; }
     /// <summary>Segment: customers who booked this service.</summary>
     public Guid? ServiceId { get; set; }
-    /// <summary>Segment: customers who booked in this area.</summary>
-    public string? Area { get; set; }
+    /// <summary>Segment: booked in any of these areas.</summary>
+    public string[] Areas { get; set; } = [];
     /// <summary>Segment: customers whose last booking is at least this many days old.</summary>
     public int? IdleDays { get; set; }
     /// <summary>Whether a push goes out too.</summary>

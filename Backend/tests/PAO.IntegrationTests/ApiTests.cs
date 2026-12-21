@@ -61,7 +61,7 @@ public sealed class ApiTests(MigratedDatabase database) : IClassFixture<Migrated
         Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
         var reason = JsonDocument.Parse(await invalid.Content.ReadAsStringAsync()).RootElement.GetProperty("error").GetProperty("details").GetProperty("reason").GetString();
         Assert.Equal("body must have required property 'stars'", reason);
-        var valid = await client.SendAsync(Hosts.Request(HttpMethod.Get, $"/v1/customer/providers/{Guid.NewGuid()}/reviews", customer));
+        var valid = await client.SendAsync(Hosts.Request(HttpMethod.Get, "/v1/customer/addresses", customer));
         Assert.Equal(HttpStatusCode.OK, valid.StatusCode);
     }
 
@@ -76,13 +76,14 @@ public sealed class ApiTests(MigratedDatabase database) : IClassFixture<Migrated
         Assert.Contains("audit:read", await forbidden.Content.ReadAsStringAsync(), StringComparison.Ordinal);
         var admin = Hosts.Token(app.Services, ["super_admin"]);
         Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(Hosts.Request(HttpMethod.Get, "/v1/admin/audit", admin))).StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(Hosts.Request(HttpMethod.Get, $"/v1/customer/providers/{Guid.NewGuid()}/reviews", customer))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(Hosts.Request(HttpMethod.Get, "/v1/customer/addresses", customer))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.SendAsync(Hosts.Request(HttpMethod.Get, $"/v1/customer/providers/{Guid.NewGuid()}/reviews", customer))).StatusCode);
         var claims = app.Services.GetRequiredService<TokenVerifier>().Verify(admin);
         await app.Services.GetRequiredService<Denylist>().Deny(claims.TokenId, TimeSpan.FromMinutes(1));
         Assert.Equal("UNAUTHENTICATED", await Hosts.ErrorCode(await client.SendAsync(Hosts.Request(HttpMethod.Get, "/v1/admin/audit", admin))));
         var ring = app.Services.GetRequiredService<JwtKeyRing>();
         var expired = new TokenSigner(ring.Signing, new FakeClock(DateTimeOffset.UtcNow.AddHours(-1)), new SequenceIds()).Sign(new TokenRequest(Guid.NewGuid().ToString(), ["customer"])).Token;
-        Assert.Equal("TOKEN_EXPIRED", await Hosts.ErrorCode(await client.SendAsync(Hosts.Request(HttpMethod.Get, $"/v1/customer/providers/{Guid.NewGuid()}/reviews", expired))));
+        Assert.Equal("TOKEN_EXPIRED", await Hosts.ErrorCode(await client.SendAsync(Hosts.Request(HttpMethod.Get, "/v1/customer/addresses", expired))));
     }
 
     [Fact]
@@ -151,7 +152,7 @@ public sealed class ApiTests(MigratedDatabase database) : IClassFixture<Migrated
     public async Task Signed_in_calls_are_rate_limited_per_user()
     {
         var customer = Hosts.Token(app.Services, ["customer"]);
-        var path = $"/v1/customer/providers/{Guid.NewGuid()}/reviews";
+        var path = "/v1/customer/addresses";
         HttpResponseMessage last = null!;
         for (var i = 0; i < 121; i++)
         {

@@ -13,6 +13,19 @@ Three clients share one .NET 10 (C#) API:
 | PAO Partner | Service providers | `Frontend/apps/partner` (Flutter, Android + iOS) |
 | PAO Admin | Operations staff | `Frontend/apps/admin` (Flutter Web) |
 
+## Where production runs
+
+| Part | Service | Notes |
+|---|---|---|
+| Database (Postgres) | **Neon** | `DATABASE_URL` on Render points here. Run migrations here, in Neon's SQL editor, never in Supabase. |
+| File storage (photos, documents) | Supabase Storage | S3 buckets only; Supabase holds no app data. |
+| API | Render | https://pao-1-zbl8.onrender.com |
+| Admin web | Vercel | project `pao-admin` |
+
+Migrations: set `MIGRATE_ON_START=true` on Render and the API applies them at start.
+To apply them by hand, run [`Backend/database/changes/bundle/schema.sql`](Backend/database/changes/bundle/schema.sql)
+in Neon's SQL editor (database `pao`); it is safe to run more than once.
+
 ## Run it locally
 
 You'll need Docker, the .NET SDK pinned in `Backend/global.json`, Flutter 3.47+ (for the

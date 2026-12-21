@@ -80,6 +80,14 @@ public static class ArtworkFiles
         Webp => "webp",
         _ => null,
     };
+
+    /// <summary>The type of a stored file, read from its URL's extension.</summary>
+    public static string TypeOf(string url) => Path.GetExtension(new Uri(url).AbsolutePath).ToLowerInvariant() switch
+    {
+        ".svg" => Svg,
+        ".png" => "image/png",
+        _ => Webp,
+    };
 }
 
 /// <summary>The body of uploadArtwork: the file, base64.</summary>

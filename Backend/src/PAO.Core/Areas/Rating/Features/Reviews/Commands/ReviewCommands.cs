@@ -39,12 +39,12 @@ public sealed class EraseReviewAuthorValidator : AbstractValidator<EraseReviewAu
 }
 
 /// <summary>Answers <see cref="SubmitReview"/>; `rating.ReviewSubmitted` carries the new aggregate so subscribers need not call back.</summary>
-public sealed class SubmitReviewHandler(RatingRepository repository, IClock clock, IIdGenerator ids, IMapper mapper) : IRequestHandler<SubmitReview, ReviewView>
+public sealed class SubmitReviewHandler(RatingRepository repository, ReviewableBookings reviewables, IClock clock, IIdGenerator ids, IMapper mapper) : IRequestHandler<SubmitReview, ReviewView>
 {
     /// <inheritdoc />
     public async Task<ReviewView> Handle(SubmitReview request, CancellationToken cancellationToken)
     {
-        var booking = await repository.Reviewable(request.BookingId, cancellationToken);
+        var booking = await reviewables.Get(request.BookingId, cancellationToken);
         var r = RatingRules.NewReview(booking, request.AuthorId, request.Role, request.Input, ids.NewId(), clock.Now);
         await repository.Submit(r, a => new ReviewSubmitted
         {

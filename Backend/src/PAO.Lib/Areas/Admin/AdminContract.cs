@@ -35,6 +35,10 @@ public sealed record PlatformSettings
     public long DueBlockAmountPaisa { get; init; } = 50_000;
     /// <summary>Dates without scheduled deliveries, comma-separated YYYY-MM-DD (ADR-0041 §3).</summary>
     public string DeliveryHolidays { get; init; } = string.Empty;
+    /// <summary>Days before a licence ends when its partner is reminded, largest first (ADR-0050).</summary>
+    public IReadOnlyList<int> LicenceReminderDays { get; init; } = [30, 7, 1];
+    /// <summary>Days between notices once a licence has ended (ADR-0050).</summary>
+    public int LicenceRepeatDays { get; init; } = 7;
 }
 
 /// <summary>Names of the events the Admin area publishes.</summary>

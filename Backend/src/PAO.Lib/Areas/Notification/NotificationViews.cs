@@ -21,6 +21,8 @@ public static class NotificationReasons
     public const string NotFound = "notification.not_found";
     /// <summary>Unknown template or app, or no dedupe key.</summary>
     public const string Invalid = "notification.invalid";
+    /// <summary>The campaign has gone out (or is going out) and can no longer change.</summary>
+    public const string CampaignSent = "notification.campaign_sent";
 }
 
 /// <summary>One inbox entry as the area's services see it.</summary>

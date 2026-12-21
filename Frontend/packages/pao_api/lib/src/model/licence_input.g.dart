@@ -7,9 +7,9 @@ part of 'licence_input.dart';
 // **************************************************************************
 
 abstract class _$LicenceInputCWProxy {
-  LicenceInput number(String number);
+  LicenceInput number(String? number);
 
-  LicenceInput expiresOn(String expiresOn);
+  LicenceInput expiresOn(String? expiresOn);
 
   LicenceInput mediaIds(List<String> mediaIds);
 
@@ -21,7 +21,7 @@ abstract class _$LicenceInputCWProxy {
   /// ```dart
   /// LicenceInput(...).copyWith(id: 12, name: "My name")
   /// ```
-  LicenceInput call({String number, String expiresOn, List<String> mediaIds});
+  LicenceInput call({String? number, String? expiresOn, List<String> mediaIds});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -32,10 +32,10 @@ class _$LicenceInputCWProxyImpl implements _$LicenceInputCWProxy {
   final LicenceInput _value;
 
   @override
-  LicenceInput number(String number) => call(number: number);
+  LicenceInput number(String? number) => call(number: number);
 
   @override
-  LicenceInput expiresOn(String expiresOn) => call(expiresOn: expiresOn);
+  LicenceInput expiresOn(String? expiresOn) => call(expiresOn: expiresOn);
 
   @override
   LicenceInput mediaIds(List<String> mediaIds) => call(mediaIds: mediaIds);
@@ -55,14 +55,14 @@ class _$LicenceInputCWProxyImpl implements _$LicenceInputCWProxy {
     Object? mediaIds = const $CopyWithPlaceholder(),
   }) {
     return LicenceInput(
-      number: number == const $CopyWithPlaceholder() || number == null
+      number: number == const $CopyWithPlaceholder()
           ? _value.number
           // ignore: cast_nullable_to_non_nullable
-          : number as String,
-      expiresOn: expiresOn == const $CopyWithPlaceholder() || expiresOn == null
+          : number as String?,
+      expiresOn: expiresOn == const $CopyWithPlaceholder()
           ? _value.expiresOn
           // ignore: cast_nullable_to_non_nullable
-          : expiresOn as String,
+          : expiresOn as String?,
       mediaIds: mediaIds == const $CopyWithPlaceholder() || mediaIds == null
           ? _value.mediaIds
           // ignore: cast_nullable_to_non_nullable
@@ -84,10 +84,10 @@ extension $LicenceInputCopyWith on LicenceInput {
 
 LicenceInput _$LicenceInputFromJson(Map<String, dynamic> json) =>
     $checkedCreate('LicenceInput', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['number', 'expiresOn', 'mediaIds']);
+      $checkKeys(json, requiredKeys: const ['mediaIds']);
       final val = LicenceInput(
-        number: $checkedConvert('number', (v) => v as String),
-        expiresOn: $checkedConvert('expiresOn', (v) => v as String),
+        number: $checkedConvert('number', (v) => v as String?),
+        expiresOn: $checkedConvert('expiresOn', (v) => v as String?),
         mediaIds: $checkedConvert(
           'mediaIds',
           (v) => (v as List<dynamic>).map((e) => e as String).toList(),
@@ -98,7 +98,7 @@ LicenceInput _$LicenceInputFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$LicenceInputToJson(LicenceInput instance) =>
     <String, dynamic>{
-      'number': instance.number,
-      'expiresOn': instance.expiresOn,
+      'number': ?instance.number,
+      'expiresOn': ?instance.expiresOn,
       'mediaIds': instance.mediaIds,
     };

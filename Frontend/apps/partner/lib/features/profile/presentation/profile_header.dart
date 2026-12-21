@@ -99,7 +99,7 @@ class _Standing extends StatelessWidget {
         PaoRatingStars(
           rating: rating.average,
           semanticLabel: context.common.ratingLabel(
-            rating.average.toStringAsFixed(1),
+            context.rating(rating.average),
           ),
         ),
         Text(t.profRatingCount(rating.count, context.count(rating.count))),

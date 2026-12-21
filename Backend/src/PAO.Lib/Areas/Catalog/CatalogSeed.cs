@@ -58,3 +58,13 @@ public sealed record SeedCategory
     /// <summary>The services, in file order.</summary>
     public IReadOnlyList<SeedService> Services { get; init; } = [];
 }
+
+/// <summary>The last reference seed: the fingerprint of its files and when it ran.</summary>
+public sealed class CatalogSeedState
+{
+    /// <summary>The hash of the seed files it loaded.</summary>
+    public required string Fingerprint { get; init; }
+
+    /// <summary>When it ran; rows updated later were edited by an admin.</summary>
+    public required DateTimeOffset SeededAt { get; init; }
+}

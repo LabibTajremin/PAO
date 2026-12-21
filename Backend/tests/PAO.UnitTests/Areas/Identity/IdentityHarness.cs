@@ -117,7 +117,7 @@ public sealed class IdentityHarness
 
     public static GetMyPermissionsQuery PermissionsOf(string id) => new(Guid.Parse(id));
 
-    public static UpdateAdminUserCommand Update(Guid id, IReadOnlyList<string>? roles, bool? active) => new(id, roles, active);
+    public static UpdateAdminUserCommand Update(Guid id, IReadOnlyList<string>? roles, bool? active) => new(id, roles, active, Guid.Empty);
 
     public static string Hash(string secret) => SecretHasher.Hash(secret, Argon2Params.Code).Result;
 }

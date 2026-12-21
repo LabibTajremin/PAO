@@ -75,8 +75,12 @@ Map<String, Object?> service({
   String id = serviceId,
   String name = 'Electrician',
   List<Map<String, Object?>>? subs,
+  String licence = 'off',
+  String? licenceTypeId,
 }) => {
   'id': id,
+  'licenceRequirement': licence,
+  'licenceTypeId': ?licenceTypeId,
   'categoryId': categoryId,
   'name': named(name),
   'iconKey': 'bolt',
@@ -153,10 +157,18 @@ Map<String, Object?> licenceType({
   String id = licenceTypeId,
   String en = 'Electrical licence',
   bool active = true,
+  Map<String, Object?>? issuedBy,
+  bool asksNumber = true,
+  bool asksExpiry = true,
+  List<Map<String, Object?>> usedBy = const [],
 }) => {
   'id': id,
   'name': {'en': en, 'bn': 'বৈদ্যুতিক লাইসেন্স'},
   'active': active,
+  'issuedBy': ?issuedBy,
+  'asksNumber': asksNumber,
+  'asksExpiry': asksExpiry,
+  'usedBy': usedBy,
 };
 
 /// `GET /v1/admin/catalog/licence-types`.

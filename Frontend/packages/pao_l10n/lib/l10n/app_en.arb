@@ -72,6 +72,22 @@
   "@accessDenied": {
     "description": "Shown when a role may not open a screen."
   },
+  "accessDeniedTitle": "No access",
+  "@accessDeniedTitle": {
+    "description": "Heading when a role may not open a screen."
+  },
+  "notFoundTitle": "Not found",
+  "@notFoundTitle": {
+    "description": "Heading when a record does not exist or its link is wrong."
+  },
+  "notFoundBody": "This record does not exist, or the link is wrong.",
+  "@notFoundBody": {
+    "description": "Explains a not-found state."
+  },
+  "actionBackHome": "Back to home",
+  "@actionBackHome": {
+    "description": "Leaves a dead-end state for the home screen."
+  },
   "sessionExpiredTitle": "Welcome back",
   "@sessionExpiredTitle": {
     "description": "C63 title."
@@ -118,7 +134,8 @@
     "description": "Item count.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -127,7 +144,8 @@
     "description": "Arrival estimate.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -549,10 +567,12 @@
     "description": "Talk time in the call log.",
     "placeholders": {
       "minutes": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "seconds": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },

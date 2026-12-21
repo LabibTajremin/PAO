@@ -18,6 +18,7 @@ public sealed class RatingErrorMap : IErrorMap
         [RatingReasons.NotAllowed] = new(409, "REVIEW_NOT_ALLOWED", "You can review only your own completed bookings."),
         [RatingReasons.AlreadyReviewed] = new(409, "REVIEW_ALREADY_SUBMITTED", "You already reviewed this booking."),
         [RatingReasons.Invalid] = new(422, "VALIDATION_FAILED", "Check the review and try again."),
+        [RatingReasons.NotFound] = ApiErrors.NotFound,
     };
 }
 

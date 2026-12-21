@@ -20,6 +20,16 @@ public sealed class HomeTileRecord
     public string? BadgeTextEn { get; set; }
     /// <summary>The Bangla text of a custom badge.</summary>
     public string? BadgeTextBn { get; set; }
+    /// <summary>The admin's English title; null keeps the app's own.</summary>
+    public string? TitleEn { get; set; }
+    /// <summary>The admin's Bangla title.</summary>
+    public string? TitleBn { get; set; }
+    /// <summary>The admin's English line under the title; null keeps the app's own.</summary>
+    public string? SubtitleEn { get; set; }
+    /// <summary>The admin's Bangla line under the title.</summary>
+    public string? SubtitleBn { get; set; }
+    /// <summary>The card size the admin pinned; null keeps the size its place gives.</summary>
+    public string? Size { get; set; }
 }
 
 /// <summary>Maps <see cref="HomeTileRecord"/> to `catalog.home_tiles`.</summary>

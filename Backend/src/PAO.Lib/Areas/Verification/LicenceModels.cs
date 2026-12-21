@@ -19,10 +19,10 @@ public static class LicenceStatus
 /// <summary>The body of saveLicence (M09b).</summary>
 public sealed record LicenceInput
 {
-    /// <summary>The number as printed.</summary>
-    public required string Number { get; init; }
-    /// <summary>The last day it is valid.</summary>
-    public required DateOnly ExpiresOn { get; init; }
+    /// <summary>The number as printed; needed when the licence type asks for it.</summary>
+    public string? Number { get; init; }
+    /// <summary>The last day it is valid; needed when the licence type asks for it.</summary>
+    public DateOnly? ExpiresOn { get; init; }
     /// <summary>One to five uploaded `licence` photos.</summary>
     public required IReadOnlyList<Guid> MediaIds { get; init; }
 }
@@ -38,6 +38,10 @@ public sealed record LicenceView
     public required string Requirement { get; init; }
     /// <summary>The licence asked for.</summary>
     public required Text LicenceName { get; init; }
+    /// <summary>Whether the partner types the licence number.</summary>
+    public required bool AsksNumber { get; init; }
+    /// <summary>Whether the partner types the last valid day.</summary>
+    public required bool AsksExpiry { get; init; }
     /// <summary>`missing`, `pending`, `approved` or `rejected`.</summary>
     public required string Status { get; init; }
     /// <summary>Whether the date passed, or a required licence is missing.</summary>

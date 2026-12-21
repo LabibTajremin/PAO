@@ -5,7 +5,7 @@
 categories:
   - key: electrical
     name: { en: Electrical, bn: বৈদ্যুতিক }
-    icon: electrician
+    icon: electrical
     services:
       - key: electrician
         name: { en: Electrician, bn: ইলেকট্রিশিয়ান }
@@ -25,7 +25,7 @@ categories:
           - { key: wiring-inspection, name: { en: Wiring inspection, bn: ওয়্যারিং পরিদর্শন }, unit: job, price: 800, max_quantity: 1, icon: wiring }
   - key: plumbing
     name: { en: Plumbing, bn: প্লাম্বিং }
-    icon: plumbing
+    icon: plumbing-home
     services:
       - key: plumber
         name: { en: Plumber, bn: প্লাম্বার }
@@ -45,7 +45,7 @@ categories:
           - { key: tank-cleaning, name: { en: Water tank cleaning, bn: পানির ট্যাংক পরিষ্কার }, unit: job, price: 2000, max_quantity: 1, icon: water-tank }
   - key: appliances
     name: { en: Appliances, bn: যন্ত্রপাতি }
-    icon: appliance
+    icon: appliances
     services:
       - key: ac-service
         name: { en: AC service, bn: এসি সার্ভিস }
@@ -85,7 +85,7 @@ categories:
           - { key: threading, name: { en: Eyebrow threading, bn: ভ্রু থ্রেডিং }, unit: unit, price: 200, max_quantity: 3, icon: threading }
   - key: transport
     name: { en: Transport, bn: পরিবহন }
-    icon: driver
+    icon: transport
     services:
       - key: driver
         name: { en: Driver, bn: ড্রাইভার }
@@ -101,11 +101,11 @@ categories:
   # ADR-0035 §5: two categories added on the owner's request; prices are fixed per unit.
   - key: catering
     name: { en: Catering, bn: ক্যাটারিং }
-    icon: catering
+    icon: catering-events
     services:
       - key: home-catering
         name: { en: Home catering, bn: হোম ক্যাটারিং }
-        icon: chef
+        icon: catering
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 10000
@@ -125,7 +125,7 @@ categories:
     services:
       - key: office-lunch
         name: { en: Office lunch, bn: অফিস লাঞ্চ }
-        icon: homemade-food
+        icon: office-lunch
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 8000
@@ -138,7 +138,7 @@ categories:
           - { key: lunch-box-veg, name: { en: Vegetable lunch box, bn: সবজি লাঞ্চ বক্স }, unit: unit, price: 150, max_quantity: 50, icon: veg-lunch }
       - key: party-food
         name: { en: Party food, bn: পার্টির খাবার }
-        icon: food
+        icon: party-food
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 10000
@@ -147,14 +147,14 @@ categories:
         schedule: { patterns: [once], windows: ["12:00-14:00", "19:00-21:00"], lead_hours: 24, cutoff: "18:00", unit: guests, min_quantity: 5, max_quantity: 300 }
         sub_services:
           - { key: party-plate, name: { en: Party plate (per guest), bn: পার্টি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 350, max_quantity: 300, icon: party-platter }
-          - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300, icon: biryani }
+          - { key: party-biryani, name: { en: Biryani plate (per guest), bn: বিরিয়ানি প্লেট (অতিথিপ্রতি) }, unit: unit, price: 420, max_quantity: 300, icon: party-biryani }
   - key: monthly-bazar
     name: { en: Monthly Bazar, bn: মাসিক বাজার }
-    icon: bazar
+    icon: monthly-bazar
     services:
       - key: bazar-delivery
         name: { en: Monthly bazar delivery, bn: মাসিক বাজার ডেলিভারি }
-        icon: grocery
+        icon: bazar
         model: scheduled_delivery
         required_level: 1
         search_radius_m: 8000
@@ -169,7 +169,7 @@ categories:
           - { key: bazar-shopping-service, name: { en: Shopping and delivery service, bn: কেনাকাটা ও ডেলিভারি সেবা }, unit: job, price: 300, max_quantity: 1, icon: grocery-delivery }
       - key: bazar-shopping
         name: { en: Bazar shopping, bn: বাজার করে দেওয়া }
-        icon: bazar
+        icon: personal-shopper
         model: shopping_list
         required_level: 1
         search_radius_m: 6000

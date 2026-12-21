@@ -72,3 +72,11 @@ final Map<String, String Function(PaoL10n)> _messages = {
 /// Translates a stable failure code from `pao_core` or the API.
 String failureMessage(PaoL10n l10n, String code) =>
     (_messages[code] ?? (l) => l.failureUnexpected)(l10n);
+
+/// The heading for a failure: "No access" and "Not found" say what happened,
+/// where the generic heading would make a dead end look like a fault.
+String failureTitle(PaoL10n l10n, String code) => switch (code) {
+  'FORBIDDEN' => l10n.accessDeniedTitle,
+  'NOT_FOUND' => l10n.notFoundTitle,
+  _ => l10n.errorTitle,
+};

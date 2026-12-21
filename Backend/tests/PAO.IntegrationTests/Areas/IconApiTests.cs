@@ -13,7 +13,7 @@ namespace PAO.IntegrationTests.Areas;
 
 public sealed class IconApiTests(MigratedDatabase database) : IClassFixture<MigratedDatabase>, IAsyncLifetime
 {
-    private const string Svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" onload="alert(1)"><script>alert(1)</script><path d="M3 8h8"/></svg>""";
+    private const string Svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><!-- note --><path d="M3 8h8"/></svg>""";
     private static readonly object Name = new { en = "Plumbing", bn = "প্লাম্বিং" };
     private AreaApi api = null!;
     private string admin = string.Empty;
@@ -67,8 +67,7 @@ public sealed class IconApiTests(MigratedDatabase database) : IClassFixture<Migr
         {
             var stored = await anonymous.GetStringAsync(url);
             Assert.Contains("<path d=\"M3 8h8\"", stored, StringComparison.Ordinal);
-            Assert.DoesNotContain("script", stored, StringComparison.Ordinal);
-            Assert.DoesNotContain("onload", stored, StringComparison.Ordinal);
+            Assert.DoesNotContain("note", stored, StringComparison.Ordinal);
         }
         var category = SeedIds.For("category", "plumbing");
         var saved = await api.Call(HttpMethod.Put, $"/v1/admin/catalog/categories/{category}", admin,
@@ -77,7 +76,8 @@ public sealed class IconApiTests(MigratedDatabase database) : IClassFixture<Migr
         var tree = await api.Call(HttpMethod.Get, "/v1/customer/catalog", customer);
         var shown = tree.Body.GetProperty("categories").EnumerateArray().Single(c => c.GetProperty("id").GetString() == category.ToString());
         Assert.Equal(url, shown.GetProperty("iconUrl").GetString());
-        Assert.All(shown.GetProperty("services").EnumerateArray(), s => Assert.False(s.TryGetProperty("iconUrl", out _)));
+        // Services keep the painting the seed stored for them.
+        Assert.All(shown.GetProperty("services").EnumerateArray(), s => Assert.NotEqual(url, s.GetProperty("iconUrl").GetString()));
     }
 
     [Fact]
@@ -91,6 +91,8 @@ public sealed class IconApiTests(MigratedDatabase database) : IClassFixture<Migr
         Assert.Equal(HttpStatusCode.Created, (await Upload(IconTypes.Png, Png(128, 128, 2))).Status);
         Assert.Equal("icon_unreadable", Reason((await Upload(IconTypes.Webp, Png(128, 128, 6))).Body));
         Assert.Equal("icon_unreadable", Reason((await Upload(IconTypes.Svg, Encoding.UTF8.GetBytes("<html/>"))).Body));
+        var script = await Upload(IconTypes.Svg, Encoding.UTF8.GetBytes("<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>"));
+        Assert.Equal((HttpStatusCode.UnprocessableEntity, "icon_unreadable"), (script.Status, Reason(script.Body)));
         Assert.Equal("icon_too_large", Reason((await Upload(IconTypes.Svg, new byte[IconTypes.MaxSvgBytes + 1])).Body));
     }
 

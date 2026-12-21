@@ -67,6 +67,8 @@ public sealed record BookingSummary
     public required string Status { get; init; }
     /// <summary>The service name.</summary>
     public required Text ServiceName { get; init; }
+    /// <summary>The service.</summary>
+    public required Guid ServiceId { get; init; }
     /// <summary>The total paisa.</summary>
     public required long TotalPaisa { get; init; }
     /// <summary>The created at.</summary>
@@ -94,11 +96,11 @@ public sealed record BookingSegment
 {
     /// <summary>Booked this service.</summary>
     public Guid? ServiceId { get; init; }
-    /// <summary>Booked at an address whose area contains this text.</summary>
-    public string? Area { get; init; }
+    /// <summary>Booked at an address whose area contains any of these texts; none means anywhere.</summary>
+    public IReadOnlyList<string> Areas { get; init; } = [];
     /// <summary>Their latest such booking is at least this many days old.</summary>
     public int? IdleDays { get; init; }
 }
 
-/// <summary>A customer as their latest booking names them.</summary>
-public sealed record BookingCustomer(Guid Id, string Name);
+/// <summary>A customer as their latest booking names them, with when and where it was.</summary>
+public sealed record BookingCustomer(Guid Id, string Name, DateTimeOffset Last, string? Area);

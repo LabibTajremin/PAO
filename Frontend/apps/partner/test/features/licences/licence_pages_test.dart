@@ -7,6 +7,7 @@ import 'package:pao_core/pao_core.dart';
 import 'package:pao_l10n/pao_l10n.dart';
 import 'package:pao_partner/app/app.dart';
 import 'package:pao_partner/app/routes.dart';
+import 'package:pao_partner/features/enrolment/presentation/widgets/date_field.dart';
 import 'package:pao_partner/features/licences/presentation/licence_form_page.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -224,6 +225,33 @@ void main() {
       await tester.tap(find.byTooltip('Remove photo'));
       await tester.pumpAndSettle();
       expect(find.byType(Image), findsNothing);
+    });
+
+    testWidgets('a type that asks only for photos shows no number or date', (
+      tester,
+    ) async {
+      final store = FakeLicenceRepository([
+        licence(
+          status: 'missing',
+          number: null,
+          expiresOn: null,
+          asksNumber: false,
+          asksExpiry: false,
+        ),
+      ]);
+      final (h, repo) = await open(tester, store);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(DateField), findsNothing);
+      camera(h, ImageSource.gallery);
+      await tester.tap(find.text('From gallery'));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      repo.uploads.single.complete('m1');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(PaoButton, 'Send for review'));
+      await tester.pumpAndSettle();
+      final input = repo.saved.single.$2;
+      expect((input.number, input.expiresOn), (null, null));
     });
 
     testWidgets('a service without a licence says so', (tester) async {

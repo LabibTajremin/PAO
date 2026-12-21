@@ -1,0 +1,2 @@
+# gen-check.log: 1 matching lines; last 25 and every failure line (max 40)
+GEN UP TO DATE

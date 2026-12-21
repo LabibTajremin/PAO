@@ -18,20 +18,15 @@ part 'licence_input.g.dart';
 )
 class LicenceInput {
   /// Returns a new [LicenceInput] instance.
-  LicenceInput({
-    required this.number,
+  LicenceInput({this.number, this.expiresOn, required this.mediaIds});
 
-    required this.expiresOn,
+  /// Needed when the licence type asks for it; ignored otherwise.
+  @JsonKey(name: r'number', required: false, includeIfNull: false)
+  final String? number;
 
-    required this.mediaIds,
-  });
-
-  @JsonKey(name: r'number', required: true, includeIfNull: false)
-  final String number;
-
-  /// The last day the licence is valid.
-  @JsonKey(name: r'expiresOn', required: true, includeIfNull: false)
-  final String expiresOn;
+  /// The last day the licence is valid; needed when the type asks for it, ignored otherwise.
+  @JsonKey(name: r'expiresOn', required: false, includeIfNull: false)
+  final String? expiresOn;
 
   /// Uploaded `licence` photos.
   @JsonKey(name: r'mediaIds', required: true, includeIfNull: false)

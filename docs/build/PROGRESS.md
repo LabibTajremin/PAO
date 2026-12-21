@@ -77,6 +77,108 @@ Owner request 2026-12-08, illustration icons (ADR-0052):
   requests, online time (`provider.online_days`), busy hours, area supply vs demand;
   Figma frame 5:91, `apps/admin/lib/features/insights/`
 
+Owner fix 2026-12-15, wrench instead of service pictures in production (ADR-0056):
+- [x] Cause confirmed on Neon (`neondb`): the catalog is the first seed of 2026-11-06 with
+  line-icon keys (`wrench`, `bolt`…) and `migrate seed` never ran, so no painting or artwork
+  ever reached the bucket (`admin.artwork_slots` empty)
+- [x] Seed keys are painting keys; 82 paintings in `database/seed/services/`, uploaded as
+  `catalog-icons/<hash>.webp` and set as `icon_url` (`SeedPaintings`), replaceable in the admin app
+- [x] `ReferenceSeed` + `SEED_ON_START` (API seeds when `database/seed/` changed, `catalog.seed_state`,
+  `catalog/0009`); a reseed keeps rows and prices an admin changed
+- [ ] Owner: set `SEED_ON_START=true` on Render after the PR is merged and deployed
+
+Owner request 2026-12-16, blue-theme illustrations and A20 (ADR-0052):
+- [x] 88 semi-realistic paintings made with Figma AI (own colours, containers and tools pulled to
+  royal blue); replaced in place on every Figma screen, page `Illustrations · premium` re-laid out
+- [x] Every sub-service row in Figma has its own picture; six new keys (`fan-repair`,
+  `exhaust-fan`, `office-lunch`, `party-food`, `party-biryani`, `personal-shopper`) so no two
+  seed items share one; `pao_ui` painting list in `service_paintings.dart`
+- [x] Admin A20 `/catalog/illustrations`: every category, service and sub-service with its live
+  picture, library/upload/link pick, current vs new, customer-app preview, Save & publish;
+  Figma frame 208:501, `apps/admin/lib/features/illustrations/`
+- [x] Eight category paintings (`electrical`, `plumbing-home`, `appliances`, `beauty`,
+  `transport`, `catering-events`, `homemade-food`, `monthly-bazar`), so no category repeats a
+  service's picture; library grid in Figma now 96
+- [x] Production seeded from a session, not SEED_ON_START (owner's call, 2026-12-16): `migrate seed`
+  run locally with prod settings and `S3_PUBLIC_BASE_URL=https://pdohyfrrafxoxghcakzk.supabase.co/storage/v1/object/public/pao-prod-public`;
+  its 79 objects (54 catalog icons, 25 artwork) uploaded to Supabase `pao-prod-public` (now a
+  public bucket) and its rows applied to Neon in one transaction (catalog 0009, 8 categories,
+  10 services, 36 sub-services, 5 new prices, 25 artwork slots, version 3, seed_state with the
+  `0520682` fingerprint, so a SEED_ON_START deploy of that tree skips). Rehearsed on Neon branch
+  `seed-rehearsal-2026-12-16`; backup branch `backup-before-seed-2026-12-16`. Owner: set Render's
+  `S3_PUBLIC_BASE_URL` to the value above so admin uploads get readable URLs too
+
+QA fixes from `QA-testing/` (2026-12-17, 149 failed rows; UAT improvements wait for the owner):
+- [x] 1 Critical/High: super_admin role fixed (409), no self-deactivation or losing the last active
+  super admin (409), SVG with script or event handlers refused (422), `serviceId` on recent bookings
+  (provider detail crash), impossible delivery-window time gives 422 not 500 (window times are methods
+  so model validation never parses them)
+- [x] 2 API: responses omit absent fields instead of sending null (the contract has no nullable field);
+  404/422 documented on every operation with an ID in its path; ALREADY_DECIDED and CALL_NOT_ALLOWED in
+  the error enum; unknown provider gives 404 on ledger, reviews and verification decisions; unknown
+  booking gives 404 on review; a review sent the moment a job completes is accepted (Rating asks Booking
+  before the event arrives); level filter 0–2; past campaign send time, a Level 2 pass without a
+  checklist and an already-expired licence give 422; racing refreshes of one token rotate once
+  (Redis compare-and-set); reverse lookup falls back to the nearest area within 1.5 km.
+  Left for the owner: APIC-0048 needs a Dhaka launch-area polygon (D5) in the settings
+- [x] 3 Admin web: denied screens read "No access" with a way home; a link with a malformed ID shows
+  "Not found" without calling the API (providers, customers, bookings, orders, complaints, verification
+  review, ledger); API 403/404 failures get those headings in every app; a search that finds nothing
+  says so (verification, illustrations); search boxes are cut to the API's limit (80, phone 20) so long
+  text searches instead of failing. Checked, no change: audit actor ID and both bad date ranges are
+  already refused with a message (now under test); WLST-0114 is by design (the list opens on
+  "Pending", "Any" shows every status); WADM-0015 was the batch-1 provider crash
+- [ ] 4 Design defects (Figma first where layout changes). Done: Bangla digits everywhere (every int ARB
+  placeholder formats with the locale, ratings `formatRating`, Bangla AM/PM), "1 customer" plural, admin
+  language saved across reloads (`savedLocale`), earnings job list reloads with the period, duplicate
+  licence type names refused (422), A14 "Pending · n", A02 five KPIs in one row at 1280, code field's
+  screen-reader name. No change: DSN-0008/9/10 are tour fixture numbers, DSN-0013 fixed by the new
+  tile art, DSN-0014 is the owner's tagline, DSN-0016/0017 fixed in batches 1 and 3, icons
+  (DSN-0001/2/3/23) by the production seed. Left: empty-state art on dark (DSN-0011/12/07, Figma
+  first), DSN-0006 Default chip, DSN-0011/12/07 empty-state and offline art cut out to transparent (owner chose "Remove background"; Figma 231:58), seed rows record the real file type; DSN-0021 order rows show the pattern and drop empty parts; DSN-0030 queue time fits one line; A03/A10/A15/A16/A20 Figma-matching done 2026-12-18 (see below)
+
+Owner request 2026-12-18 (new APIs where the Figma frames needed them, 100% tests, e2e):
+- [x] A03/A12 licence types: issuer, asks number / asks expiry, services that use them, on/off
+  switch in the table (`catalog/0011`, `verification/0005`); partner form hides what a type does not ask
+- [x] A05 section cards name their assigned reviewers; Partners/Customers switch (agent branch, merged)
+- [x] A15 card size per tile (`catalog/0012`), Reset and Publish order under the preview
+- [x] A16 campaigns: up to 5 areas, `{first_name}` `{months_since_last}` `{area}`, live "≈ N match"
+  and "What X sees in Inbox" preview, drafts that reopen, change and delete (`notification/0003`,
+  `POST preview`, `PUT`/`DELETE /v1/admin/campaigns/{id}`); `CampaignJourney` e2e
+- [x] A20 Catalog and Library tabs with a level filter
+- [x] A10 scheduled orders as a table; A01 menu adds Photo review, renames Activities and Inbox & offers
+  (Insights kept so no section is lost)
+- [x] DSN-0006: the Default chip sits beside the address label (C24 as in Figma)
+- [x] Licence reminder days chosen by the admin (owner 2026-12-19): A12 "Renewal reminders" card
+  (Figma 232:913), settings `verification.licence_reminder_days` / `..._expired_repeat_days`
+  (`admin/0007`), ADR-0050 amended
+- [x] Partner Jobs screen (M23) shows new requests (owner report 2026-12-21): a "New requests" tab
+  comes first and opens by default, a request opens its accept/reject page and the list reloads on
+  return; before, requests showed only under Home
+- [x] PR #17 QA (owner 2026-12-21): a campaign segment skipped suspended customers only for "all" and
+  "one", now for segments too; a licence type that stops asking for an end date no longer
+  lapses or reminds partners who gave one earlier
+- [ ] Production: rehearsed the six migrations (verification 5, catalog 10-12, notification 3,
+  admin 7) on Neon branch `migrate-rehearsal-2026-12-18` (owner: delete it 2026-12-19 10:45 Dhaka);
+  apply to production once all code is done and CI is green, then the owner deploys Render
+
+Owner request 2026-12-17:
+- [x] Splash: the PAO letters pop again after a short rest while a slow load runs (reduced motion stays still)
+- [x] Splash per app in its icon's colours, the skyline option dropped: customer cream PAO on blue, partner
+  blue PAO + "Partner" on the owner's Ground cream `#F4F1EA` (also the partner icon's cream); native splash
+  (`splash.sh`) and Flutter `PaoSplash.customer`/`.partner` match, pop loop and loading line on both
+- [x] Home bento (C07 and M15, owner approved): bigger plate-less art, white cards, rows 184/96/112,
+  bold title with a line under it, filled "All" tile (`pao_ui` `bento*.dart`); 96 service paintings and
+  the 7 partner tiles re-exported at full quality from Figma (new Figma AI art for every partner tile)
+- [x] Tile text from the API, so a change needs no app update: `catalog/0010_home_tile_text.sql` adds the
+  admin's own title and line (both languages, seeded for the partner home); A15/A15b edit them in the
+  "Tile text" dialog (Figma A15c); customer tiles fall back to the service name and its sub-services,
+  partner Earnings and Job requests to their live counts
+- [x] Production seed run from the session (before merge): 61 new images in Supabase, Neon catalog and
+  partner tile art updated; the tile-text migration goes live with the Render deploy after merge
+- [x] Partner app icon (owner picked option B, Figma Logo page): blue PAO on cream with a "PARTNER"
+  ribbon replaces the orange wrench badge; `design/brand/app-icons/partner/make.sh`, cream adaptive background
+
 Owner request 2026-12-15, admin payments A19 (ADR-0055):
 - [x] Search by merchant phone (newest first), year filter (Dhaka), merchant name and phone shown
 - [x] Each payment split FIFO over the merchant's commissions by service (`billing/0002_payment_parts.sql`);
@@ -155,6 +257,13 @@ None.
 
 ## Log
 
+- 2026-12-21 Fix: partner Jobs screen lists new requests (`JobsTab.requests`, `tab=requests` on
+  `GET /v1/provider/jobs`, which the API already served for Home).
+- 2026-12-15 Fix: service pictures in production (ADR-0056). Production showed line icons and
+  the wrench because the API only migrated: nothing seeded the paintings or artwork. The seed now
+  stores its paintings in the public bucket as catalog icons, and the API seeds at start when
+  the seed files changed (`SEED_ON_START`), keeping admin edits. The local S3 stand-in now
+  speaks HTTP/1.1 and decodes streaming uploads, so every storage test passes locally.
 - 2026-11-26 P28 Design polish & handover: screen tours in all three apps
   (`test/tour/`) check every main screen in light/dark × en/bn on every test run and write
   `docs/screenshots/` (124 images) with `--update-goldens`. Fixes found by the tours: chips

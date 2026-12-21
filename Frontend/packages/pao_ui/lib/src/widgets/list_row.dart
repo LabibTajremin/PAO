@@ -8,6 +8,7 @@ class PaoListRow extends StatelessWidget {
   const PaoListRow({
     required this.title,
     this.subtitle,
+    this.badge,
     this.leading,
     this.trailing,
     this.onTap,
@@ -19,6 +20,10 @@ class PaoListRow extends StatelessWidget {
 
   /// Secondary text.
   final String? subtitle;
+
+  /// Small label beside the title, so it never takes width from the
+  /// subtitle (a long address would otherwise wrap into short lines).
+  final Widget? badge;
 
   /// Widget before the text, e.g. an icon tile.
   final Widget? leading;
@@ -56,7 +61,16 @@ class PaoListRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: text.titleSmall),
+                    if (badge == null)
+                      Text(title, style: text.titleSmall)
+                    else
+                      Row(
+                        children: [
+                          Flexible(child: Text(title, style: text.titleSmall)),
+                          const SizedBox(width: PaoSpace.sm),
+                          badge!,
+                        ],
+                      ),
                     if (subtitle != null)
                       Text(subtitle!, style: text.bodySmall),
                   ],

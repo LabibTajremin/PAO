@@ -205,6 +205,30 @@ abstract class PaoL10n {
   /// **'You do not have access to this screen.'**
   String get accessDenied;
 
+  /// Heading when a role may not open a screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No access'**
+  String get accessDeniedTitle;
+
+  /// Heading when a record does not exist or its link is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get notFoundTitle;
+
+  /// Explains a not-found state.
+  ///
+  /// In en, this message translates to:
+  /// **'This record does not exist, or the link is wrong.'**
+  String get notFoundBody;
+
+  /// Leaves a dead-end state for the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get actionBackHome;
+
   /// C63 title.
   ///
   /// In en, this message translates to:

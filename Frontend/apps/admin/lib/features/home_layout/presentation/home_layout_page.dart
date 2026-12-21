@@ -38,15 +38,6 @@ class HomeLayoutPage extends StatelessWidget {
         return ConsolePage(
           title: context.t.homeLayoutTitle,
           subtitle: context.t.homeLayoutSubtitle,
-          actions: [
-            PaoButton(
-              label: context.common.actionSave,
-              icon: Icons.check,
-              expand: false,
-              loading: state.saving,
-              onPressed: state.dirty ? () => _save(context, cubit) : null,
-            ),
-          ],
           child: Padding(
             padding: const EdgeInsets.all(PaoSpace.xxl),
             child: Column(
@@ -103,12 +94,5 @@ class HomeLayoutPage extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  Future<void> _save(BuildContext context, HomeLayoutCubit cubit) async {
-    final failure = await cubit.save();
-    if (failure == null && context.mounted) {
-      showDone(context, context.t.homeLayoutSaved);
-    }
   }
 }

@@ -1200,6 +1200,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
     get:
       operationId: listBookingCalls
       tags:
@@ -1221,6 +1223,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/calls/{callId}/answer:
     post:
       operationId: answerCustomerCall
@@ -1245,6 +1249,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/calls/{callId}/end:
     post:
       operationId: endCustomerCall
@@ -1267,6 +1273,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/bookings/{bookingId}/shopping-list:
     get:
       operationId: getBookingShoppingList
@@ -1289,6 +1297,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/customer/subscriptions:
     post:
       operationId: createSubscription
@@ -2271,6 +2281,8 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/ValidationFailed'
   /v1/provider/catering:
@@ -2381,6 +2393,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/verification:
     get:
       operationId: getVerificationStatus
@@ -3028,6 +3042,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
     get:
       operationId: listJobCalls
       tags:
@@ -3049,6 +3065,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/calls/{callId}/answer:
     post:
       operationId: answerProviderCall
@@ -3073,6 +3091,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/calls/{callId}/end:
     post:
       operationId: endProviderCall
@@ -3095,6 +3115,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/jobs/{bookingId}/shopping-list:
     get:
       operationId: getJobShoppingList
@@ -3117,6 +3139,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/provider/jobs/{bookingId}/shopping-receipt:
     put:
       operationId: saveShoppingReceipt
@@ -3453,6 +3477,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/verifications/{providerId}/licences/{serviceId}/approve:
     post:
       operationId: approveLicence
@@ -3478,6 +3504,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/verifications/{providerId}/licences/{serviceId}/reject:
     post:
       operationId: rejectLicence
@@ -3535,6 +3563,8 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/menu-photos/{photoId}/approve:
     post:
       operationId: approveMenuPhoto
@@ -3559,6 +3589,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/menu-photos/{photoId}/reject:
     post:
       operationId: rejectMenuPhoto
@@ -3596,7 +3628,7 @@ paths:
       operationId: listCampaigns
       tags:
         - Admin campaigns
-      summary: The newest 50 campaigns, scheduled and sent
+      summary: The newest 50 campaigns, drafts, scheduled and sent
       x-permission: campaign:manage
       responses:
         '200':
@@ -3614,7 +3646,7 @@ paths:
       tags:
         - Admin campaigns
       summary: Schedule an offer or message to one customer, a segment or everyone
-      description: '`{first_name}` in the title or body becomes each customer''s first name. Each offer gets its own single-use code. The worker sends it within a minute of `sendAt`.'
+      description: '`{first_name}`, `{months_since_last}` and `{area}` in the title or body become each customer''s own, from their latest booking. Each offer gets its own single-use code. The worker sends it within a minute of `sendAt`; with `draft` it waits until saved without it.'
       x-permission: campaign:manage
       requestBody:
         required: true
@@ -3635,6 +3667,85 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/campaigns/preview:
+    post:
+      operationId: previewCampaign
+      tags:
+        - Admin campaigns
+      summary: How many customers a campaign would reach, and the first one's copy
+      description: Uses the same audience and placeholders as sending. Nothing is saved.
+      x-permission: campaign:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignPreview'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /v1/admin/campaigns/{campaignId}:
+    put:
+      operationId: updateCampaign
+      tags:
+        - Admin campaigns
+      summary: Rewrite a draft, or a campaign still waiting for its time
+      description: CAMPAIGN_SENT once it has gone out or its send time has come.
+      x-permission: campaign:manage
+      parameters:
+        - $ref: '#/components/parameters/CampaignId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+    delete:
+      operationId: deleteCampaign
+      tags:
+        - Admin campaigns
+      summary: Delete a draft, or a campaign still waiting for its time
+      x-permission: campaign:manage
+      parameters:
+        - $ref: '#/components/parameters/CampaignId'
+      responses:
+        '204':
+          description: Deleted
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /v1/admin/home/layout/{app}:
     parameters:
       - name: app
@@ -4005,6 +4116,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /v1/admin/catalog/icons:
     get:
       operationId: listIconLibrary
@@ -4499,7 +4612,7 @@ paths:
           description: Verification level.
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Level'
         - name: flagged
           in: query
           description: Only providers flagged for review.
@@ -5121,7 +5234,7 @@ paths:
       operationId: updateAdminUser
       tags:
         - Admin settings
-      summary: Change roles or deactivate (revokes sessions)
+      summary: Change roles or deactivate (revokes sessions); an admin cannot deactivate themself and the last active super admin stays (409)
       x-permission: admin_user:manage
       parameters:
         - $ref: '#/components/parameters/AdminUserId'
@@ -5171,7 +5284,7 @@ paths:
       operationId: updateRole
       tags:
         - Admin settings
-      summary: Replace a role's permissions and screens (bumps rbac:version)
+      summary: Replace a role's permissions and screens (bumps rbac:version); super_admin is fixed (409)
       x-permission: role:manage
       parameters:
         - $ref: '#/components/parameters/RolePath'
@@ -5194,6 +5307,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
   /v1/admin/billing/payments:
@@ -5364,6 +5479,8 @@ paths:
           $ref: '#/components/responses/Unauthenticated'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/ValidationFailed'
 components:
@@ -5719,6 +5836,13 @@ components:
       schema:
         type: string
         format: uuid
+    CampaignId:
+      name: campaignId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     BannerId:
       name: bannerId
       in: path
@@ -5913,6 +6037,8 @@ components:
         - DELIVERY_CUTOFF_PASSED
         - PAYMENT_NOT_PENDING
         - OUT_OF_SECTION
+        - ALREADY_DECIDED
+        - CALL_NOT_ALLOWED
     Money:
       type: integer
       format: int64
@@ -8658,6 +8784,7 @@ components:
             - string
             - geojson
             - tagline
+            - days
         description:
           type: string
         updatedAt:
@@ -9302,9 +9429,15 @@ components:
             - large
             - medium
             - small
-          description: Places 1–2 large, 3–4 medium, 5–7 small.
+          description: 'The admin''s pinned size, else by place: 1–2 large, 3–4 medium, 5–7 small.'
         badge:
           $ref: '#/components/schemas/HomeBadge'
+        title:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's title, 1–40 characters; absent keeps what the app derives.
+        subtitle:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's line under the title, 1–60 characters; absent keeps what the app derives.
     HomeLayout:
       type: object
       required:
@@ -9800,6 +9933,8 @@ components:
         - serviceName
         - requirement
         - licenceName
+        - asksNumber
+        - asksExpiry
         - status
         - expired
         - mediaIds
@@ -9813,6 +9948,12 @@ components:
           $ref: '#/components/schemas/LicenceRequirement'
         licenceName:
           $ref: '#/components/schemas/LocalizedText'
+        asksNumber:
+          type: boolean
+          description: Whether the partner types the number.
+        asksExpiry:
+          type: boolean
+          description: Whether the partner types the last valid day; without one the licence never expires.
         status:
           $ref: '#/components/schemas/LicenceStatus'
         expired:
@@ -9843,8 +9984,6 @@ components:
     LicenceInput:
       type: object
       required:
-        - number
-        - expiresOn
         - mediaIds
       properties:
         number:
@@ -9852,10 +9991,11 @@ components:
           minLength: 1
           maxLength: 40
           example: DK0123456L00001
+          description: Needed when the licence type asks for it; ignored otherwise.
         expiresOn:
           type: string
           format: date
-          description: The last day the licence is valid.
+          description: The last day the licence is valid; needed when the type asks for it, ignored otherwise.
         mediaIds:
           type: array
           minItems: 1
@@ -10190,12 +10330,30 @@ components:
         generatedAt:
           type: string
           format: date-time
+    LicenceTypeUse:
+      type: object
+      description: A service that asks for the licence type.
+      required:
+        - serviceId
+        - name
+        - requirement
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        requirement:
+          $ref: '#/components/schemas/LicenceRequirement'
     LicenceType:
       type: object
       required:
         - id
         - name
         - active
+        - asksNumber
+        - asksExpiry
+        - usedBy
       properties:
         id:
           type: string
@@ -10204,6 +10362,18 @@ components:
           $ref: '#/components/schemas/LocalizedText'
         active:
           type: boolean
+        issuedBy:
+          $ref: '#/components/schemas/LocalizedText'
+          description: Absent when unknown.
+        asksNumber:
+          type: boolean
+        asksExpiry:
+          type: boolean
+        usedBy:
+          type: array
+          items:
+            $ref: '#/components/schemas/LicenceTypeUse'
+          description: Services that ask for it, by English name.
     LicenceTypeList:
       type: object
       required:
@@ -10223,6 +10393,15 @@ components:
         active:
           type: boolean
           description: Whether services may ask for it; true when absent.
+        issuedBy:
+          $ref: '#/components/schemas/LocalizedText'
+          description: Who issues it, e.g. BRTA; 1-80 characters in each language.
+        asksNumber:
+          type: boolean
+          description: Whether partners type its number; true when absent.
+        asksExpiry:
+          type: boolean
+          description: Whether partners type its last valid day; true when absent.
     AdminMenuPhoto:
       type: object
       required:
@@ -10312,10 +10491,14 @@ components:
           type: string
           format: uuid
           description: 'Segment: booked this service.'
-        area:
-          type: string
-          maxLength: 80
-          description: 'Segment: booked in an area containing this text.'
+        areas:
+          type: array
+          maxItems: 5
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+          description: 'Segment: booked in an area containing any of these texts.'
         idleDays:
           type: integer
           minimum: 1
@@ -10328,6 +10511,10 @@ components:
           type: string
           format: date-time
           description: Absent sends at once.
+        draft:
+          type: boolean
+          default: false
+          description: Keep it unsent until saved without this.
     Campaign:
       type: object
       required:
@@ -10345,6 +10532,7 @@ components:
         status:
           type: string
           enum:
+            - draft
             - scheduled
             - sent
         recipients:
@@ -10364,11 +10552,46 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Campaign'
+    CampaignSample:
+      type: object
+      required:
+        - name
+        - title
+        - body
+      properties:
+        name:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+        code:
+          type: string
+          description: A code like the customer's own; offers only.
+        expiresAt:
+          type: string
+          format: date-time
+    CampaignPreview:
+      type: object
+      required:
+        - matches
+      properties:
+        matches:
+          type: integer
+          description: Customers the audience selects now.
+        sample:
+          $ref: '#/components/schemas/CampaignSample'
     HomeApp:
       type: string
       enum:
         - customer
         - partner
+    HomeTileSize:
+      type: string
+      enum:
+        - large
+        - medium
+        - small
     HomeLayoutItem:
       type: object
       required:
@@ -10384,6 +10607,15 @@ components:
           type: boolean
         badge:
           $ref: '#/components/schemas/HomeBadge'
+        title:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's title, 1–40 characters; absent keeps what the app derives.
+        subtitle:
+          $ref: '#/components/schemas/LocalizedText'
+          description: The admin's line under the title, 1–60 characters; absent keeps what the app derives.
+        size:
+          $ref: '#/components/schemas/HomeTileSize'
+          description: The card size the admin pinned; absent sizes the tile by its place.
     HomeLayoutInput:
       type: object
       required:
@@ -10545,12 +10777,25 @@ components:
           minLength: 4
           maxLength: 1092268
           description: The file, base64.
+    SectionReviewer:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: The admin's name, or email when unnamed.
     VerificationSection:
       type: object
       required:
         - itemType
         - pending
         - unclaimed
+        - reviewers
       properties:
         itemType:
           $ref: '#/components/schemas/ItemType'
@@ -10563,6 +10808,11 @@ components:
         oldestSubmittedAt:
           type: string
           format: date-time
+        reviewers:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionReviewer'
+          description: Admins whose roles open this section but not every section, by name; empty means unassigned.
     VerificationSections:
       type: object
       required:

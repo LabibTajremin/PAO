@@ -50,7 +50,8 @@
     "description": "Resend countdown",
     "placeholders": {
       "seconds": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -1795,7 +1796,8 @@
     "description": "Duty length; n is the count in local digits",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "n": {
         "type": "String"
@@ -1807,7 +1809,8 @@
     "description": "Duty length; n is the count in local digits",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "n": {
         "type": "String"
@@ -1883,7 +1886,8 @@
     "description": "Completed jobs; n is the count in local digits",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "n": {
         "type": "String"
@@ -1941,7 +1945,8 @@
     "description": "Experience; n is the count in local digits",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "n": {
         "type": "String"
@@ -1970,7 +1975,8 @@
     "description": "Number of ratings; n is the count in local digits",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "n": {
         "type": "String"
@@ -2267,7 +2273,8 @@
     "description": "Inbox (item 18, C75)",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },

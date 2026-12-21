@@ -26,8 +26,8 @@ public sealed class InviteAdminUserHandler(Services.AdminUsers admins, IMapper m
         mapper.Map<InvitedAdmin, AdminUserInvitedView>(await admins.Create(request.Email, request.Name, request.Roles, cancellationToken));
 }
 
-/// <summary>Changes an admin's roles and/or active flag; null fields stay as they are.</summary>
-public sealed record UpdateAdminUserCommand(Guid AdminId, IReadOnlyList<string>? Roles, bool? Active) : ICommand<AdminUserView>;
+/// <summary>Changes an admin's roles and/or active flag; null fields stay as they are. `ActorId` is the admin making the change.</summary>
+public sealed record UpdateAdminUserCommand(Guid AdminId, IReadOnlyList<string>? Roles, bool? Active, Guid ActorId) : ICommand<AdminUserView>;
 
 /// <summary>Validates <see cref="UpdateAdminUserCommand"/>.</summary>
 public sealed class UpdateAdminUserValidator : AbstractValidator<UpdateAdminUserCommand>
@@ -48,6 +48,7 @@ public sealed class UpdateAdminUserHandler(IIdentityRepository repository, Sessi
         }
         var current = await repository.AdminById(request.AdminId, cancellationToken);
         var admin = current with { Roles = request.Roles ?? current.Roles, Active = request.Active ?? current.Active };
+        await KeepASuperAdmin(request.ActorId, current, admin, cancellationToken);
         if (request.Roles is not null)
         {
             await repository.SetRoles(admin.Id, admin.Roles, cancellationToken);
@@ -56,6 +57,26 @@ public sealed class UpdateAdminUserHandler(IIdentityRepository repository, Sessi
         await sessions.RevokeAll(admin.Id);
         return mapper.Map<AdminRecord, AdminUserView>(admin);
     }
+
+    // A deactivated or demoted last super admin would leave nobody able to manage admins or roles.
+    private async Task KeepASuperAdmin(Guid actorId, AdminRecord before, AdminRecord after, CancellationToken cancellationToken)
+    {
+        if (after.Id == actorId && before.Active && !after.Active)
+        {
+            throw new DomainException(IdentityReasons.SelfDeactivation);
+        }
+        if (!IsActiveSuperAdmin(before) || IsActiveSuperAdmin(after))
+        {
+            return;
+        }
+        var admins = await repository.ListAdmins(cancellationToken);
+        if (!admins.Any(a => a.Id != after.Id && IsActiveSuperAdmin(a)))
+        {
+            throw new DomainException(IdentityReasons.LastSuperAdmin);
+        }
+    }
+
+    private static bool IsActiveSuperAdmin(AdminRecord admin) => admin.Active && admin.Roles.Contains(Roles.SuperAdmin);
 }
 
 /// <summary>Creates a seed file's demo admin once, with a known password (`migrate seed`, dev and staging).</summary>

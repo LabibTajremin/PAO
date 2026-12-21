@@ -1,0 +1,3 @@
+# backend-spec.log: 2 matching lines; last 25 and every failure line (max 40)
+gen-spec: bundle up to date
+migrate bundle: up to date

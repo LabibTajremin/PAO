@@ -1,0 +1,5 @@
+__pycache__/
+# Raw logs stay local: they can hold test tokens that gitleaks flags.
+evidence/logs/*.log
+evidence/api/*.log
+raw/

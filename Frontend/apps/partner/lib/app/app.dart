@@ -102,6 +102,7 @@ class _PaoAppState extends State<PaoApp> {
         builder: (_, child) => PaoMotionScope(
           lowEnd: widget.lowEnd,
           child: PaoOpening(
+            splash: PaoSplash.partner,
             ready: widget.ready,
             child: LookScope(
               look: widget.services.look.look,

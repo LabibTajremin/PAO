@@ -11,11 +11,15 @@ namespace PAO.Core.Areas.Identity.Repositories;
 public sealed class RedisSessionStore(IConnectionMultiplexer redis, RedisKeys keys) : ISessionStore
 {
     /// <inheritdoc />
-    public async Task Save(Family family, TimeSpan ttl)
+    public async Task<bool> Save(Family family, TimeSpan ttl, string? replacing = null)
     {
         var familyKey = FamilyKey(family.Id);
         var accountKey = AccountKey(family.AccountId);
         var transaction = redis.GetDatabase().CreateTransaction();
+        if (replacing is not null)
+        {
+            transaction.AddCondition(Condition.HashEqual(familyKey, "hash", replacing));
+        }
         _ = transaction.HashSetAsync(familyKey,
         [
             new("account", family.AccountId.ToString()),
@@ -27,7 +31,7 @@ public sealed class RedisSessionStore(IConnectionMultiplexer redis, RedisKeys ke
         _ = transaction.KeyExpireAsync(familyKey, ttl);
         _ = transaction.SetAddAsync(accountKey, family.Id.ToString());
         _ = transaction.KeyExpireAsync(accountKey, ttl);
-        await transaction.ExecuteAsync();
+        return await transaction.ExecuteAsync();
     }
 
     /// <inheritdoc />

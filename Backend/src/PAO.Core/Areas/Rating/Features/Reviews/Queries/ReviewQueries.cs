@@ -1,8 +1,10 @@
 using FluentValidation;
+using PAO.Core.Areas.Merchant.Services.Shared;
 using PAO.Core.Areas.Rating.Repositories;
 using PAO.Infrastructure.Http;
 using PAO.Lib.Areas.Merchant;
 using PAO.Lib.Areas.Rating;
+using PAO.Lib.Errors;
 using PAO.Lib.Mapping;
 using PAO.Lib.Mediator;
 
@@ -29,11 +31,15 @@ public sealed class GetMyRatingValidator : AbstractValidator<GetMyRating>
 }
 
 /// <summary>Answers <see cref="ListProviderReviews"/>; one look-ahead row tells whether another page follows.</summary>
-public sealed class ListProviderReviewsHandler(RatingRepository repository, IMapper mapper) : IRequestHandler<ListProviderReviews, ReviewListView>
+public sealed class ListProviderReviewsHandler(RatingRepository repository, IMerchantSharedService merchants, IMapper mapper) : IRequestHandler<ListProviderReviews, ReviewListView>
 {
     /// <inheritdoc />
     public async Task<ReviewListView> Handle(ListProviderReviews request, CancellationToken cancellationToken)
     {
+        if (!(await merchants.GetMerchants([request.ProviderId], cancellationToken)).ContainsKey(request.ProviderId))
+        {
+            throw new DomainException(RatingReasons.NotFound);
+        }
         var cursor = Cursor.Decode(request.Cursor);
         var size = Cursor.PageSize(request.Limit);
         DateTimeOffset? at = cursor is null ? null : DateTimeOffset.Parse(cursor.CreatedAt, System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime();

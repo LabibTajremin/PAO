@@ -79,8 +79,14 @@ tools/brand/preview.sh
 The scripts need ImageMagick and `rsvg-convert` (`apt install imagemagick librsvg2-bin`).
 `preview.sh` redraws the pictures on this page from the generated files.
 
-The partner app's icon has an orange wrench badge so the two apps can't be mixed up on a phone.
-Its badge sources are in `design/brand/app-icons/partner/`.
+The partner app's icon reverses the customer one: blue PAO on the app's cream (the owner's Ground,
+`#F4F1EA`) with a blue "PARTNER" ribbon, so the two apps can't be mixed up on a phone.
+`design/brand/app-icons/partner/make.sh` writes its sources; run it before `app-icons.sh`.
+
+Each app opens in its icon's colours, the same in light and dark mode: the customer app shows the
+cream PAO on royal blue, the partner app the blue PAO and "Partner" on Ground. The letters pop
+again every few seconds while the app loads, over a thin loading line. `splash.sh` writes the
+native splash and `tools/brand/opening_layers.py` the matching Flutter layers (`PaoSplash`).
 
 ### Customer (PAO)
 

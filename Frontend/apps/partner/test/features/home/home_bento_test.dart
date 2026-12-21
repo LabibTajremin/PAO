@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pao_partner/features/earnings/presentation/earnings_page.dart';
 import 'package:pao_partner/features/home/presentation/active_job_banner.dart';
 import 'package:pao_partner/features/profile/presentation/profile_page.dart';
+import 'package:pao_ui/pao_ui.dart';
 
 import '../../support/harness.dart';
 import '../job/job_fixtures.dart';
@@ -58,7 +59,15 @@ void main() {
         },
       },
       {'key': 'wallet', 'size': 'medium'},
+      {
+        'key': 'schedule',
+        'size': 'medium',
+        'title': {'en': 'My hours', 'bn': 'আমার সময়'},
+        'subtitle': {'en': 'Pick your days', 'bn': 'দিন বাছুন'},
+      },
     ]);
+    expect(find.text('My hours'), findsOneWidget);
+    expect(find.text('Pick your days'), findsOneWidget);
     expect(find.byType(ActiveJobBanner), findsOneWidget);
     expect(find.text('NEW'), findsOneWidget);
     expect(find.text('Ask us'), findsOneWidget);
@@ -75,5 +84,18 @@ void main() {
     await tester.tap(find.byType(ActiveJobBanner));
     await h.settle(tester);
     expect(find.byType(ActiveJobBanner), findsNothing);
+  });
+  testWidgets('a size the admin pinned draws without an app update', (
+    tester,
+  ) async {
+    await _home(tester, [
+      {'key': 'earnings', 'size': 'small'},
+      {'key': 'jobs', 'size': 'large'},
+    ]);
+    final bento = tester.widget<PaoBento>(find.byType(PaoBento));
+    expect(bento.tiles.map((t) => t.size), [
+      PaoBentoSize.small,
+      PaoBentoSize.large,
+    ]);
   });
 }

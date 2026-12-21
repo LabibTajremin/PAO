@@ -1,34 +1,34 @@
 #!/usr/bin/env bash
-# Writes the native splash of both apps: the cream PAO wordmark centred on solid royal blue
-# (#1E3FAE) in light and dark mode alike, on Android (before and since Android 12) and iOS.
-# The owner picked this "Option A" splash in Figma (07-redesign-2026-12.md).
-# The first Flutter frame shows the same colour, so the hand-over doesn't flash.
+# Writes the native splash of both apps in the colours of each app icon, the same in light and
+# dark mode, on Android (before and since Android 12) and iOS: the customer app shows the cream
+# PAO wordmark on royal blue (#1E3FAE), the partner app the blue wordmark and "Partner" on cream
+# (the owner's Ground, #F4F1EA), as in Figma C01 and M01 (owner choice 2026-12-17).
+# The first Flutter frame (PaoSplash.customer / .partner) is the same, so the hand-over doesn't flash.
 #   tools/brand/splash.sh
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 svg="$root/design/brand/svg"
-light_bg='#1E3FAE' dark_bg='#1E3FAE'
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 # The light tile is royal blue with cream letters, so on the blue background only the
 # wordmark shows, at 63% of the tile's width. The Flutter opening draws the same tile
 # (PaoSplash.tile), so the hand-over doesn't move. Dark mode shows the same blue splash.
-rsvg-convert -w 1024 -h 1024 "$svg/logo-tile-light.svg" -o "$tmp/light.png"
-cp "$tmp/light.png" "$tmp/dark.png"
+rsvg-convert -w 1024 -h 1024 "$svg/logo-tile-light.svg" -o "$tmp/customer.png"
+# Written by opening_layers.py from the partner opening layers.
+rsvg-convert -w 1024 -h 1024 "$svg/splash-partner.svg" -o "$tmp/partner.png"
 
 # Tile 240 dp everywhere (a 151 dp wide wordmark); on Android 12+ it sits in a 288 dp
 # icon whose middle 192 dp circle is visible, and the wordmark fits inside that circle.
 densities=(mdpi:1 hdpi:1.5 xhdpi:2 xxhdpi:3 xxxhdpi:4)
 
-android() {
-  local res="$1/android/app/src/main/res" d name scale tile icon pad mode src
+android() { # app folder, splash png, background colour
+  local res="$1/android/app/src/main/res" src="$2" bg="$3" d name scale tile icon pad mode
   for d in "${densities[@]}"; do
     IFS=: read -r name scale <<<"$d"
     tile=$(awk "BEGIN{print int(240*$scale)}")
     icon=$(awk "BEGIN{print int(288*$scale)}")
     pad=$(awk "BEGIN{print int(240*$scale)}")
     for mode in "" "-night"; do
-      src="$tmp/light.png"; [[ -n "$mode" ]] && src="$tmp/dark.png"
       mkdir -p "$res/drawable$mode-$name"
       convert "$src" -resize "${tile}x${tile}" "$res/drawable$mode-$name/splash_tile.png"
       convert "$src" -resize "${pad}x${pad}" -background none -gravity center \
@@ -48,7 +48,6 @@ android() {
 XML
   done
   for mode in "" "-night"; do
-    local bg=$light_bg; [[ -n "$mode" ]] && bg=$dark_bg
     mkdir -p "$res/values$mode" "$res/values$mode-v31"
     cat >"$res/values$mode/splash_colors.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
@@ -74,13 +73,14 @@ XML
   done
 }
 
-ios() {
-  local assets="$1/ios/Runner/Assets.xcassets" set color
+ios() { # app folder, splash png, background as "0xRR 0xGG 0xBB"
+  local assets="$1/ios/Runner/Assets.xcassets" src="$2" set color r g b
+  read -r r g b <<<"$3"
   set="$assets/LaunchImage.imageset"
   rm -f "$set"/*.png
   for s in 1 2 3; do
-    convert "$tmp/light.png" -resize "$((240 * s))x$((240 * s))" "$set/LaunchImage@${s}x.png"
-    convert "$tmp/dark.png" -resize "$((240 * s))x$((240 * s))" "$set/LaunchImageDark@${s}x.png"
+    convert "$src" -resize "$((240 * s))x$((240 * s))" "$set/LaunchImage@${s}x.png"
+    cp "$set/LaunchImage@${s}x.png" "$set/LaunchImageDark@${s}x.png"
   done
   mv "$set/LaunchImage@1x.png" "$set/LaunchImage.png"
   mv "$set/LaunchImageDark@1x.png" "$set/LaunchImageDark.png"
@@ -99,20 +99,21 @@ ios() {
 JSON
   color="$assets/LaunchBackground.colorset"
   mkdir -p "$color"
-  cat >"$color/Contents.json" <<'JSON'
+  cat >"$color/Contents.json" <<JSON
 {
   "colors" : [
-    { "color" : { "color-space" : "srgb", "components" : { "alpha" : "1.000", "red" : "0x1E", "green" : "0x3F", "blue" : "0xAE" } }, "idiom" : "universal" },
+    { "color" : { "color-space" : "srgb", "components" : { "alpha" : "1.000", "red" : "$r", "green" : "$g", "blue" : "$b" } }, "idiom" : "universal" },
     { "appearances" : [ { "appearance" : "luminosity", "value" : "dark" } ],
-      "color" : { "color-space" : "srgb", "components" : { "alpha" : "1.000", "red" : "0x1E", "green" : "0x3F", "blue" : "0xAE" } }, "idiom" : "universal" }
+      "color" : { "color-space" : "srgb", "components" : { "alpha" : "1.000", "red" : "$r", "green" : "$g", "blue" : "$b" } }, "idiom" : "universal" }
   ],
   "info" : { "author" : "xcode", "version" : 1 }
 }
 JSON
 }
 
-for app in customer partner; do
-  android "$root/Frontend/apps/$app"
-  ios "$root/Frontend/apps/$app"
-done
+android "$root/Frontend/apps/customer" "$tmp/customer.png" '#1E3FAE'
+ios "$root/Frontend/apps/customer" "$tmp/customer.png" '0x1E 0x3F 0xAE'
+android "$root/Frontend/apps/partner" "$tmp/partner.png" '#F4F1EA'
+ios "$root/Frontend/apps/partner" "$tmp/partner.png" '0xF4 0xF1 0xEA'
+
 echo "splash written"

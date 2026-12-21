@@ -31,7 +31,10 @@ class _LicenceTypeDialog extends StatefulWidget {
 
 class _LicenceTypeDialogState extends State<_LicenceTypeDialog> {
   late final _name = LocalizedInput(widget.type?.name);
+  late final _issuer = LocalizedInput(widget.type?.issuedBy);
   late bool _active = widget.type?.active ?? true;
+  late bool _asksNumber = widget.type?.asksNumber ?? true;
+  late bool _asksExpiry = widget.type?.asksExpiry ?? true;
   final _errors = FormErrors();
   var _busy = false;
   AppFailure? _failure;
@@ -39,17 +42,25 @@ class _LicenceTypeDialogState extends State<_LicenceTypeDialog> {
   @override
   void dispose() {
     _name.dispose();
+    _issuer.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
     _name.check(context.t, _errors);
+    _issuer.check(context.t, _errors, optional: true);
     if (!_errors.isEmpty) return setState(() {});
     setState(() => _busy = true);
     try {
       await widget.repo.saveLicenceType(
         widget.type?.id,
-        LicenceTypeInput(name: _name.value, active: _active),
+        LicenceTypeInput(
+          name: _name.value,
+          active: _active,
+          issuedBy: _issuer.isBlank ? null : _issuer.value,
+          asksNumber: _asksNumber,
+          asksExpiry: _asksExpiry,
+        ),
       );
       if (mounted) Navigator.pop(context, true);
     } on Object catch (e) {
@@ -69,15 +80,44 @@ class _LicenceTypeDialogState extends State<_LicenceTypeDialog> {
       onSave: _save,
       children: [
         LocalizedFields(input: _name, label: t.catalogName, errors: _errors),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(t.licenceTypeActive),
-          subtitle: Text(t.licenceTypeActiveHint),
-          value: _active,
-          onChanged: (v) => setState(() => _active = v),
+        LocalizedFields(
+          input: _issuer,
+          label: t.licenceTypeIssuedBy,
+          errors: _errors,
+        ),
+        _toggle(
+          t.licenceTypeAsksNumber,
+          t.licenceTypeAsksNumberHint,
+          _asksNumber,
+          (v) => _asksNumber = v,
+        ),
+        _toggle(
+          t.licenceTypeAsksExpiry,
+          t.licenceTypeAsksExpiryHint,
+          _asksExpiry,
+          (v) => _asksExpiry = v,
+        ),
+        _toggle(
+          t.licenceTypeActive,
+          t.licenceTypeActiveHint,
+          _active,
+          (v) => _active = v,
         ),
         if (_failure != null) FormError(context.failureText(_failure)!),
       ],
     );
   }
+
+  Widget _toggle(
+    String title,
+    String hint,
+    bool value,
+    ValueChanged<bool> set,
+  ) => SwitchListTile(
+    contentPadding: EdgeInsets.zero,
+    title: Text(title),
+    subtitle: Text(hint),
+    value: value,
+    onChanged: (v) => setState(() => set(v)),
+  );
 }

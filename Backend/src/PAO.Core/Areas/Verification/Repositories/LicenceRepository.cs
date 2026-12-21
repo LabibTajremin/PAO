@@ -30,15 +30,18 @@ public sealed class LicenceRepository(PaoDbContext db, IClock clock)
             WHERE provider_id = {providerId} AND service_id = {serviceId} AND status = {LicenceStatus.Pending}
             """, cancellationToken) > 0;
 
-    /// <summary>The last valid day of each partner's licence for the service, for those who have one.</summary>
-    public async Task<Dictionary<Guid, DateOnly>> ExpiryFor(Guid serviceId, IReadOnlyCollection<Guid> providerIds, CancellationToken cancellationToken) =>
+    /// <summary>
+    /// The last valid day of each partner's licence for the service, for those who have one;
+    /// null for a licence whose type keeps no end date.
+    /// </summary>
+    public async Task<Dictionary<Guid, DateOnly?>> ExpiryFor(Guid serviceId, IReadOnlyCollection<Guid> providerIds, CancellationToken cancellationToken) =>
         await db.Set<LicenceRecord>().AsNoTracking()
             .Where(l => l.ServiceId == serviceId && providerIds.Contains(l.ProviderId) && l.Status != LicenceStatus.Rejected)
             .ToDictionaryAsync(l => l.ProviderId, l => l.ExpiresOn, cancellationToken);
 
     /// <summary>Licences that end by `until`, the ones that may need a reminder.</summary>
     public Task<List<LicenceRecord>> EndingBy(DateOnly until, CancellationToken cancellationToken) =>
-        db.Set<LicenceRecord>().AsNoTracking().Where(l => l.ExpiresOn <= until).ToListAsync(cancellationToken);
+        db.Set<LicenceRecord>().AsNoTracking().Where(l => l.ExpiresOn != null && l.ExpiresOn <= until).ToListAsync(cancellationToken);
 
     /// <summary>Records the reminder sent for a licence.</summary>
     public Task MarkReminded(LicenceRecord l, int days, DateOnly on, CancellationToken cancellationToken) => db.Database.ExecuteSqlAsync($"""

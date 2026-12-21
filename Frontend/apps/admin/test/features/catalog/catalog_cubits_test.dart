@@ -35,7 +35,14 @@ class _Catalog implements CatalogRepository {
   @override
   Future<LicenceType> saveLicenceType(String? id, LicenceTypeInput input) =>
       _maybeFail(
-        () => LicenceType(id: id ?? 'l1', name: input.name, active: true),
+        () => LicenceType(
+          id: id ?? 'l1',
+          name: input.name,
+          active: true,
+          asksNumber: true,
+          asksExpiry: true,
+          usedBy: const [],
+        ),
       );
 
   @override

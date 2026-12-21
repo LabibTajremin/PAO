@@ -77,7 +77,7 @@ class _Facts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final rating = card.rating.toStringAsFixed(1);
+    final rating = context.rating(card.rating);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -39,13 +39,15 @@ trivy_run() {
 scan_trivy() {
   require_tool docker "https://docs.docker.com/get-docker/"
   local common=(--quiet --exit-code 1 --severity "HIGH,CRITICAL" --ignorefile /src/infra/security/trivyignore)
-  trivy_run fs "${common[@]}" --scanners vuln,secret,misconfig \
+  # The report is shown only on failure, so a red CI run names the finding to fix.
+  local report
+  report="$(trivy_run fs "${common[@]}" --scanners vuln,secret,misconfig \
     --skip-dirs /src/Frontend/.dart_tool --skip-dirs '/src/Frontend/apps/*/build' \
-    --skip-dirs '/src/Backend/**/bin' --skip-dirs '/src/Backend/**/obj' --skip-dirs /src/out /src >/dev/null ||
-    die "trivy found high or critical issues in the source tree (rerun without >/dev/null)"
+    --skip-dirs '/src/Backend/**/bin' --skip-dirs '/src/Backend/**/obj' --skip-dirs /src/out /src 2>&1)" ||
+    { printf '%s\n' "$report" >&2; die "trivy found high or critical issues in the source tree"; }
   if [[ -n "${PAO_SCAN_IMAGE:-}" ]]; then
-    trivy_run image "${common[@]}" --scanners vuln,secret "$PAO_SCAN_IMAGE" >/dev/null ||
-      die "trivy found high or critical issues in $PAO_SCAN_IMAGE"
+    report="$(trivy_run image "${common[@]}" --scanners vuln,secret "$PAO_SCAN_IMAGE" 2>&1)" ||
+      { printf '%s\n' "$report" >&2; die "trivy found high or critical issues in $PAO_SCAN_IMAGE"; }
   fi
 }
 

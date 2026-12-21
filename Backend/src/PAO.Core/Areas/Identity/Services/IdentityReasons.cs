@@ -46,6 +46,12 @@ public static class IdentityReasons
     public const string RoleInvalid = "identity.role_invalid";
     /// <summary>The `"identity.password_too_weak"` value.</summary>
     public const string PasswordTooWeak = "identity.password_too_weak";
+    /// <summary>The `"identity.role_locked"` value: super_admin's grants are fixed, so no edit can lock everyone out.</summary>
+    public const string RoleLocked = "identity.role_locked";
+    /// <summary>The `"identity.self_deactivation"` value.</summary>
+    public const string SelfDeactivation = "identity.self_deactivation";
+    /// <summary>The `"identity.last_super_admin"` value.</summary>
+    public const string LastSuperAdmin = "identity.last_super_admin";
 }
 
 /// <summary>Identity's reasons as API errors, with the codes and messages existing clients rely on.</summary>
@@ -75,5 +81,8 @@ public sealed class IdentityErrorMap : IErrorMap
         [IdentityReasons.EmailTaken] = new(409, "CONFLICT", "That email is already used."),
         [IdentityReasons.RoleInvalid] = new(422, "ROLE_INVALID", "Unknown role, permission or screen."),
         [IdentityReasons.PasswordTooWeak] = ApiErrors.Validation("field", "newPassword"),
+        [IdentityReasons.RoleLocked] = new(409, "CONFLICT", "The super admin role cannot be changed."),
+        [IdentityReasons.SelfDeactivation] = new(409, "CONFLICT", "You cannot deactivate your own account."),
+        [IdentityReasons.LastSuperAdmin] = new(409, "CONFLICT", "PAO needs at least one active super admin."),
     };
 }

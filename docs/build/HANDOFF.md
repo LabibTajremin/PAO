@@ -71,81 +71,84 @@ hands the baton back, and you continue.
 
 ## 4. Current state (every session rewrites this section)
 
-Updated 2026-12-09 by session 017puikxgNW46HBxi3ir8f73. Branch `claude/redesign-2026-12`,
-PR #13 into `main` (open, never merge).
+Updated 2026-12-19 by session 01HfuAeaZrB754W4xDetdyWx. Branch `claude/redesign-2026-12`.
+PRs #13–#16 are merged; PR #17 is open with the redesign, QA fixes 1–3, partner icon B, the
+per-app splash, the 2026-12-18 Figma-matching round (A03/A05/A10/A15/A16/A20), DSN-0006 and the
+admin-chosen licence reminder days. Six migrations are not on production yet (verification 5,
+catalog 10–12, notification 3, admin 7); they were rehearsed on Neon branch
+`migrate-rehearsal-2026-12-18`. The owner's order: finish the code, get CI green, then apply them
+to production from the session (Neon MCP `run_sql`, blocks from the bundle in order), then the
+owner deploys Render. Until that deploy, the deployed API's campaign endpoints fail (they read the
+old `area` column). No seed or Supabase upload is needed this round.
+The owner pastes the text below into the next session.
 
-**Two accounts may push to this branch at the same time.** Before every push:
-`git fetch origin claude/redesign-2026-12 && git merge --no-edit FETCH_HEAD`, then rerun
-`./pao lint dart` (and the backend tests if backend files came in). Never force-push.
-Claim a task here (session id, UTC time) and push the claim before you start it.
+You are continuing work on PAO, a home-services marketplace for Bangladesh.
+Repo: labibtajremin/pao. Backend .NET in `Backend/`, Flutter apps (customer, partner/merchant, admin) in `Frontend/`.
+Work on branch `claude/redesign-2026-12` (create it from main if missing).
 
-Relay paused by the owner (2026-12-08): session 017puikxgNW46HBxi3ir8f73 keeps working alone,
-pauses at its usage limit and resumes after the reset; no baton hand-offs until the owner says so.
-P29–P34 done and in review, plus the owner's illustration library (ADR-0052) and admin
-insights A18 (ADR-0054, `/insights`). Nothing is left in the redesign round; PR #13 waits for the owner.
+### Standing rules from the owner (always follow)
 
-### Done
-- P29 done.
-- P30 tasks 1–3: sign-in, onboarding, live selfie → NID front/back → details form.
-  `EditProfileCubit` keeps the old name/photo logic for C23.
-- P32 (started early at the owner's request):
-  - Task 1: customer home bento: `catalog.home_tiles`, `GET /v1/customer/home/layout`,
-    `PaoBento` in pao_ui (ADR-0046).
-  - Task 6: partner home bento (M15/M15b), the active-job banner, and 7 `partner.home.*` art slots.
-  - Tasks 2 and 7: admin A15/A15b at `/catalog/home-layout` (the "Home layout" button on the
-    catalog page). It has an app switch, drag order, a show-on-home switch, badges
-    (promo / most booked / new / own text) and a live preview.
-    Code: `Frontend/apps/admin/lib/features/home_layout/`.
-  - P30 task 6 / item 30: Figma component `ServiceArt` (page "Illustrations · premium",
-    187:362, 10 services) now on every service view in the three app pages; code
-    `PaoServiceArt` (pao_ui `assets/services/*.webp`, key aliases) drawn by
-    `PaoIconTile.service` unless the admin uploaded an icon; M08 illustrated card grid.
-  - Task 8 (session 01HfuAeaZrB754W4xDetdyWx, ADR-0047): sections, claim-next,
-    name/phone search, `verification:review:<section>` permissions, and the admin screen
-    (`apps/admin/lib/features/verification/presentation/section_strip.dart`).
-- Checks: backend CI green. Customer (176), partner and admin (183) tests green with
-  100% coverage. `./pao lint dart` clean.
+1. Reply to me in Bengali. Before starting any task, tell me roughly how long it will take and what it covers.
+2. Read `CLAUDE.md`, then `docs/build/PROGRESS.md`, before anything else.
+3. Any design change goes into Figma first, then code.
+   - Mock-ups file: `dKcZVXiiRfJCtRG7nzdsWY`
+   - Owner's redesign file: `ytbbSEIF1I6cZN0iWJVQsC`
+4. A task is done only when `./pao ci` passes, with 100% test coverage.
+   - Never weaken a gate: no skip, no deleting tests, no new coverage exclusions.
+   - Add tests for every new case, including production-like start-up cases.
+5. File size limits: C# ≤ 250 lines (tests ≤ 400), Dart ≤ 200 lines (tests ≤ 300). Methods ≤ 40 lines.
+6. Comments explain why, never what.
+7. Never commit secrets. Hand secrets to me only as files in the gitignored `out/`.
+8. Update `docs/build/PROGRESS.md` after each finished task, commit and push.
+   - Before a push: `git fetch origin claude/redesign-2026-12 && git merge --no-edit FETCH_HEAD`
+   - Never force-push. Never merge PRs; I merge them.
+9. Open a PR to main for finished work and watch its CI until green.
+10. Don't stop until a task is complete.
 
-### Next steps, in this order
-1. P30 task 4 + item 32 done (ADR-0048; CI e2e and Android builds green on a94f607).
-2. P32 task 3 (Activities, C18b) done in e432c2f: `serviceId` on BookingSummary, grouped
-   `PagedView` (`groupOf`), category chips on the past tab.
-3. P30 task 5 done: `success.booking.female` / `success.job.female` painted with Figma AI,
-   plated with `design/illustrations/plate.sh`; the apps pick them with `genderedSlot`.
-4. P32 done: Inbox C75 (customer `features/inbox/`), A16 (admin `features/campaigns/`),
-   backend `notification.inbox_*`, job `notification.send_campaigns` (ADR-0049).
-5. P31 done: backend, admin and customer by session 017puikxgNW46HBxi3ir8f73; partner (M31 list,
-   M09b form with on-device OCR `MlKitLicenceReader` in pao_core, home banner) by session
-   01HfuAeaZrB754W4xDetdyWx. CI fixed in 790bc02 (quoted description; tests know the licence job).
-6. **Now P33** (Bazar, Catering, menu photos + admin review; ADR-0051), then P34.
-   Backend done by session 01HfuAeaZrB754W4xDetdyWx: `booking.shopping_lists`,
-   `provider.caterer_profiles`, `provider.menu_photos`, the bazar-orders, shopping-receipt,
-   catering, menu-photos and caterers endpoints (`Backend/api/paths/bazar-catering.yaml`).
-   Customer done: C71 (`features/booking/presentation/bazar_*`, `shopping_list_card.dart`),
-   C72/C73 (`features/catering/`, routes `/services/:id/caterers`, `/caterers/:id`; the
-   service footer opens them for meal/guest scheduled-delivery services).
-   Integration tests need S3; without MinIO a tiny in-memory stand-in on 127.0.0.1:9000
-   is enough for the Bazar/cross-account tests (the artwork and upload-rule tests need real S3).
-   Partner done: M38/M39 (`features/catering/`, profile routes `catering`, `catering/photos`)
-   and the Bazar card and receipt on the live job (`features/bazar/`, job part `receipt`).
-   Next: admin A14 menu photo review, then docs and the P33 report.
+### Production
 
-### Needs the owner
-- Offer codes in the inbox are copied, but booking does not yet take a code (ADR-0049 point 6,
-  PRD C-21). Confirm whether the discount must apply at checkout and who pays it.
-- Partner tiles without their own screen go to the closest screen:
-  Schedule → orders, Training → profile/level. Confirm or name the right screens.
-- The bento screens and A15 were built from the written requirements, because this account
-  had no Figma access. Compare them with Figma M15/M15b/A15/A15b (node ids below) and adjust.
-- Figma, already designed: M15 (14:487), M15b (180:802), A15 (154:303), A15b (180:941),
-  A17 (180:1289). Tile art is in `design/illustrations/partner-home/`.
+| Part | Where |
+|---|---|
+| Database (Postgres) | Neon (not Supabase). `DATABASE_URL` on Render points to Neon. |
+| File storage | Supabase Storage only |
+| API | Render free plan, https://pao-1-zbl8.onrender.com |
+| Admin web | Vercel, project `pao-admin` |
 
-### Known failures
-- PR #13 CI on 38c1075/965d11d: `contract`, `dotnet`, `apps (customer)` failed. `dotnet` was the
-  goose-version test (identity now has 5 versions), fixed in 7ea42ec. Read the `contract` and
-  `apps (customer)` logs (`gh api repos/LabibTajremin/PAO/actions/jobs/<id>/logs`) first thing.
-- None known. The full `./pao ci` with e2e has not been run since P30 task 3; run it, or
-  read PR #13's CI.
+- OTP is the fixed code `123456` for now (`SMS_VERIFICATION_ENABLED=false`, `SMS_ADAPTER=console`). It must keep working.
+- Migrations, either way:
+  - Set `MIGRATE_ON_START=true` on Render and redeploy.
+  - Or run `Backend/database/changes/bundle/schema.sql` in Neon's SQL editor (database `pao`). It is idempotent.
+- Reference data (catalog, service paintings, artwork): set `SEED_ON_START=true` on Render (ADR-0056).
+  The API seeds at start only when `Backend/database/seed/` changed, and keeps admin edits.
+  `bundle/seed.sql` writes icon keys only, no paintings.
+- App releases:
+  - The "release apps" workflow publishes v1.0, v1.1, v1.2, … as GitHub Releases.
+  - It needs 4 `PAO_ANDROID_*` secrets.
+  - Each new APK installs over the previous one. The old 0.1.0-189 APK must be uninstalled once.
+
+### Done so far (merged)
+
+- Phases P29–P34.
+- Production start-up tests.
+- MIGRATE_ON_START.
+- The release workflow.
+- Admin Insights.
+- Admin Payments (ADR-0055):
+  - search by merchant phone, newest first, with merchant name and phone
+  - year filter
+  - a section per category; each payment is auto-tagged and split by service, FIFO over the merchant's commissions
+  - each section confirms its own part; the last part credits the ledger
+
+Open: PR #17 (README: "Where production runs").
+
+### Open problems to solve now
+
+1. QA batch 4 (design defects), see PROGRESS.md "QA fixes" item 4: the left items need Figma
+   first (empty-state art on dark, DSN-0006) or match existing Figma admin frames
+   (DSN-0020/21/22/24/27/28/30/31).
+2. Owner actions: set Render `S3_PUBLIC_BASE_URL` to the Supabase public bucket URL; APIC-0048
+   needs the Dhaka launch polygon; the Neon branch `seed-rehearsal-2026-12-16` can go when the
+   owner says so.
 
 ## 5. Environment notes for agents
 
@@ -171,9 +174,10 @@ insights A18 (ADR-0054, `/insights`). Nothing is left in the redesign round; PR 
   `PAO_TEST_REDIS_URL=redis://localhost:6379/15`, `PAO_TEST_S3_ENDPOINT=http://localhost:9000`,
   `PAO_TEST_S3_ACCESS_KEY=pao-local`, `PAO_TEST_S3_SECRET_KEY=change-me-local-only`.
   Backend: `dotnet build PAO.sln -warnaserror`, `cd Backend && dotnet test tests/PAO.UnitTests`,
-  `dotnet test tests/PAO.IntegrationTests --no-build -- --filter-class "*XTests"`. With the
-  stand-in, `AppearanceApiTests` and `MediaApiTests.Each_app_keeps_its_upload_rules` fail
-  locally (they need real S3) and pass on CI.
+  `dotnet test tests/PAO.IntegrationTests --no-build -- --filter-class "*XTests"`. The
+  stand-in speaks HTTP/1.1 and decodes streaming uploads. Only
+  `MediaApiTests.Each_app_keeps_its_upload_rules` fails locally (it needs real S3's presigned
+  limits) and passes on CI.
 - Customer/partner/admin tests: `cd Frontend/apps/<app> && flutter test --coverage`; Dart
   lint for all packages: `./pao lint dart` (it fails on infos, so read
   `dart analyze --fatal-infos .` in `Frontend/` when the log is silent).

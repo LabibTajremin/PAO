@@ -10,6 +10,7 @@ import 'package:pao_admin/features/settings/presentation/roles_tab.dart';
 import 'package:pao_admin/features/settings/presentation/settings_labels.dart';
 import 'package:pao_admin/features/settings/presentation/settings_list_tab.dart';
 import 'package:pao_admin/shared/console_page.dart';
+import 'package:pao_admin/shared/dead_ends.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -32,7 +33,7 @@ class SettingsPage extends StatelessWidget {
       for (final t in SettingsTab.values)
         if (permissions.can(t.permission)) t,
     ];
-    if (tabs.isEmpty) return const PaoAccessDeniedView();
+    if (tabs.isEmpty) return const DeniedView();
     final open = tabs.firstWhere((t) => t.path == tab, orElse: () => tabs[0]);
     return DefaultTabController(
       key: ValueKey(open),

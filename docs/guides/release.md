@@ -53,7 +53,7 @@ so a tester or the Play Console never gets the wrong one:
 | Where | Customer | Partner |
 |---|---|---|
 | Launcher name | PAO | PAO Partner |
-| Launcher icon | PAO tile | PAO tile with an orange wrench badge |
+| Launcher icon | Cream PAO on blue | Blue PAO on cream with a "PARTNER" ribbon |
 | Release file (`build/release/`) | `pao-customer-<flavour>-<version>.apk` / `.aab` | `pao-partner-<flavour>-<version>.apk` / `.aab` |
 | CI artifact | `pao-customer-<flavour>-android`, `pao-customer-prod-ios` | `pao-partner-<flavour>-android`, `pao-partner-prod-ios` |
 

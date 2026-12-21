@@ -17,6 +17,7 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
     private readonly Guid rahim = Guid.NewGuid();
     private readonly Guid karim = Guid.NewGuid();
     private readonly Guid salma = Guid.NewGuid();
+    private readonly Guid gone = Guid.NewGuid();
     private readonly Guid service = Guid.NewGuid();
     private AreaApi api = null!;
     private string admin = string.Empty;
@@ -28,10 +29,12 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
         await Sql($"""
             INSERT INTO customer.customers (id, name, phone, account_status) VALUES
                 ('{rahim}', 'Rahim Uddin', '+8801711000001', 'active'), ('{karim}', 'Karim Ali', '+8801711000002', 'active'),
-                ('{salma}', 'Salma', '+8801711000003', 'active'), ('{Guid.NewGuid()}', 'Gone', '+8801711000004', 'suspended');
+                ('{salma}', 'Salma', '+8801711000003', 'active'), ('{gone}', 'Gone', '+8801711000004', 'suspended');
             """);
         await Booked(rahim, "Gulshan 2", 40);
         await Booked(karim, "Banani", 1);
+        // A suspended customer matches every segment below by bookings alone and must be left out.
+        await Booked(gone, "Gulshan 1", 40);
     }
 
     public async ValueTask DisposeAsync() => await api.DisposeAsync();
@@ -73,7 +76,7 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
             codePrefix = "EID",
             audience = "segment",
             serviceId = service,
-            area = "gulshan",
+            areas = new[] { "uttara", "gulshan" },
             idleDays = 30,
             push = true,
         });
@@ -129,10 +132,14 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
             new { kind = "message", title = "T", body = "B", audience = "all", discountPercent = 10 },
             new { kind = "message", title = "T", body = "B", audience = "segment" },
             new { kind = "message", title = "T", body = "B", audience = "one" },
-            new { kind = "message", title = "T", body = "B", audience = "all", area = "x" },
+            new { kind = "message", title = "T", body = "B", audience = "all", areas = new[] { "x" } },
+            new { kind = "message", title = "T", body = "B", audience = "one", customerId = salma, serviceId = service },
+            new { kind = "message", title = "T", body = "B", audience = "segment", areas = new[] { "a", "b", "c", "d", "e", "f" } },
+            new { kind = "message", title = "T", body = "B", audience = "segment", areas = new[] { "   " } },
             new { kind = "message", title = "  ", body = "B", audience = "all" },
             new { kind = "offer", title = "T", body = "B", audience = "all", discountPercent = 10, codePrefix = "bad prefix" },
             new { kind = "message", title = "T", body = "B", audience = "nobody" },
+            new { kind = "message", title = "T", body = "B", audience = "all", sendAt = "2020-01-01T09:00:00Z" },
         ];
         foreach (var body in broken)
         {
@@ -141,5 +148,64 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Get, $"{Inbox}?kind=spam", api.Token(rahim, "customer"))).Status);
         Assert.Equal(HttpStatusCode.Forbidden, (await api.Call(HttpMethod.Get, Campaigns, api.Token(rahim, "customer"))).Status);
         Assert.Equal(HttpStatusCode.Forbidden, (await api.Call(HttpMethod.Get, Campaigns, api.Token("support_agent"))).Status);
+    }
+
+    [Fact]
+    public async Task A_preview_counts_the_audience_and_fills_one_customer_s_copy()
+    {
+        var input = new
+        {
+            kind = "offer",
+            title = "{first_name}, 15% off",
+            body = "Your last clean in {area} was {months_since_last} months ago.",
+            discountPercent = 15,
+            offerDays = 10,
+            audience = "segment",
+            serviceId = service,
+            areas = new[] { "gulshan", "banani" },
+        };
+        var preview = await api.Call(HttpMethod.Post, $"{Campaigns}/preview", admin, input);
+        Assert.Equal((HttpStatusCode.OK, 2), (preview.Status, preview.Body.GetProperty("matches").GetInt32()));
+        var sample = preview.Body.GetProperty("sample");
+        // The fixture's bookings all carry Rahim's name, so only the area tells them apart.
+        var texts = new[] { "Rahim, 15% off|Your last clean in Gulshan 2 was 1 months ago.", "Rahim, 15% off|Your last clean in Banani was 1 months ago." };
+        Assert.Contains($"{sample.GetProperty("title").GetString()}|{sample.GetProperty("body").GetString()}", texts);
+        Assert.Matches("^PAO-[A-Z2-9]{8}$", sample.GetProperty("code").GetString());
+        Assert.True(sample.GetProperty("expiresAt").GetDateTimeOffset() > DateTimeOffset.UtcNow.AddDays(9));
+        var nobody = await api.Call(HttpMethod.Post, $"{Campaigns}/preview", admin, input with { areas = new[] { "sylhet", "khulna" } });
+        Assert.Equal(0, nobody.Body.GetProperty("matches").GetInt32());
+        Assert.False(nobody.Body.TryGetProperty("sample", out _));
+        var one = await api.Call(HttpMethod.Post, $"{Campaigns}/preview", admin, new { kind = "message", title = "Hi {first_name}", body = "{area} {months_since_last}", audience = "one", customerId = salma });
+        Assert.Equal(("Hi Salma", ""), (one.Body.GetProperty("sample").GetProperty("title").GetString(), one.Body.GetProperty("sample").GetProperty("body").GetString()));
+        var old = await api.Call(HttpMethod.Post, $"{Campaigns}/preview", admin, new { kind = "message", title = "Hi", body = "{months_since_last} in {area}", audience = "one", customerId = rahim });
+        Assert.Equal("1 in Gulshan 2", old.Body.GetProperty("sample").GetProperty("body").GetString());
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Post, $"{Campaigns}/preview", admin, new { kind = "offer", title = "T", body = "B", audience = "all" })).Status);
+        Assert.DoesNotContain(Items((await api.Call(HttpMethod.Get, Campaigns, admin)).Body), c => c.GetProperty("input").GetProperty("title").GetString() == input.title);
+    }
+
+    [Fact]
+    public async Task A_draft_waits_until_saved_without_it_and_only_unsent_campaigns_change()
+    {
+        var body = new { kind = "message", title = "Draft", body = "Hold", audience = "one", customerId = salma, draft = true };
+        var draft = await api.Call(HttpMethod.Post, Campaigns, admin, body);
+        Assert.Equal(("draft", true), (draft.Body.GetProperty("status").GetString(), draft.Body.GetProperty("input").GetProperty("draft").GetBoolean()));
+        var id = draft.Body.GetProperty("id").GetGuid();
+        Assert.Equal(0, await SendDue());
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await api.Call(HttpMethod.Put, $"{Campaigns}/{id}", admin, body with { title = " " })).Status);
+        var later = await api.Call(HttpMethod.Put, $"{Campaigns}/{id}", admin, body with { draft = false, title = "Out of draft" });
+        Assert.Equal(HttpStatusCode.OK, later.Status);
+        // The database keeps microseconds, so the stored time is compared to the millisecond.
+        static long Made(JsonElement c) => c.GetProperty("createdAt").GetDateTimeOffset().ToUnixTimeMilliseconds();
+        Assert.Equal(("scheduled", Made(draft.Body)), (later.Body.GetProperty("status").GetString(), Made(later.Body)));
+        Assert.Equal(1, await SendDue());
+        Assert.Contains(Items((await api.Call(HttpMethod.Get, Inbox, api.Token(salma, "customer"))).Body), m => m.GetProperty("title").GetString() == "Out of draft");
+        var sentChange = await api.Call(HttpMethod.Put, $"{Campaigns}/{id}", admin, body);
+        Assert.Equal((HttpStatusCode.Conflict, "CAMPAIGN_SENT"), (sentChange.Status, sentChange.Body.GetProperty("error").GetProperty("code").GetString()));
+        Assert.Equal(HttpStatusCode.Conflict, (await api.Call(HttpMethod.Delete, $"{Campaigns}/{id}", admin)).Status);
+        var future = await api.Call(HttpMethod.Post, Campaigns, admin, new { kind = "message", title = "Tomorrow", body = "Hold", audience = "all", sendAt = DateTimeOffset.UtcNow.AddDays(1) });
+        var futureId = future.Body.GetProperty("id").GetGuid();
+        Assert.Equal(HttpStatusCode.NoContent, (await api.Call(HttpMethod.Delete, $"{Campaigns}/{futureId}", admin)).Status);
+        Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Delete, $"{Campaigns}/{futureId}", admin)).Status);
+        Assert.Equal(HttpStatusCode.NotFound, (await api.Call(HttpMethod.Put, $"{Campaigns}/{Guid.NewGuid()}", admin, body)).Status);
     }
 }

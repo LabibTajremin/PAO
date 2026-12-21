@@ -13,6 +13,7 @@ Code: `src/PAO.Core/Areas/Rating/`; contracts: `src/PAO.Lib/Areas/Rating/`. Back
 | `RatingSharedService` | Its implementation. |
 | `RatingRules` | who may review (that side of the completed booking), 1–5 stars, six distinct tags, 500 characters; first names only |
 | `RatingSubscriptions` | opens completed bookings for review, erases deleted authors (see [events](events.md)) |
+| `ReviewableBookings` | finds the booking a review is for; asks Booking when the completion event has not arrived yet, so a review sent the moment a job ends is accepted |
 
 ## Shared contract
 

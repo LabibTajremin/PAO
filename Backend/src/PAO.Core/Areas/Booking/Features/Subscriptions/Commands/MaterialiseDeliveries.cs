@@ -33,7 +33,7 @@ public sealed class MaterialiseDeliveriesHandler(SubscriptionAccess subscription
 
     private static bool Due(StoredSubscription s, DayOfSubscription d, DateTimeOffset now) =>
         d.Status == DeliveryStatus.Scheduled && d.BookingId is null
-        && now >= DeliveryCalendar.Cutoff(d.Date, s.Cutoff) && now < DeliveryCalendar.At(d.Date, s.Window.To);
+        && now >= DeliveryCalendar.Cutoff(d.Date, s.Cutoff) && now < DeliveryCalendar.At(d.Date, s.Window.To());
 
     private async Task Book(StoredSubscription s, DayOfSubscription day, IReadOnlySet<DateOnly> holidays, CancellationToken cancellationToken)
     {
@@ -72,8 +72,8 @@ public sealed class MaterialiseDeliveriesHandler(SubscriptionAccess subscription
             Note = s.Note,
             Status = BookingStatus.Accepted,
             Scheduled = true,
-            ScheduledAt = DeliveryCalendar.At(day.Date, s.Window.From),
-            EndsAt = DeliveryCalendar.At(day.Date, s.Window.To),
+            ScheduledAt = DeliveryCalendar.At(day.Date, s.Window.From()),
+            EndsAt = DeliveryCalendar.At(day.Date, s.Window.To()),
             AcceptDeadline = now,
             AcceptedAt = now,
             StartCode = BookingStates.NewStartCode(),

@@ -59,8 +59,11 @@ public interface ISendThrottle
 /// <summary>Refresh-token families (`rt:{id}`, indexed by `sess:{accountId}`); a missing one throws RefreshInvalid.</summary>
 public interface ISessionStore
 {
-    /// <summary>Stores a family for `ttl`.</summary>
-    Task Save(Family family, TimeSpan ttl);
+    /// <summary>
+    /// Stores a family for `ttl`. With `replacing`, only while the stored hash still equals it,
+    /// so of two refreshes racing on one token only one rotates; false when it lost.
+    /// </summary>
+    Task<bool> Save(Family family, TimeSpan ttl, string? replacing = null);
     /// <summary>Reads a family.</summary>
     Task<Family> Get(Guid familyId);
     /// <summary>Drops a family.</summary>

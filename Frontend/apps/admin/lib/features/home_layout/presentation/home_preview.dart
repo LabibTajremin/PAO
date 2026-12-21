@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_layout_cubit.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_tiles.dart';
+import 'package:pao_admin/shared/console_page.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_ui/pao_ui.dart';
 
@@ -16,6 +18,7 @@ class HomePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shown = state.items!.where((i) => i.visible).take(homeTileRoom);
+    final cubit = context.read<HomeLayoutCubit>();
     final text = Theme.of(context).textTheme;
     return PaoCard(
       child: Column(
@@ -41,8 +44,9 @@ class HomePreview extends StatelessWidget {
             tiles: [
               for (final (place, item) in shown.indexed)
                 PaoBentoTile(
-                  size: homeTileSize(place)!,
-                  title: state.title(context, item.key),
+                  size: shownSize(item, place)!,
+                  title: state.title(context, item),
+                  subtitle: state.subtitle(context, item),
                   art: state.art(item.key),
                   badge: state.badgeText(context, item.badge),
                 ),
@@ -50,11 +54,42 @@ class HomePreview extends StatelessWidget {
             all: PaoBentoTile(
               size: PaoBentoSize.small,
               title: context.common.homeAll,
-              art: Icon(Icons.apps_rounded, color: context.pao.action),
+              art: const Icon(Icons.apps_rounded),
             ),
+          ),
+          const SizedBox(height: PaoSpace.lg),
+          Row(
+            children: [
+              Expanded(
+                child: PaoButton(
+                  label: context.t.homeLayoutReset,
+                  variant: PaoButtonVariant.soft,
+                  onPressed: state.dirty && !state.saving
+                      ? () => cubit.open(state.app)
+                      : null,
+                ),
+              ),
+              const SizedBox(width: PaoSpace.md),
+              Expanded(
+                flex: 2,
+                child: PaoButton(
+                  label: context.t.homeLayoutPublish,
+                  loading: state.saving,
+                  onPressed: state.dirty ? () => publish(context, cubit) : null,
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
+  }
+}
+
+/// Saves the order so every app shows it, then says so.
+Future<void> publish(BuildContext context, HomeLayoutCubit cubit) async {
+  final failure = await cubit.save();
+  if (failure == null && context.mounted) {
+    showDone(context, context.t.homeLayoutSaved);
   }
 }

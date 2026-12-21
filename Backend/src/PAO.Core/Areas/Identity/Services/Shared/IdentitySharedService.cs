@@ -14,6 +14,11 @@ public sealed class IdentitySharedService(IIdentityRepository repository, PhoneC
         mapper.Map<AccountRecord, Account>(await repository.AccountById(accountId, cancellationToken));
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<AdminMember>> ActiveAdmins(CancellationToken cancellationToken) =>
+        [.. (await repository.ListAdmins(cancellationToken)).Where(a => a.Active)
+            .Select(a => new AdminMember(a.Id, string.IsNullOrWhiteSpace(a.Name) ? a.Email : a.Name, a.Roles))];
+
+    /// <inheritdoc />
     public async Task<bool> HasRole(Guid accountId, string role, CancellationToken cancellationToken) =>
         (await repository.AccountById(accountId, cancellationToken)).Roles.Contains(role);
 

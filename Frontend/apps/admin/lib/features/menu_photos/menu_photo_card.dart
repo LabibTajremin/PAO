@@ -29,8 +29,12 @@ class MenuPhotoCard extends StatelessWidget {
     required this.repo,
     required this.image,
     required this.canDecide,
+    this.onDecided,
     super.key,
   });
+
+  /// Runs after each decision, so the page can recount what is pending.
+  final VoidCallback? onDecided;
 
   /// The photo.
   final AdminMenuPhoto photo;
@@ -60,6 +64,7 @@ class MenuPhotoCard extends StatelessWidget {
     if (failure != null && context.mounted) {
       showDone(context, context.failureText(failure)!);
     }
+    onDecided?.call();
     await cubit.refresh();
   }
 

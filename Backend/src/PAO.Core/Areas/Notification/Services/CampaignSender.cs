@@ -26,9 +26,9 @@ public sealed class CampaignSender(
         var due = await inbox.Due(clock.Now, 5, cancellationToken);
         foreach (var campaign in due)
         {
-            foreach (var (id, name) in await Recipients(campaign, cancellationToken))
+            foreach (var target in await Recipients(campaign, cancellationToken))
             {
-                var message = CampaignRules.Message(campaign, ids.NewId(), id, name, clock.Now);
+                var message = CampaignRules.Message(campaign, ids.NewId(), target, clock.Now);
                 if (await inbox.Deliver(message, cancellationToken) && campaign.Push)
                 {
                     await Push(message, cancellationToken);
@@ -39,21 +39,40 @@ public sealed class CampaignSender(
         return due.Count;
     }
 
-    /// <summary>The active customers a campaign selects, with their names.</summary>
-    public async Task<IReadOnlyList<(Guid Id, string Name)>> Recipients(CampaignRecord c, CancellationToken cancellationToken)
+    /// <summary>The active customers a campaign selects, with their names and latest booking.</summary>
+    public async Task<IReadOnlyList<CampaignTarget>> Recipients(CampaignRecord c, CancellationToken cancellationToken)
     {
+        var bookings = services.GetRequiredService<IBookingSharedService>();
         if (c.Audience == CampaignAudience.Segment)
         {
-            var segment = new BookingSegment { ServiceId = c.ServiceId, Area = c.Area, IdleDays = c.IdleDays };
-            return [.. (await services.GetRequiredService<IBookingSharedService>().FindCustomers(segment, cancellationToken)).Select(b => (b.Id, b.Name))];
+            var segment = new BookingSegment { ServiceId = c.ServiceId, Areas = c.Areas, IdleDays = c.IdleDays };
+            // Bookings outlive a suspension, so the segment is narrowed to customers still active.
+            var active = (await Customers(null, cancellationToken)).Select(f => f.Id).ToHashSet();
+            return [.. (await bookings.FindCustomers(segment, cancellationToken))
+                .Where(b => active.Contains(b.Id))
+                .Select(b => new CampaignTarget(b.Id, b.Name, b.Last, b.Area))];
         }
+        var found = await Customers(c.CustomerId, cancellationToken);
+        var latest = new Dictionary<Guid, BookingCustomer>();
+        foreach (var chunk in found.Chunk(Page))
+        {
+            foreach (var b in await bookings.LatestBookings([.. chunk.Select(f => f.Id)], cancellationToken))
+            {
+                latest[b.Id] = b;
+            }
+        }
+        return [.. found.Select(f => latest.TryGetValue(f.Id, out var b) ? new CampaignTarget(f.Id, f.Name, b.Last, b.Area) : f)];
+    }
+
+    private async Task<List<CampaignTarget>> Customers(Guid? only, CancellationToken cancellationToken)
+    {
         var customers = services.GetRequiredService<ICustomerSharedService>();
-        var found = new List<(Guid, string)>();
-        CustomerQuery query = new() { Id = c.CustomerId, Text = string.Empty, Status = "active", Limit = Page };
+        var found = new List<CampaignTarget>();
+        CustomerQuery query = new() { Id = only, Text = string.Empty, Status = "active", Limit = Page };
         while (true)
         {
             var page = await customers.SearchCustomers(query, cancellationToken);
-            found.AddRange(page.Select(r => (r.Id, r.Name)));
+            found.AddRange(page.Select(r => new CampaignTarget(r.Id, r.Name)));
             if (page.Count < Page)
             {
                 return found;

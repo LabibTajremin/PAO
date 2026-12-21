@@ -81,6 +81,7 @@ public sealed class BookingMappingProfile : IMappingProfile
             Number = BookingNumbers.Format(r.Number),
             Status = r.Status,
             ServiceName = r.ServiceName,
+            ServiceId = r.ServiceId,
             TotalPaisa = r.TotalPaisa,
             CreatedAt = r.CreatedAt,
         })

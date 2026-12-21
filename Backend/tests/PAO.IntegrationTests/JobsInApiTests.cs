@@ -17,13 +17,14 @@ namespace PAO.IntegrationTests;
 /// <summary>JOBS_IN_API (ADR-0036 §14): the API host built as Program.cs builds it, with and without the worker's services.</summary>
 public sealed class JobsInApiTests(MigratedDatabase database) : IClassFixture<MigratedDatabase>
 {
-    private async Task<(WebApplication App, Task<int> Running)> StartApi(bool jobsInApi, bool migrateOnStart = false)
+    private async Task<(WebApplication App, Task<int> Running)> StartApi(bool jobsInApi, bool migrateOnStart = false, bool seedOnStart = false)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = AppContext.BaseDirectory });
         builder.WebHost.UseTestServer();
         var environment = Hosts.Environment(database.Url);
         environment["JOBS_IN_API"] = jobsInApi ? "true" : "false";
         environment["MIGRATE_ON_START"] = migrateOnStart ? "true" : "false";
+        environment["SEED_ON_START"] = seedOnStart ? "true" : "false";
         var settings = builder.AddPaoSettings(Hosts.Paths, environment, "api");
         settings.Logging.WriteFiles = false;
         builder.Services
@@ -98,5 +99,22 @@ public sealed class JobsInApiTests(MigratedDatabase database) : IClassFixture<Mi
         await app.StopAsync();
         Assert.Equal(0, await running);
         await app.DisposeAsync();
+    }
+
+    [Fact]
+    public async Task Seed_on_start_loads_the_reference_seed_then_skips_unchanged_files()
+    {
+        foreach (var expected in new object?[] { null, PAO.Core.Platform.ReferenceSeed.Fingerprint(Hosts.Paths) })
+        {
+            await using (var source = NpgsqlDataSource.Create(PAO.EF.Connection.PostgresUrl.ToConnectionString(database.Url)))
+            await using (var read = source.CreateCommand("SELECT fingerprint FROM catalog.seed_state"))
+            {
+                Assert.Equal(expected, await read.ExecuteScalarAsync());
+            }
+            var (app, running) = await StartApi(jobsInApi: false, seedOnStart: true);
+            await app.StopAsync();
+            Assert.Equal(0, await running);
+            await app.DisposeAsync();
+        }
     }
 }

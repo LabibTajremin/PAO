@@ -26,18 +26,47 @@ class PaoSessionExpiredView extends StatelessWidget {
   }
 }
 
-/// Shown when the account's role may not open a screen.
+/// Shown when the account's role may not open a screen; [onHome] adds the
+/// way back, since a denied page has nothing to retry.
 class PaoAccessDeniedView extends StatelessWidget {
   /// Creates the view.
-  const PaoAccessDeniedView({super.key});
+  const PaoAccessDeniedView({this.onHome, super.key});
+
+  /// Opens the app's home screen.
+  final VoidCallback? onHome;
 
   @override
   Widget build(BuildContext context) {
     final l10n = PaoL10n.of(context);
     return PaoMessageState(
       icon: Icons.block_outlined,
-      title: l10n.errorTitle,
+      title: l10n.accessDeniedTitle,
       message: l10n.accessDenied,
+      action: _home(l10n, onHome),
     );
   }
 }
+
+/// Shown for a link to a record that does not exist, such as a mistyped ID.
+class PaoNotFoundView extends StatelessWidget {
+  /// Creates the view; [onHome] adds the way back.
+  const PaoNotFoundView({this.onHome, super.key});
+
+  /// Opens the app's home screen.
+  final VoidCallback? onHome;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = PaoL10n.of(context);
+    return PaoMessageState(
+      icon: Icons.search_off_outlined,
+      title: l10n.notFoundTitle,
+      message: l10n.notFoundBody,
+      action: _home(l10n, onHome),
+    );
+  }
+}
+
+Widget? _home(PaoL10n l10n, VoidCallback? onHome) => onHome == null
+    ? null
+    : PaoButton(label: l10n.actionBackHome, onPressed: onHome, expand: false);

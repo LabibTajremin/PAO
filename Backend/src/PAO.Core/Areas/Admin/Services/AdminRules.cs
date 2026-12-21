@@ -25,15 +25,23 @@ public static partial class AdminRules
     private static readonly Dictionary<string, long> Maximums = new(StringComparer.Ordinal)
     {
         ["billing.commission_rate_bp"] = 10_000,
+        [ReminderDays.RepeatKey] = ReminderDays.MaxRepeat,
+    };
+
+    // A zero gap would repeat the expiry notice every run.
+    private static readonly Dictionary<string, long> Minimums = new(StringComparer.Ordinal)
+    {
+        [ReminderDays.RepeatKey] = 1,
     };
 
     /// <summary>
     /// Reports whether a new value fits the setting `key` of `type`: its type and, for
-    /// bounded settings such as billing.commission_rate_bp, its maximum.
+    /// bounded settings such as billing.commission_rate_bp, its range.
     /// </summary>
     public static bool Fits(string key, string type, string value) =>
         FitsType(type, value)
-        && (!Maximums.TryGetValue(key, out var maximum) || BigInteger.Parse(value, CultureInfo.InvariantCulture) <= maximum);
+        && (!Maximums.TryGetValue(key, out var maximum) || BigInteger.Parse(value, CultureInfo.InvariantCulture) <= maximum)
+        && (!Minimums.TryGetValue(key, out var minimum) || BigInteger.Parse(value, CultureInfo.InvariantCulture) >= minimum);
 
     /// <summary>Reports whether a new value fits the setting's type; numbers are never negative, as every setting is a duration, count, radius or threshold.</summary>
     public static bool FitsType(string type, string value) => type switch
@@ -44,6 +52,7 @@ public static partial class AdminRules
         "string" => true,
         "geojson" => value.Length == 0 || IsArea(value),
         Tagline.Type => Tagline.Parse(value) is not null,
+        ReminderDays.Type => ReminderDays.Parse(value) is not null,
         _ => false,
     };
 

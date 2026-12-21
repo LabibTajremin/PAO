@@ -116,6 +116,8 @@ providerLicence:
         $ref: ../components/responses.yaml#/Unauthenticated
       '403':
         $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
       '422':
         $ref: ../components/responses.yaml#/ValidationFailed
 adminLicences:
@@ -140,6 +142,8 @@ adminLicences:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 adminLicenceApprove:
   post:
     operationId: approveLicence
@@ -165,6 +169,8 @@ adminLicenceApprove:
         $ref: ../components/responses.yaml#/NotFound
       '409':
         $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
 adminLicenceReject:
   post:
     operationId: rejectLicence

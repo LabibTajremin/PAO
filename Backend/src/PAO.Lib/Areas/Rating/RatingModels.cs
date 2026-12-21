@@ -14,6 +14,8 @@ public static class RatingReasons
     public const string AlreadyReviewed = "rating.already_reviewed";
     /// <summary>The `"rating.invalid"` value.</summary>
     public const string Invalid = "rating.invalid";
+    /// <summary>The `"rating.not_found"` value.</summary>
+    public const string NotFound = "rating.not_found";
 }
 
 /// <summary>The two sides of a booking, as authors and subjects of reviews.</summary>

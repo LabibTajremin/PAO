@@ -21,15 +21,12 @@ class RatingSummary extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                rating.average.toStringAsFixed(1),
-                style: text.headlineMedium,
-              ),
+              Text(context.rating(rating.average), style: text.headlineMedium),
               const SizedBox(width: PaoSpace.md),
               PaoRatingStars(
                 rating: rating.average,
                 semanticLabel: context.common.ratingLabel(
-                  rating.average.toStringAsFixed(1),
+                  context.rating(rating.average),
                 ),
               ),
             ],

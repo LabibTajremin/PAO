@@ -14,6 +14,14 @@ public sealed class LicenceTypeRecord
     public required string NameBn { get; set; }
     /// <summary>Whether services may still ask for it.</summary>
     public bool Active { get; set; }
+    /// <summary>Who issues it, in English; null when not given.</summary>
+    public string? IssuedByEn { get; set; }
+    /// <summary>Who issues it, in Bangla; null when not given.</summary>
+    public string? IssuedByBn { get; set; }
+    /// <summary>Whether partners type the licence number.</summary>
+    public bool AsksNumber { get; set; }
+    /// <summary>Whether partners type the last valid day.</summary>
+    public bool AsksExpiry { get; set; }
 }
 
 /// <summary>Maps <see cref="LicenceTypeRecord"/> to `catalog.licence_types`.</summary>

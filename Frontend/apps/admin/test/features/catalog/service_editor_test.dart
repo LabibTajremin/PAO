@@ -60,6 +60,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Electrical licence').last);
     await tester.pumpAndSettle();
+    expect(
+      find.text('Partners send: photos, licence number, expiry date'),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip('Remove').last);
     await tester.pump();
     await tester.enterText(field('Name (English)'), 'Electrician pro');

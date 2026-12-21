@@ -94,7 +94,12 @@ public sealed class Sessions(IIdentityRepository repository, ISessionStore famil
             AccessTokenId = claims.TokenId,
             AccessExpiresAt = claims.ExpiresAt,
         };
-        await families.Save(rotated, IdentityRules.RefreshTtl);
+        var replacing = family.CurrentHash.Length == 0 ? null : family.CurrentHash;
+        if (!await families.Save(rotated, IdentityRules.RefreshTtl, replacing))
+        {
+            // The other request rotated first; refusing this one keeps the winner's session alive.
+            throw new DomainException(IdentityReasons.RefreshReused);
+        }
         return new SessionResult
         {
             AccessToken = token,

@@ -71,6 +71,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `verification/0001_init.sql` | Verification: items, documents, levels, Level 2 sessions and the NID block list. |
 | `verification/0002_closures.sql` | Accounts closed by their owners: their verification records and documents stay for |
 | `verification/0004_licences.sql` | `verification.licences`: a partner's licence per service with its photos, number, expiry and reminder marks (ADR-0050). |
+| `verification/0005_licence_optional_details.sql` | `verification.licences.number` and `expires_on` may be empty when the licence type does not ask for them; such a licence never expires. |
 | `verification/0003_claims.sql` | `verification.claims`: who holds a partner's item in a section after "Claim next" (ADR-0047). |
 | `catalog/0001_init.sql` | Catalog: Category → Service → Sub-service with immutable price versions (PRD §4). |
 | `catalog/0002_banners.sql` | Home banners managed in the admin panel, with one seeded demo banner (ADR-0037 §2). |
@@ -80,6 +81,10 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `catalog/0004_service_schedule.sql` | The `scheduled_delivery` service model and `services.schedule`, the ordering rules an admin sets (ADR-0041). |
 | `catalog/0007_shopping_list.sql` | The `shopping_list` service model: a shopper buys the customer's own bazar list (ADR-0051). |
 | `catalog/0008_sub_service_icons.sql` | A sub-service's own painting (`icon_key`) or uploaded icon (`icon_url`), shown instead of its service's (ADR-0052). |
+| `catalog/0009_seed_state.sql` | `catalog.seed_state`: the last reference seed's fingerprint and time, so SEED_ON_START seeds only changed files and a reseed keeps admin edits (ADR-0056). |
+| `catalog/0010_home_tile_text.sql` | `catalog.home_tiles` gains the admin's own title and line under it in both languages, so tile text reaches every app without an update; seeds the partner home text of M15. |
+| `catalog/0011_licence_type_details.sql` | `catalog.licence_types` gains who issues it and whether partners type its number and end date (A12). |
+| `catalog/0012_home_tile_size.sql` | `catalog.home_tiles.size`: the card size the admin pinned (A15); null keeps the size the tile's place gives. |
 | `booking/0001_init.sql` | Booking: lifecycle, snapshots, items, extras and the timeline (PRD §5). |
 | `booking/0002_payment_method.sql` | `payment_method`, only `cash_on_delivery` in the first release (ADR-0035 §1). |
 | `booking/0003_lookup_indexes.sql` | Indexes for the expiry sweep, the admin monitor and proposals by booking ([schema](schema.md#index-review)). |
@@ -89,6 +94,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `rating/0001_init.sql` | Rating: two-way reviews and incrementally updated aggregates (C-11, P-09). |
 | `notification/0001_init.sql` | Notification: in-app inbox and device tokens (C-13, P-12). |
 | `notification/0002_inbox.sql` | Inbox of offers and messages (C75) and the campaigns that fill it (A16, ADR-0049). |
+| `notification/0003_campaign_segments.sql` | A16 segments name up to five areas; campaigns can be saved as drafts. |
 | `media/0002_licence_purpose.sql` | The `licence` upload purpose (ADR-0050). |
 | `media/0003_bazar_and_menu_purposes.sql` | The `bazar_list`, `receipt` and `menu_photo` upload purposes (ADR-0051). |
 | `media/0001_init.sql` | Media: metadata for objects uploaded directly to private storage (PRD §6.6). |
@@ -98,6 +104,7 @@ an empty database and compares schema, version rows and catalog with `migrate up
 | `admin/0004_artwork_and_tagline.sql` | `admin.artwork_slots` for admin-managed illustrations and the `brand.tagline` setting (ADR-0040). |
 | `admin/0005_delivery_holidays.sql` | The `booking.delivery_holidays` setting: dates without scheduled deliveries. |
 | `admin/0006_bangla_tagline.sql` | The seed tagline becomes "যাহা চাও, তাহা পাও" in both languages, unless the admin changed it. |
+| `admin/0007_licence_reminders.sql` | Setting type `days`; settings `verification.licence_reminder_days` = `30,7,1` and `verification.licence_expired_repeat_days` = 7 (ADR-0050). |
 | `audit/0001_init.sql` | Audit: the append-only trail of decisions and status changes (PRD §6.4, A-08). |
 | `billing/0001_init.sql` | Billing: the merchant ledger, payment submissions, outbox (ADR-0035). |
 | `billing/0002_payment_parts.sql` | `billing.payment_parts` and `ledger_entries.service_id`: payments split by service, confirmed per section (ADR-0055). |

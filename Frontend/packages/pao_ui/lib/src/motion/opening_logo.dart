@@ -2,18 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pao_ui/src/tokens/motion.dart';
 
-/// The native splash (`tools/brand/splash.sh`): solid royal blue with the
-/// cream wordmark in light and dark mode alike, so the hand-over to Flutter
+/// One app's native splash (`tools/brand/splash.sh`), in its app icon's
+/// colours and the same in light and dark mode, so the hand-over to Flutter
 /// shows no flash.
-abstract final class PaoSplash {
+enum PaoSplash {
+  /// The customer app: the cream wordmark on royal blue.
+  customer(
+    background: Color(0xFF1E3FAE),
+    ink: Color(0xFFFBF9F5),
+    layers: 'opening',
+  ),
+
+  /// The partner app: the blue wordmark with "Partner" under it on cream,
+  /// the reverse of the customer app like its icon.
+  partner(
+    background: Color(0xFFF4F1EA),
+    ink: Color(0xFF1E3FAE),
+    layers: 'opening/partner',
+  );
+
+  PaoSplash({
+    required this.background,
+    required this.ink,
+    required this.layers,
+  });
+
   /// The background, the same in both modes.
-  static const background = Color(0xFF1E3FAE);
+  final Color background;
 
-  /// The wordmark's cream, also used for the slow-load progress line.
-  static const ink = Color(0xFFFBF9F5);
+  /// The wordmark's colour, also used for the slow-load progress line.
+  final Color ink;
 
-  /// The tile's size on every platform, in logical pixels; the blue tile
-  /// vanishes into [background] and leaves the wordmark.
+  /// The folder of the tile and letter layers under `assets/brand/`.
+  final String layers;
+
+  /// The tile's size on every platform, in logical pixels; the tile vanishes
+  /// into [background] and leaves the wordmark.
   static const tile = 240.0;
 }
 
@@ -22,11 +46,18 @@ abstract final class PaoSplash {
 /// [PaoMotion.gentleBack]. Every letter starts and ends at full size, so the
 /// first frame is the native splash exactly and nothing jumps at the hand-over.
 class OpeningLogo extends StatelessWidget {
-  /// Draws the logo with its letters at [progress] of their settle.
-  const OpeningLogo({required this.progress, super.key});
+  /// Draws [splash]'s logo with its letters at [progress] of their settle.
+  const OpeningLogo({
+    required this.progress,
+    this.splash = PaoSplash.customer,
+    super.key,
+  });
 
   /// The settle, 0 to 1.
   final Animation<double> progress;
+
+  /// Whose splash it draws.
+  final PaoSplash splash;
 
   static const _letters = ['P', 'A', 'O'];
 
@@ -47,10 +78,11 @@ class OpeningLogo extends StatelessWidget {
     ),
   ]);
 
-  static String _asset(String layer) => 'assets/brand/opening/$layer.svg';
+  static String _asset(PaoSplash splash, String layer) =>
+      'assets/brand/${splash.layers}/$layer.svg';
 
   Widget _layer(String layer) => SvgPicture.asset(
-    _asset(layer),
+    _asset(splash, layer),
     package: 'pao_ui',
     width: PaoSplash.tile,
     height: PaoSplash.tile,
@@ -88,12 +120,13 @@ class OpeningLogo extends StatelessWidget {
 /// How long the letters take to settle.
 Duration get openingSettle => PaoMotion.letterStagger * 2 + PaoMotion.base;
 
-/// Loads the opening layers into the SVG cache, so the first Flutter frame
-/// can draw the splash logo; `main` awaits it before `runApp`.
-Future<void> precacheOpening() => Future.wait([
-  for (final layer in ['tile', 'P', 'A', 'O'])
-    _cache(OpeningLogo._asset(layer)),
-]);
+/// Loads [splash]'s opening layers into the SVG cache, so the first Flutter
+/// frame can draw the splash logo; `main` awaits it before `runApp`.
+Future<void> precacheOpening([PaoSplash splash = PaoSplash.customer]) =>
+    Future.wait([
+      for (final layer in ['tile', 'P', 'A', 'O'])
+        _cache(OpeningLogo._asset(splash, layer)),
+    ]);
 
 Future<void> _cache(String asset) {
   final loader = SvgAssetLoader(asset, packageName: 'pao_ui');

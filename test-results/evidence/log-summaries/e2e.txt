@@ -1,0 +1,21 @@
+# e2e.log: 23 matching lines; last 25 and every failure line (max 40)
+[1;34m▸[0m dotnet build (warnings as errors)
+dbus-daemon[2959]: [session uid=0 pid=2959] org.freedesktop.DBus.Error.AccessDenied: Failed to set fd limit to 65536: Operation not permitted
+CMake Error at /usr/share/cmake-3.28/Modules/FindPkgConfig.cmake:619 (message):
+  Failed to load "<redacted>_test/billing_journey_test.dart": Unable to generate build files
+00:00 +0 -1: Some tests failed.
+[1;31m✘[0m app journeys failed
+Build succeeded.
+    0 Error(s)
+/home/user/PAO/Backend/tests/PAO.E2ETests/bin/Debug/net10.0/PAO.E2ETests.dll (net10.0|x64) passed (9s 954ms)
+Test run summary: Passed!
+  total: 7
+  failed: 0
+  succeeded: 7
+#20 [api build 5/5] RUN --mount=type=secret,id=extra_ca,required=false     if [ -s /run/secrets/extra_ca ]; then       cp /run/secrets/extra_ca /usr/local/share/ca-certificates/extra.crt && update-ca-certificates;     fi
+#25 [api stage-1 2/8] RUN n=0; until apt-get update -o Acquire::Retries=3; do       n=$((n + 1)); [ "$n" -ge 5 ] && exit 1; sleep $((n * 20));     done     && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib
+ Container pao-e2e-migrate-1 Exited
+/home/user/PAO/Backend/tests/PAO.E2ETests/bin/Debug/net10.0/PAO.E2ETests.dll (net10.0|x64) passed (40s 928ms)
+  total: 14
+  succeeded: 14
+  package:flutter_tools/src/base/common.dart 34:3                    throwToolExit

@@ -53,7 +53,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         api.Call(HttpMethod.Put, $"/v1/admin/artwork/{key}", admin, new { contentType = type, data = Convert.ToBase64String(file) });
 
     private static byte[] Svg(int width, int height) =>
-        Encoding.UTF8.GetBytes($"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {width} {height}' onload='x()'><circle r='9'/></svg>");
+        Encoding.UTF8.GetBytes($"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {width} {height}'><!-- note --><circle r='9'/></svg>");
 
     [Fact]
     public async Task Apps_read_the_tagline_and_their_seeded_artwork_without_signing_in()
@@ -92,7 +92,7 @@ public sealed class AppearanceApiTests(MigratedDatabase database) : IClassFixtur
         var url = uploaded.Body.GetProperty("url").GetString()!;
         using (var anonymous = new HttpClient())
         {
-            Assert.DoesNotContain("onload", await anonymous.GetStringAsync(url), StringComparison.Ordinal);
+            Assert.DoesNotContain("note", await anonymous.GetStringAsync(url), StringComparison.Ordinal);
         }
         await Seed();
         Assert.Equal(url, Image(await Json(await Config("customer")), "offline").GetProperty("url").GetString());

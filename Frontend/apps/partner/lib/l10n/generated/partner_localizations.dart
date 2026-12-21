@@ -3163,6 +3163,12 @@ abstract class PartnerL10n {
   /// In en, this message translates to:
   /// **'Save receipt'**
   String get bazSave;
+
+  /// M15 home tile line under the title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No requests nearby} =1{1 request nearby} other{{count} requests nearby}}'**
+  String homeTileJobsSub(int count);
 }
 
 class _PartnerL10nDelegate extends LocalizationsDelegate<PartnerL10n> {

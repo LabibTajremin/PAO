@@ -45,6 +45,8 @@ import 'package:pao_api/src/model/call_session.dart';
 import 'package:pao_api/src/model/campaign.dart';
 import 'package:pao_api/src/model/campaign_input.dart';
 import 'package:pao_api/src/model/campaign_list.dart';
+import 'package:pao_api/src/model/campaign_preview.dart';
+import 'package:pao_api/src/model/campaign_sample.dart';
 import 'package:pao_api/src/model/catalog_icon.dart';
 import 'package:pao_api/src/model/catalog_search_results.dart';
 import 'package:pao_api/src/model/catalog_tree.dart';
@@ -119,6 +121,7 @@ import 'package:pao_api/src/model/licence_list.dart';
 import 'package:pao_api/src/model/licence_type.dart';
 import 'package:pao_api/src/model/licence_type_input.dart';
 import 'package:pao_api/src/model/licence_type_list.dart';
+import 'package:pao_api/src/model/licence_type_use.dart';
 import 'package:pao_api/src/model/localized_text.dart';
 import 'package:pao_api/src/model/logout_request.dart';
 import 'package:pao_api/src/model/map_place.dart';
@@ -171,6 +174,7 @@ import 'package:pao_api/src/model/review_list.dart';
 import 'package:pao_api/src/model/role_definition.dart';
 import 'package:pao_api/src/model/role_list.dart';
 import 'package:pao_api/src/model/role_update.dart';
+import 'package:pao_api/src/model/section_reviewer.dart';
 import 'package:pao_api/src/model/selfie_input.dart';
 import 'package:pao_api/src/model/service.dart';
 import 'package:pao_api/src/model/service_area_check.dart';
@@ -357,6 +361,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CampaignList':
       return CampaignList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CampaignPreview':
+      return CampaignPreview.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CampaignSample':
+      return CampaignSample.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'CatalogIcon':
       return CatalogIcon.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CatalogSearchResults':
@@ -499,6 +509,7 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'HomeTile':
       return HomeTile.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HomeTileSize':
     case 'IconLibrary':
       return IconLibrary.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IconLink':
@@ -569,6 +580,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'LicenceTypeList':
       return LicenceTypeList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'LicenceTypeUse':
+      return LicenceTypeUse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'LocalizedText':
       return LocalizedText.fromJson(value as Map<String, dynamic>)
@@ -713,6 +727,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return RoleList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'RoleUpdate':
       return RoleUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'SectionReviewer':
+      return SectionReviewer.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'SelfieInput':
       return SelfieInput.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Service':

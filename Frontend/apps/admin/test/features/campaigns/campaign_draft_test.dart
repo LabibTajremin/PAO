@@ -46,11 +46,62 @@ void main() {
         (_offer()
               ..kind = InboxKind.message
               ..cap = '50'
-              ..area = 'Banani')
+              ..areas = ['Banani'])
             .input();
     expect(input.discountPercent, isNull);
     expect(input.discountCapPaisa, isNull);
-    expect(input.area, isNull);
+    expect(input.areas, isNull);
     expect(input.offerDays, isNull);
+  });
+  test('a segment keeps its areas; a stored campaign reopens as it was', () {
+    final segment = _offer()
+      ..audience = CampaignInputAudienceEnum.segment
+      ..areas = ['Uttara', 'Gulshan'];
+    expect(segment.isValid, isTrue);
+    expect(segment.input(keep: true).areas, ['Uttara', 'Gulshan']);
+    expect(segment.input(keep: true).draft, isTrue);
+    final at = DateTime.utc(2026, 12, 24, 3);
+    final full = CampaignDraft.from(
+      Campaign(
+        id: 'k1',
+        input: CampaignInput(
+          kind: InboxKind.offer,
+          title: 'Hi',
+          body: 'Body',
+          discountPercent: 10,
+          discountCapPaisa: 20000,
+          audience: CampaignInputAudienceEnum.segment,
+          areas: const ['Uttara', 'Gulshan'],
+          push: true,
+          sendAt: at,
+        ),
+        status: CampaignStatusEnum.scheduled,
+        recipients: 0,
+        createdAt: at,
+      ),
+    );
+    expect((full.editing, full.cap, full.percent), ('k1', '200', '10'));
+    expect(full.areas, ['Uttara', 'Gulshan']);
+    expect(full.sendAt, at.toLocal());
+    final bare = CampaignDraft.from(
+      Campaign(
+        id: 'k2',
+        input: CampaignInput(
+          kind: InboxKind.message,
+          title: 'Hi',
+          body: 'b',
+          audience: CampaignInputAudienceEnum.one,
+          customerId: 'c9',
+        ),
+        status: CampaignStatusEnum.scheduled,
+        recipients: 0,
+        createdAt: at,
+      ),
+    );
+    expect(
+      (bare.cap, bare.days, bare.push, bare.sendAt),
+      ('', '', false, null),
+    );
+    expect((bare.isValid, bare.input().customerId), (true, 'c9'));
   });
 }

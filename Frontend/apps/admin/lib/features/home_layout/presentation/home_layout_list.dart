@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pao_admin/features/home_layout/presentation/badge_picker.dart';
+import 'package:pao_admin/features/home_layout/presentation/card_size_picker.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_layout_cubit.dart';
 import 'package:pao_admin/features/home_layout/presentation/home_tiles.dart';
+import 'package:pao_admin/features/home_layout/presentation/tile_text_dialog.dart';
 import 'package:pao_admin/shared/l10n.dart';
 import 'package:pao_api/pao_api.dart';
 import 'package:pao_ui/pao_ui.dart';
@@ -65,12 +67,11 @@ class _Row extends StatelessWidget {
             ),
           ),
           const SizedBox(width: PaoSpace.md),
-          Expanded(child: _name(context, item)),
-          BadgePicker(
-            badge: item.badge,
-            onChanged: (badge) => cubit.badge(index, badge),
+          Expanded(child: _name(context, item, cubit)),
+          TileTextButton(
+            item: item,
+            onChanged: (text) => cubit.text(index, text),
           ),
-          const SizedBox(width: PaoSpace.md),
           Tooltip(
             message: context.t.homeLayoutShown,
             child: Switch(
@@ -83,7 +84,11 @@ class _Row extends StatelessWidget {
     );
   }
 
-  Widget _name(BuildContext context, HomeLayoutItem item) {
+  Widget _name(
+    BuildContext context,
+    HomeLayoutItem item,
+    HomeLayoutCubit cubit,
+  ) {
     final t = context.t;
     final where = switch (place) {
       null => t.homeLayoutHidden,
@@ -93,11 +98,28 @@ class _Row extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(state.title(context, item.key)),
+        Text(state.title(context, item)),
         Text(
           where,
           style: Theme.of(context).textTheme.bodySmall
               ?.copyWith(color: context.pao.inkMuted),
+        ),
+        // Badge and card size sit under the name so the row fits the list
+        // beside the preview at any window width.
+        Wrap(
+          spacing: PaoSpace.md,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            BadgePicker(
+              badge: item.badge,
+              onChanged: (badge) => cubit.badge(index, badge),
+            ),
+            CardSizePicker(
+              item: item,
+              place: place,
+              onChanged: (size) => cubit.size(index, size),
+            ),
+          ],
         ),
       ],
     );

@@ -51,7 +51,7 @@ adminCampaigns:
     operationId: listCampaigns
     tags:
     - Admin campaigns
-    summary: The newest 50 campaigns, scheduled and sent
+    summary: The newest 50 campaigns, drafts, scheduled and sent
     x-permission: campaign:manage
     responses:
       '200':
@@ -70,8 +70,10 @@ adminCampaigns:
     - Admin campaigns
     summary: Schedule an offer or message to one customer, a segment or everyone
     description: >-
-      `{first_name}` in the title or body becomes each customer's first name. Each offer
-      gets its own single-use code. The worker sends it within a minute of `sendAt`.
+      `{first_name}`, `{months_since_last}` and `{area}` in the title or body become each
+      customer's own, from their latest booking. Each offer gets its own single-use code.
+      The worker sends it within a minute of `sendAt`; with `draft` it waits until saved
+      without it.
     x-permission: campaign:manage
     requestBody:
       required: true
@@ -92,3 +94,82 @@ adminCampaigns:
         $ref: ../components/responses.yaml#/Forbidden
       '422':
         $ref: ../components/responses.yaml#/ValidationFailed
+adminCampaignPreview:
+  post:
+    operationId: previewCampaign
+    tags:
+    - Admin campaigns
+    summary: How many customers a campaign would reach, and the first one's copy
+    description: Uses the same audience and placeholders as sending. Nothing is saved.
+    x-permission: campaign:manage
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/inbox.yaml#/CampaignInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/inbox.yaml#/CampaignPreview
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+adminCampaign:
+  put:
+    operationId: updateCampaign
+    tags:
+    - Admin campaigns
+    summary: Rewrite a draft, or a campaign still waiting for its time
+    description: CAMPAIGN_SENT once it has gone out or its send time has come.
+    x-permission: campaign:manage
+    parameters:
+    - $ref: ../components/parameters.yaml#/CampaignId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/inbox.yaml#/CampaignInput
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/inbox.yaml#/Campaign
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
+      '422':
+        $ref: ../components/responses.yaml#/ValidationFailed
+  delete:
+    operationId: deleteCampaign
+    tags:
+    - Admin campaigns
+    summary: Delete a draft, or a campaign still waiting for its time
+    x-permission: campaign:manage
+    parameters:
+    - $ref: ../components/parameters.yaml#/CampaignId
+    responses:
+      '204':
+        description: Deleted
+      '401':
+        $ref: ../components/responses.yaml#/Unauthenticated
+      '403':
+        $ref: ../components/responses.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict

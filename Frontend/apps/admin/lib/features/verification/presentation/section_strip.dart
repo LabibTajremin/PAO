@@ -102,11 +102,19 @@ class _SectionCard extends StatelessWidget {
               itemLabel(t, section.itemType),
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            _Assignee(section.reviewers),
             const SizedBox(height: PaoSpace.xs),
             Text(t.verifySectionWaiting(section.pending)),
             Text(t.verifySectionFree(section.unclaimed), style: muted),
             if (oldest != null)
-              Text(t.verifySectionOldest(context.when(oldest)), style: muted),
+              // The year is noise in a waiting queue and pushed the time
+              // onto a second line in the 230 px card (DSN-0030).
+              Text(
+                t.verifySectionOldest(context.when(oldest, 'd MMM, h:mm a')),
+                style: muted,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             const SizedBox(height: PaoSpace.md),
             PaoButton(
               label: t.verifyClaimNext,
@@ -117,6 +125,44 @@ class _SectionCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Who the section is assigned to; "Unassigned" in red so a section no one
+/// covers stands out before its queue grows.
+class _Assignee extends StatelessWidget {
+  const _Assignee(this.reviewers);
+
+  final List<SectionReviewer> reviewers;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final none = reviewers.isEmpty;
+    final color = none ? context.pao.dangerInk : context.pao.inkMuted;
+    return Row(
+      children: [
+        Icon(
+          none ? Icons.person_off_outlined : Icons.person_outline,
+          size: 16,
+          color: color,
+        ),
+        const SizedBox(width: PaoSpace.xs),
+        Expanded(
+          child: Text(
+            none
+                ? t.verifySectionUnassigned
+                : t.verifySectionReviewers(
+                    reviewers.first.name,
+                    reviewers.length - 1,
+                  ),
+            style: TextStyle(color: color, fontWeight: FontWeight.w600),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
     );
   }
 }

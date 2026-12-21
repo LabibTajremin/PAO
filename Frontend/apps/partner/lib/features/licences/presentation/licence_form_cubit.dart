@@ -96,17 +96,27 @@ class LicenceFormCubit extends Cubit<LicenceFormState> {
     _put(state._with(expiresOn: date));
   }
 
-  /// Sends the licence for [serviceId] with the typed [number].
-  Future<void> save(String serviceId, String number) async {
+  /// Whether [licence] can be sent: photos up, plus the number and expiry
+  /// when its type asks for them.
+  bool ready(Licence licence, String number) =>
+      state.uploaded &&
+      (!licence.asksNumber || number.trim().isNotEmpty) &&
+      (!licence.asksExpiry || state.expiresOn != null);
+
+  /// Sends [licence] with the typed [number]; details its type does not ask
+  /// for stay out.
+  Future<void> save(Licence licence, String number) async {
+    if (!ready(licence, number)) return;
     final expires = state.expiresOn;
-    if (!state.uploaded || number.trim().isEmpty || expires == null) return;
     _put(state._with(saving: true));
     try {
       await _repo.save(
-        serviceId,
+        licence.serviceId,
         LicenceInput(
-          number: number.trim(),
-          expiresOn: DateFormat('yyyy-MM-dd').format(expires),
+          number: licence.asksNumber ? number.trim() : null,
+          expiresOn: licence.asksExpiry
+              ? DateFormat('yyyy-MM-dd').format(expires!)
+              : null,
           mediaIds: [for (final p in state.photos) p.mediaId!],
         ),
       );

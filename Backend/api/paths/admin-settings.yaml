@@ -153,7 +153,7 @@ adminUser:
     operationId: updateAdminUser
     tags:
     - Admin settings
-    summary: Change roles or deactivate (revokes sessions)
+    summary: Change roles or deactivate (revokes sessions); an admin cannot deactivate themself and the last active super admin stays (409)
     x-permission: admin_user:manage
     parameters:
     - $ref: ../components/parameters.yaml#/AdminUserId
@@ -203,7 +203,7 @@ role:
     operationId: updateRole
     tags:
     - Admin settings
-    summary: Replace a role's permissions and screens (bumps rbac:version)
+    summary: Replace a role's permissions and screens (bumps rbac:version); super_admin is fixed (409)
     x-permission: role:manage
     parameters:
     - $ref: ../components/parameters.yaml#/RolePath
@@ -226,5 +226,7 @@ role:
         $ref: ../components/responses.yaml#/Forbidden
       '404':
         $ref: ../components/responses.yaml#/NotFound
+      '409':
+        $ref: ../components/responses.yaml#/Conflict
       '422':
         $ref: ../components/responses.yaml#/ValidationFailed

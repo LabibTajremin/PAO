@@ -43,6 +43,7 @@ void main() {
           ),
           const PaoListRow(title: 'Static', trailing: Text('v1')),
           const PaoListRow(title: 'Bare'),
+          const PaoListRow(title: 'Tagged', badge: Text('Default')),
         ],
       ),
     );
@@ -51,6 +52,11 @@ void main() {
     expect(taps, 2);
     expect(find.byIcon(Icons.chevron_right), findsOneWidget);
     expect(find.text('v1'), findsOneWidget);
+    // The badge shares the title's line, leaving the subtitle full width.
+    expect(
+      tester.getCenter(find.text('Default')).dy,
+      tester.getCenter(find.text('Tagged')).dy,
+    );
   });
 
   testWidgets('status stepper marks done, current and later steps', (

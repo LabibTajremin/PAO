@@ -98,6 +98,42 @@ void main() {
     expect(h.sent.last.queryParameters, {'limit': 20});
   });
 
+  testWidgets('a bad actor ID or date range is refused with a message', (
+    tester,
+  ) async {
+    final h = await _open(tester);
+    final before = h.sent.length;
+    await tester.enterText(_filter('Actor ID'), 'zzqx-no-such-thing');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pump();
+    expect(find.text('Paste a full account ID.'), findsOneWidget);
+    expect(h.sent, hasLength(before));
+    for (final (start, end) in [
+      ('10/08/2026', '10/01/2026'),
+      ('02/29/2025', '03/01/2025'),
+    ]) {
+      await tester.tap(find.text('Any date'));
+      await tester.pumpAndSettle();
+      final dates = find.descendant(
+        of: find.byType(Dialog),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(dates.first, start);
+      await tester.enterText(dates.last, end);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsOneWidget, reason: start);
+      expect(
+        find.textContaining(RegExp('Invalid|Out of range')),
+        findsWidgets,
+        reason: start,
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Any date'), findsOneWidget);
+  });
+
   testWidgets('no entries, and a failed load', (tester) async {
     final h = await openSettings(tester, Routes.dashboard);
     h.http.onGet(auditPath, (s) => s.reply(200, {'items': <Object>[]}));

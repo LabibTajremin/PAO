@@ -54,6 +54,39 @@ void main() {
     expect(find.text('Electrical licence'), findsOneWidget);
   });
 
+  testWidgets('each service shows the licence it asks for', (tester) async {
+    await _open(
+      tester,
+      tree(
+        categories: [
+          category(
+            services: [
+              service(licence: 'required', licenceTypeId: licenceTypeId),
+              service(
+                id: 'b0000000-0000-4000-8000-000000000009',
+                name: 'Wiring',
+                subs: [],
+                licence: 'optional',
+                licenceTypeId: 'unknown',
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    expect(
+      find.text(
+        'On-demand visit · Level 1 · Verified · '
+        'Licence: Required (Electrical licence)',
+      ),
+      findsOne,
+    );
+    expect(
+      find.text('On-demand visit · Level 1 · Verified · Licence: Optional'),
+      findsOne,
+    );
+  });
+
   testWidgets('a new category is checked, refused, then saved', (tester) async {
     final h = await _open(tester);
     await tester.tap(find.text('New category'));
