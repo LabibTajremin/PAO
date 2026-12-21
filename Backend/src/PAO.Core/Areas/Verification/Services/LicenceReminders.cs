@@ -22,8 +22,10 @@ public sealed class LicenceReminders(LicenceRepository repository, Licences lice
             return 0;
         }
         var names = (await peers.Services(cancellationToken)).ToDictionary(s => s.Id, s => s.Name);
+        // A type that stopped asking for an end date keeps the old date but no longer lapses.
+        var dated = (await peers.LicenceTypes(cancellationToken)).Values.Where(t => t.AsksExpiry).Select(t => t.Id).ToHashSet();
         var sent = new List<(Guid, IDomainEvent)>();
-        foreach (var l in due.Where(l => names.ContainsKey(l.ServiceId)))
+        foreach (var l in due.Where(l => names.ContainsKey(l.ServiceId) && dated.Contains(l.LicenceTypeId)))
         {
             var name = names[l.ServiceId];
             var left = l.ExpiresOn!.Value.DayNumber - today.DayNumber;

@@ -91,8 +91,16 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
             return new HashSet<Guid>();
         }
         var expiry = await repository.ExpiryFor(serviceId, providerIds, cancellationToken);
+        var dated = await AsksExpiry(serviceId, cancellationToken);
         var today = Today;
-        return providerIds.Where(p => expiry.TryGetValue(p, out var on) ? on < today : requirement == LicenceRequirements.Required).ToHashSet();
+        return providerIds.Where(p => expiry.TryGetValue(p, out var on) ? dated && on < today : requirement == LicenceRequirements.Required).ToHashSet();
+    }
+
+    // A type can stop asking for an end date after partners gave one; such a date no longer counts.
+    private async Task<bool> AsksExpiry(Guid serviceId, CancellationToken cancellationToken)
+    {
+        var type = (await peers.Service(serviceId, cancellationToken)).Service.LicenceTypeId;
+        return type is not { } id || (await peers.LicenceTypes(cancellationToken))[id].AsksExpiry;
     }
 
     private LicenceView View(CatalogService s, LicenceTypeView type, LicenceRecord? l) => new()
@@ -104,7 +112,7 @@ public sealed class Licences(LicenceRepository repository, VerificationPeers pee
         AsksNumber = type.AsksNumber,
         AsksExpiry = type.AsksExpiry,
         Status = l?.Status ?? LicenceStatus.Missing,
-        Expired = l is null ? s.LicenceRequirement == LicenceRequirements.Required : l.ExpiresOn < Today,
+        Expired = l is null ? s.LicenceRequirement == LicenceRequirements.Required : type.AsksExpiry && l.ExpiresOn < Today,
         Number = l?.Number,
         ExpiresOn = l?.ExpiresOn,
         MediaIds = l?.MediaIds ?? [],

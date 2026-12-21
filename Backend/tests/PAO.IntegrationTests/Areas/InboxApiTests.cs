@@ -17,6 +17,7 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
     private readonly Guid rahim = Guid.NewGuid();
     private readonly Guid karim = Guid.NewGuid();
     private readonly Guid salma = Guid.NewGuid();
+    private readonly Guid gone = Guid.NewGuid();
     private readonly Guid service = Guid.NewGuid();
     private AreaApi api = null!;
     private string admin = string.Empty;
@@ -28,10 +29,12 @@ public sealed class InboxApiTests(MigratedDatabase database) : IClassFixture<Mig
         await Sql($"""
             INSERT INTO customer.customers (id, name, phone, account_status) VALUES
                 ('{rahim}', 'Rahim Uddin', '+8801711000001', 'active'), ('{karim}', 'Karim Ali', '+8801711000002', 'active'),
-                ('{salma}', 'Salma', '+8801711000003', 'active'), ('{Guid.NewGuid()}', 'Gone', '+8801711000004', 'suspended');
+                ('{salma}', 'Salma', '+8801711000003', 'active'), ('{gone}', 'Gone', '+8801711000004', 'suspended');
             """);
         await Booked(rahim, "Gulshan 2", 40);
         await Booked(karim, "Banani", 1);
+        // A suspended customer matches every segment below by bookings alone and must be left out.
+        await Booked(gone, "Gulshan 1", 40);
     }
 
     public async ValueTask DisposeAsync() => await api.DisposeAsync();

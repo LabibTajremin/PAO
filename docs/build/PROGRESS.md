@@ -155,6 +155,9 @@ Owner request 2026-12-18 (new APIs where the Figma frames needed them, 100% test
 - [x] Partner Jobs screen (M23) shows new requests (owner report 2026-12-21): a "New requests" tab
   comes first and opens by default, a request opens its accept/reject page and the list reloads on
   return; before, requests showed only under Home
+- [x] PR #17 QA (owner 2026-12-21): a campaign segment skipped suspended customers only for "all" and
+  "one", now for segments too; a licence type that stops asking for an end date no longer
+  lapses or reminds partners who gave one earlier
 - [ ] Production: rehearsed the six migrations (verification 5, catalog 10-12, notification 3,
   admin 7) on Neon branch `migrate-rehearsal-2026-12-18` (owner: delete it 2026-12-19 10:45 Dhaka);
   apply to production once all code is done and CI is green, then the owner deploys Render

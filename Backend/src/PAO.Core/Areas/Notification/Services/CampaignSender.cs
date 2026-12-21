@@ -46,7 +46,11 @@ public sealed class CampaignSender(
         if (c.Audience == CampaignAudience.Segment)
         {
             var segment = new BookingSegment { ServiceId = c.ServiceId, Areas = c.Areas, IdleDays = c.IdleDays };
-            return [.. (await bookings.FindCustomers(segment, cancellationToken)).Select(b => new CampaignTarget(b.Id, b.Name, b.Last, b.Area))];
+            // Bookings outlive a suspension, so the segment is narrowed to customers still active.
+            var active = (await Customers(null, cancellationToken)).Select(f => f.Id).ToHashSet();
+            return [.. (await bookings.FindCustomers(segment, cancellationToken))
+                .Where(b => active.Contains(b.Id))
+                .Select(b => new CampaignTarget(b.Id, b.Name, b.Last, b.Area))];
         }
         var found = await Customers(c.CustomerId, cancellationToken);
         var latest = new Dictionary<Guid, BookingCustomer>();

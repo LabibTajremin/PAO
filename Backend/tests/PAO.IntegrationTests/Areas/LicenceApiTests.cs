@@ -222,4 +222,22 @@ public sealed class LicenceApiTests : IAsyncLifetime
         api.Clock.Advance(TimeSpan.FromDays(400));
         Assert.Equal(0, await Remind());
     }
+
+    [Fact]
+    public async Task A_type_that_stops_asking_for_an_end_date_lets_the_old_one_lapse_no_more()
+    {
+        var type = (await api.Call(HttpMethod.Post, Types, catalog, new { name = new { en = "Trade licence", bn = "ট্রেড লাইসেন্স" } })).Body.GetProperty("id").GetGuid();
+        await Rule("required", type);
+        var photo = await api.Avatar(w.Provider.Token, "provider", "licence");
+        await w.AsProvider(HttpMethod.Put, $"{Mine}/{Electrician}", new { number = "TL-9", expiresOn = Today(5), mediaIds = new[] { photo } });
+        await api.Sql($"UPDATE verification.licences SET expires_on = '{Today(-5)}'");
+        Assert.True(Assert.Single((await w.AsProvider(HttpMethod.Get, Mine)).Body.GetProperty("items").EnumerateArray()).GetProperty("expired").GetBoolean());
+        Assert.True(await CardSaysExpired());
+
+        await api.Call(HttpMethod.Put, $"{Types}/{type}", catalog, new { name = new { en = "Trade licence", bn = "ট্রেড লাইসেন্স" }, asksExpiry = false });
+        var kept = Assert.Single((await w.AsProvider(HttpMethod.Get, Mine)).Body.GetProperty("items").EnumerateArray());
+        Assert.Equal((Today(-5), false), (kept.GetProperty("expiresOn").GetString(), kept.GetProperty("expired").GetBoolean()));
+        Assert.False(await CardSaysExpired());
+        Assert.Equal(0, await Remind());
+    }
 }
