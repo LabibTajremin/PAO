@@ -153,7 +153,7 @@
   "@failureNetwork": {
     "description": "Network failure."
   },
-  "failureTimeout": "The network is slow. Please try again.",
+  "failureTimeout": "The server is taking a while to answer. Please try again in a minute.",
   "@failureTimeout": {
     "description": "Timeout failure."
   },

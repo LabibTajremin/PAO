@@ -257,6 +257,11 @@ None.
 
 ## Log
 
+- 2026-12-24 Fix: first sign-in after the API slept failed with "কিছু একটা ভুল হয়েছে". The
+  production API is on Render's free plan, which sleeps after 15 idle minutes and takes 100–150 s
+  to answer its first request, but the apps gave up after 30 s. The customer and partner apps now
+  ask for `/healthz` at launch (`wakeServer`, 3 min wait), every request waits 90 s for an answer,
+  and a timeout says the server is slow to answer. Owner chose to stay on the free plan.
 - 2026-12-21 Fix: partner Jobs screen lists new requests (`JobsTab.requests`, `tab=requests` on
   `GET /v1/provider/jobs`, which the API already served for Home).
 - 2026-12-15 Fix: service pictures in production (ADR-0056). Production showed line icons and

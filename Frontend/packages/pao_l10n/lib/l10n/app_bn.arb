@@ -34,7 +34,7 @@
   "itemCount": "{count, plural, =0{কোনো আইটেম নেই} other{{count}টি আইটেম}}",
   "minutesAway": "{count, plural, other{{count} মিনিট দূরে}}",
   "failureNetwork": "সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
-  "failureTimeout": "নেটওয়ার্ক ধীর। আবার চেষ্টা করুন।",
+  "failureTimeout": "সার্ভার সাড়া দিতে দেরি করছে। এক মিনিট পরে আবার চেষ্টা করুন।",
   "failureSessionExpired": "আপনার সেশন শেষ হয়েছে। আবার সাইন ইন করুন।",
   "failureUnexpected": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।",
   "errorValidationFailed": "চিহ্নিত ঘরগুলো দেখে নিন।",

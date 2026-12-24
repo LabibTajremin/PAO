@@ -143,7 +143,8 @@ class PaoL10nEn extends PaoL10n {
       'No connection. Check your internet and try again.';
 
   @override
-  String get failureTimeout => 'The network is slow. Please try again.';
+  String get failureTimeout =>
+      'The server is taking a while to answer. Please try again in a minute.';
 
   @override
   String get failureSessionExpired =>
