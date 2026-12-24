@@ -77,6 +77,18 @@ Owner request 2026-12-08, illustration icons (ADR-0052):
   requests, online time (`provider.online_days`), busy hours, area supply vs demand;
   Figma frame 5:91, `apps/admin/lib/features/insights/`
 
+Owner request 2026-12-24, test every path and API (customer, partner, admin):
+- [x] Local: 739 unit + 181 integration tests, 100% coverage; the 15 C# journeys against a
+  host-run stack; every GET for each role answers without a server error
+- [x] Production (test customer +8801700000001, test partner +8801700000002, code 123456):
+  login, profile, address, catalog, every service page and nearby search, partner enrolment
+  with five uploads to Supabase, submit; admin web proxy and CORS answer
+- [x] YamlDotNet 18.1.0 → 18.1.2: a new high advisory (GHSA-r5w3-c3gf-w53h) turned restore into
+  an error (NU1903), which would fail every build, the Render deploy included
+- [ ] Owner/ops: Render free plan sleeps; first request after idle takes ~150 s, the apps give up
+  at 30 s (the generic sign-in error); `customer.places` is empty in production, so address
+  search finds nothing (`tools/places/build.sh` + `migrate import-places`, docs/guides/places.md)
+
 Owner fix 2026-12-15, wrench instead of service pictures in production (ADR-0056):
 - [x] Cause confirmed on Neon (`neondb`): the catalog is the first seed of 2026-11-06 with
   line-icon keys (`wrench`, `bolt`…) and `migrate seed` never ran, so no painting or artwork
