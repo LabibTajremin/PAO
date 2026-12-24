@@ -85,6 +85,7 @@ void main() {
     expect(sent.headers['Authorization'], 'Bearer a');
     expect(sent.headers[RequestIdInterceptor.header], isNotNull);
     expect(sent.connectTimeout, const Duration(seconds: 15));
+    expect(sent.receiveTimeout, const Duration(seconds: 90));
     final plain = createApiClient(
       const Env(apiBaseUrl: 'http://x', flavour: 'dev'),
       sessions,

@@ -23,6 +23,7 @@ Future<void> main() async {
     sessions,
     onRefreshed: () => unawaited(permissions.load()),
   );
+  unawaited(wakeServer(api));
   permissions = PermissionService(api);
   final prefs = await Prefs.open();
   final services = AppServices(

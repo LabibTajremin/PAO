@@ -304,7 +304,7 @@ abstract class PaoL10n {
   /// Timeout failure.
   ///
   /// In en, this message translates to:
-  /// **'The network is slow. Please try again.'**
+  /// **'The server is taking a while to answer. Please try again in a minute.'**
   String get failureTimeout;
 
   /// Session expired.

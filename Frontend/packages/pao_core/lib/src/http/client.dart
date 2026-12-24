@@ -6,12 +6,14 @@ import 'package:pao_core/src/http/retry.dart';
 import 'package:pao_core/src/session/auth_interceptor.dart';
 import 'package:pao_core/src/session/session.dart';
 
-/// Options tuned for slow 3G: generous waits, JSON in and out.
+/// Options tuned for slow 3G: generous waits, JSON in and out. The receive
+/// wait also covers a sleeping free-plan API host, which holds the first
+/// request until it has started.
 BaseOptions apiOptions(Env env) => BaseOptions(
   baseUrl: env.apiBaseUrl,
   connectTimeout: const Duration(seconds: 15),
   sendTimeout: const Duration(seconds: 30),
-  receiveTimeout: const Duration(seconds: 30),
+  receiveTimeout: const Duration(seconds: 90),
   contentType: Headers.jsonContentType,
 );
 

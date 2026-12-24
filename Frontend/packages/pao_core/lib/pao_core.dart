@@ -46,6 +46,7 @@ export 'src/http/pinning.dart';
 export 'src/http/pins.dart';
 export 'src/http/request_id.dart';
 export 'src/http/retry.dart';
+export 'src/http/wake.dart';
 export 'src/image_compress.dart';
 export 'src/media/uploader.dart';
 export 'src/permissions.dart';

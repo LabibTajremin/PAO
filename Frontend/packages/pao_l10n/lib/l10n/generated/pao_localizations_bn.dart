@@ -139,7 +139,8 @@ class PaoL10nBn extends PaoL10n {
   String get failureNetwork => 'সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
 
   @override
-  String get failureTimeout => 'নেটওয়ার্ক ধীর। আবার চেষ্টা করুন।';
+  String get failureTimeout =>
+      'সার্ভার সাড়া দিতে দেরি করছে। এক মিনিট পরে আবার চেষ্টা করুন।';
 
   @override
   String get failureSessionExpired =>
